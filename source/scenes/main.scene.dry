@@ -10,6 +10,9 @@ if (Q.advisor_action_timer <= 0) {
 } else {
     Q.pinnedCardsDescription = 'Berater – nächste Aktion in ' + Q.advisor_action_timer + ' Monaten verfügbar.';
 }
+// Lagebild (Roter Faden, Vorschlag 1): Briefing über der Hand, Regeln in lage_data.scene.dry, Anzeige in game.js
+if (!this.game.LAGE) this._runActions(this.game.scenes.lage_data.onArrival);
+this.game.LAGE.update(Q, this);
 !}
 max-cards: 3
 
@@ -31,6 +34,9 @@ if (Q.advisor_action_timer <= 0) {
 } else {
     Q.pinnedCardsDescription = 'Berater – nächste Aktion in ' + Q.advisor_action_timer + ' Monaten verfügbar.';
 }
+// Lagebild (Roter Faden, Vorschlag 1): Briefing über der Hand, Regeln in lage_data.scene.dry, Anzeige in game.js
+if (!this.game.LAGE) this._runActions(this.game.scenes.lage_data.onArrival);
+this.game.LAGE.update(Q, this);
 !}
 max-cards: 4
 

@@ -302,6 +302,113 @@
       playedCard = {id: a.getAttribute('card-id') || '', title: a.getAttribute('title') || '', img: img ? img.getAttribute('src') : ''};
   }, true);
 
+  // Lagebild (Roter Faden, Vorschlag 1, Nov. 2026): Briefing über der Hand mit bis zu drei Lagepunkten, passenden Karten und
+  // Terminen der nächsten vier Monate. Daten: Q.lage, Q.lage_termine (source/scenes/lage_data.scene.dry, berechnet in main.scene).
+  // Einmal im Monat lässt sich eine passende Karte gezielt auf die Hand nehmen (lageDraw, statt einer zufälligen aus dem Stapel);
+  // Karten auf der Hand, die zu einem Lagepunkt passen, bekommen eine Marke.
+  var LAGE_MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  // Offen oder zu: Auf breiter Spielfläche (Platz neben den Stapeln) ist das Lagebild offen und merkt sich die Wahl
+  // (localStorage); auf schmaler Fläche beginnt jeder Monat eingeklappt, damit es Stapel und Hand nicht verdeckt.
+  var lageOpenMem = null, lageNarrowOpen = -1;
+  var lageNarrow = function() {
+      var c = document.getElementById('content');
+      if (!c) return true;
+      var cw = parseFloat(getComputedStyle(document.body).getPropertyValue('--cw')) || 150;
+      var em = parseFloat(getComputedStyle(c).fontSize) || 16;
+      return c.clientWidth < 2 * cw + 27 * em;
+  };
+  var lageEsc = function(s) { return String(s).replace(/[&<>"]/g, function(c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  var lageQ = function() { var e = window.dendryUI && window.dendryUI.dendryEngine; return e && e.state ? e.state.qualities : {}; };
+  var lageOpen = function() {
+      if (lageNarrow()) return lageNarrowOpen === lageQ().time;
+      if (lageOpenMem !== null) return lageOpenMem;
+      try { var v = localStorage.getItem('lage_open'); if (v !== null) return v == '1'; } catch (e) {}
+      return true;
+  };
+  window.lageToggle = function() {
+      var open = !lageOpen();
+      if (lageNarrow()) lageNarrowOpen = open ? lageQ().time : -1;
+      else {
+          lageOpenMem = open;
+          try { localStorage.setItem('lage_open', open ? '1' : '0'); } catch (e) {}
+      }
+      var p = document.querySelector('#content .lage-panel');
+      if (p) { p.classList.toggle('closed', !open); p.querySelector('.lage-head').setAttribute('aria-expanded', String(open)); }
+  };
+  window.lageDraw = function(id) {
+      var eng = window.dendryUI && window.dendryUI.dendryEngine;
+      if (!eng || !eng.state) return;
+      var Q = eng.state.qualities, sid = eng.state.sceneId, scene = eng.game.scenes[sid];
+      if (!scene || !scene.isHand || Q.lage_draw_time === Q.time) return;
+      var hand = eng.state.currentHands[sid] = eng.state.currentHands[sid] || [];
+      if (hand.length >= (scene.maxCards || 3) || hand.some(function(c) { return c.id == id; })) return;
+      var card = null;
+      ['main.party', 'main.govt'].forEach(function(d) {
+          if (card || !eng.game.scenes[d]) return;
+          (eng._compileChoices(eng.game.scenes[d]) || []).forEach(function(x) {
+              if (!card && x.id == id && x.canChoose && eng.game.scenes[x.id].isCard) card = x;
+          });
+      });
+      if (!card) return;
+      card.image = eng.game.scenes[id].cardImage;
+      hand.push(card);
+      Q.lage_draw_time = Q.time;
+      if (lageNarrow()) lageNarrowOpen = -1; // auf schmaler Fläche wieder einklappen, damit die gezogene Karte sichtbar ist
+      delete eng.choiceCache;
+      eng.ui.displayHand(hand, scene.maxCards);
+      window.decorateContent();
+  };
+  var drawLage = function(content, hand, engine) {
+      var panel = content.querySelector('.lage-panel');
+      var Q = engine && engine.state && engine.state.qualities;
+      if (!hand || !Q || !Q.lage || !Q.lage.map) { if (panel) panel.remove(); document.body.classList.remove('has-lage'); return; }
+      var sid = engine.state.sceneId, scene = engine.game.scenes[sid];
+      var handCards = ((engine.state.currentHands || {})[sid] || []).map(function(c) { return c.id; });
+      var used = Q.lage_draw_time === Q.time, full = handCards.length >= ((scene && scene.maxCards) || 3);
+      var match = {};
+      Q.lage.forEach(function(it) { (it[3] || []).forEach(function(id) { if (!match[id]) match[id] = it[1]; }); });
+      content.querySelectorAll('ul.hand > li').forEach(function(li) {
+          var a = li.querySelector('a.card'), id = a && a.getAttribute('card-id');
+          li.classList.toggle('lage-match', !!(id && match[id]));
+          if (a && id && match[id]) a.setAttribute('data-lage', 'Passt zur Lage: ' + match[id]);
+      });
+      var narrow = lageNarrow();
+      document.body.classList.add('has-lage');
+      var key = JSON.stringify([Q.time, Q.lage, Q.lage_termine, handCards, used, narrow]);
+      if (panel && panel.getAttribute('data-key') == key) return;
+      if (!panel) {
+          panel = document.createElement('aside');
+          panel.className = 'lage-panel';
+          panel.setAttribute('aria-label', 'Lagebild');
+          content.insertBefore(panel, content.firstChild);
+      }
+      panel.setAttribute('data-key', key);
+      panel.classList.toggle('narrow', narrow);
+      var open = lageOpen();
+      panel.classList.toggle('closed', !open);
+      var title = function(id) { var sc = engine.game.scenes[id]; return sc && typeof sc.title === 'string' ? sc.title.replace(/­/g, '') : id; };
+      var html = '<button type="button" class="lage-head" aria-expanded="' + open + '" onclick="window.lageToggle()"><span class="lage-title">Lage im ' +
+          LAGE_MONTHS[(Q.month || 1) - 1] + ' ' + Q.year + '</span><span class="lage-count">' + (Q.lage.length || '–') + '</span></button><div class="lage-body">';
+      if (!Q.lage.length) html += '<p class="lage-empty">Keine akuten Brandherde. Zeit für eigene Schwerpunkte.</p>';
+      else html += '<ol class="lage-items">' + Q.lage.map(function(it) {
+          var cards = (it[3] || []).map(function(id) {
+              var inHand = handCards.indexOf(id) >= 0, dis = inHand || used || full;
+              var why = inHand ? 'Liegt schon auf der Hand' : used ? 'Diesen Monat schon gezogen' : full ? 'Die Hand ist voll' : 'Auf die Hand nehmen';
+              return '<button type="button" class="lage-card' + (inHand ? ' in-hand' : '') + '"' + (dis ? ' disabled' : '') + ' title="' + why +
+                  '" onclick="window.lageDraw(\'' + id + '\')">' + lageEsc(title(id)) + (inHand ? ' ✓' : '') + '</button>';
+          }).join('');
+          return '<li class="lage-item s' + it[0] + '"><span class="lage-dot" aria-hidden="true"></span><div><b>' + lageEsc(it[1]) + '</b><span class="lage-detail">' +
+              lageEsc(it[2]) + '</span>' + (cards ? '<div class="lage-cards">' + cards + '</div>' : '') + '</div></li>';
+      }).join('') + '</ol>';
+      if (Q.lage_termine && Q.lage_termine.length) {
+          html += '<div class="lage-termine">' + Q.lage_termine.slice(0, 3).map(function(t) { return '<span>' + lageEsc(t) + '</span>'; }).join('') + '</div>';
+      }
+      html += '<p class="lage-hint">' + (used ? 'Diesen Monat hast du schon eine passende Karte gezogen.' :
+          full ? 'Deine Hand ist voll. Spiel eine Karte, dann kannst du eine passende ziehen.' :
+          'Einmal im Monat kannst du eine passende Karte gezielt auf die Hand nehmen.') + '</p></div>';
+      panel.innerHTML = html;
+  };
+
   window.decorateContent = function() {
       var content = document.getElementById('content');
       if (!content) return;
@@ -342,6 +449,7 @@
               });
           });
       }
+      drawLage(content, hand, engine);
       document.body.classList.toggle('has-resting', resting.length > 0);
       document.body.style.setProperty('--rest-n', resting.length);
       var sceneId = engine && engine.state && engine.state.sceneId ? String(engine.state.sceneId) : '';
