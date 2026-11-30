@@ -1399,12 +1399,14 @@
           var rows = Q.parties.filter(function(p) { return p != 'other' && (Q[p + '_normalized'] || 0) >= 0.01; })
               .map(function(p) { return [p, 100 * Q[p + '_normalized']]; }).sort(function(a, b) { return b[1] - a[1]; });
           var maxV = Math.max(1, rows.length ? rows[0][1] : 1);
-          html += '<div class="viz">' + rows.map(function(r) {
+          // gleiche Balken wie die Sonntagsfrage (drawPolls, bars), Veränderung in der blassen Zusatzspalte
+          html += '<div class="poll_bars">' + rows.map(function(r) {
               var d = old && old[r[0]] !== undefined ? r[1] - old[r[0]] : null;
-              var dt = d === null || Math.abs(d) < 0.05 ? '' : ' <span class="viz_tile_delta">' + (d > 0 ? '+' : '') + de(d) + '</span>';
-              return '<div class="viz_row"><span class="viz_row_name">' + names[r[0]] + '</span><span class="viz_row_val">' + de(r[1]) + ' %' + dt + '</span>' +
-                  '<span class="viz_track"><span style="width:' + (100 * r[1] / maxV) + '%;background:' + colors[r[0]] + '"></span></span></div>';
-          }).join('') + '</div>' + (old ? '<p class="viz_note">Veränderung zu vor drei Monaten in Prozentpunkten</p>' : '');
+              return '<div class="poll_row"><span class="poll_name">' + names[r[0]] + '</span>' +
+                  '<span class="poll_bar"><span class="' + r[0] + '" style="width:' + (100 * r[1] / maxV) + '%;background:' + colors[r[0]] + '"></span></span>' +
+                  '<span class="poll_val">' + Math.round(r[1]) + ' %</span>' +
+                  (old ? '<span class="poll_real">' + (d === null || Math.abs(d) < 0.05 ? '' : (d > 0 ? '+' : '') + de(d)) + '</span>' : '') + '</div>';
+          }).join('') + '</div>' + (old ? '<p class="poll_note">Rechts: Veränderung zu vor drei Monaten in Prozentpunkten.</p>' : '');
       }
       box.innerHTML = html + '</div>';
   };

@@ -15,6 +15,13 @@
       "autoPort": false
     },
     {
+      "name": "spiel-3",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8773", "-d", "out/html"],
+      "port": 8773,
+      "autoPort": false
+    },
+    {
       "name": "muster",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8771", "--bind", "127.0.0.1"],
