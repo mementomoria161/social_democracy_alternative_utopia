@@ -143,7 +143,7 @@ var LAGE = {
         // 9. Fünf-Prozent-Hürde (Linke) bzw. Absturz
         if (polls && Q.player == 'linke' && (Q.spd_votes || 0) < 6) push(Q.spd_votes < 5 ? 3 : 2, 'huerde', 'Um die Fünf-Prozent-Hürde', 'Linke ' + r1(Q.spd_votes) + ' %');
         // 10. Migration als Thema
-        if ((Q.mig_sal || 0) >= 35) push(2, 'migration', 'Migration beherrscht die Debatte', r0(Q.mig_sal) + ' % nennen sie als wichtigstes Problem');
+        if ((Q.mig_sal || 0) >= 35) push(2, 'migration', 'Migration beherrscht die Debatte', 'Für viele das drängendste Problem');
         // 11. Klima
         if (Q.year >= 2026 && Q.month >= 3 && Q.month <= 5 && (Q.cl_gap2030 || 0) > 60) push(1, 'klima', 'Klimaziel 2030 außer Reichweite', 'Lücke etwa ' + r0(Q.cl_gap2030) + ' Mio. t, im Mai berichtet der Expertenrat');
         // 12. Kasse
