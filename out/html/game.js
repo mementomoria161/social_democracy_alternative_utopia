@@ -572,7 +572,7 @@
   var econRegions = function(Q) {
       if (!Q.standort || !Q.standort.length) return '';
       var word = function(v) { return v <= -1 ? 'Krise' : v < -0.3 ? 'angespannt' : v < 0.3 ? 'stabil' : v < 1 ? 'aufwärts' : 'Aufschwung'; };
-      return '<div class="viz_card"><div class="viz_card_title">Standortregionen</div>' + Q.standort.map(function(r, i) {
+      return '<div class="viz_card"><h1>Standortregionen</h1>' + Q.standort.map(function(r, i) {
           var v = r[0], w = 100 * Math.min(2, Math.abs(v)) / 2 / 2;
           return '<div class="viz_row" title="' + (r[1] || 'keine besonderen Einflüsse') + '"><span class="viz_row_name">' + REGION_NAMES[i] + '</span><span class="viz_row_val">' + word(v) +
               '</span><span class="viz_track diverging"><span class="' + (v < 0 ? 'neg' : 'pos') + '" style="width:' + w + '%"></span></span></div>';
@@ -621,7 +621,7 @@
       var key = view[0], diverging = view[2];
       var fmt = function(v) { return v === null || v === undefined ? '–' : (diverging && v > 0 ? '+' : '') + econNum(v) + ' %'; };
       var maxV = Math.max(diverging ? 3 : 1, d3.max(rows, function(r) { return Math.abs(r[key] || 0); }));
-      html += '<div class="viz_card"><div class="viz_card_title">Wirtschaftsbereiche</div>' +
+      html += '<div class="viz_card"><h1>Wirtschaftsbereiche</h1>' +
           vizSeg(VIEWS.map(function(v) { return [v[0], v[1]]; }), key,
                  function(v) { return 'window.econView = \'' + v + '\'; window.drawEconomy();'; }, 'Anzeige') +
           rows.slice().sort(function(a, b) { return (b[key] || 0) - (a[key] || 0); }).map(function(r) {
@@ -698,7 +698,7 @@
       if ((Q.kp_waerme || 0) >= 1) rel.push('sozial gestaffelte Wärmewende');
       if (Q.waermeplan == 1) rel.push('Preisaufsicht für Fernwärme');
       if (Q.waermeplan == 3) rel.push('Bundesprogramm für Wärmenetze');
-      return '<h3 class="poll_heading">Wer trägt die Energiekosten?</h3>' + keys.map(function(k) {
+      return '<h1>Wer trägt die Energiekosten?</h1>' + keys.map(function(k) {
           var v = L[k] || 0;
           return '<div class="poll_row"><span class="poll_name">' + POLL_GROUPS[k] + '</span><span class="poll_bar"><span style="width:' +
               Math.round(100 * v / max) + '%; background: var(' + (v > 5 ? '--viz-s6' : '--viz-s7') + ')"></span></span><span class="poll_val">' +
@@ -817,7 +817,7 @@
       box.innerHTML = vizSeg(KL_VIEWS, view, function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.drawClimate();'; }, 'Ansicht') +
           (filter ? sel(filter.label, filter.options, window.klFilter[filter.key], 'window.klFilter.' + filter.key + ' = this.value; window.drawClimate();') : '') +
           '<div id="kl_graph" class="viz_card"></div>' +
-          '<h3 class="poll_heading">Aktueller Stand</h3>' + top + klLast(Q);
+          '<h1>Aktueller Stand</h1>' + top + klLast(Q);
       rings.forEach(function(r, j) {
           var R = 56, g0 = d3.select('#kl_ring' + j).append('g').attr('transform', 'translate(60,60)');
           g0.selectAll(null).data(d3.pie().sort(null)(r.vals.map(function(v) { return Math.max(0, v); }))).enter().append('path')
@@ -1391,7 +1391,7 @@
           text = 'Arbeitslosenquote ' + de(Q.unemployed || 0) + ' %, Wachstum ' + de(Q.economic_growth || 0) + ' %.';
       }
       if (!title) { box.innerHTML = ''; return; }
-      var html = '<div class="viz_card"><div class="viz_card_title">Aktuell: ' + title + '</div><p class="aktuell_text">' + text + '</p>';
+      var html = '<div class="viz_card"><h1>Aktuell</h1><p class="aktuell_text"><b>' + title + '.</b> ' + text + '</p>';
       // Umfragen erst nach dem ersten Monatswechsel (vorher noch nicht normalisiert)
       if (polls && (Q.spd_normalized || 0) > 0) {
           var names = pollNames(Q), recs = Q.party_support_records || [], old = recs.length > 3 ? recs[recs.length - 4] : null;

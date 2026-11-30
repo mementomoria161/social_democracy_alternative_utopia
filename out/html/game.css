@@ -622,10 +622,6 @@ body.player-linke .seat.linke {
   padding: 0.2em 0.5em;
   margin-left: 0.3em;
 }
-.poll_heading {
-  font-size: 1em;
-  margin: 1em 0 0.4em 0;
-}
 .poll_row {
   display: flex;
   align-items: center;
@@ -639,7 +635,6 @@ body.player-linke .seat.linke {
 .poll_bar {
   flex-grow: 1;
   height: 7px;
-  border-bottom: 1px solid var(--viz-line);
 }
 .poll_bar span {
   display: block;
@@ -811,11 +806,9 @@ body {
   --viz-font: "Archivo", "Arial Narrow", sans-serif;
 }
 .viz_card {
-  border-top: 2px solid var(--viz-ink); border-bottom: 1px solid var(--viz-line);
   padding: 0.45em 0 0.5em; margin: 0 0 1.3em; text-indent: 0; color: var(--viz-ink);
 }
-.viz_card_title { font-variant: small-caps; letter-spacing: 0.05em; font-weight: bold; margin: 0 0 0.4em; }
-.viz, .viz_tiles, .viz_seg, .viz_row, .viz_note { font-family: var(--viz-font); font-stretch: 88%; }
+.viz { font-family: var(--viz-font); font-stretch: 88%; }
 .viz { line-height: 1.35; }
 .viz_plot { position: relative; }
 .viz_plot svg { display: block; overflow: visible; touch-action: pan-y; }
@@ -841,7 +834,7 @@ body {
   position: absolute; top: 4px; z-index: 5; pointer-events: none; min-width: 9em;
   background: var(--viz-surface); border: 1px solid var(--viz-ink); padding: 0.35em 0.55em; font-size: 0.78em; white-space: nowrap;
 }
-.viz_tip_title { font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.9em; margin: 0 0 0.25em; padding-bottom: 0.2em; border-bottom: 1px solid var(--viz-line); }
+.viz_tip_title { font-weight: 600; margin: 0 0 0.25em; }
 .viz_tip_row { display: flex; align-items: center; gap: 0.5em; }
 .viz_tip_row b { margin-left: auto; padding-left: 0.8em; font-variant-numeric: tabular-nums; }
 .viz_tip i, .viz_key i { display: inline-block; width: 1em; height: 2px; background: currentColor; flex-shrink: 0; }
@@ -850,40 +843,38 @@ body {
 .viz_legend { display: flex; flex-wrap: wrap; gap: 0.1em 0.9em; margin: 0 0 0.5em; }
 .viz_key {
   display: inline-flex; align-items: center; gap: 0.35em; font: inherit; font-size: 0.78em; line-height: 1.6; color: var(--viz-ink);
-  background: none; border: 0; border-bottom: 1px solid transparent; padding: 0; cursor: pointer;
+  background: none; border: 0; padding: 0; cursor: pointer;
 }
 .viz_key b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.viz_key:hover, .viz_key.sel { border-bottom-color: var(--viz-ink); }
+.viz_key:hover, .viz_key.sel { font-weight: 600; }
 .viz_key.dim { opacity: 0.4; }
-/* Umschalter wie die Ressortleiste einer Zeitung: Versalien, aktive Rubrik unterstrichen */
-.viz_seg { display: flex; flex-wrap: wrap; gap: 0 1.1em; margin: 0 0 0.7em; border-bottom: 1px solid var(--viz-line); }
-.viz_seg button {
-  font: inherit; font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.07em; color: var(--viz-muted);
-  background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0.3em 0; cursor: pointer;
+/* Untertabs (Klima, Politik, Wirtschaftsbereiche) sehen aus wie die Reiterleiste oben */
+.viz_seg, .grp_views { display: flex; flex-wrap: wrap; margin: 0 0 0.7em; background-color: var(--tab-bg-color); }
+.viz_seg button, .grp_view_btn {
+  font: inherit; font-size: 0.9em; color: var(--text-color); background-color: var(--tab-color);
+  border: none; outline: none; padding: 6px 10px; cursor: pointer;
 }
-.viz_seg button:hover { color: var(--viz-ink); }
-.viz_seg button.active { color: var(--viz-ink); font-weight: 700; border-bottom-color: var(--viz-ink); }
-/* Kennzahlen: drei Spalten mit Haarlinien, oben ein Farbbalken als Schlüssel zur Linie im Verlauf */
-.viz_tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0.2em 0 0; }
+.viz_seg button:hover, .grp_view_btn:hover { background-color: var(--tab-hover-color); }
+.viz_seg button.active, .grp_view_btn.active { background-color: var(--content-bg-color); }
+/* Kennzahlen: drei Felder wie im Klima-Reiter, Farbquadrat als Schlüssel zur Linie im Verlauf */
+.viz_tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.2em; margin: 0.2em 0 0; }
 .viz_tile {
   display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; font: inherit; color: var(--viz-ink);
-  background: none; border: 0; border-top: 3px solid var(--tile); border-left: 1px solid var(--viz-line); padding: 0.35em 0.6em 0.3em; cursor: pointer; line-height: 1.25;
+  background: none; border: 0; padding: 0.4em 0 0.3em; cursor: pointer; line-height: 1.25;
 }
-.viz_tile:first-child { border-left: 0; padding-left: 0; }
 .viz_tile.dim { opacity: 0.45; }
-.viz_tile.sel .viz_tile_label { text-decoration: underline; text-underline-offset: 0.2em; }
-.viz_tile_label { font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.07em; color: var(--viz-muted); white-space: nowrap; }
-.viz_tile_label i { display: none; }
+.viz_tile_label { font-variant: small-caps; font-weight: bold; white-space: nowrap; }
+.viz_tile_label i { display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.3em; background: var(--tile); }
 .viz_tile_value { font-family: "Minion Pro", Georgia, serif; font-size: 2.1em; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .viz_tile_value small { font-size: 0.5em; color: var(--viz-muted); }
-.viz_tile_delta { font-size: 0.72em; color: var(--viz-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.viz_tile_delta { font-size: 0.85em; color: var(--viz-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .viz_tile_delta.good { color: var(--viz-good); }
 .viz_tile_delta.bad { color: var(--viz-bad); }
-.viz_note { font-size: 0.68em; color: var(--viz-muted); text-align: right; text-indent: 0; margin: 0.25em 0 0.7em; }
+.viz_note { font-size: 0.8em; color: var(--viz-muted); text-align: right; text-indent: 0; margin: 0.25em 0 0.7em; }
 /* Rangliste: Name und Wert, darunter ein schmaler Balken mit geraden Enden */
 .viz_row { display: grid; grid-template-columns: 1fr auto; gap: 0.05em 0.8em; margin: 0 0 0.55em; font-size: 0.85em; }
 .viz_row_val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.viz_track { grid-column: 1 / -1; position: relative; height: 5px; border-bottom: 1px solid var(--viz-line); }
+.viz_track { grid-column: 1 / -1; position: relative; height: 5px; }
 .viz_track span { position: absolute; top: 0; bottom: 0; left: 0; background: var(--viz-s1); }
 .viz_track.diverging span.pos { left: 50%; background: var(--viz-pos); }
 .viz_track.diverging span.neg { left: auto; right: 50%; background: var(--viz-neg); }
@@ -922,35 +913,6 @@ body {
 }
 
 /* Gruppen-Reiter (Durchgang 4.5): Lagerfarben aus der Kategorienpalette des Wirtschafts-Reiters, rechts braun */
-.grp_views {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.1em;
-  margin: 0 0 0.6em;
-  border-bottom: 1px solid var(--viz-line);
-}
-.grp_view_btn {
-  font-family: inherit;
-  font-size: 0.8em;
-  padding: 0.2em 0.6em;
-  font-family: var(--viz-font);
-  font-stretch: 88%;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  font-size: 0.72em;
-  padding: 0.3em 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  background: none;
-  color: var(--viz-muted);
-  cursor: pointer;
-}
-.grp_view_btn.active {
-  color: var(--viz-ink);
-  font-weight: 700;
-  border-bottom-color: var(--viz-ink);
-}
 #grp_graph {
   display: block;
   overflow: visible;
@@ -993,9 +955,7 @@ body.dark-mode .grp_party.union { fill: #888; }
 .grp_line.neg { border-top-color: var(--viz-neg); }
 .grp_line { border-top-width: 3px; }
 .grp_card {
-  border-top: 2px solid var(--viz-ink);
-  border-bottom: 1px solid var(--viz-line);
-  padding: 0.5em 0.6em;
+  padding: 0.5em 0;
   margin: 0.5em 0;
   font-size: 0.9em;
   min-height: 3em;
@@ -1038,30 +998,27 @@ body.dark-mode {
 }
 #klima_view .poll_select { display: block; margin: 0 0 0.6em; }
 .kl_now_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 1.2em; margin: 0 0 0.5em; text-indent: 0; line-height: 1.4; }
-.kl_panel { min-width: 0; padding: 0.4em 0 0.6em; border-top: 2px solid var(--viz-line); }
-.kl_panel.sel { border-top-color: var(--viz-ink); }
-.kl_panel_title { font-variant: small-caps; letter-spacing: 0.05em; font-weight: bold; margin: 0 0 0.3em; }
+.kl_panel { min-width: 0; padding: 0.4em 0 0.6em; }
+.kl_panel_title { font-variant: small-caps; font-weight: bold; margin: 0 0 0.3em; }
 .kl_panel_prices { grid-column: 1 / -1; }
 .kl_ring { display: block; margin: 0 auto 0.4em; }
-.kl_ringlegend { font-family: var(--viz-font); font-stretch: 88%; font-size: 0.8em; }
-.kl_leg { display: flex; align-items: center; gap: 0.4em; padding: 0.05em 0; border-bottom: 1px solid transparent; cursor: pointer; }
-.kl_leg:hover, .kl_leg.sel { border-bottom-color: var(--viz-ink); }
+.kl_ringlegend { font-size: 0.8em; }
+.kl_leg { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4em; padding: 0.05em 0; cursor: pointer; }
+.kl_leg:hover, .kl_leg.sel { background: var(--viz-soft); }
 .kl_leg .econ_swatch { flex-shrink: 0; margin-right: 0; border-radius: 0; }
-.kl_leg_name { flex-grow: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kl_leg_val { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kl_leg_name { flex-grow: 1; }
+.kl_leg_val { margin-left: auto; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 .kl_arc { cursor: pointer; stroke: var(--viz-surface); stroke-width: 1.5; }
 .kl_arc.dim { opacity: 0.3; }
 .kl_ring_big { fill: currentColor; font-size: 1.3em; }
 .kl_ring_small { fill: var(--viz-muted); font-size: 0.66em; font-family: var(--viz-font); }
 .kl_levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0 1em; }
-.kl_level { border-top: 1px solid var(--viz-line); padding: 0.3em 0 0.4em; cursor: pointer; line-height: 1.3; }
-.kl_level:hover, .kl_level.sel { border-top-color: var(--viz-ink); }
-.kl_level.sel { box-shadow: inset 0 1px 0 var(--viz-ink); }
-.kl_level_name, .kl_level_num { font-family: var(--viz-font); font-stretch: 88%; font-size: 0.76em; color: var(--viz-muted); font-variant-numeric: tabular-nums; }
+.kl_level { padding: 0.3em 0 0.4em; cursor: pointer; line-height: 1.3; }
+.kl_level:hover, .kl_level.sel { background: var(--viz-soft); }
+.kl_level_name, .kl_level_num { font-size: 0.85em; color: var(--viz-muted); font-variant-numeric: tabular-nums; }
 .kl_level_word { font-size: 1.15em; }
 .kl_level_word.l0, .kl_level_word.l1 { color: var(--kl-green); }
 .kl_level_word.l3, .kl_level_word.l4 { color: var(--kl-red); }
-#klima_view .poll_heading { margin: 0.4em 0 0.5em; }
 
 /* Dropdown-Auswahllisten deckend (keine Transparenz) */
 select option, select optgroup {
