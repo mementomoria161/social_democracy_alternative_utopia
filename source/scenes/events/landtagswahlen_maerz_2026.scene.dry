@@ -1,7 +1,9 @@
 title: Landtagswahlen im Südwesten
 subtitle: Baden-Württemberg und Rheinland-Pfalz wählen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/wahlkampf.jpg
 view-if: year = 2026 and month = 3
 max-visits: 1
 on-arrival: ltw_maerz_2026_seen = 1; pro_republic -= 1; rp_lost = 1 if historical_mode or (player = "spd" and spd_r < 17) or (player = "linke" and linke_r < 17); reformist_dissent += 5 if rp_lost and player = "spd"; center_dissent += 5 if rp_lost and player = "spd"; left_dissent += 3 if rp_lost and player = "spd"

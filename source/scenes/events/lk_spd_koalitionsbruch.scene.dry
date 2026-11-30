@@ -1,7 +1,9 @@
 title: Die SPD kündigt die Koalition auf!
 subtitle: Wir haben die SPD zu sehr verärgert …
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and spd_in_government = 1 and year >= 2027 and ((in_popular_front = 1 and linke_coalition_dissent >= 5) or (in_left_front = 1 and linke_coalition_dissent >= 6)) and spd_r < 50
 
 # Linke-Gegenstück zu linke_vote_of_no_confidence (Durchgang 4.3). Das Ende der Koalition läuft über die Unterszenen

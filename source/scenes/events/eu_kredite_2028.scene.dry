@@ -1,7 +1,9 @@
 title: Gemeinsame Schulden für Europa?
 subtitle: Die Kommission will gemeinsam investieren und dafür Anleihen ausgeben.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/international.jpg
 view-if: year = 2028 and month >= 9 and eu_kredite_seen = 0 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: eu_kredite_seen = 1

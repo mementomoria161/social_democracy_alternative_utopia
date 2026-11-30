@@ -1,7 +1,9 @@
 title: Halbzeit 2030
 subtitle: Das Jahr ist halb vorbei
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundestag_plenum.jpg
 priority: 2
 view-if: year >= 2030 and month >= 7
 max-visits: 1

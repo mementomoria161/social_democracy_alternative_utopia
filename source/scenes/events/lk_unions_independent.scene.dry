@@ -1,7 +1,9 @@
 title: Die Gewerkschafter\*innen ziehen sich zurück
 new-page: true
 subtitle: Der Streit mit dem Gewerkschaftsflügel ist eskaliert.
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and labor_dissent >= 60
 max-visits: 1
 on-arrival: unions_independent = 1; labor_strength = labor_strength/2; workers_spd -= 8; unemployed_spd -= 3; workers_linke += 4; workers_afd += 2; workers_bsw += 2; demo_strength -= 200; n_advisors -= 1 if pellmann_advisor == 1; pellmann_advisor = 0; n_advisors -= 1 if schirdewan_advisor == 1; schirdewan_advisor = 0

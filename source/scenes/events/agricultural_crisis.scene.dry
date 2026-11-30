@@ -4,7 +4,9 @@ view-if: ((year = 2026 and month >= 2)) and spd_in_government and agricultural_f
 max-visits: 1
 on-arrival: agricultural_crisis_seen = 1; rural_bsw -= 2; rural_spd -= 2; rural_afd += 2
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/traktorblockade.jpg
 face-image: img/traktorblockade.jpg
 
 = Bauernproteste

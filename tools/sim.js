@@ -56,7 +56,7 @@ for (let run = 0; run < runs; run++) {
       catch (x) { const k = String(x).slice(0, 300); (errs[k] ||= []).push(c.id); if (/LOOP/.test(k)) break; }
       const Q = e.state.qualities;
       const sid = e.state.sceneId.split('.')[0];
-      if (e.game.scenes[sid] && (e.game.scenes[sid].tags || []).includes('event')) events.add(sid);
+      if (e.game.scenes[sid] && (e.game.scenes[sid].tags || []).some(t => t === 'event' || t === 'eventkarte')) events.add(sid);
       const k = Q.year + '-' + Q.month;
       if (k === '2025-6' && !snap.gov25) snap.gov25 = Q.coalition_name + '/' + Q.chancellor + '/sv' + Q.sondervermoegen + '/' + Q.spd_candidate;
       // Klima (4.6): Emissionen (Jahresrate, Mt), Prognose 2030, Status, Erneuerbare, Haushaltsstrom

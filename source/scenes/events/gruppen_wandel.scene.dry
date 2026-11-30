@@ -1,7 +1,9 @@
 title: Bewegung im Wandel
 subtitle: Eine Gruppe gewinnt an Bedeutung oder verschwindet von der Bildfläche.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/kundgebung.jpg
 view-if: grp_news_on = 1
 max-visits: 12
 on-arrival: {!

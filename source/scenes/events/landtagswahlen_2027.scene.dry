@@ -1,7 +1,9 @@
 title: Superwahlsonntag
 subtitle: Nordrhein-Westfalen, Schleswig-Holstein und Bremen wählen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/wahlkampf.jpg
 view-if: year = 2027 and month = 5
 max-visits: 1
 on-arrival: ltw_2027_seen = 1; nrw_won = 1 if player = "spd" and spd_r >= union_r and not historical_mode; spd_prussia = 1 if nrw_won; prussian_government = "SPD" if nrw_won; pro_republic += 2 if nrw_won; reformist_dissent -= 5 if nrw_won; center_dissent -= 5 if nrw_won; left_dissent += 3 if not nrw_won and player = "spd"; center_dissent += 3 if not nrw_won and player = "spd"

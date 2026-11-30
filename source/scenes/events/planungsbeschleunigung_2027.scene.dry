@@ -1,7 +1,9 @@
 title: Schneller bauen, aber wie?
 subtitle: Das Geld ist da, die Genehmigungen nicht.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/boerse.jpg
 view-if: year = 2027 and month >= 6 and planung_seen = 0 and sondervermoegen >= 1 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: planung_seen = 1

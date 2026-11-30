@@ -1,7 +1,9 @@
 title: Proteste gegen den Gaza-Krieg
 subtitle: Streit über Demonstrationsverbote, Parolen und Antisemitismus an Hochschulen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/palaestina_demo.jpg
 view-if: year = 2025 and month >= 4 and month <= 9 and ga_palaestina = 1 and g_palaestina >= 40
 max-visits: 1
 on-arrival: palaestina_proteste_seen = 1; palestine_debate += 0.5

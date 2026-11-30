@@ -1,7 +1,9 @@
 title: Konkurrenz aus China
 subtitle: Günstige E-Autos, teure Abhängigkeiten.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/international.jpg
 view-if: year = 2028 and month >= 2 and china_seen = 0 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: china_seen = 1

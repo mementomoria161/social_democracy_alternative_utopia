@@ -1,7 +1,9 @@
 title: Klimaurteil aus Karlsruhe
 subtitle: Das Bundesverfassungsgericht verlangt Nachbesserungen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/klimastreik.jpg
 view-if: year >= 2027 and month >= 3 and month <= 11 and cl_gap2030 > 35 and klima_expertenrat_seen >= 1 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: klima_klage_seen = 1; cl_court = 1; klima_strength += 60; gm_klima += 2; gr_klima += 3

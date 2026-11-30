@@ -1,7 +1,9 @@
 title: Krieg am Golf
 subtitle: Die Straße von Hormus ist gesperrt.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/international.jpg
 view-if: year = 2026 and month = 3 and golfkrieg_seen = 0
 max-visits: 1
 on-arrival: golfkrieg_seen = 1; oil_shock = 18; cl_gas_shock += 8; gm_bda += 1; gm_vdk += 1

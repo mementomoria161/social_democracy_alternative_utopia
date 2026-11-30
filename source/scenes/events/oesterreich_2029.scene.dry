@@ -1,7 +1,9 @@
 title: Nationalratswahl in Österreich
 subtitle: Die FPÖ wird stärkste Kraft und stellt den Kanzler.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/international.jpg
 view-if: year = 2029 and month >= 10
 max-visits: 1
 on-arrival: austrian_parliament_seen = 1; rechts_strength += 2

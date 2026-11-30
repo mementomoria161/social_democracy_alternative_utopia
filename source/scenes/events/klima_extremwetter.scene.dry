@@ -1,7 +1,9 @@
 title: [? if duerre_year = year : Dürresommer ?][? if duerre_year != year : Hochwasser an Elbe und Donau ?]
 subtitle: Die Klimakrise ist auch in Deutschland angekommen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/hochwasser.jpg
 view-if: year >= 2026 and month >= 7 and month <= 9 and (duerre_year = year or flut_year = year) and extremwetter_last_year != year and chancellor_party != "AfD"
 max-visits: 3
 on-arrival: {!

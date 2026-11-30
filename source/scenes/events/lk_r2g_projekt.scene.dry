@@ -1,7 +1,9 @@
 title: Ein Projekt Rot-Grün-Rot?
 subtitle: Gespräche über ein Bündnis für 2029
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and year = 2028 and month = 9 and lk_r2g_projekt_seen = 0
 max-visits: 1
 on-arrival: lk_r2g_projekt_seen = 1

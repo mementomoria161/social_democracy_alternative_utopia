@@ -302,113 +302,6 @@
       playedCard = {id: a.getAttribute('card-id') || '', title: a.getAttribute('title') || '', img: img ? img.getAttribute('src') : ''};
   }, true);
 
-  // Lagebild (Roter Faden, Vorschlag 1, Nov. 2026): Briefing über der Hand mit bis zu drei Lagepunkten, passenden Karten und
-  // Terminen der nächsten vier Monate. Daten: Q.lage, Q.lage_termine (source/scenes/lage_data.scene.dry, berechnet in main.scene).
-  // Einmal im Monat lässt sich eine passende Karte gezielt auf die Hand nehmen (lageDraw, statt einer zufälligen aus dem Stapel);
-  // Karten auf der Hand, die zu einem Lagepunkt passen, bekommen eine Marke.
-  var LAGE_MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-  // Offen oder zu: Auf breiter Spielfläche (Platz neben den Stapeln) ist das Lagebild offen und merkt sich die Wahl
-  // (localStorage); auf schmaler Fläche beginnt jeder Monat eingeklappt, damit es Stapel und Hand nicht verdeckt.
-  var lageOpenMem = null, lageNarrowOpen = -1;
-  var lageNarrow = function() {
-      var c = document.getElementById('content');
-      if (!c) return true;
-      var cw = parseFloat(getComputedStyle(document.body).getPropertyValue('--cw')) || 150;
-      var em = parseFloat(getComputedStyle(c).fontSize) || 16;
-      return c.clientWidth < 2 * cw + 27 * em;
-  };
-  var lageEsc = function(s) { return String(s).replace(/[&<>"]/g, function(c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
-  var lageQ = function() { var e = window.dendryUI && window.dendryUI.dendryEngine; return e && e.state ? e.state.qualities : {}; };
-  var lageOpen = function() {
-      if (lageNarrow()) return lageNarrowOpen === lageQ().time;
-      if (lageOpenMem !== null) return lageOpenMem;
-      try { var v = localStorage.getItem('lage_open'); if (v !== null) return v == '1'; } catch (e) {}
-      return true;
-  };
-  window.lageToggle = function() {
-      var open = !lageOpen();
-      if (lageNarrow()) lageNarrowOpen = open ? lageQ().time : -1;
-      else {
-          lageOpenMem = open;
-          try { localStorage.setItem('lage_open', open ? '1' : '0'); } catch (e) {}
-      }
-      var p = document.querySelector('#content .lage-panel');
-      if (p) { p.classList.toggle('closed', !open); p.querySelector('.lage-head').setAttribute('aria-expanded', String(open)); }
-  };
-  window.lageDraw = function(id) {
-      var eng = window.dendryUI && window.dendryUI.dendryEngine;
-      if (!eng || !eng.state) return;
-      var Q = eng.state.qualities, sid = eng.state.sceneId, scene = eng.game.scenes[sid];
-      if (!scene || !scene.isHand || Q.lage_draw_time === Q.time) return;
-      var hand = eng.state.currentHands[sid] = eng.state.currentHands[sid] || [];
-      if (hand.length >= (scene.maxCards || 3) || hand.some(function(c) { return c.id == id; })) return;
-      var card = null;
-      ['main.party', 'main.govt'].forEach(function(d) {
-          if (card || !eng.game.scenes[d]) return;
-          (eng._compileChoices(eng.game.scenes[d]) || []).forEach(function(x) {
-              if (!card && x.id == id && x.canChoose && eng.game.scenes[x.id].isCard) card = x;
-          });
-      });
-      if (!card) return;
-      card.image = eng.game.scenes[id].cardImage;
-      hand.push(card);
-      Q.lage_draw_time = Q.time;
-      if (lageNarrow()) lageNarrowOpen = -1; // auf schmaler Fläche wieder einklappen, damit die gezogene Karte sichtbar ist
-      delete eng.choiceCache;
-      eng.ui.displayHand(hand, scene.maxCards);
-      window.decorateContent();
-  };
-  var drawLage = function(content, hand, engine) {
-      var panel = content.querySelector('.lage-panel');
-      var Q = engine && engine.state && engine.state.qualities;
-      if (!hand || !Q || !Q.lage || !Q.lage.map) { if (panel) panel.remove(); document.body.classList.remove('has-lage'); return; }
-      var sid = engine.state.sceneId, scene = engine.game.scenes[sid];
-      var handCards = ((engine.state.currentHands || {})[sid] || []).map(function(c) { return c.id; });
-      var used = Q.lage_draw_time === Q.time, full = handCards.length >= ((scene && scene.maxCards) || 3);
-      var match = {};
-      Q.lage.forEach(function(it) { (it[3] || []).forEach(function(id) { if (!match[id]) match[id] = it[1]; }); });
-      content.querySelectorAll('ul.hand > li').forEach(function(li) {
-          var a = li.querySelector('a.card'), id = a && a.getAttribute('card-id');
-          li.classList.toggle('lage-match', !!(id && match[id]));
-          if (a && id && match[id]) a.setAttribute('data-lage', 'Passt zur Lage: ' + match[id]);
-      });
-      var narrow = lageNarrow();
-      document.body.classList.add('has-lage');
-      var key = JSON.stringify([Q.time, Q.lage, Q.lage_termine, handCards, used, narrow]);
-      if (panel && panel.getAttribute('data-key') == key) return;
-      if (!panel) {
-          panel = document.createElement('aside');
-          panel.className = 'lage-panel';
-          panel.setAttribute('aria-label', 'Lagebild');
-          content.insertBefore(panel, content.firstChild);
-      }
-      panel.setAttribute('data-key', key);
-      panel.classList.toggle('narrow', narrow);
-      var open = lageOpen();
-      panel.classList.toggle('closed', !open);
-      var title = function(id) { var sc = engine.game.scenes[id]; return sc && typeof sc.title === 'string' ? sc.title.replace(/­/g, '') : id; };
-      var html = '<button type="button" class="lage-head" aria-expanded="' + open + '" onclick="window.lageToggle()"><span class="lage-title">Lage im ' +
-          LAGE_MONTHS[(Q.month || 1) - 1] + ' ' + Q.year + '</span><span class="lage-count">' + (Q.lage.length || '–') + '</span></button><div class="lage-body">';
-      if (!Q.lage.length) html += '<p class="lage-empty">Keine akuten Brandherde. Zeit für eigene Schwerpunkte.</p>';
-      else html += '<ol class="lage-items">' + Q.lage.map(function(it) {
-          var cards = (it[3] || []).map(function(id) {
-              var inHand = handCards.indexOf(id) >= 0, dis = inHand || used || full;
-              var why = inHand ? 'Liegt schon auf der Hand' : used ? 'Diesen Monat schon gezogen' : full ? 'Die Hand ist voll' : 'Auf die Hand nehmen';
-              return '<button type="button" class="lage-card' + (inHand ? ' in-hand' : '') + '"' + (dis ? ' disabled' : '') + ' title="' + why +
-                  '" onclick="window.lageDraw(\'' + id + '\')">' + lageEsc(title(id)) + (inHand ? ' ✓' : '') + '</button>';
-          }).join('');
-          return '<li class="lage-item s' + it[0] + '"><span class="lage-dot" aria-hidden="true"></span><div><b>' + lageEsc(it[1]) + '</b><span class="lage-detail">' +
-              lageEsc(it[2]) + '</span>' + (cards ? '<div class="lage-cards">' + cards + '</div>' : '') + '</div></li>';
-      }).join('') + '</ol>';
-      if (Q.lage_termine && Q.lage_termine.length) {
-          html += '<div class="lage-termine">' + Q.lage_termine.slice(0, 3).map(function(t) { return '<span>' + lageEsc(t) + '</span>'; }).join('') + '</div>';
-      }
-      html += '<p class="lage-hint">' + (used ? 'Diesen Monat hast du schon eine passende Karte gezogen.' :
-          full ? 'Deine Hand ist voll. Spiel eine Karte, dann kannst du eine passende ziehen.' :
-          'Einmal im Monat kannst du eine passende Karte gezielt auf die Hand nehmen.') + '</p></div>';
-      panel.innerHTML = html;
-  };
-
   window.decorateContent = function() {
       var content = document.getElementById('content');
       if (!content) return;
@@ -424,6 +317,17 @@
           cap.className = 'card-title';
           cap.textContent = a.getAttribute('title') || '';
           a.appendChild(cap);
+      });
+      // Kartenarten (Nov. 2026): Rahmenfarbe je Kategorie (game.css „Kartenarten“): Eventkarte, Partei- und
+      // Regierungsangelegenheiten, Berater (mit Kabinett und Führung umbilden), Sonderstapel Bundestagswahlkampf
+      var scenes = window.dendryUI && window.dendryUI.game && window.dendryUI.game.scenes;
+      content.querySelectorAll('a.card[card-id]').forEach(function(a) {
+          var id = a.getAttribute('card-id'), t = (scenes && scenes[id] && scenes[id].tags) || [];
+          var has = function(x) { return t.indexOf(x) >= 0; };
+          var kat = /\.wahlkampf$/.test(id) ? 'sonder' : has('eventkarte') ? 'event' :
+              (has('advisor') || id == 'shuffle_leadership_pinned') ? 'berater' :
+              (has('govt_affairs') || /\.govt$/.test(id)) ? 'regierung' : (has('party_affairs') || /\.party$/.test(id)) ? 'partei' : '';
+          if (kat) a.parentNode.setAttribute('data-kat', kat);
       });
       var hand = !!content.querySelector('ul.hand');
       document.body.classList.toggle('hand-view', hand);
@@ -449,7 +353,6 @@
               });
           });
       }
-      drawLage(content, hand, engine);
       document.body.classList.toggle('has-resting', resting.length > 0);
       document.body.style.setProperty('--rest-n', resting.length);
       var sceneId = engine && engine.state && engine.state.sceneId ? String(engine.state.sceneId) : '';
@@ -539,6 +442,7 @@
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));
       dendryUI.dendryEngine._runActions(scene.onDisplay);
+      window.drawAktuell();
       window.drawPolls();
       window.drawEconomy();
       window.drawGroups();
@@ -1392,13 +1296,78 @@
           }).join('') + '</ul><span class="poll_note">Prozentpunkte im Monat, dazu kommen unsere Entscheidungen und Ereignisse.</span></details>';
   };
 
+  var pollNames = function(Q) {
+      return {'spd': Q.pp_name || 'SPD', 'linke': Q.op_name || 'Linke', 'gruene': Q.gruene_name || 'Grüne', 'union': 'CDU/CSU', 'fdp': 'FDP',
+              'bsw': 'BSW', 'afd': 'AfD', 'other': 'Sonstige', 'sapd': 'Soziale Linke', 'srpd': 'Neue Mitte'};
+  };
+
+  // Status-Reiter „Aktuell“ (Nov. 2026, ersetzt das Lagebild über der Hand): nur die eine wichtigste Sache des Monats.
+  // Reihenfolge: Bundestagswahlkampf (Umfragen mit Veränderung zu vor drei Monaten), Landtagswahl in diesem oder im
+  // nächsten Monat (Bundesumfrage), Koalitionskrise, Unruhe einer Strömung, Haushalt im Minus, Wirtschaftskrise.
+  // Termine der Landtagswahlen wie die Eventkarten in source/scenes/events (landtagswahlen_*, saarland_2027 usw.).
+  var AKTUELL_LTW = [[2025, 3, 'Bürgerschaftswahl in Hamburg'], [2026, 3, 'Landtagswahlen in Baden-Württemberg und Rheinland-Pfalz'],
+      [2026, 9, 'Wahlen in Berlin, Mecklenburg-Vorpommern und Sachsen-Anhalt'], [2027, 4, 'Landtagswahl im Saarland'],
+      [2027, 5, 'Landtagswahlen in NRW, Schleswig-Holstein und Bremen'], [2027, 10, 'Landtagswahl in Niedersachsen'],
+      [2028, 10, 'Landtagswahlen in Bayern und Hessen'], [2029, 9, 'Landtagswahlen in Brandenburg, Sachsen und Thüringen']];
+  var AKTUELL_MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  window.drawAktuell = function() {
+      var box = document.getElementById('aktuell_view');
+      var Q = dendryUI.dendryEngine.state.qualities;
+      if (!box || !Q.parties) return;
+      var de = function(x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ',').replace('-', '−'); };
+      var gov = !!Q.spd_in_government, title = '', text = '', polls = false;
+      var now = Q.year * 12 + Q.month, mw = (Q.next_election_time || 0) - (Q.time || 0);
+      var ltw = AKTUELL_LTW.filter(function(e) { var d = e[0] * 12 + e[1] - now; return d >= 0 && d <= 1; })[0];
+      var FAC = [['left', 'f_left'], ['center', 'f_center'], ['labor', 'f_labor'], ['reformist', 'f_reformist']];
+      if ((Q.neorevisionism || 0) >= 1) FAC.push(['neorevisionist', 'f_neorev']);
+      var fac = FAC.map(function(f) { return [Q[f[1]] || 'Eine Strömung', Q[f[0] + '_dissent'] || 0]; }).sort(function(a, b) { return b[1] - a[1]; })[0];
+      var cd = (Q.in_left_front || Q.in_popular_front) ? (Q.linke_coalition_dissent || 0) : (Q.coalition_dissent || 0);
+      if (Q.bundestag_dissolved || (mw >= 0 && mw <= 6)) {
+          title = mw <= 0 ? 'Bundestagswahl in diesem Monat' : 'Bundestagswahl im ' + AKTUELL_MONTHS[(Q.next_election_month || 1) - 1] + ' ' + Q.next_election_year;
+          text = 'Wahlkampf: Der Sonderstapel „Bundestagswahlkampf“ liegt bei den Stapeln.';
+          polls = true;
+      } else if (ltw) {
+          title = ltw[2] + (ltw[0] * 12 + ltw[1] == now ? ' in diesem Monat' : ' im ' + AKTUELL_MONTHS[ltw[1] - 1]);
+          text = 'Landtagswahlen gelten als Stimmungstest für den Bund. Bundesumfrage:';
+          polls = true;
+      } else if (gov && !Q.in_spd_majority && cd >= 4) {
+          title = 'Koalitionskrise';
+          text = cd >= 5 ? 'Die Konflikte sind kritisch, die Koalition kann zerbrechen.' : 'Die Konflikte sind sehr hoch; wird es kritisch, droht der Bruch.';
+      } else if (fac && fac[1] >= 75) {
+          title = 'Unruhe in der Partei';
+          text = fac[0] + ': Unmut ' + Math.round(fac[1]) + ' von 100.';
+      } else if (gov && (Q.budget || 0) < 0) {
+          title = 'Der Haushalt ist im Minus';
+          text = 'Ohne Einsparungen oder neue Einnahmen droht der nächste Streit.';
+      } else if ((Q.unemployed || 0) >= 8 || (Q.economic_growth || 0) < 0) {
+          title = (Q.economic_growth || 0) < 0 ? 'Die Wirtschaft schrumpft' : 'Hohe Arbeitslosigkeit';
+          text = 'Arbeitslosenquote ' + de(Q.unemployed || 0) + ' %, Wachstum ' + de(Q.economic_growth || 0) + ' %.';
+      }
+      if (!title) { box.innerHTML = ''; return; }
+      var html = '<div class="viz_card"><div class="viz_card_title">Aktuell: ' + title + '</div><p class="aktuell_text">' + text + '</p>';
+      // Umfragen erst nach dem ersten Monatswechsel (vorher noch nicht normalisiert)
+      if (polls && (Q.spd_normalized || 0) > 0) {
+          var names = pollNames(Q), recs = Q.party_support_records || [], old = recs.length > 3 ? recs[recs.length - 4] : null;
+          var colors = Object.assign({}, POLL_COLORS, {'spd': Q.pp_color || POLL_COLORS.spd, 'linke': Q.op_color || POLL_COLORS.linke});
+          var rows = Q.parties.filter(function(p) { return p != 'other' && (Q[p + '_normalized'] || 0) >= 0.01; })
+              .map(function(p) { return [p, 100 * Q[p + '_normalized']]; }).sort(function(a, b) { return b[1] - a[1]; });
+          var maxV = Math.max(1, rows.length ? rows[0][1] : 1);
+          html += '<div class="viz">' + rows.map(function(r) {
+              var d = old && old[r[0]] !== undefined ? r[1] - old[r[0]] : null;
+              var dt = d === null || Math.abs(d) < 0.05 ? '' : ' <span class="viz_tile_delta">' + (d > 0 ? '+' : '') + de(d) + '</span>';
+              return '<div class="viz_row"><span class="viz_row_name">' + names[r[0]] + '</span><span class="viz_row_val">' + de(r[1]) + ' %' + dt + '</span>' +
+                  '<span class="viz_track"><span style="width:' + (100 * r[1] / maxV) + '%;background:' + colors[r[0]] + '"></span></span></div>';
+          }).join('') + '</div>' + (old ? '<p class="viz_note">Veränderung zu vor drei Monaten in Prozentpunkten</p>' : '');
+      }
+      box.innerHTML = html + '</div>';
+  };
+
   window.drawPolls = function() {
       var box = document.getElementById('poll_view');
       var Q = dendryUI.dendryEngine.state.qualities;
       if (!box || !window.d3 || !Q.classes || !Q.parties) return;
       // slot spd = player party, slot linke = the other left party (PORT_2026.md, "Spielbare Parteien")
-      var names = {'spd': Q.pp_name || 'SPD', 'linke': Q.op_name || 'Linke', 'gruene': Q.gruene_name || 'Grüne', 'union': 'CDU/CSU', 'fdp': 'FDP',
-                   'bsw': 'BSW', 'afd': 'AfD', 'other': 'Sonstige', 'sapd': 'Soziale Linke', 'srpd': 'Neue Mitte'};
+      var names = pollNames(Q);
       var colors = Object.assign({}, POLL_COLORS, {'spd': Q.pp_color || POLL_COLORS.spd, 'linke': Q.op_color || POLL_COLORS.linke});
       var parties = Q.parties;
       var groups = Q.classes.filter(function(c) { return POLL_GROUPS[c]; });

@@ -1,7 +1,9 @@
 title: Parteitag in Bremen
 subtitle: Die SPD wählt ihre Spitze neu.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/parteitag.jpg
 view-if: year = 2027 and month = 1 and spd_parteitag_2027_seen = 0 and bas_ruecktritt_seen = 1
 go-to: linke if player = "linke"; spd if player = "spd"
 max-visits: 1

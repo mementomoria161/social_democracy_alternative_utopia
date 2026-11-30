@@ -6,7 +6,9 @@ on-arrival: black_thursday_seen = 1; zollkrieg_2027 = 1; workers_linke += 2; wor
 # Stärke nach IAB-Forschungsbericht 9/2025: BIP ein Jahr nach einer Zolleskalation um 1,4 % niedriger (Wachstum −1,2,
 # Arbeitslosigkeit +0,5, der Rest über die Konjunkturdynamik). Inflation nur −0,3 (vorher −1: Gegenzölle verteuern Importe,
 # die schwächere Nachfrage dämpft; netto kaum Effekt).
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/boerse.jpg
 view-if: year = 2027 and month >= 4 and zollkrieg_roll < 0.35
 max-visits: 1
 face-image: img/boerse.jpg

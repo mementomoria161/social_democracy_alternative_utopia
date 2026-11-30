@@ -1,7 +1,9 @@
 title: Mietenwahnsinn stoppen
 subtitle: Eine Kampagne für bezahlbares Wohnen
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/mietendemo.jpg
 view-if: player = "linke" and n_elections >= 1 and ((year = 2025 and month >= 9) or (year = 2026 and month <= 4)) and mietenkampagne < 3
 max-visits: 1
 face-image: img/mietendemo.jpg

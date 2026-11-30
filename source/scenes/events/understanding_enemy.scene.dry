@@ -4,7 +4,9 @@ view-if: year >= 2026 and year <= 2029 and afd_r >= 15 and understanding_enemy_s
 on-arrival: understanding_enemy_seen = 1
 max-visits: 1
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/parteitag.jpg
 
 = Den Gegner verstehen
 

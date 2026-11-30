@@ -1,7 +1,9 @@
 title: Rücktritt des Parteivorstands
 new-page: true
 subtitle: Der Streit mit der Bewegungslinken ist eskaliert.
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and center_dissent >= 60
 max-visits: 1
 on-arrival: center_strength *= 0.3; centrists_resign = 1; workers_spd -= 3; demo_strength -= 100; n_advisors -= 1 if schwerdtner_advisor == 1; schwerdtner_advisor = 0; n_advisors -= 1 if vanaken_advisor == 1; vanaken_advisor = 0; n_advisors -= 1 if reichinnek_advisor == 1; reichinnek_advisor = 0

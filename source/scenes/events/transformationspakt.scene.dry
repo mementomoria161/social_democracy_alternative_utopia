@@ -1,7 +1,9 @@
 title: Mit wem bauen wir um?
 subtitle: Gewerkschaften und Klimabewegung wollen beide gefragt werden.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/boerse.jpg
 view-if: spd_in_government and transformationspakt_seen = 0 and year >= 2027 and chancellor_party != "AfD" and (kp_kohle = 1 or kp_industrie >= 1 or kp_ee >= 2 or kp_waerme >= 1 or klima_kohle_ost_seen = 1)
 max-visits: 1
 on-arrival: transformationspakt_seen = 1

@@ -1,7 +1,9 @@
 title: Billionen-Paket im alten Bundestag?
 subtitle: Eine Grundgesetzänderung zur Schuldenbremse, bevor der neue Bundestag zusammentritt.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/reichstag_2.jpg
 view-if: sondervermoegen_seen = 0 and n_elections = 1 and year = 2025 and time >= last_election_time + 1 and chancellor_party != "AfD"
 max-visits: 1
 priority: 1

@@ -37,7 +37,9 @@ if (Q.bundeswehr_goal && !Q.bundeswehr_goal_completed) {
 }
 !}
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 go-to: goals_success if linke_goals_completed; goals_failed if not linke_goals_completed
 
 = Bilanz der Linken

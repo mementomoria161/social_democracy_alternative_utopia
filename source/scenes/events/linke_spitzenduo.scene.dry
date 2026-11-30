@@ -1,7 +1,9 @@
 title: Wer führt die Linke in die Wahl?
 subtitle: Spitzenkandidatur für die Neuwahl
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/portraits/Reichinnek.jpg
 view-if: player = "linke" and year = 2024 and month = 11 and ampel_aus_seen = 1 and spitzenduo_seen = 0
 max-visits: 1
 priority: 2

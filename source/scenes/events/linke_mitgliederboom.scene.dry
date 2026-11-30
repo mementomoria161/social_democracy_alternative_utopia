@@ -1,7 +1,9 @@
 title: Mitgliederboom
 subtitle: Die Linke wächst wie nie zuvor.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_parteitag.jpg
 view-if: player = "linke" and n_elections >= 1 and year = 2025 and month >= 3 and month <= 4 and mitgliederboom = 0
 max-visits: 1
 priority: 1

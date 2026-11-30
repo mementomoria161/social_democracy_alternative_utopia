@@ -5,7 +5,7 @@ max-visits: 36
 is-card: true
 card-image: img/wahlkampf.jpg
 frequency: 100
-tags: party_affairs
+tags: party_affairs, wahlkampf
 
 = Wahlkampf
 

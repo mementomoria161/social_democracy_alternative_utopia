@@ -1,7 +1,7 @@
 title: Medien
 new-page: true
 is-card: true
-tags: party_affairs
+tags: party_affairs, wahlkampf
 view-if: media_timer <= 0
 on-arrival: month_actions += 1; media_timer += 6; kampagne_card = 1
 card-image: img/medien.jpg

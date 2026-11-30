@@ -1,7 +1,9 @@
 title: Wahlsonntag im Osten
 subtitle: Sachsen-Anhalt, Mecklenburg-Vorpommern und Berlin wählen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/wahlkampf.jpg
 view-if: year = 2026 and month = 9
 max-visits: 1
 on-arrival: ltw_sept_2026_seen = 1; nazi_urgency += 1; pro_republic -= 2; mv_lost = 1 if not historical_mode and ((player = "spd" and spd_r < 14) or (player = "linke" and linke_r < 14)); spd_prussia = 0 if mv_lost and rp_lost and player = "spd"; prussian_government = "Union" if mv_lost and rp_lost and player = "spd"; strife += 1

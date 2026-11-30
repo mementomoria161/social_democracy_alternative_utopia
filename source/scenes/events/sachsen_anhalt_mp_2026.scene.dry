@@ -1,7 +1,9 @@
 title: Ministerpräsidentenwahl in Magdeburg
 subtitle: Wird Ulrich Siegmund der erste Ministerpräsident der AfD?
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundesrat.jpg
 view-if: year = 2026 and month = 12 and sa_mp_seen = 0
 go-to: linke if player = "linke"; spd if player = "spd"
 max-visits: 1

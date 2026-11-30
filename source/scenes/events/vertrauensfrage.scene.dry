@@ -1,7 +1,9 @@
 title: Die Vertrauensfrage
 subtitle: Der Kanzler stellt sie, um sie zu verlieren.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundestag_plenum.jpg
 view-if: vertrauensfrage_seen = 0 and ampel_aus_seen = 1 and n_elections = 0 and year = vf_year and month = vf_month
 max-visits: 1
 priority: 0

@@ -1,7 +1,9 @@
 title: Landtagswahlen im Osten
 subtitle: Sachsen, Thüringen und Brandenburg wählen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/wahlkampf.jpg
 view-if: year = 2029 and month = 9
 max-visits: 1
 on-arrival: {!

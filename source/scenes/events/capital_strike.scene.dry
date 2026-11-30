@@ -7,7 +7,9 @@ on-arrival: impuls_alq += 0.8; workers_spd *= 0.95; new_middle_spd -= 4; old_mid
 # Nov. 2026: vorher Weimar-Größenordnung (Wachstum −4, Arbeitslosigkeit +2,5, SPD −15 und AfD +15 in mehreren Gruppen).
 # Politische Unsicherheit dämpft Investitionen und Beschäftigung messbar, aber nicht in dieser Größe (Baker/Bloom/Davis,
 # Quarterly Journal of Economics 2016: Index wirtschaftspolitischer Unsicherheit). Jetzt Wachstum −1,5, Arbeitslosigkeit +0,8.
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/boerse.jpg
 
 = Unternehmen halten Investitionen zurück
 

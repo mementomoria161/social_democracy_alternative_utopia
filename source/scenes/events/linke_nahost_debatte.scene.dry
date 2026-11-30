@@ -1,7 +1,9 @@
 title: Streit um Nahost
 subtitle: Antisemitismus, Israel und Palästina spalten die Partei.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/synagoge.jpg
 view-if: player = "linke" and linke_parteitag_2025_seen = 1 and ((year = 2025 and month >= 6) or year = 2026) and palestine_debate_seen = 0
 max-visits: 1
 on-arrival: palestine_debate_seen = 1; palestine_debate += 1

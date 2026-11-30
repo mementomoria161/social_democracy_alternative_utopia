@@ -1,7 +1,9 @@
 title: Industriekrise
 subtitle: Ein großer Autozulieferer will Werke schließen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/werksschliessung.jpg
 view-if: year = 2026 and month >= 10 and (player = "spd" or (player = "linke" and not spd_in_government))
 # Realitätscheck Nov. 2026 (P1): jetzt auch für die SPD in der Opposition (@opp).
 go-to: linke if player = "linke" and not spd_in_government; opp if player = "spd" and not spd_in_government

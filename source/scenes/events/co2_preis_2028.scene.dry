@@ -1,7 +1,9 @@
 title: Der neue CO2-Preis kommt an
 subtitle: Seit Januar gilt der europäische Emissionshandel für Heizen und Tanken.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/windpark.jpg
 view-if: year = 2028 and month >= 3 and co2_abrechnung_seen = 0 and klima_ets2_seen = 1 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: {!

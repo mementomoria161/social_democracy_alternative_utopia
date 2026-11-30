@@ -1,6 +1,8 @@
 title: Neues Rüstungspaket
 subtitle: Eine politische Frage
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/kampfjet.jpg
 on-arrival: panzerkreuzer_b_seen = 1
 new-page: true
 face-image: img/kampfjet.jpg

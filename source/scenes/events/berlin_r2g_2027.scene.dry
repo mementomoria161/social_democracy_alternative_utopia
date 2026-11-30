@@ -1,7 +1,9 @@
 title: Rot-Grün-Rot in Berlin
 subtitle: Die SPD als Juniorpartnerin der Linken?
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundesrat.jpg
 view-if: player = "spd" and year = 2027 and month = 1 and berlin_r2g_seen = 0
 max-visits: 1
 on-arrival: berlin_r2g_seen = 1

@@ -1,7 +1,9 @@
 title: Die Bundesversammlung
 subtitle: Wer folgt auf Frank-Walter Steinmeier?
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundesversammlung.jpg
 view-if: player = "linke" and year = 2027 and (month = 1 or month = 2) and presidential_election_seen = 0
 max-visits: 1
 on-arrival: presidential_election_seen = 1; afd_candidate = "Berthold"

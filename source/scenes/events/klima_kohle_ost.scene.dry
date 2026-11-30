@@ -1,7 +1,9 @@
 title: Kohleausstieg 2030: Was wird aus der Lausitz?
 subtitle: In den Revieren wächst die Angst vor dem Strukturbruch.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/braunkohle.jpg
 view-if: kp_kohle = 1 and spd_in_government and time >= 1 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: klima_kohle_ost_seen = 1; gm_dgb += 1

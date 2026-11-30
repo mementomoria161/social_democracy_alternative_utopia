@@ -1,7 +1,9 @@
 title: Kampagne für einen Mietenstopp
 subtitle: Mieterbund, Initiativen und Gewerkschaften sammeln Unterschriften.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/mietendemo.jpg
 view-if: year >= 2026 and g_vdk >= 50 and ga_vdk = 1
 max-visits: 1
 on-arrival: mietenstopp_kampagne_seen = 1; gm_vdk += 2

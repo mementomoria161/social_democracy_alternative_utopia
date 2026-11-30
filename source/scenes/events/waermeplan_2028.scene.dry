@@ -1,7 +1,9 @@
 title: Der Wärmeplan in deiner Stadt
 subtitle: Bis Ende Juni legen auch die kleineren Kommunen ihre Wärmepläne vor.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/windpark.jpg
 view-if: year = 2028 and month >= 5 and waermeplan_seen = 0 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: waermeplan_seen = 1; gm_vdk += 1

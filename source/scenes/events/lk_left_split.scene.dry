@@ -1,7 +1,9 @@
 title: Die Sozialistische Linke geht
 new-page: true
 subtitle: Der Streit mit der Sozialistischen Linken ist eskaliert.
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and left_dissent >= 60
 max-visits: 1
 on-arrival: left_split = 1; left_strength = left_strength/2; workers_spd -= 3; unemployed_spd -= 3; new_middle_spd -= 2; workers_other += 3; new_middle_other += 2; klima_strength -= 50; demo_strength -= 200; palestine_debate += 1; n_advisors -= 1 if kocak_advisor == 1; kocak_advisor = 0; n_advisors -= 1 if nguyen_advisor == 1; nguyen_advisor = 0; n_advisors -= 1 if pantisano_advisor == 1; pantisano_advisor = 0; n_advisors -= 1 if wissler_advisor == 1; wissler_advisor = 0

@@ -1,7 +1,9 @@
 title: 2026
 subtitle: Ein neues Jahr
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/kabinett.jpg
 view-if: year = 2026 and month = 1
 priority: 2
 max-visits: 1

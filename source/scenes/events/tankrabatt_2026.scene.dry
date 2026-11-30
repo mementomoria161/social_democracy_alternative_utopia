@@ -1,7 +1,9 @@
 title: Ein Tankrabatt
 subtitle: Die Koalition senkt die Steuer auf Sprit.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/international.jpg
 view-if: year = 2026 and month = 5 and tankrabatt_seen = 0 and golfkrieg_seen = 1
 max-visits: 1
 on-arrival: tankrabatt_seen = 1; tankrabatt = 2

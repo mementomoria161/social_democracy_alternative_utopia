@@ -1,7 +1,9 @@
 title: Die Bedarfswehrpflicht
 subtitle: Die Freiwilligen reichen nicht. Der Bundestag muss entscheiden.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/kampfjet.jpg
 view-if: year = 2028 and month >= 3 and bedarfswp_seen = 0 and wehrdienst_choice != 1 and bundeswehr_strength < 215 and union_in_government and chancellor_party != "AfD" and ((player = "spd" and spd_in_government) or (player = "linke" and not spd_in_government))
 max-visits: 1
 on-arrival: bedarfswp_seen = 1

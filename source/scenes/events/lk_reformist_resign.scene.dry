@@ -1,7 +1,9 @@
 title: Die Reformer\*innen gehen
 new-page: true
 subtitle: Der Streit mit den Reformer\*innen ist eskaliert.
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and reformist_dissent >= 60
 max-visits: 1
 on-arrival: reformist_strength *= 0.3; reformists_resign = 1; rentner_spd -= 3; rural_spd -= 2; workers_spd -= 2; rentner_linke += 2; rural_linke += 1; workers_linke += 1; spd_prussia = 0; demo_strength -= 100; linke_relation -= 5; n_advisors -= 1 if ramelow_advisor == 1; ramelow_advisor = 0; n_advisors -= 1 if bartsch_advisor == 1; bartsch_advisor = 0; n_advisors -= 1 if goerke_advisor == 1; goerke_advisor = 0

@@ -1,7 +1,9 @@
 title: Bürgerschaftswahl in Hamburg
 subtitle: Ein Stimmungstest kurz nach der Bundestagswahl
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/wahlkampf.jpg
 view-if: year = 2025 and month = 3 and hamburg_2025_seen = 0
 go-to: linke if player = "linke"
 max-visits: 1

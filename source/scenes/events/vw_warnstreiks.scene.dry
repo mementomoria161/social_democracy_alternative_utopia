@@ -1,7 +1,9 @@
 title: Warnstreiks bei Volkswagen
 subtitle: Die IG Metall wehrt sich gegen Werksschließungen und Lohnkürzungen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/werksschliessung.jpg
 view-if: year = 2024 and month = 12
 max-visits: 1
 on-arrival: vw_warnstreiks_seen = 1; gm_dgb += 2; g_dgb += 4

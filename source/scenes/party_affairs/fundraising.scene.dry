@@ -5,7 +5,7 @@ on-arrival: fundraising_timer = 6; month_actions += 1
 frequency: 300
 is-card: true
 card-image: img/parteifinanzen.jpg
-tags: party_affairs
+tags: party_affairs, wahlkampf
 
 = Parteifinanzen
 

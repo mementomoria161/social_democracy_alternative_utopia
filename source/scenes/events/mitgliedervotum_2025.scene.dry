@@ -1,7 +1,9 @@
 title: Das Mitgliedervotum
 subtitle: Die Mitglieder haben das letzte Wort.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/ortsverein.jpg
 view-if: mitgliedervotum_seen = 0 and n_elections = 1 and year = 2025 and time >= last_election_time + 2 and not in_spd_majority and ((player = "spd" and spd_in_government) or (player = "linke" and (spd_in_government or spd_toleration)))
 go-to: linke if player = "linke"
 max-visits: 1

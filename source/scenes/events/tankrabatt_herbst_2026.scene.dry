@@ -1,7 +1,9 @@
 title: Der Tankrabatt kehrt zurück
 subtitle: Inflation über drei Prozent.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/international.jpg
 view-if: year = 2026 and month = 9 and tankrabatt2_seen = 0 and golfkrieg_seen = 1
 max-visits: 1
 on-arrival: tankrabatt2_seen = 1; tankrabatt = 3

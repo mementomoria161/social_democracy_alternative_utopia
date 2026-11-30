@@ -1,7 +1,9 @@
 title: Haushaltswoche
 subtitle: Der Bundestag beschließt den Etat für das nächste Jahr.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundestag_plenum.jpg
 view-if: (year = 2027 or year = 2028) and month = 11 and haushaltswoche_last != year
 on-arrival: haushaltswoche_last = year
 go-to: regierung if spd_in_government; opposition if not spd_in_government

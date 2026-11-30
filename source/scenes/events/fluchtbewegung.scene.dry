@@ -1,7 +1,9 @@
 title: Neue Fluchtbewegung
 subtitle: Die Zahl der Asylanträge steigt wieder stark.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/international.jpg
 view-if: year = mig_crisis_year and month >= 6 and mig_crisis_seen = 0
 max-visits: 1
 on-arrival: mig_crisis_seen = 1; mig_asyl += 120; mig_dev += 6

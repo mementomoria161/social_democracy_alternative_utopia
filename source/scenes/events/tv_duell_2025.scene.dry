@@ -1,7 +1,9 @@
 title: Das TV-Duell
 subtitle: Das Kanzlerduell, live in ARD und ZDF.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/medien.jpg
 view-if: tv_duell_seen = 0 and bundestag_dissolved = 1 and n_elections = 0 and year = next_election_year and month = next_election_month
 max-visits: 1
 priority: 0

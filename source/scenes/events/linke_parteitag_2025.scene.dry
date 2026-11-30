@@ -1,7 +1,9 @@
 title: Parteitag in Chemnitz
 subtitle: Die Linke nach der Wahl
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_parteitag.jpg
 view-if: player = "linke" and year = 2025 and month = 5 and linke_parteitag_2025_seen = 0
 max-visits: 1
 on-arrival: linke_parteitag_2025_seen = 1

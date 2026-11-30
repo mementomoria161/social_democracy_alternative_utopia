@@ -1,7 +1,9 @@
 title: Der Gaspreis explodiert
 subtitle: Kalter Winter, leere Speicher, ausfallende Lieferungen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/waermepumpe.jpg
 view-if: cl_gaskrise = year and month >= 11 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: klima_gaspreis_seen = 1; cl_gas_shock += 30; gm_bda += 2; gm_vdk += 1

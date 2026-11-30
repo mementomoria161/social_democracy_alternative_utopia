@@ -3,7 +3,9 @@ subtitle: Wir haben unsere Koalitionspartner zu sehr verärgert …
 new-page: true
 on-arrival: tried_supporting_linke = 0
 view-if: spd_in_government = 1 and year >= 2027 and (((in_grand_coalition = 1 or in_popular_front = 1 or in_minority_government = 1) and coalition_dissent >= 5) or (in_weimar_coalition = 1 and coalition_dissent >= 6)) and spd_r < 50
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundestag_plenum.jpg
 go-to: vonc_menu
 
 # 2026: Ohne Mehrheit folgt wie beim Ampel-Aus 2024 eine verlorene Vertrauensfrage und eine Neuwahl.

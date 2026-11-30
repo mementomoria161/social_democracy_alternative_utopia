@@ -1,7 +1,9 @@
 title: Kampagne der Arbeitgeber
 subtitle: „Sozialstaat bezahlbar machen“: Die Wirtschaft macht mobil gegen Rente und Mindestlohn.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/boerse.jpg
 view-if: year >= 2026 and g_bda >= 62 and ga_bda = 1 and (rentenpaket_2025_seen = 1 or welfare >= 1 or working_hours >= 1)
 max-visits: 1
 on-arrival: arbeitgeber_kampagne_seen = 1; gm_bda += 2

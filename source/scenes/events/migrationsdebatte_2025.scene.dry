@@ -1,7 +1,9 @@
 title: Ein Wahlkampf über Migration
 subtitle: Nach Magdeburg und Aschaffenburg verschiebt sich die Debatte.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/medien.jpg
 view-if: year = 2025 and month = 1 and n_elections = 0 and migrationsdebatte_seen = 0
 max-visits: 1
 priority: 1

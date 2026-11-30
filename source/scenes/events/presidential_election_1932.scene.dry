@@ -5,7 +5,9 @@ frequency: 1000
 max-visits: 1
 new-page: true
 on-arrival: schwesig_campaign = 0; hitler_support_hindenburg = 0; presidential_election_seen = 1; afd_candidate = "Berthold"; gruene_support_schwesig = 0; linke_support_schwesig = 0; spd_support_thalmann = 0
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundesversammlung.jpg
 go-to: pres_election
 face-image: img/bundesversammlung.jpg
 

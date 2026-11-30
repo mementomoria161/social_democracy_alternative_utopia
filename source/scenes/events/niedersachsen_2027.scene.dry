@@ -1,7 +1,9 @@
 title: Landtagswahl in Niedersachsen
 subtitle: Ein SPD-Kernland wählt.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/wahlkampf.jpg
 view-if: year = 2027 and month = 10 and nds_2027_seen = 0
 max-visits: 1
 on-arrival: nds_2027_seen = 1; nds_lost = 1 if (player = "spd" and spd_votes < 15 - st_nds) or (player = "linke" and linke_votes < 15 - st_nds); spd_prussia = 0 if nds_lost and saar_lost and rp_lost and player = "spd"; center_dissent += 6 if nds_lost and player = "spd"; reformist_dissent += 4 if nds_lost and player = "spd"; pro_republic += 1 if not nds_lost

@@ -1,7 +1,9 @@
 title: Bayern und Hessen wählen
 subtitle: Ein Stimmungstest für die Union
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/wahlkampf.jpg
 view-if: year = 2028 and month = 10 and by_he_2028_seen = 0
 max-visits: 1
 on-arrival: by_he_2028_seen = 1; csu_stark = 1 if union_votes >= 20; afd_land_stark = 1 if afd_votes >= 27

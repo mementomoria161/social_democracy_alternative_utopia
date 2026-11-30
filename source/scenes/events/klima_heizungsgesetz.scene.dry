@@ -1,7 +1,9 @@
 title: Streit um das Heizungsgesetz
 subtitle: Die Union will die 65-Prozent-Regel abschaffen.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/waermepumpe.jpg
 view-if: year = 2026 and month >= 2 and month <= 6 and union_in_government and kp_waerme >= 0 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: {!

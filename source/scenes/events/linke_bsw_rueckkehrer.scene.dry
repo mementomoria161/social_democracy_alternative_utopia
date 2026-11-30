@@ -1,7 +1,9 @@
 title: Zurück zur Linken?
 subtitle: Das BSW scheitert knapp an der Fünf-Prozent-Hürde.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and n_elections >= 1 and year = 2025 and month >= 4 and month <= 7 and bsw_r = 0
 max-visits: 1
 

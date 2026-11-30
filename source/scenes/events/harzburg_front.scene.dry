@@ -2,7 +2,9 @@ title: Die Brandmauer wackelt
 subtitle: Rechte Kräfte schließen sich gegen die Regierung zusammen.
 new-page: true
 on-arrival: harzburg_front_seen = 1; brandmauer = 0 if (player = "spd" and union_relation < 15) or afd_votes >= union_votes + 10; bauern_strength += 100; rechts_strength += 100; old_middle_afd += 2; unemployed_afd += 2; rural_afd += 2; nazi_urgency += 1; iron_front_timer = 0
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/gegenprotest.jpg
 view-if: (year = 2028 and month >= 10 and chancellor_party != "AfD") or (coup_progress >= 6)
 max-visits: 1
 

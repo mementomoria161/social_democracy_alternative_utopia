@@ -1,7 +1,9 @@
 title: Kommunalwahl in Nordrhein-Westfalen
 subtitle: Das Ruhrgebiet wählt neu.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/werksschliessung.jpg
 view-if: year = 2025 and month = 9 and kommunalwahl_nrw_2025_seen = 0
 go-to: linke if player = "linke"
 max-visits: 1

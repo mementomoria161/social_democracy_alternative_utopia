@@ -1,7 +1,9 @@
 title: Brandbriefe aus der Parteilinken
 subtitle: Die SPD-Linke droht mit dem Bruch.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/parteitag.jpg
 view-if: player = "spd" and left_dissent >= 45 and left_split_warn = 0 and left_split = 0
 max-visits: 1
 on-arrival: left_split_warn = time

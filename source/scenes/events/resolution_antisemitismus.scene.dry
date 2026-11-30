@@ -1,7 +1,9 @@
 title: „Nie wieder ist jetzt“
 subtitle: Der Bundestag stimmt über eine Resolution zum Schutz jüdischen Lebens ab.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/synagoge.jpg
 view-if: year = 2024 and month = 11
 max-visits: 1
 priority: 2

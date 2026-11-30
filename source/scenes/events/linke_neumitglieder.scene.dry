@@ -1,7 +1,9 @@
 title: Alte und neue Linke
 subtitle: Der Mitgliederboom verändert die Partei.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and mitgliederboom = 1 and year = 2025 and month >= 10
 max-visits: 1
 on-arrival: mitgliederboom = 2

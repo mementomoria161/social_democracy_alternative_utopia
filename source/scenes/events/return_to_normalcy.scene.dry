@@ -6,7 +6,9 @@ max-visits: 1
 on-arrival: return_to_normalcy = 1; workers_afd -= 1; unemployed_afd -= 1; rechts_strength *= 0.85; coup_progress -= 4 if coup_progress > 4; strife -= 2
 # Nov. 2026: Weimarer Vorlage (NSDAP-Krise Ende 1932) entfernt: vorher −8 für die AfD in allen Gruppen. Die AfD überstand die
 # Abspaltungen 2015 und 2017 ohne dauerhaften Einbruch; Wirtschaftslage erklärt ihre Zustimmung kaum (SOEP). Nur nach einer echten Krise.
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/boerse.jpg
 
 = Zurück zur Normalität
 

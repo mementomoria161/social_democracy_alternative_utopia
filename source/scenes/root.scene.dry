@@ -805,8 +805,8 @@ Q.hybrid_seen = 0; Q.br_wahl_2030_seen = 0; Q.br_wahl_score = 0; Q.br_wahl_resul
 Q.waermeplan_seen = 0; Q.waermeplan = 0; Q.extremwetter_vorsorge = 0; Q.revier_seen = 0; Q.revier_choice = 0;
 Q.standort = 0; Q.st_ruhr = 0; Q.st_saar = 0; Q.st_nds = 0; Q.st_sw = 0; Q.st_ost = 0; Q.fachkraefte_seen = 0; Q.fachkraefte_choice = 0;
 Q.planung_seen = 0; Q.china_seen = 0; Q.china_choice = 0; Q.eu_kredite_seen = 0; Q.eu_kredite = 0;
-// Lagebild (Roter Faden, Vorschlag 1; lage_data.scene.dry): lage, lage_termine, lage_draw_time (gezieltes Ziehen, einmal je Monat)
-Q.lage = 0; Q.lage_termine = 0; Q.lage_draw_time = -1; Q.lage_hist = 0;
+// Eventkarten (post_event): 1, wenn am Monatsende noch eine Eventkarte offen ist
+Q.event_card_due = 0;
 !}
 set-bg: img/map_2.jpg
 new-page: true

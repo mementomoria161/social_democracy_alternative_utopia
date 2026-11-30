@@ -190,8 +190,15 @@ if (!Q.sector_value || !Q.sector_value.length) {
     Q.sector_why = SECTORS.map(function() { return ''; });
 }
 
+// Eventkarten (#eventkarte, Nov. 2026): liegen im Monat ihres Ereignisses auf der Hand (main) und kosten keinen Monat.
+// Wer stattdessen eine Aktion spielt, bekommt die offenen Eventkarten vor dem Monatswechsel (cards_choice), der Monat
+// wechselt erst, wenn keine mehr offen ist. Ereignisse, die weiter sofort unterbrechen (#event: Bundestagswahl,
+// Machtübernahme der AfD, Spielende, Prolog), kommen erst, wenn keine Eventkarte mehr offen ist.
+var openCards = function(eng) { return Object.keys(eng.__filterViewable(eng.game.tagLookup.eventkarte || {})).length; };
+Q.event_card_due = (Q.month_actions >= 1 && openCards(this)) ? 1 : 0;
+
 // 1. update dates
-if (Q.month_actions >= 1) {
+if (Q.month_actions >= 1 && !Q.event_card_due) {
     Q.time += 1;
     Q.month_actions = 0;
     Q.month += 1;
@@ -849,10 +856,8 @@ Q.has_event = 0;
 // check if there are any cards in #event, and then go to main if not.
 var scene = this.game.scenes['post_event.events_choice'];
 var choices = this._compileChoices(scene);
-if (choices && choices[0].title != "Continue...") {
+if (choices && choices[0].title != "Continue..." && !openCards(this)) {
     Q.has_event = 1;
-} else {
-    has_event = 0;
 }
 // pre-load all of the event images
 if (this.ui && this.ui.show_portraits) {
@@ -868,12 +873,18 @@ if (this.ui && this.ui.show_portraits) {
 if (typeof window !== "undefined" && window.generateBar) {
 }
 !}
-go-to: events_choice if has_event = 1; main if has_event = 0 and (difficulty = 0 or difficulty = 1 or hand_size == 3); main.main_easy if has_event = 0 and (difficulty < 0 or hand_size == 4)
+go-to: cards_choice if event_card_due = 1; events_choice if has_event = 1 and event_card_due = 0; main if has_event = 0 and event_card_due = 0 and (difficulty = 0 or difficulty = 1 or hand_size == 3); main.main_easy if has_event = 0 and (difficulty < 0 or hand_size == 4)
 
 = [+ month : month +] [+ year +]
 
 @events_choice
 
 - #event
+
+@cards_choice
+
+Bevor der Monat endet:
+
+- #eventkarte
 
 # This scene is solely for updating numbers after events, and routing to special events.

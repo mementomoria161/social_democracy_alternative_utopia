@@ -1,7 +1,9 @@
 title: Die USA wählen
 subtitle: Wer wird der nächste US-Präsident?
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/international.jpg
 view-if: year = 2028 and month = 11
 max-visits: 1
 on-arrival: us_wahl_2028_seen = 1; us_democrat_wins = 1 if west_relation + economic_growth >= 4; impuls_bip += 0.5 if us_democrat_wins; tariffs -= 1 if us_democrat_wins and tariffs > 0; west_relation += 1 if not us_democrat_wins; nationalism += 2 if not us_democrat_wins

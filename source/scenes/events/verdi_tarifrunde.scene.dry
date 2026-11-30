@@ -1,7 +1,9 @@
 title: Warnstreiks im öffentlichen Dienst
 subtitle: ver.di legt Flughäfen, Kitas und Nahverkehr lahm.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/streik.jpg
 view-if: year = 2025 and month = 3
 max-visits: 1
 on-arrival: verdi_tarifrunde_seen = 1; gm_dgb += 2

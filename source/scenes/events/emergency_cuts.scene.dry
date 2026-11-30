@@ -3,7 +3,9 @@ subtitle: [+ chancellor_title +] [+ chancellor +] will die Sozialausgaben drasti
 new-page: true
 view-if: (year == 2026 or year == 2027 or year == 2028 or year == 2029) and month >= 12 and chancellor_party == "Union" and spd_in_government == 0 and (unemployed > 8 or (year == 2026 and unemployed > 6)) and welfare >= 0 and emergency_cuts_timer = 0
 on-arrival: emergency_cuts_seen = 1; emergency_cuts_timer = 12
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/boerse.jpg
 max-visits: 4
 
 = Kürzungspaket

@@ -1,6 +1,8 @@
 title: Kampfjets
 subtitle: Kitas statt Kampfjets?
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/kampfjet.jpg
 new-page: true
 face-image: img/kampfjet.jpg
 view-if: player = "linke" and not spd_in_government and panzerkreuzer_seen = 0 and year = 2026 and month >= 8

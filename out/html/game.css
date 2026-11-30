@@ -1216,7 +1216,7 @@ body.hand-view #content {
   flex: 1; max-width: none; align-self: stretch; background: none; box-shadow: none; border: 0; padding: 0;
   overflow: visible;
 }
-body.hand-view #content > :not(ul.decks):not(ul.hand):not(ul.pinned-cards):not(.pinned-text-description):not(.lage-panel) { display: none; }
+body.hand-view #content > :not(ul.decks):not(ul.hand):not(ul.pinned-cards):not(.pinned-text-description) { display: none; }
 body.hand-view ul.decks { position: absolute; top: 0; right: 0; display: flex; gap: 1.6em; margin: 0; }
 body.hand-view .deck { margin: 0; max-width: none; }
 body.hand-view .deck a.card {
@@ -1280,58 +1280,17 @@ body.hand-view.has-resting .pinned-text-description {
 @media screen and (max-width: 700px) {
   body.hand-view ul.decks { left: 50%; right: auto; transform: translateX(-50%); }
 }
-
-/* Lagebild (Roter Faden, Vorschlag 1): Briefing oben links über der Hand, einklappbar; passende Karten auf der Hand
-   bekommen eine Marke. Farben aus den Spielvariablen (hell und dunkel), Dringlichkeit wie im Diagramm-Abschnitt. */
-.lage-panel { display: none; }
-body.hand-view .lage-panel {
-  display: block; position: absolute; top: 0; left: 0; z-index: 60; width: min(23em, calc(100% - 1em));
-  background-color: var(--content-bg-color); color: var(--text-color); border: 1px solid var(--card-border-color);
-  border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); font-size: 0.88em; line-height: 1.4; text-indent: 0;
+/* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie, Farben aus der Diagrammpalette
+   (hell und dunkel). Eventkarten = Ereignisse im Monat ihres Datums, Partei-/Regierungsangelegenheiten = Aktionskarten. */
+[data-kat="event"] { --kat: var(--viz-s4); --kat-name: "Event"; }
+[data-kat="partei"] { --kat: var(--viz-s6); --kat-name: "Partei"; }
+[data-kat="regierung"] { --kat: var(--viz-s1); --kat-name: "Regierung"; }
+[data-kat="berater"] { --kat: var(--viz-s3); --kat-name: "Berater"; }
+[data-kat="sonder"] { --kat: var(--viz-s5); --kat-name: "Sonderstapel"; }
+[data-kat] > a.card { border: 3px solid var(--kat); }
+body.hand-view [data-kat]::before {
+  content: var(--kat-name); position: absolute; top: -0.7em; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
+  background: var(--kat); color: #fff; font-size: 0.72em; font-weight: bold; border-radius: 999px; padding: 0.05em 0.6em; white-space: nowrap;
 }
-.lage-head {
-  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 0.6em; padding: 0.55em 0.8em;
-  background: none; border: 0; color: inherit; font: inherit; font-weight: bold; cursor: pointer; text-align: left;
-}
-.lage-head::after { content: "▾"; margin-left: 0.2em; transition: transform 0.15s; }
-.lage-panel.closed .lage-head::after { transform: rotate(-90deg); }
-.lage-head:focus-visible, .lage-card:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
-.lage-title { flex: 1; }
-.lage-count { min-width: 1.6em; padding: 0 0.45em; border-radius: 999px; background: var(--link-color); color: var(--content-bg-color); text-align: center; font-size: 0.85em; }
-.lage-panel.closed .lage-body { display: none; }
-.lage-body { padding: 0 0.8em 0.7em; display: grid; gap: 0.55em; max-height: 60vh; overflow-y: auto; }
-.lage-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6em; }
-.lage-item { display: grid; grid-template-columns: 0.6em 1fr; gap: 0.55em; align-items: start; margin: 0; text-indent: 0; }
-.lage-dot { width: 0.6em; height: 0.6em; border-radius: 50%; margin-top: 0.4em; background: var(--viz-s7, #888); }
-.lage-item.s3 .lage-dot { background: var(--viz-s6, #c8304a); }
-.lage-item.s2 .lage-dot { background: var(--viz-s4, #b5890a); }
-.lage-item b { display: block; }
-.lage-detail { display: block; opacity: 0.8; }
-.lage-cards { display: flex; flex-wrap: wrap; gap: 0.35em; margin-top: 0.35em; }
-.lage-card {
-  font: inherit; font-size: 0.9em; color: var(--text-color); background: var(--card-bg-color); border: 1px solid var(--card-border-color);
-  border-radius: 4px; padding: 0.15em 0.55em; cursor: pointer;
-}
-.lage-card:hover:not(:disabled) { border-color: var(--link-color); color: var(--link-color); }
-.lage-card:disabled { cursor: default; opacity: 0.6; }
-.lage-card.in-hand:disabled { opacity: 0.9; border-color: var(--link-color); }
-.lage-termine { display: flex; flex-wrap: wrap; gap: 0.3em; border-top: 1px solid var(--card-border-color); padding-top: 0.5em; }
-.lage-termine span { background: var(--unavailable-bg-color); border-radius: 3px; padding: 0.05em 0.45em; font-size: 0.9em; font-variant-numeric: tabular-nums; }
-.lage-hint, .lage-empty { margin: 0; font-size: 0.88em; opacity: 0.75; text-indent: 0; }
-body.hand-view .card-in-hand.lage-match a.card { box-shadow: 0 0 0 3px var(--link-color), 0 6px 14px rgba(0, 0, 0, 0.35); }
-body.hand-view .card-in-hand.lage-match::before {
-  content: "Lage"; position: absolute; top: -0.7em; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
-  background: var(--link-color); color: var(--content-bg-color); font-size: 0.72em; font-weight: bold; border-radius: 999px; padding: 0.05em 0.6em;
-}
-/* Breite Spielfläche: nie bis in den Kartenfächer hinein, Rest scrollt im Feld */
-body.hand-view .lage-panel:not(.narrow) { max-height: calc(100% - var(--ch) - 4.5em); overflow-y: auto; }
-body.hand-view .lage-panel:not(.narrow) .lage-body { max-height: none; }
-/* Schmale Spielfläche: eingeklappt nur die Kopfzeile, aufgeklappt über allem mit eigener Höhe */
-body.hand-view .lage-panel.narrow.closed { width: auto; max-width: calc(100% - 1em); }
-body.hand-view .lage-panel.narrow.closed .lage-head { white-space: nowrap; padding: 0.35em 0.8em; }
-body.hand-view .lage-panel.narrow:not(.closed) { z-index: 80; }
-body.hand-view .lage-panel.narrow .lage-body { max-height: 55vh; }
-@media screen and (max-width: 700px) {
-  body.hand-view .lage-panel { left: 50%; transform: translateX(-50%); }
-  body.hand-view.has-lage ul.decks { top: 3em; }
-}
+body.hand-view .deck[data-kat]:not([data-kat="sonder"])::before { content: none; }
+body.hand-view .deck[data-kat="sonder"] { position: relative; }

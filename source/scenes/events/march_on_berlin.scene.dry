@@ -3,7 +3,9 @@ subtitle: Ermittler heben ein Netzwerk aus, das den Bundestag stürmen wollte.
 new-page: true
 view-if: year >= 2027 and coup_progress >= 10 and march_on_berlin_timer = 0
 on-arrival: march_on_berlin_seen += 1; march_on_berlin_timer += 12; coup_progress -= 5; strife += 1; pro_republic -= 2
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/reichstag_2.jpg
 max-visits: 2
 face-image: img/reichstag_2.jpg
 

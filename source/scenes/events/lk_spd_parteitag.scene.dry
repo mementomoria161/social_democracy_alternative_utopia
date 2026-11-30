@@ -1,7 +1,9 @@
 title: SPD-Parteitag
 subtitle: Die SPD streitet über ihren Kurs gegenüber der Linken.
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and linke_relation >= 50 and year = 2027 and month >= 5 and month <= 7
 max-visits: 1
 on-arrival: linke_conference_seen = 1

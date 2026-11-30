@@ -3,7 +3,9 @@ subtitle: Ein neues Jahr
 on-arrival: {!
 // Nov. 2026: feste Weimarer Jahresschocks (Arbeitslosigkeit, Inflation, Wachstum) entfernt; Grundpfad nach Prognosen in post_event
 !}
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bundestag_plenum.jpg
 view-if: year = 2030 and month = 1
 priority: 2
 max-visits: 1

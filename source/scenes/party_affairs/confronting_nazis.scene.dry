@@ -4,7 +4,7 @@ is-card: true
 view-if: (afd_r >= 10 and nazi_urgency > 1) and confronting_nazis_timer == 0 and iron_front_formed == 0
 on-arrival: confronting_nazis_seen += 1; confronting_nazis_timer = 5; month_actions += 1; kampagne_card = 1
 card-image: img/buendnis_demokratie.jpg
-tags: party_affairs; antifascism
+tags: party_affairs; antifascism, wahlkampf
 
 # Nov. 2026: BfV stufte die AfD am 02.05.2025 als gesichert rechtsextremistisch ein; VG Köln, Beschluss vom 26.02.2026
 # (13 L 1109/25): vorerst untersagt, die Partei bleibt Verdachtsfall; mehrere Landesverbände (u. a. Thüringen, Sachsen,

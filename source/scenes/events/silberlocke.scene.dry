@@ -1,7 +1,9 @@
 title: Mission Silberlocke
 subtitle: Drei Direktmandate für den Bundestag
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/portraits/Gysi.jpg
 view-if: player = "linke" and n_elections = 0 and ampel_aus_seen = 1 and silberlocke_seen = 0 and ((year = 2024 and month = 12) or year = 2025)
 max-visits: 1
 priority: 1

@@ -2,7 +2,9 @@ title: Bankenkrise
 subtitle: Das deutsche Bankensystem wankt …
 new-page: true
 on-arrival: banking_crisis_seen = 1; workers_linke += 5; workers_afd += 3; new_middle_afd += 3; old_middle_afd += 4; rural_afd += 3; impuls_alq += 1.5; crisis_urgency += 1; workers_spd -= 4 if spd_in_government; new_middle_spd -= 5 if spd_in_government; old_middle_spd -= 5 if spd_in_government; rural_spd -= 4 if spd_in_government; impuls_bip -= 1;
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/bankenviertel.jpg
 view-if: customs_union = 1 and banking_crisis_timer = 0
 max-visits: 1
 face-image: img/bankenviertel.jpg

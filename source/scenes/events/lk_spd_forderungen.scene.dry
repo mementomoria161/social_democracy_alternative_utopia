@@ -1,7 +1,9 @@
 title: Die SPD stellt Bedingungen
 subtitle: Koalitionsalltag mit der Sozialdemokratie
 new-page: true
-tags: event
+tags: eventkarte
+is-pinned-card: true
+card-image: img/linke_fraktion.jpg
 view-if: player = "linke" and spd_in_government and (in_popular_front or in_left_front) and time >= last_election_time + 6
 max-visits: 1
 
