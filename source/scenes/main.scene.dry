@@ -2,26 +2,15 @@ title: Nächster Monat
 # party-ok: SPD (die reale rot-grüne Minderheitsregierung im November 2024)
 set-bg: img/map_2.jpg
 is-hand: true
-on-arrival: {!
-if (Q.advisor_action_timer <= 0) {
-    Q.pinnedCardsDescription = 'Berater – eine Aktion ist verfügbar.';
-} else if (Q.advisor_action_timer == 1) {
-    Q.pinnedCardsDescription = 'Berater – nächste Aktion in 1 Monat verfügbar.';
-} else {
-    Q.pinnedCardsDescription = 'Berater – nächste Aktion in ' + Q.advisor_action_timer + ' Monaten verfügbar.';
-}
-// Eventkarten (#eventkarte) liegen vorn bei den angehefteten Karten; spielen kostet keinen Monat (post_event)
-if (Object.keys(this.__filterViewable(this.game.tagLookup.eventkarte || {})).length) Q.pinnedCardsDescription = 'Eventkarten kosten keinen Monat · ' + Q.pinnedCardsDescription;
-!}
 max-cards: 3
 # alle Prioritäten zeigen (sonst blendet eine Eventkarte mit priority 2 Stapel und Berater aus, engine __filterByPriority)
 min-choices: 99
 
 #Here, the main deck will be displayed. Clicking on the deck draws a card into your hand. Clicking on a card activates that card.
 
+- @wahlkampf
 - @party
 - @govt
-- @wahlkampf
 - #eventkarte
 - #advisor
 - @shuffle_leadership_pinned
@@ -29,25 +18,14 @@ min-choices: 99
 @main_easy
 set-bg: img/map_2.jpg
 is-hand: true
-on-arrival: {!
-if (Q.advisor_action_timer <= 0) {
-    Q.pinnedCardsDescription = 'Berater – eine Aktion ist verfügbar.';
-} else if (Q.advisor_action_timer == 1) {
-    Q.pinnedCardsDescription = 'Berater – nächste Aktion in 1 Monat verfügbar.';
-} else {
-    Q.pinnedCardsDescription = 'Berater – nächste Aktion in ' + Q.advisor_action_timer + ' Monaten verfügbar.';
-}
-// Eventkarten (#eventkarte) liegen vorn bei den angehefteten Karten; spielen kostet keinen Monat (post_event)
-if (Object.keys(this.__filterViewable(this.game.tagLookup.eventkarte || {})).length) Q.pinnedCardsDescription = 'Eventkarten kosten keinen Monat · ' + Q.pinnedCardsDescription;
-!}
 max-cards: 4
 min-choices: 99
 
 #Here, the main deck will be displayed. Clicking on the deck draws a card into your hand. Clicking on a card activates that card.
 
+- @wahlkampf
 - @party
 - @govt
-- @wahlkampf
 - #eventkarte
 - #advisor
 - @shuffle_leadership_pinned
@@ -70,10 +48,9 @@ is-deck: true
 - #govt_affairs
 
 @wahlkampf
-# Sonderstapel (Nov. 2026): im Bundestagswahlkampf (sechs Monate vor der Wahl oder nach der Auflösung des Bundestags)
+# Wahlkampfstapel (Nov. 2026): im Bundestagswahlkampf (sechs Monate vor der Wahl oder nach der Auflösung des Bundestags)
 # ein dritter Stapel mit den Wahlkampfkarten aus den Parteiangelegenheiten (#wahlkampf). Weicher Trennstrich wie bei @party.
 title: Bundestags­wahlkampf
-subtitle: Sonderstapel: nur Wahlkampfkarten
 card-image: img/plakatwand.jpg
 is-deck: true
 view-if: bundestag_dissolved = 1 or (next_election_time > time and next_election_time - time <= 6)

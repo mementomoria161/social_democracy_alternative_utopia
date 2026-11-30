@@ -1286,11 +1286,11 @@ body.hand-view.has-resting .pinned-text-description {
 [data-kat="partei"] { --kat: var(--viz-s6); --kat-name: "Partei"; }
 [data-kat="regierung"] { --kat: var(--viz-s1); --kat-name: "Regierung"; }
 [data-kat="berater"] { --kat: var(--viz-s3); --kat-name: "Berater"; }
-[data-kat="sonder"] { --kat: var(--viz-s5); --kat-name: "Sonderstapel"; }
 [data-kat] > a.card { border: 3px solid var(--kat); }
 body.hand-view [data-kat]::before {
   content: var(--kat-name); position: absolute; top: -0.7em; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
   background: var(--kat); color: #fff; font-size: 0.72em; font-weight: bold; border-radius: 999px; padding: 0.05em 0.6em; white-space: nowrap;
 }
-body.hand-view .deck[data-kat]:not([data-kat="sonder"])::before { content: none; }
-body.hand-view .deck[data-kat="sonder"] { position: relative; }
+/* Eventkarten ohne Zusammenfassung beim Überfahren; „Zurück auf die Hand“ (decorateContent) unter der Auswahl */
+[data-kat="event"] .card-tooltip { display: none !important; }
+.zurueck-hand { text-align: right; margin-top: 0.8em; }

@@ -300,7 +300,22 @@
       if (!a || a.parentNode.classList.contains('unavailable-card')) return;
       var img = a.querySelector('.card-img');
       playedCard = {id: a.getAttribute('card-id') || '', title: a.getAttribute('title') || '', img: img ? img.getAttribute('src') : ''};
+      // Eventkarten lassen sich zurück auf die Hand legen: Spielstand vor dem Ausspielen merken (decorateContent)
+      var eng = window.dendryUI && window.dendryUI.dendryEngine;
+      backState = a.parentNode.getAttribute('data-kat') == 'event' && eng ? {id: playedCard.id, json: JSON.stringify(eng.getExportableState())} : null;
   }, true);
+  var backState = null;
+  // Debug-Modus (root.debug_start setzt Q.debug_autoplay): zufällige Auswahl, bis Q.time den Wert erreicht
+  var debugBusy = false, debugSteps = 0;
+  var debugStep = function() {
+      debugBusy = false;
+      var e = window.dendryUI.dendryEngine, Q = e.state.qualities;
+      if (!(Q.debug_autoplay > (Q.time || 0))) return;
+      var all = e.getCurrentChoices() || [];
+      var ch = all.filter(function(c) { return c.canChoose !== false && !/debug_start|library|credits|backSpecialScene|cancel_advisor|easy_discard/.test(c.id); });
+      if (!ch.length || ++debugSteps > 500) { Q.debug_autoplay = 0; return; }
+      e.choose(all.indexOf(ch[Math.floor(Math.random() * ch.length)]));
+  };
 
   window.decorateContent = function() {
       var content = document.getElementById('content');
@@ -319,12 +334,13 @@
           a.appendChild(cap);
       });
       // Kartenarten (Nov. 2026): Rahmenfarbe je Kategorie (game.css „Kartenarten“): Eventkarte, Partei- und
-      // Regierungsangelegenheiten, Berater (mit Kabinett und Führung umbilden), Sonderstapel Bundestagswahlkampf
+      // Regierungsangelegenheiten, Berater (mit Kabinett und Führung umbilden)
       var scenes = window.dendryUI && window.dendryUI.game && window.dendryUI.game.scenes;
-      content.querySelectorAll('a.card[card-id]').forEach(function(a) {
+      // Stapel bekommen keinen Rahmen in Kartenfarbe
+      content.querySelectorAll('li:not(.deck) > a.card[card-id]').forEach(function(a) {
           var id = a.getAttribute('card-id'), t = (scenes && scenes[id] && scenes[id].tags) || [];
           var has = function(x) { return t.indexOf(x) >= 0; };
-          var kat = /\.wahlkampf$/.test(id) ? 'sonder' : has('eventkarte') ? 'event' :
+          var kat = has('eventkarte') ? 'event' :
               (has('advisor') || id == 'shuffle_leadership_pinned') ? 'berater' :
               (has('govt_affairs') || /\.govt$/.test(id)) ? 'regierung' : (has('party_affairs') || /\.party$/.test(id)) ? 'partei' : '';
           if (kat) a.parentNode.setAttribute('data-kat', kat);
@@ -346,6 +362,16 @@
               if (rests) resting.push(li);
               return !rests;
           });
+          // Reihenfolge im Fächer: Eventkarten links, dann Aktionskarten der Hand, dann Berater*innen
+          var rank = function(li) { var k = li.getAttribute('data-kat'); return k == 'event' ? 0 : li.classList.contains('card-in-hand') ? 1 : 2; };
+          fan.sort(function(a, b) { return rank(a) - rank(b) || lis.indexOf(a) - lis.indexOf(b); });
+          // Zeile unter der Hand: Aktionskarten und Wartezeit der Berater*innen
+          var desc = content.querySelector('.pinned-text-description'), cur = engine && engine.state, scene = cur && window.dendryUI.game.scenes[cur.sceneId];
+          if (desc && scene) {
+              var timer = cur.qualities.advisor_action_timer || 0;
+              desc.textContent = ((cur.currentHands[cur.sceneId] || []).length) + ' von ' + scene.maxCards + ' Aktionskarten · ' +
+                  (timer <= 0 ? 'Berater verfügbar' : 'Berater in ' + timer + (timer == 1 ? ' Monat' : ' Monaten'));
+          }
           [resting, fan].forEach(function(group, g) {
               group.forEach(function(li, i) {
                   li.style.setProperty('--o', i - (group.length - 1) / 2); // Abstand zur Mitte des Fächers
@@ -357,6 +383,27 @@
       document.body.style.setProperty('--rest-n', resting.length);
       var sceneId = engine && engine.state && engine.state.sceneId ? String(engine.state.sceneId) : '';
       if (playedCard && sceneId.split('.')[0] != playedCard.id.split('.')[0]) playedCard = null;
+      if (engine && engine.state && engine.state.qualities.debug_autoplay > (engine.state.qualities.time || 0) && !debugBusy) {
+          debugBusy = true;
+          setTimeout(debugStep, 0);
+      }
+      // „Zurück auf die Hand“ nur auf der ersten Seite der Eventkarte, solange nichts gewählt ist
+      if (backState && sceneId != backState.id) backState = null;
+      if (backState && !content.querySelector('.zurueck-hand')) {
+          var back = document.createElement('p'), link = document.createElement('a');
+          back.className = 'zurueck-hand';
+          link.href = '#';
+          link.textContent = 'Zurück auf die Hand';
+          link.addEventListener('click', function(ev) {
+              ev.preventDefault();
+              var saved = backState;
+              backState = null;
+              playedCard = null;
+              if (saved) engine.setState(JSON.parse(saved.json));
+          });
+          back.appendChild(link);
+          content.appendChild(back);
+      }
       var box = document.getElementById('played_card');
       if (!box) return;
       var key = playedCard ? playedCard.id : '';
@@ -1324,7 +1371,7 @@
       var cd = (Q.in_left_front || Q.in_popular_front) ? (Q.linke_coalition_dissent || 0) : (Q.coalition_dissent || 0);
       if (Q.bundestag_dissolved || (mw >= 0 && mw <= 6)) {
           title = mw <= 0 ? 'Bundestagswahl in diesem Monat' : 'Bundestagswahl im ' + AKTUELL_MONTHS[(Q.next_election_month || 1) - 1] + ' ' + Q.next_election_year;
-          text = 'Wahlkampf: Der Sonderstapel „Bundestagswahlkampf“ liegt bei den Stapeln.';
+          text = 'Wahlkampf: Der Stapel „Bundestagswahlkampf“ liegt bei den Stapeln.';
           polls = true;
       } else if (ltw) {
           title = ltw[2] + (ltw[0] * 12 + ltw[1] == now ? ' in diesem Monat' : ' im ' + AKTUELL_MONTHS[ltw[1] - 1]);
