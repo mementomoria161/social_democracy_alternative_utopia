@@ -1,5 +1,5 @@
-// Glossar-Einträge (Dez. 2026), übernommen aus der Bibliothek (library.scene.dry): politisches System, Parteien, Wählergruppen,
-// Strömungen, Interessengruppen und Protestbewegungen, Sicherheitsbehörden. Format und Regeln: glossar.js.
+// Glossar-Einträge (Dez. 2026), übernommen aus der früheren Bibliothek (library.scene.dry, gelöscht Dez. 2026): politisches System, Parteien, Wählergruppen,
+// Strömungen, Interessengruppen und Protestbewegungen, Sicherheitsbehörden. Texte wörtlich wie dort. Format und Regeln: glossar.js.
 // Spielt man die Linke, stehen deren Werte in den Slots der SPD und umgekehrt (PORT_2026.md, „Spielbare Parteien“): Verhältnis zur
 // SPD ist dann Q.linke_relation, die Strömungswerte left_/center_/… gehören immer zur Spielerpartei.
 (function() {
@@ -11,55 +11,46 @@
   var spd = function(Q) { return Q.player != 'linke'; };
   var linke = function(Q) { return Q.player == 'linke'; };
 
-  // ---- Politisches System ----
+  // ---- Politisches System: Sätze wörtlich aus dem früheren Abschnitt „Das politische System“ ----
   G.add({id: 'bundestag', title: 'Bundestag', terms: ['Bundestag(?:es|s)?'], text: p(
-      'Das Parlament der Bundesrepublik, gewählt nach personalisierter Verhältniswahl: Parteien erhalten Sitze im Verhältnis zu ihren Zweitstimmen, sofern sie die Fünf-Prozent-Hürde überspringen.',
-      'Der Bundestag wählt den Bundeskanzler oder die Bundeskanzlerin und kann die Regierung nur durch ein konstruktives Misstrauensvotum abwählen.')});
+      'Die Bundesrepublik Deutschland ist eine parlamentarische Demokratie mit einem starken Bundestag und einem vor allem repräsentativen Staatsoberhaupt. Die Väter und Mütter des Grundgesetzes haben 1949 bewusst aus dem Scheitern der Weimarer Republik gelernt.',
+      'Der Bundestag wird nach personalisierter Verhältniswahl gewählt. Parteien erhalten Sitze im Verhältnis zu ihren Zweitstimmen, sofern sie die Fünf-Prozent-Hürde überspringen. Der Bundestag wählt den Bundeskanzler oder die Bundeskanzlerin, die die Richtlinien der Politik bestimmt. Abwählen kann er die Regierung nur durch ein konstruktives Misstrauensvotum, also indem er zugleich einen Nachfolger wählt. Verliert die Regierung eine Vertrauensfrage, kann der Bundespräsident den Bundestag auflösen.')});
   G.add({id: 'huerde', title: 'Fünf-Prozent-Hürde', terms: ['Fünf-Prozent-Hürde', '5-Prozent-Hürde', '5-%-Hürde', 'Sperrklausel'], text: p(
-      'Nur Parteien mit mindestens fünf Prozent der Zweitstimmen ziehen in den Bundestag ein. Ausgenommen sind Parteien nationaler Minderheiten wie der SSW.',
-      'Ausnahme ist die Grundmandatsklausel: Wer drei Wahlkreise direkt gewinnt, zieht trotzdem mit allen Zweitstimmen ein.')});
-  G.add({id: 'grundmandat', title: 'Grundmandatsklausel', terms: ['Grundmandatsklausel'], text: p(
-      'Gewinnt eine Partei mindestens drei Wahlkreise direkt, zieht sie auch unter fünf Prozent entsprechend ihren Zweitstimmen in den Bundestag ein. 2021 rettete sie die Linke mit 4,9 Prozent.')});
+      'Der Bundestag wird nach personalisierter Verhältniswahl gewählt. Parteien erhalten Sitze im Verhältnis zu ihren Zweitstimmen, sofern sie die Fünf-Prozent-Hürde überspringen.')});
   G.add({id: 'kanzler', title: 'Bundeskanzler*in', terms: ['Bundeskanzler(?:in|s|\\*in)?', 'Kanzler(?:in|s|\\*in)?', 'Kanzleramt(?:es|s)?'], text: p(
-      'Wird vom Bundestag gewählt und bestimmt die Richtlinien der Politik. Abgewählt werden kann sie oder er nur durch ein konstruktives Misstrauensvotum; verliert die Regierung eine Vertrauensfrage, kann der Bundespräsident den Bundestag auflösen.')});
+      'Der Bundestag wählt den Bundeskanzler oder die Bundeskanzlerin, die die Richtlinien der Politik bestimmt. Abwählen kann er die Regierung nur durch ein konstruktives Misstrauensvotum, also indem er zugleich einen Nachfolger wählt. Verliert die Regierung eine Vertrauensfrage, kann der Bundespräsident den Bundestag auflösen.')});
   G.add({id: 'misstrauen', title: 'Konstruktives Misstrauensvotum', terms: ['[Kk]onstruktive[ns]? Misstrauensvotum(?:s)?', 'Misstrauensvotum(?:s)?'], text: p(
-      'Der Bundestag kann die Regierung nur abwählen, indem er zugleich mit absoluter Mehrheit einen Nachfolger wählt. So sollen Mehrheiten, die sich nur im Nein einig sind, keine Regierung stürzen können, eine Lehre aus Weimar.')});
+      'Abwählen kann der Bundestag die Regierung nur durch ein konstruktives Misstrauensvotum, also indem er zugleich einen Nachfolger wählt.')});
   G.add({id: 'vertrauensfrage', title: 'Vertrauensfrage', terms: ['Vertrauensfrage'], text: p(
-      'Der Bundeskanzler oder die Bundeskanzlerin lässt den Bundestag über das Vertrauen abstimmen. Verliert die Regierung, kann der Bundespräsident den Bundestag binnen 21 Tagen auflösen; dann gibt es Neuwahlen.')});
-  G.add({id: 'praesident', title: 'Bundespräsident*in', terms: ['Bundespräsident(?:in|en)?', 'Bundesversammlung', 'Staatsoberhaupt(?:es|s)?'], text: p(
-      'Das vor allem repräsentative Staatsoberhaupt. Gewählt von der Bundesversammlung, die aus den Bundestagsabgeordneten und ebenso vielen Delegierten der Länder besteht: In den ersten beiden Wahlgängen ist die absolute Mehrheit nötig, im dritten genügt die einfache.',
-      'Die Amtszeit beträgt fünf Jahre, eine Wiederwahl ist einmal möglich. Notverordnungen wie in Weimar gibt es nicht.')});
+      'Verliert die Regierung eine Vertrauensfrage, kann der Bundespräsident den Bundestag auflösen.')});
+  G.add({id: 'praesident', title: 'Bundespräsident*in', terms: ['Bundespräsident(?:in|en|\\*in)?', 'Bundesversammlung', 'Staatsoberhaupt(?:es|s)?'], text: p(
+      'Das Staatsoberhaupt wird von der Bundesversammlung gewählt, die aus den Bundestagsabgeordneten und ebenso vielen Delegierten der Länder besteht. In den ersten beiden Wahlgängen ist die absolute Mehrheit nötig, im dritten genügt die einfache. Die Amtszeit beträgt fünf Jahre, eine Wiederwahl ist einmal möglich. Notverordnungen wie in Weimar gibt es nicht.')});
   G.add({id: 'bundesrat', title: 'Bundesrat', terms: ['Bundesrat(?:es|s)?'], text: p(
-      'Deutschland besteht aus 16 Ländern, die für Polizei, Schulen und vieles mehr zuständig sind. Über den Bundesrat wirken die Landesregierungen an der Gesetzgebung mit; viele Gesetze brauchen dort eine Mehrheit.')});
+      'Deutschland besteht aus 16 Ländern, die für Polizei, Schulen und vieles mehr zuständig sind und über den Bundesrat an der Gesetzgebung mitwirken.')});
   G.add({id: 'bverfg', title: 'Bundesverfassungsgericht', terms: ['Bundesverfassungsgericht(?:es|s)?', 'Verfassungsgericht(?:es|s)?'], text: p(
-      'Wacht über das Grundgesetz, kann Gesetze für nichtig erklären und verfassungswidrige Parteien verbieten.')});
+      'Das Bundesverfassungsgericht wacht über das Grundgesetz und kann verfassungswidrige Parteien verbieten.')});
 
   // ---- Parteien ----
   G.add({id: 'spd', title: 'SPD – Sozialdemokratische Partei Deutschlands', terms: ['SPD', 'Sozialdemokratische[n]? Partei Deutschlands', 'Sozialdemokrat(?:en|\\*innen)'],
       text: function(Q) {
-          return spd(Q) ? p('Das sind wir: die älteste Partei Deutschlands, Partei der Arbeit, der sozialen Gerechtigkeit und der Demokratie. In Umfragen liegen wir weit unter dem Wahlergebnis von 2021, und wir kämpfen darum, wieder Volkspartei zu werden.',
-                            'In der Partei ringen SPD-Linke, Parteimitte, Gewerkschaftsflügel und Seeheimer Kreis um den Kurs' + (Q.neorevisionism > 0 ? ', dazu der Dänische Kurs.' : '.')) +
-                          facts('Innerparteilicher Unmut: ' + qd(Q.dissent_percent, 'dissent'))
+          return spd(Q) ? p('Das sind wir: die älteste Partei Deutschlands, Partei der Arbeit, der sozialen Gerechtigkeit und der Demokratie. In Umfragen liegen wir weit unter dem Wahlergebnis von 2021, und wir kämpfen darum, wieder Volkspartei zu werden.') +
+                          facts('Gesamter Unmut: ' + qd(Q.dissent_percent, 'dissent'))
               : p('Die älteste Partei Deutschlands. Bis zur Neuwahl führt Olaf Scholz eine rot-grüne Minderheitsregierung. Für ein Bündnis links der Union bräuchten wir sie, doch nach Hartz IV und Aufrüstung ist das Misstrauen auf beiden Seiten groß.') +
                 facts(rel('linke_relation')(Q));
       }});
   G.add({id: 'linke', title: 'Die Linke', terms: ['Die Linke', 'Linke', 'Linken', 'Linkspartei'],
       text: function(Q) {
           return linke(Q) ? p('Das sind wir: die Partei, die aus PDS und WASG hervorgegangen ist und für Umverteilung, bezahlbare Mieten, Frieden und eine solidarische Gesellschaft kämpft. Nach der Abspaltung des BSW lag sie im Herbst 2024 bei drei Prozent; mit Ines Schwerdtner und Jan van Aken an der Spitze, Heidi Reichinnek als Spitzenkandidatin und einem Wahlkampf an den Haustüren will sie zurück in den Bundestag.',
-                              'Seit der Abspaltung prägen fünf Strömungen die Partei: Sozialistische Linke, Bewegungslinke, Gewerkschaftsflügel, Reformer*innen und Friedensflügel. Die Namen im Spiel fassen mehrere reale Zusammenschlüsse zusammen.') +
-                            facts('Innerparteilicher Unmut: ' + qd(Q.dissent_percent, 'dissent'))
+                              'Nach der Abspaltung des BSW im Januar 2024 hat sich die Linke neu sortiert. Die alten Lager um Sahra Wagenknecht gibt es nicht mehr; heute prägen fünf Strömungen die Partei. Die Namen im Spiel fassen mehrere reale Zusammenschlüsse zusammen.') +
+                            facts('Gesamter Unmut: ' + qd(Q.dissent_percent, 'dissent'))
               : p('Demokratisch-sozialistisch. Nach der Abspaltung des BSW in einer tiefen Krise; mit Ines Schwerdtner und Jan van Aken an der Spitze und Heidi Reichinnek als Spitzenkandidatin will sie zurück in den Bundestag. Möglicher Partner für Rot-Grün-Rot.') +
                 facts(rel('linke_relation')(Q));
       }});
-  G.add({id: 'union', title: 'CDU/CSU – die Union', terms: ['CDU/CSU', 'CDU', 'CSU', '(?<!Europäischen? )Union', 'Unionsparteien'],
+  G.add({id: 'union', title: 'CDU/CSU – Union', terms: ['CDU/CSU', 'CDU', 'CSU', '(?<!Europäischen? )Union', 'Unionsparteien'],
       text: function(Q) {
           return p('Christdemokratisch und konservativ, in den Umfragen seit Langem klar stärkste Kraft. Friedrich Merz führt die CDU und ist Kanzlerkandidat, Markus Söder führt die CSU. Die Union hat jede Zusammenarbeit mit der AfD ausgeschlossen, die sogenannte Brandmauer.' +
                    (Q.brandmauer ? '' : ' Inzwischen ist sie gefallen.')) + facts(rel('union_relation')(Q));
       }});
-  G.add({id: 'brandmauer', title: 'Brandmauer', terms: ['Brandmauer'], text: function(Q) {
-      return p('So heißt die Abgrenzung der Union von der AfD: Seit einem Parteitagsbeschluss von 2018 schließt die CDU Koalitionen und ähnliche Formen der Zusammenarbeit mit der AfD (und ebenso mit der Linken) aus.',
-               Q.brandmauer ? 'Im Spiel steht sie noch.' : 'Im Spiel ist sie gefallen: Die Union arbeitet mit der AfD zusammen.');
-  }});
   G.add({id: 'gruene', title: 'Bündnis 90/Die Grünen', terms: ['Bündnis 90/Die Grünen', 'Die Grünen', 'Grünen', 'Grüne'],
       text: function(Q) {
           return p('Ökologisch und linksliberal, stark in der akademischen Mittelschicht und in den Städten. Bis zur Neuwahl ' + (spd(Q) ? 'mit uns' : 'mit der SPD') +
@@ -70,10 +61,10 @@
           return p('Wirtschaftsliberal. Nach dem Bruch der Ampel unter Christian Lindner in der Opposition; in den Umfragen bangt sie um den Wiedereinzug in den Bundestag.') + facts(rel('fdp_relation')(Q));
       }});
   // BSW: Parteitag Magdeburg Dez. 2025 (De Masi 93,3 %, Mohamed Ali 82,6 %), Umbenennung zum 1.10.2026 (ZDF, ORF).
-  G.add({id: 'bsw', title: 'BSW', terms: ['BSW', 'Bündnis Sahra Wagenknecht'],
+  G.add({id: 'bsw', title: 'BSW – Bündnis Sahra Wagenknecht', terms: ['BSW', 'Bündnis Sahra Wagenknecht'],
       text: function(Q) {
           var ym = (Q.year || 0) * 12 + (Q.month || 0);
-          return p('Ursprünglich „Bündnis Sahra Wagenknecht“. Linkskonservativ und populistisch: sozialpolitisch links, gesellschaftspolitisch konservativ, gegen Waffenlieferungen an die Ukraine. 2024 als Abspaltung der Linken gegründet und auf Anhieb in drei Landtage eingezogen.',
+          return p('Linkskonservativ und populistisch: sozialpolitisch links, gesellschaftspolitisch konservativ, gegen Waffenlieferungen an die Ukraine. 2024 als Abspaltung der Linken gegründet und auf Anhieb in drei Landtage eingezogen.',
                    ym >= 2025 * 12 + 12 ? 'Seit Dezember 2025 führen Fabio De Masi und Amira Mohamed Ali die Partei, Sahra Wagenknecht leitet die Grundwertekommission.' : '',
                    ym >= 2026 * 12 + 10 ? 'Seit Oktober 2026 heißt sie „Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft“, das Kürzel bleibt.' : '') +
                  facts(rel('bsw_relation')(Q));
@@ -129,12 +120,12 @@
 
   // ---- Sicherheitsbehörden ----
   G.add({id: 'bundeswehr', title: 'Bundeswehr', terms: ['Bundeswehr'], text: function(Q) {
-      return p('Die Streitkräfte der Bundesrepublik, eine Parlamentsarmee: Auslandseinsätze brauchen die Zustimmung des Bundestages.') +
-             facts('Stärke: ' + Math.round(Q.bundeswehr_strength || 0) + ' Tausend Soldatinnen und Soldaten', 'Verfassungstreue: ' + qd(Q.bundeswehr_loyalty, 'loyalty'));
+      return p(Math.round(Q.bundeswehr_strength || 0) + ' Tausend Soldatinnen und Soldaten.') +
+             facts( 'Verfassungstreue: ' + qd(Q.bundeswehr_loyalty, 'loyalty'));
   }});
   G.add({id: 'polizei', title: 'Landespolizeien', terms: ['Landespolizei(?:en)?'], text: function(Q) {
-      return p('Polizei ist Ländersache. Gezählt sind die Polizeien der Länder, in denen wir regieren.') +
-             facts('Stärke: ' + Math.round(Q.prussian_police_strength || 0) + ' Tausend Beamtinnen und Beamte', 'Verfassungstreue: ' + qd(Q.prussian_police_loyalty, 'loyalty'));
+      return p('Länder, in denen wir regieren: ' + Math.round(Q.prussian_police_strength || 0) + ' Tausend Beamtinnen und Beamte.') +
+             facts( 'Verfassungstreue: ' + qd(Q.prussian_police_loyalty, 'loyalty'));
   }});
 
   // ---- Interessengruppen und Protestbewegungen: alle Gruppen aus GRP.groups (groups_data.scene.dry), Name und Kurzname als
@@ -151,15 +142,47 @@
       palaestina: ['Friedensbewegung', 'Palästinabewegung'],
       vdk: ['Sozialverbände[n]?', 'VdK', 'Mieterbund(?:es)?']
   };
+  // Die vier Protestbewegungen behalten den Text der früheren Bibliothek; die übrigen Gruppen zeigen GRP.desc wie der Politik-Reiter.
+  var GROUP_DESC = {
+      demo: 'Die Demonstrationen gegen Rechts, die Omas gegen Rechts und lokale Bündnisse für Demokratie. Nah an SPD, Grünen und Zivilgesellschaft.',
+      klima: 'Fridays for Future und radikalere Gruppen. Nah an Grünen und Linken.',
+      bauern: 'Landwirte, Handwerker und Spediteure, die gegen Kürzungen und Auflagen protestieren. Teilweise von Rechtsextremen unterwandert.',
+      rechts: 'Neonazis, Reichsbürger und das Umfeld der AfD.'
+  };
   G.onReady(function() {
       if (!window.dendryUI.game.GRP) window.dendryUI.dendryEngine._runActions(window.dendryUI.game.scenes.groups_data.onArrival);
       window.dendryUI.game.GRP.groups.forEach(function(g) {
           G.add({id: 'g_' + g.id, title: g.name, terms: [G.escape(g.name), G.escape(g.short)].concat(GROUP_TERMS[g.id] || []), text: function(Q) {
-              var r = [g.parties && g.parties.length ? 'Nahe Parteien: ' + g.parties.join(', ') : '',
+              var r = [GROUP_DESC[g.id] || !g.parties || !g.parties.length ? '' : 'Nahe Parteien: ' + g.parties.join(', '),
                        'Stärke: ' + window.grpStrengthWord(Q['g_' + g.id]), 'Verhältnis zu uns: ' + qd(Q['gr_' + g.id], 'relationships')];
               if (g.link) r.push('Mobilisierung: ' + Math.round(Q[g.link + '_strength'] || 0) + ' Tausend', 'Radikalisierung: ' + qd(Q[g.link + '_radicalism'], 'militancy'));
-              return p(g.desc) + facts.apply(null, r);
+              return p(GROUP_DESC[g.id] || g.desc) + facts.apply(null, r);
           }});
       });
   });
+  // ---- Erklärungen zu den Reitern (früher eigene Seiten der Bibliothek): Tooltip auf der Überschrift ----
+  G.add({id: 'politik_reiter', title: 'So liest man den Reiter „Politik“', wide: true, terms: ['Parteien, Strömungen und Interessengruppen'], text: p(
+      'Die Grafik hat drei Ansichten: <b>Parteien</b> zeigt, wie wir zu den anderen Parteien stehen; <b>Strömungen</b> zeigt den Unmut in der Partei und welche Interessengruppen welche Strömung stärken oder schwächen; <b>Interessengruppen</b> zeigt ihr Verhältnis untereinander und zu uns.',
+      'Die Größe eines Kreises steht für die Stärke (bei Parteien für den Umfragewert), die Farbe einer Linie für das Verhältnis: von Dunkelrot (feindselig) über Grau (neutral) bis Grün (sehr freundlich). ▲ und ▼ neben der Stärke zeigen, ob eine Strömung oder Interessengruppe gerade wächst oder schrumpft.',
+      'Die Stärke einer Interessengruppe folgt Wirtschaftslage, Ereignissen und Politik. Starke Gruppen verschieben die Strömungen in der Partei und machen manche Vorhaben leichter oder schwerer. Mit der Karte „Bündnisarbeit“ lässt sich das Verhältnis zu einer Gruppe gezielt verbessern oder auf Abstand gehen.')});
+  // Umfragemodell (post_event: GRAVITY bis November 2026, danach Umfragetrend), Text wörtlich aus der früheren Bibliotheksseite
+  G.add({id: 'sonntagsfrage', title: 'Wie sich Umfragen bewegen', wide: true, terms: ['Sonntagsfrage'], text: function(Q) {
+      return p(
+          'Wahlen werden im Spiel nicht ausgewürfelt, sondern aus der Stimmung in sechs Wählergruppen berechnet: Arbeitnehmer*innen, Selbstständige, akademische Mittelschicht, ländlicher Raum, Arbeitslose und Rentner*innen. Jede Entscheidung und jedes Ereignis verschiebt diese Stimmung.',
+          '<b>Bis November 2026: der reale Verlauf.</b> Jeden Monat bewegt sich jede Partei um die reale Veränderung im Monatsmittel aller Umfrageinstitute. Was wir anders machen als die reale Politik, bleibt als Abweichung erhalten: Wer klug spielt, liegt über dem realen Wert, wer Fehler macht, darunter.',
+          '<b>Ab Dezember 2026: die offene Zukunft.</b> Reale Werte gibt es dann nicht mehr. Die Umfragen folgen erklärbaren Treibern, meist nur um Zehntelpunkte im Monat, aber sie summieren sich:',
+          '<b>Wirtschaft.</b> Arbeitslosigkeit über 6,5 Prozent, Inflation über 2,5 Prozent und schwaches Wachstum (die Reallöhne sinken) kosten die Regierungsparteien Zustimmung, erst recht, wenn die Regierung in einer tiefen Krise kein Investitionsprogramm auflegt. Davon profitiert die Opposition, jede Partei nach ihrer Stärke. Eine gute Wirtschaftslage gibt der Regierung Rückenwind. Lob und Tadel treffen vor allem die Partei, die den Kanzler oder die Kanzlerin stellt; die Partei des Finanzministeriums bekommt einen größeren Anteil, wenn ihre Zuständigkeit sichtbar ist, etwa durch ein eigenes Investitionsprogramm (Duch und Stevenson, 2008; Duch und Falcó-Gimeno, 2021). Einen Sonderfall bilden Finanzkrisen: Nach Bankenkrisen haben Rechtsaußen-Parteien historisch in den folgenden fünf Jahren rund ein Drittel an Stimmen hinzugewonnen, nach gewöhnlichen Rezessionen nicht (Funke, Schularick und Trebesch, 2016). Krisen klingen mit der Zeit ab: Die Konjunktur kehrt langsam zu ihrem Trend zurück, ohne Gegensteuern zu etwa 0,4 Prozent Wachstum im Jahr. Ein Investitionsprogramm, das Sondervermögen und Forschung heben diesen Trend; die Arbeitslosigkeit sinkt erst, wenn die Wirtschaft wieder spürbar wächst.',
+          '<b>Kosten des Regierens.</b> Regierungen verlieren im Mittel gut zwei Prozentpunkte je Wahlperiode (Nannestad und Paldam, 1999), verteilt auf alle Regierungsparteien. Juniorpartner verlieren zusätzlich, weil ihr Profil neben der Kanzlerpartei verwischt (Klüver und Spoon, 2020). Schützen kann sich ' + (Q.pp_full || 'die SPD') + ' mit einem eigenen Profil: sichtbare Erfolge bei Sozialstaat, Arbeit und Investitionen oder ein offen ausgetragener Sachstreit. Den Stand zeigt der Reiter „Status“.',
+          '<b>Koalitionsbruch.</b> Wer eine Koalition nach monatelangem, offenem Streit in der Sache verlässt, wird dafür nicht bestraft. Ein Bruch, der wie Taktik wirkt, kostet Vertrauen (So, 2024).',
+          '<b>Wahlkampf.</b> Kampagnen, Social Media, Kundgebungen und Bündnisse überzeugen kaum jemanden dauerhaft: In Feldexperimenten liegt die Überzeugungswirkung von Wahlkampf in Hauptwahlen im Mittel bei null, frühe Effekte verfliegen (Kalla und Broockman, 2018). Im Spiel bleibt davon nur ein kleiner Teil, der Rest wirkt einige Monate und klingt dann ab. Kurz vor einer Wahl mobilisiert er stärker.',
+          '<b>Vertrauen in die Demokratie.</b> Sinkt es unter 45 Prozent, gewinnt die AfD; liegt es über 60 Prozent, verliert sie.',
+          '<b>Klima und Energie.</b> Eine große Lücke zum Klimaziel 2030 hilft den Grünen in der Opposition und schadet ihnen in der Regierung. Hohe Energiepreise treiben der AfD Wähler*innen zu, günstige Energie stärkt die Regierung.',
+          '<b>Bewegungen.</b> Eine starke rechte Mobilisierung stärkt die AfD, Proteste gegen Sozialabbau stärken die linke Opposition.',
+          '<b>Migration.</b> Kein Thema bewegt die AfD so stark: Migrationssorgen erklären den Großteil ihrer Sympathie, und die Umfragewerte von Rechtsaußen-Parteien folgen eng der Frage, wie wichtig den Menschen das Thema ist. 2026 nannte nur noch rund ein Fünftel Zuwanderung als eines der wichtigsten Probleme (ARD-DeutschlandTrend), die Asylanträge hatten sich seit 2024 mehr als halbiert. Steigen die Zahlen wieder oder beherrscht das Thema die Debatte, legt die AfD zu; liegt es weit hinten, verliert sie etwas. Wer ihre Forderungen übernimmt, hält das Thema oben und schwächt sie nicht (Krause, Cohen und Abou-Chadi, 2023). Eine tiefe Wirtschaftskrise verdrängt es.',
+          '<b>Wählerpotenzial.</b> Die AfD kann nicht beliebig wachsen. Im Juni 2026 wollten laut Forsa 20 Prozent der Wahlberechtigten sie wählen, weitere 8 Prozent konnten es sich vorstellen; das entspricht gut einem Drittel der Stimmen. Je näher sie dieser Grenze kommt, desto langsamer legt sie zu.',
+          '<b>Langfristige Lagerstärken.</b> Die anderen Parteien kehren langsam zu ihren langfristigen Stärken zurück (etwa dem Mittel der Wahlen 2017 bis 2025). Ausreißer nach oben und unten bilden sich also mit der Zeit zurück. Unser eigenes Ergebnis bleibt unsere Leistung.',
+          '<b>Zufall.</b> Ein wenig Rauschen, wie in echten Umfragen.',
+          linke(Q) ? '<b>Aufmerksamkeit.</b> Als kleine Oppositionspartei bekommt die Linke weniger Aufmerksamkeit als die Regierung: Zugewinne kommen nur zum Teil an. Organisationsarbeit verschafft Gehör: Jede Runde Haustürgespräche, Sozialsprechstunden oder Werbung für den Mietwucher-Rechner lässt mehr davon ankommen.' : '',
+          'Die wichtigsten Treiber des letzten Monats stehen unter dem Diagramm.');
+  }});
 }());

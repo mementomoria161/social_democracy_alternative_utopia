@@ -6,13 +6,13 @@
 // Einträge stehen in glossar_daten.js:  GLOSSAR.add({id, title, terms, text, when})
 //   terms  Liste regulärer Ausdrücke als String (Groß-/Kleinschreibung zählt, nur ganze Wörter, Gruppen nur als (?:…), kein \-).
 //          Passen mehrere, gewinnt der längste Ausdruck („SPD-Linke“ vor „SPD“).
-//   title, text  String oder function(Q) mit HTML.  when(Q)  nur dann verlinken (z. B. je Spielerpartei).
+//   title, text  String oder function(Q) mit HTML.  when(Q)  nur dann verlinken (z. B. je Spielerpartei).  wide: true  breiter (lange Texte).
 // Freier Tooltip ohne Eintrag: Attribut data-tip="HTML" (und optional data-tip-title) an einem beliebigen Element.
-// Nicht verlinkt wird in Links, Knöpfen, Überschriften, Karten, SVG und in allem mit class="no-gl"; jeder Begriff einmal je Bereich.
+// Nicht verlinkt wird in Links, Knöpfen, Karten, SVG und in allem mit class="no-gl"; sonst jedes Vorkommen (im eigenen Tooltip nicht).
 (function() {
   var LOCK_MS = 900, GRACE_MS = 350;
   var TRIG = '[data-gl],[data-tip]';
-  var SKIP = 'a,button,input,textarea,select,script,style,svg,h1,h2,h3,[onclick],[role=button],.card,.card-title,.gl,.no-gl,.gl-pop-title,.viz_tip';
+  var SKIP = 'a,button,input,textarea,select,script,style,svg,[onclick],[role=button],.card,.card-title,.gl,.no-gl,.gl-pop-title,.viz_tip';
   var entries = [], byId = {}, loaders = [], cache = null;
 
   var G = window.GLOSSAR = {
@@ -52,9 +52,6 @@
       if (!root || !Q.year || !window.dendryUI.game) return; // Startmenü: noch keine Spielwerte
       var m = matcher(Q);
       if (!m.re) return;
-      var seen = {};
-      if (skipId) seen[skipId] = 1;
-      root.querySelectorAll('.gl[data-gl]').forEach(function(s) { seen[s.getAttribute('data-gl')] = 1; });
       var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: function(n) {
           var p = n.parentElement;
           return !p || p.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
@@ -66,8 +63,7 @@
           m.re.lastIndex = 0;
           while ((r = m.re.exec(s))) {
               var id = m.ids[r.slice(1).findIndex(function(x) { return x !== undefined; })];
-              if (seen[id]) continue;
-              seen[id] = 1;
+              if (id == skipId) continue;
               frag = frag || document.createDocumentFragment();
               frag.appendChild(document.createTextNode(s.slice(last, r.index)));
               var sp = document.createElement('span');
@@ -117,7 +113,7 @@
       var html = e ? val(e.text, Q) : trig.getAttribute('data-tip') || '';
       if (!title && !html) return;
       var el = document.createElement('div');
-      el.className = 'gl-pop';
+      el.className = 'gl-pop' + (e && e.wide ? ' wide' : '');
       el.id = 'gl-pop-' + d;
       el.setAttribute('role', 'tooltip');
       el.setAttribute('data-depth', d);

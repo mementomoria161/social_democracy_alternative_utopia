@@ -614,7 +614,7 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
     // Drivers: economy (unemployment, inflation, growth/real wages), wear in office, trust in democracy,
     // climate (gap to the 2030 target, energy prices), groups (right-wing mobilisation, social protest),
     // slow return to long-term camp strengths (AI parties only) and a little chance. Documented in PORT_2026.md
-    // and in the library (Umfragen). Q.poll_why/Q.poll_trend: drivers of the last month for the poll tab.
+    // and in the Sonntagsfrage tooltip (glossar_daten.js). Q.poll_why/Q.poll_trend: drivers of the last month for the poll tab.
     if (Q.year > 2026 || (Q.year == 2026 && Q.month == 12)) {
         var PT = Q.parties.filter(function(p) { return (Q[p + '_normalized'] || 0) > 0.002; });
         var sh = {}; PT.forEach(function(p) { sh[p] = 100 * Q[p + '_normalized']; });

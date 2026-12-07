@@ -281,7 +281,7 @@ Q.inflation = 2.2;
 
 // economic growth (Destatis, BIP 2024: -0,2 % in der ersten Schätzung vom Januar 2025, später auf -0,5 % revidiert)
 Q.economic_growth = -0.2;
-// Trendwachstum, zu dem die Konjunktur ab Dezember 2026 zurückkehrt (post_event, erklärt in der Bibliothek)
+// Trendwachstum, zu dem die Konjunktur ab Dezember 2026 zurückkehrt (post_event, erklärt im Tooltip zur Sonntagsfrage)
 Q.growth_trend = 0.4;
 
 // economic expansion timer
@@ -828,7 +828,7 @@ new-page: true
 
 Dies ist ein Spiel über eine mögliche Zukunft. Es beginnt am 6. November 2024, am Abend, an dem die Ampelkoalition zerbricht, mit der realen politischen Lage, und erzählt von dort aus eine alternative Geschichte. Was bis zu diesem Tag geschehen ist, ist belegt; alles, was die Spielerin oder der Spieler danach entscheidet, ist Fiktion, auch wenn sich manche Ereignisse am tatsächlichen Verlauf orientieren. Die dargestellten Personen sind reale Politikerinnen und Politiker; ihre Handlungen im Spiel sind erfunden.
 
-Unterstrichene Begriffe erklären sich, wenn man mit der Maus darauf zeigt. Mehr Hintergründe, die Chronik und die Wahlprognose stehen in der „Bibliothek“ oben.
+Unterstrichene Begriffe erklären sich, wenn man mit der Maus darauf zeigt. Füllt sich der Kreis oben rechts im Tooltip, bleibt er stehen, und du kannst darin weitere Begriffe öffnen; ein Klick öffnet ihn sofort.
 
 - @intro_easy: Beginnen (leicht)
 - @party_choice: Beginnen (normal)
@@ -907,7 +907,7 @@ Du kannst das Spiel aus zwei Perspektiven spielen. Die Ausgangslage am 6. Novemb
 title: Die SPD
 subtitle: Kanzlerpartei am Abgrund: Die Ampel ist zerbrochen, Olaf Scholz regiert ohne Mehrheit, die Umfragen stehen bei 15 Prozent.
 on-arrival: player = "spd"
-go-to: intro_main
+go-to: chronik.spd
 
 @choose_linke
 # party: linke
@@ -965,7 +965,7 @@ Q.n_advisors = 3;
 if (!this.game.GRP) this._runActions(this.game.scenes.groups_data.onArrival);
 this.game.GRP.initRelations(Q);
 !}
-go-to: intro_linke
+go-to: chronik.linke
 
 @intro_linke
 # party: linke

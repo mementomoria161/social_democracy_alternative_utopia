@@ -178,7 +178,7 @@ d3.select(svg).datum(rows.map(function(x) { return {id: x.id, legend: P[x.id][0]
 
 = Regierung
 
-[? if spd_in_government or spd_toleration : Koalition: [+ coalition_name +][? if spd_toleration : (von [+ pp_dat +] toleriert) ?] ?]
+Koalition: [+ coalition_name +][? if spd_toleration : (von [+ pp_dat +] toleriert) ?]
 
 {!<div id="regierung_view"></div>!}
 

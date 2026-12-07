@@ -817,6 +817,8 @@ body {
 .viz_grid { stroke: var(--viz-line); stroke-width: 1; }
 .viz_zero, .viz_base { stroke: var(--viz-zero); stroke-width: 1; }
 .viz_past_label { fill: var(--viz-muted); font-size: 10px; font-style: italic; }
+.viz_event { stroke: var(--viz-ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.viz_event_label { fill: var(--viz-ink); font-size: 10px; font-weight: 600; }
 .viz_line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .viz_line.bold { stroke-width: 3; }
 .viz_line.proj { stroke-dasharray: 6 4; }
@@ -1267,7 +1269,9 @@ body.hand-view [data-kat]::before {
   position: fixed; z-index: 1000; box-sizing: border-box; max-width: min(24em, calc(100vw - 16px));
   padding: 0.5em 1.9em 0.6em 0.7em; background: var(--content-bg-color); color: var(--text-color);
   border: 1px solid var(--text-color); font-size: 0.9rem; line-height: 1.45; text-align: left; pointer-events: none;
+  max-height: calc(100vh - 16px); overflow-y: auto;
 }
+.gl-pop.wide { max-width: min(36em, calc(100vw - 16px)); }
 .gl-pop.locked { pointer-events: auto; border-color: var(--link-color); outline: 1px solid var(--link-color); }
 .gl-pop-title { font-weight: 600; margin: 0 0 0.25em; }
 .gl-pop-body p { margin: 0.35em 0 0; text-indent: 0; }

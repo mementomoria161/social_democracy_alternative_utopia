@@ -1,4 +1,4 @@
-/* Gemeinsames Liniendiagramm für Seitenleiste und Bibliothek (Farben und Aussehen: game.css, „Diagramme“).
+/* Gemeinsames Liniendiagramm für die Seitenleiste (Farben und Aussehen: game.css, „Diagramme“).
  *
  * VIZ.line(container, {
  *     series: [{key, name, short, color, points: [[x, y], ...], dash, bold, dot, digits, range, estTo}],
@@ -14,6 +14,7 @@
  *     dots: true,              Punkt je Wert (wenige Werte, z. B. Wahlen)
  *     past: {to: x, label},    hinterlegter Bereich (Werte vor dem Spielstart)
  *     marks: [{x, y, color, text}], unit, label (aria)
+ *     events: [{x, label, title}]  senkrechte Linie mit kurzer Beschriftung (z. B. Wahlen); title erscheint im Tooltip
  *     anchors: [{x, label, values: {key: v}}]  einzelne belegte Werte ohne Verlauf (z. B. Wahltagsbefragungen):
  *                              offene Punkte in der Farbe der Reihe, nicht mit der Linie verbunden
  * })
@@ -178,6 +179,11 @@ window.VIZ = (function() {
             });
         });
 
+        var events = (o.events || []).filter(function(ev) { return ev.x >= xDom[0] && ev.x <= xDom[1]; });
+        events.forEach(function(ev) {
+            svg.append('line').attr('class', 'viz_event').attr('x1', x(ev.x)).attr('x2', x(ev.x)).attr('y1', m.top).attr('y2', height - m.bottom);
+            if (ev.label) svg.append('text').attr('class', 'viz_event_label').attr('x', x(ev.x) + 3).attr('y', m.top + 9).text(ev.label);
+        });
         (o.marks || []).forEach(function(mk) {
             svg.append('circle').attr('class', 'viz_target').style('stroke', mk.color).attr('r', 4.5).attr('cx', x(mk.x)).attr('cy', y(mk.y));
             if (mk.text) svg.append('text').attr('class', 'viz_mark_label').attr('x', x(mk.x) + 8).attr('y', y(mk.y) - 7).text(mk.text);
@@ -209,7 +215,8 @@ window.VIZ = (function() {
                 });
                 tip.selectAll('*').remove();
                 tip.style('display', null);
-                tip.append('div').attr('class', 'viz_tip_title').text(an ? an.label : o.title ? o.title(t) : xFormat(t));
+                var evt = events.filter(function(ev) { return Math.abs(ev.x - t) <= slack; })[0];
+                tip.append('div').attr('class', 'viz_tip_title').text((an ? an.label : o.title ? o.title(t) : xFormat(t)) + (evt && evt.title ? ' · ' + evt.title : ''));
                 rows.forEach(function(r) {
                     var row = tip.append('div').attr('class', 'viz_tip_row');
                     row.append('i').style('color', r.s.color);

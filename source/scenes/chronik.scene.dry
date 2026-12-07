@@ -1,0 +1,67 @@
+title: Chronik
+# Chronik der Spielerpartei bis zum Spielstart (früher in der Bibliothek): einmal nach der Parteiwahl, vor der Einleitung.
+
+@spd
+# party: spd
+new-page: true
+
+= Chronik der SPD und der Bundesrepublik (bis November 2024)
+
+**1863/1875**: Ferdinand Lassalle gründet den Allgemeinen Deutschen Arbeiterverein; 1875 vereinigt er sich mit der Partei von August Bebel und Wilhelm Liebknecht zur späteren SPD.
+
+**1918/19**: Nach der Novemberrevolution ruft Philipp Scheidemann die Republik aus, Friedrich Ebert wird erster Reichspräsident. Frauen erhalten das Wahlrecht.
+
+**1933**: Als einzige Partei stimmt die SPD im Reichstag gegen das Ermächtigungsgesetz. Otto Wels: „Freiheit und Leben kann man uns nehmen, die Ehre nicht.“ Kurz darauf wird die Partei verboten.
+
+**1949**: Das Grundgesetz tritt in Kraft. Kurt Schumacher führt die SPD in die Opposition gegen Konrad Adenauer.
+
+**1959**: Mit dem Godesberger Programm wird die SPD zur Volkspartei.
+
+**1969–1982**: Willy Brandt und Helmut Schmidt stellen die Kanzler einer sozialliberalen Koalition. Ostpolitik, Bildungsexpansion und Mitbestimmung prägen die Jahre.
+
+**1990**: Die deutsche Einheit wird vollendet.
+
+**1998–2005**: Gerhard Schröder regiert mit den Grünen. Die Agenda 2010 und die Hartz-Reformen spalten die Partei; viele Linke gehen zur WASG, die 2007 mit der PDS zur Linken verschmilzt.
+
+**2005–2021**: Mit Unterbrechung regiert die SPD als Juniorpartnerin in Großen Koalitionen unter Angela Merkel. Der Mindestlohn wird 2015 eingeführt. 2013 zieht die AfD fast, 2017 erstmals in den Bundestag ein.
+
+**2021**: Mit 25,7 Prozent wird die SPD unter Olaf Scholz stärkste Kraft. Scholz wird Kanzler einer Ampelkoalition mit Grünen und FDP.
+
+**2022–2024**: Nach Russlands Überfall auf die Ukraine ruft Scholz die Zeitenwende aus: 100 Milliarden Euro für die Bundeswehr, Ende der Abhängigkeit von russischem Gas. Mindestlohn von 12 Euro, Bürgergeld und Deutschlandticket werden eingeführt. Nach dem Haushaltsurteil des Bundesverfassungsgerichts im November 2023 fehlen Milliarden, der Streit in der Koalition wird zum Dauerzustand. Im Januar 2024 demonstrieren Millionen gegen Rechtsextremismus; im September wird die AfD in Thüringen stärkste Kraft.
+
+**6. November 2024**: Scholz entlässt Finanzminister Christian Lindner. Die Ampel zerbricht. Hier beginnt das Spiel.
+
+- @root.intro_main: Weiter
+
+@linke
+# party: linke
+# Quellen: Bundeswahlleiterin (Ergebnisse), Wikipedia „Die Linke“, „Partei des Demokratischen Sozialismus“.
+new-page: true
+
+= Chronik der Linken und der Bundesrepublik (bis November 2024)
+
+**1949**: Das Grundgesetz tritt in Kraft. In der DDR herrscht die SED, die 1946 aus der Zwangsvereinigung von KPD und SPD in der sowjetischen Besatzungszone hervorgegangen ist.
+
+**1989/90**: Friedliche Revolution in der DDR. Die SED benennt sich in PDS um, entschuldigt sich beim Volk der DDR für das begangene Unrecht und wird zur Partei des Demokratischen Sozialismus. Am 3. Oktober 1990 wird die deutsche Einheit vollendet.
+
+**1998**: Die PDS zieht mit 5,1 Prozent erstmals in Fraktionsstärke in den Bundestag ein. In Mecklenburg-Vorpommern regiert sie erstmals in einem Land mit.
+
+**2002**: Die PDS scheitert an der Fünf-Prozent-Hürde; nur Petra Pau und Gesine Lötzsch gewinnen ihre Wahlkreise in Berlin.
+
+**2005/2007**: Gegen die Agenda 2010 gründen Gewerkschafter\*innen und enttäuschte Sozialdemokrat\*innen die WASG. Gemeinsam mit der PDS holt sie 2005 8,7 Prozent; 2007 vereinigen sich beide zur Partei Die Linke.
+
+**2009**: Mit 11,9 Prozent erzielt die Linke ihr bestes Bundestagsergebnis.
+
+**2014–2024**: Bodo Ramelow wird in Thüringen der erste Ministerpräsident der Linken; 2019 wird die Linke dort mit 31,0 Prozent stärkste Kraft. In Berlin, Brandenburg, Bremen und Mecklenburg-Vorpommern regiert sie zeitweise mit.
+
+**2021**: Mit 4,9 Prozent scheitert die Linke an der Fünf-Prozent-Hürde, zieht aber dank drei Direktmandaten in Fraktionsstärke ein (Grundmandatsklausel).
+
+**2022–2024**: Russlands Überfall auf die Ukraine verschärft den Streit in der Partei. Im Oktober 2023 treten Sahra Wagenknecht und neun weitere Abgeordnete aus und gründen im Januar 2024 das BSW; die Bundestagsfraktion löst sich auf, übrig bleibt eine Gruppe. Bei der Europawahl im Juni 2024 kommt die Linke auf 2,7 Prozent.
+
+**September 2024**: Bei den Landtagswahlen im Osten bricht die Linke ein: In Thüringen stürzt sie von 31,0 auf 13,1 Prozent, Bodo Ramelow regiert nur noch geschäftsführend; in Sachsen bleibt sie mit 4,5 Prozent nur dank zweier Direktmandate im Landtag, in Brandenburg fliegt sie mit 3,0 Prozent hinaus.
+
+**Oktober 2024**: Der Parteitag in Halle wählt Ines Schwerdtner und Jan van Aken zu Vorsitzenden. Kurz darauf treten mehrere bekannte Berliner Linke, darunter der frühere Kultursenator Klaus Lederer, aus der Partei aus; sie werfen ihr einen zu laxen Umgang mit Antisemitismus vor.
+
+**6. November 2024**: Scholz entlässt Finanzminister Christian Lindner, die Ampel zerbricht. In den Umfragen liegt die Linke bei drei bis vier Prozent. Hier beginnt das Spiel.
+
+- @root.intro_linke: Weiter

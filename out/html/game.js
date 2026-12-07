@@ -112,14 +112,6 @@
       window.updateSaveButtons();
   };
 
-  window.showStats = function() {
-    if (window.dendryUI.dendryEngine.state.sceneId.startsWith('library')) {
-        window.dendryUI.dendryEngine.goToScene('backSpecialScene');
-    } else {
-        window.dendryUI.dendryEngine.goToScene('library');
-    }
-  };
-
   window.showMods = function() {
     window.hideOptions();
     if (window.dendryUI.dendryEngine.state.sceneId.startsWith('mod_loader')) {
@@ -312,7 +304,7 @@
       var e = window.dendryUI.dendryEngine, Q = e.state.qualities;
       if (!(Q.debug_autoplay > (Q.time || 0))) return;
       var all = e.getCurrentChoices() || [];
-      var ch = all.filter(function(c) { return c.canChoose !== false && !/debug_start|library|credits|backSpecialScene|cancel_advisor|easy_discard/.test(c.id); });
+      var ch = all.filter(function(c) { return c.canChoose !== false && !/debug_start|credits|backSpecialScene|cancel_advisor|easy_discard/.test(c.id); });
       if (!ch.length || ++debugSteps > 500) { Q.debug_autoplay = 0; return; }
       e.choose(all.indexOf(ch[Math.floor(Math.random() * ch.length)]));
   };
@@ -511,19 +503,11 @@
       return {'date': new Date(r[0], 6, 1), 'unemployment': r[1], 'inflation': r[2], 'growth': r[3], 'real': true};
   });
   var GAME_START = new Date(2024, 10, 6);
-  // Bundestagswahlen vor dem Spielstart, Zweitstimmen in % (Bundeswahlleiterin, endgültige Ergebnisse 2017 und 2021); nur für die Anzeige
+  // Bundestagswahlen vor dem Spielstart, Zweitstimmen in % (Bundeswahlleiterin, endgültige Ergebnisse 2017 und 2021); Wahlmarken im Umfrageverlauf
   var REAL_ELECTIONS = [
       {'date': new Date(2017, 8, 24), 'union': 32.9, 'spd': 20.5, 'afd': 12.6, 'fdp': 10.7, 'linke': 9.2, 'gruene': 8.9, 'other': 5.2},
       {'date': new Date(2021, 8, 26), 'spd': 25.7, 'union': 24.1, 'gruene': 14.8, 'fdp': 11.5, 'afd': 10.3, 'linke': 4.9, 'other': 8.7}
   ];
-  // Reale Werte vor dem Spielstart vor die Spielaufzeichnungen setzen (Bibliothek, Grafiken). Spielt man die Linke,
-  // stehen deren Werte im Slot spd (PORT_2026.md, „Spielbare Parteien“).
-  window.withRealHistory = function(kind, records, Q) {
-      var swap = function(r) { return Q && Q.player == 'linke' ? Object.assign({}, r, {'spd': r.linke, 'linke': r.spd}) : r; };
-      var real = kind == 'polls' ? REAL_POLLS.map(swap) : kind == 'elections' ? REAL_ELECTIONS.map(swap) : REAL_ECON;
-      var first = records && records.length ? new Date(records[0].date) : null;
-      return real.filter(function(r) { return !first || r.date < first; }).concat(records || []);
-  };
   // Reihenfolge wie SECTORS in post_event (dort Modell und Quellen der Anteile). share = Anteil an der Bruttowertschöpfung 2024 in %,
   // jobs = Erwerbstätige 2024 in Tausend (Destatis, Arbeitnehmer und Erwerbstätige nach Wirtschaftsbereichen, Stand 18.08.2026;
   // Energie = Produzierendes Gewerbe ohne Bau minus Verarbeitendes Gewerbe; Öffentliche und Sonstige Dienstleister geschätzt aufgeteilt).
@@ -1178,7 +1162,7 @@
               });
               var dis = grpDis(Q[fk + '_dissent'] || 0);
               var ftxt = (GRP.FAC_DESC[P] || {})[fk] || '';
-              if (fk == 'reformist' && P == 'spd' && Q.spd_prussia) ftxt += ' In den SPD-geführten Ländern haben sie großen Einfluss.'; // wie in der Bibliothek
+              if (fk == 'reformist' && P == 'spd' && Q.spd_prussia) ftxt += ' In den SPD-geführten Ländern haben sie großen Einfluss.'
               var ext = (up2.length ? 'Von außen gestärkt durch ' + grpList(up2) : '') + (up2.length && down2.length ? ', geschwächt durch ' : down2.length ? 'Von außen geschwächt durch ' : '') + grpList(down2);
               h = '<div class="grp_card_head"><b>' + grpEsc(facName[fk] || fk) + '</b></div>' +
                   '<div class="grp_card_stats">' + stat('Stärke:', '<b>' + grpStep(GRP_FSTR, Q[fk + '_strength'] || 0)[1] + '</b>') + stat('Unmut:', grpWord(dis[1], dis[2])) + '</div>' +
@@ -1521,6 +1505,11 @@
               return d.getMonth() ? ['', 'Feb', 'März', 'Apr', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'][d.getMonth()] : String(d.getFullYear());
           },
           anchors: group ? exitAnchors(group, Q) : null,
+          // Bundestagswahlen (reale vor dem Spielstart und die im Spiel, events/bundestagswahl)
+          events: REAL_ELECTIONS.concat(Q.election_records || []).map(function(e) {
+              var d = new Date(e.date);
+              return {x: new Date(d.getFullYear(), d.getMonth()).getTime(), label: 'Wahl', title: 'Bundestagswahl'};
+          }),
           title: function(t) { return econDate(t); },
           value: function(v) { return VIZ.num(v, 1) + ' %'; },
           series: parties.map(function(p) {
