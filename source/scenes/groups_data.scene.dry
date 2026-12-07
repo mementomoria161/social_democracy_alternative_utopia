@@ -172,8 +172,7 @@ var GRP = {
         ['demo', 'rechts', 0], ['demo', 'kirchen', 72], ['demo', 'dgb', 75], ['israel', 'demo', 60], ['israel', 'rechts', 5],
         ['palaestina', 'israel', 3], ['palaestina', 'kirchen', 55], ['palaestina', 'klima', 58]
     ],
-    // Beschreibung der Strömungen je Spielerpartei. MUSS wörtlich gleich dem Text in library.scene.dry (@factions_spd,
-    // @neorevisionists, @factions_linke) bleiben: Bibliothek und Politik-Reiter zeigen denselben Text. Bei Änderungen beide anpassen.
+    // Beschreibung der Strömungen je Spielerpartei: einzige Quelle für den Politik-Reiter und die Glossar-Tooltips (out/html/glossar_daten.js).
     FAC_DESC: {
         spd: {
             left: 'Die Parlamentarische Linke, die Jusos und das Forum DL21. Sie wollen eine Vermögensteuer, eine friedensorientierte Außenpolitik und sind offen für Rot-Grün-Rot.',

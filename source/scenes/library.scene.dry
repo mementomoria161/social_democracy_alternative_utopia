@@ -7,30 +7,17 @@ go-to: menu
 
 Hier findest du Informationen über das politische System und die Politik der Bundesrepublik Deutschland.
 
+Parteien, Wählergruppen, Strömungen, Interessengruppen und Institutionen erklären sich direkt im Text: Zeig mit der Maus auf einen unterstrichenen Begriff. Füllt sich der Kreis oben rechts im Tooltip, bleibt er stehen, und du kannst darin weitere Begriffe öffnen. Ein Klick öffnet ihn sofort.
+
 @menu
 
-- @government: Das politische System
 - @weimar_timeline: Chronik [+ pp_dat +] und der Bundesrepublik bis 2024
 - @curr_gov: Aktuelle Regierung
-- @demographics: Wählergruppen
-- @parties: Parteien
 - @public_opinion: Stimmung und Wahlprognose
 - @umfragen: Wie sich Umfragen bewegen
-- @paramilitaries: Interessengruppen, Protestbewegungen und Sicherheitsbehörden
-- @factions: Strömungen in [+ pp_dat +]
+- @paramilitaries: Der Reiter „Politik“
 - @figures: Grafiken
 - @backSpecialScene: Bibliothek verlassen.
-
-@government
-go-to: menu
-
-Die Bundesrepublik Deutschland ist eine parlamentarische Demokratie mit einem starken Bundestag und einem vor allem repräsentativen Staatsoberhaupt. Die Väter und Mütter des Grundgesetzes haben 1949 bewusst aus dem Scheitern der Weimarer Republik gelernt.
-
-Der Bundestag wird nach personalisierter Verhältniswahl gewählt. Parteien erhalten Sitze im Verhältnis zu ihren Zweitstimmen, sofern sie die Fünf-Prozent-Hürde überspringen. Der Bundestag wählt den Bundeskanzler oder die Bundeskanzlerin, die die Richtlinien der Politik bestimmt. Abwählen kann er die Regierung nur durch ein konstruktives Misstrauensvotum, also indem er zugleich einen Nachfolger wählt. Verliert die Regierung eine Vertrauensfrage, kann der Bundespräsident den Bundestag auflösen.
-
-Das Staatsoberhaupt wird von der Bundesversammlung gewählt, die aus den Bundestagsabgeordneten und ebenso vielen Delegierten der Länder besteht. In den ersten beiden Wahlgängen ist die absolute Mehrheit nötig, im dritten genügt die einfache. Die Amtszeit beträgt fünf Jahre, eine Wiederwahl ist einmal möglich. Notverordnungen wie in Weimar gibt es nicht.
-
-Deutschland besteht aus 16 Ländern, die für Polizei, Schulen und vieles mehr zuständig sind und über den Bundesrat an der Gesetzgebung mitwirken. Das Bundesverfassungsgericht wacht über das Grundgesetz und kann verfassungswidrige Parteien verbieten.
 
 @weimar_timeline
 go-to: timeline_spd if player = "spd"; timeline_linke if player = "linke"
@@ -149,25 +136,6 @@ go-to: menu
 
 **6. November 2024**: Scholz entlässt Finanzminister Christian Lindner, die Ampel zerbricht. In den Umfragen liegt die Linke bei drei bis vier Prozent. Hier beginnt das Spiel.
 
-@demographics
-# party-ok: SPD (Wählergruppen der realen Parteien)
-go-to: menu
-
-**Wählergruppen**
-
-**Arbeitnehmer\*innen**: Beschäftigte in Industrie, Handwerk, Handel, Pflege und Logistik. Früher die Stammwählerschaft der SPD, heute stark umkämpft; viele wählen inzwischen AfD.
-
-**Selbstständige & Mittelstand**: Handwerksmeister, Ladenbesitzer, kleine Unternehmer. Sie neigen zu Union und FDP, in Krisenzeiten zunehmend zur AfD.
-
-**Akademische Mittelschicht**: Angestellte mit Hochschulabschluss, Beamte, Lehrkräfte. Hochburg der Grünen, aber auch wichtig für SPD und Linke.
-
-**Ländlicher Raum**: Landwirtschaft und Menschen in Dörfern und Kleinstädten, oft weit weg von Bahn, Arzt und Schule. Die Union ist hier stark, im Osten die AfD.
-
-**Arbeitslose & Grundsicherung**: Menschen ohne Arbeit oder mit sehr kleinen Einkommen. Sie gehen seltener wählen; wenn, dann oft Linke, AfD oder SPD.
-
-**Rentner\*innen**: Die größte und wahlfreudigste Gruppe. Union und SPD sind hier traditionell stark.
-
-
 @public_opinion
 on-arrival: {!
 Q.pro_republic_disp = Math.round(Q.pro_republic);
@@ -263,158 +231,15 @@ Arbeitslose & Grundsicherung: [+ pp_name +] [+ unemployed_spd_display +] %, Unio
 
 Rentner\*innen: [+ pp_name +] [+ rentner_spd_display +] %, Union [+ rentner_union_display +] %, AfD [+ rentner_afd_display +] %, [+ gruene_name +] [+ rentner_gruene_display +] %, [+ op_name +] [+ rentner_linke_display +] %, FDP [+ rentner_fdp_display +] %, BSW [+ rentner_bsw_display +] %, Sonstige [+ rentner_other_display +] % [? if sapd_formed: Soziale Linke [+ rentner_sapd_display +] % ?]
 
-@parties
-go-to: menu
-# party-ok: SPD, Sozialdemokratische, Volkspartei, der Linken, Seeheimer (Parteienübersicht; die Einträge zur eigenen Partei sind nach player getrennt)
-
-[? if player = "spd" : **SPD** – *Sozialdemokratische Partei Deutschlands*. Das sind wir: die älteste Partei Deutschlands, Partei der Arbeit, der sozialen Gerechtigkeit und der Demokratie. In Umfragen liegen wir weit unter dem Wahlergebnis von 2021, und wir kämpfen darum, wieder Volkspartei zu werden. ?][? if player = "linke" : **Die Linke** – demokratisch-sozialistisch. Das sind wir: die Partei, die aus PDS und WASG hervorgegangen ist und für Umverteilung, bezahlbare Mieten, Frieden und eine solidarische Gesellschaft kämpft. Nach der Abspaltung des BSW lag sie im Herbst 2024 bei drei Prozent; mit Ines Schwerdtner und Jan van Aken an der Spitze, Heidi Reichinnek als Spitzenkandidatin und einem Wahlkampf an den Haustüren will sie zurück in den Bundestag. ?]
-
-[? if player = "linke" : **SPD** – *Sozialdemokratische Partei Deutschlands*. Die älteste Partei Deutschlands. Bis zur Neuwahl führt Olaf Scholz eine rot-grüne Minderheitsregierung. Für ein Bündnis links der Union bräuchten wir sie, doch nach Hartz IV und Aufrüstung ist das Misstrauen auf beiden Seiten groß. ?]
-
-[? if player = "linke" : Aktuelles Verhältnis: [+ linke_relation : relationships +] ?]
-
-**CDU/CSU** – *Union*. Christdemokratisch und konservativ, in den Umfragen seit Langem klar stärkste Kraft. Friedrich Merz führt die CDU und ist Kanzlerkandidat, Markus Söder führt die CSU. Die Union hat jede Zusammenarbeit mit der AfD ausgeschlossen, die sogenannte Brandmauer. [? if not brandmauer : Inzwischen ist sie gefallen. ?]
-
-Aktuelles Verhältnis: [+ union_relation : relationships +]
-
-**Bündnis 90/Die Grünen** – ökologisch und linksliberal, stark in der akademischen Mittelschicht und in den Städten. Bis zur Neuwahl [? if player = "spd" : mit uns ?][? if player = "linke" : mit der SPD ?] in einer Minderheitsregierung; Robert Habeck ist ihr Kanzlerkandidat.
-
-Aktuelles Verhältnis: [+ gruene_relation : relationships +]
-
-**FDP** – *Freie Demokratische Partei*. Wirtschaftsliberal. Nach dem Bruch der Ampel unter Christian Lindner in der Opposition; in den Umfragen bangt sie um den Wiedereinzug in den Bundestag.
-
-Aktuelles Verhältnis: [+ fdp_relation : relationships +]
-
-# BSW: Parteitag Magdeburg Dez. 2025 (De Masi 93,3 %, Mohamed Ali 82,6 %), Umbenennung zum 1.10.2026 (ZDF, ORF).
-**BSW** – *Bündnis Sahra Wagenknecht*. Linkskonservativ und populistisch: sozialpolitisch links, gesellschaftspolitisch konservativ, gegen Waffenlieferungen an die Ukraine. 2024 als Abspaltung der Linken gegründet und auf Anhieb in drei Landtage eingezogen. [? if year > 2025 or (year = 2025 and month = 12) : Seit Dezember 2025 führen Fabio De Masi und Amira Mohamed Ali die Partei, Sahra Wagenknecht leitet die Grundwertekommission. ?][? if year > 2026 or (year = 2026 and month >= 10) : Seit Oktober 2026 heißt sie „Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft“, das Kürzel bleibt. ?]
-
-Aktuelles Verhältnis: [+ bsw_relation : relationships +]
-
-[? if player = "spd" : **Die Linke** – demokratisch-sozialistisch. Nach der Abspaltung des BSW in einer tiefen Krise; mit Ines Schwerdtner und Jan van Aken an der Spitze und Heidi Reichinnek als Spitzenkandidatin will sie zurück in den Bundestag. Möglicher Partner für Rot-Grün-Rot. ?]
-
-[? if player = "spd" : Aktuelles Verhältnis: [+ linke_relation : relationships +] ?]
-
-[? if sapd_formed: **Soziale Linke** – eine Abspaltung der SPD-Linken, die sich zwischen SPD und Linker positioniert. ?]
-
-[? if srpd_formed: **Neue Mitte** – eine Abspaltung des Seeheimer Kreises, sozialliberal und pragmatisch. ?]
-
-**AfD** – *Alternative für Deutschland*. Rechtspopulistisch bis rechtsextrem; der Verfassungsschutz stuft sie als gesichert rechtsextremistisch ein (die Einstufung ist gerichtlich umstritten). In Umfragen zweitstärkste Kraft, im Osten vielerorts die stärkste.
-
-Aktuelles Verhältnis: [+ afd_relation : relationships +]
-
-**Sonstige** – Freie Wähler, der SSW als Partei der dänischen Minderheit (von der Fünf-Prozent-Hürde befreit) und zahlreiche Kleinparteien.
-
 @paramilitaries
-on-arrival: {!
-Q.demo_strength = Math.round(Q.demo_strength);
-Q.bauern_strength = Math.round(Q.bauern_strength);
-Q.rechts_strength = Math.round(Q.rechts_strength);
-!}
+title: Der Reiter „Politik“
 go-to: menu
 
-# party-ok: SPD (Nähe der Bewegungen zu realen Parteien)
 Gewerkschaften, Wirtschafts- und Sozialverbände, Kirchen und Bewegungen zeigt der Reiter „Politik“ als Interessengruppen, zusammen mit den Parteien und den Strömungen in [+ pp_dat +].
 
 **So liest man den Reiter „Politik“:** Die Grafik hat drei Ansichten. Bei den Parteien zeigt sie, wie wir zu den anderen Parteien stehen, bei den Strömungen, wie groß der Unmut in der Partei ist und welche Interessengruppen welche Strömung stärken oder schwächen, bei den Interessengruppen ihr Verhältnis untereinander und zu uns. Die Größe eines Kreises steht für die Stärke (bei Parteien für den Umfragewert), die Farbe einer Linie für das Verhältnis: von Dunkelrot (feindselig) über Grau (neutral) bis Grün (sehr freundlich). Ein Pfeil neben der Stärke zeigt, ob eine Strömung oder Interessengruppe gerade wächst (▲) oder schrumpft (▼).
 
 **Stärke der Interessengruppen**: Mitglieder, Mobilisierung und Durchsetzungskraft im Verhältnis zueinander. Sie folgt Wirtschaftslage, Ereignissen und Politik und hat eine eigene Konjunktur. Starke Gruppen verschieben die Strömungen in der Partei und machen manche Vorhaben leichter oder schwerer. Mit der Karte „Bündnisarbeit“ lässt sich das Verhältnis zu einer Gruppe gezielt verbessern oder auf Abstand gehen. Auch die Verhältnisse der Gruppen untereinander ändern sich durch das, was im Spiel geschieht, etwa wenn wir Gewerkschaften und Klimabewegung zusammenbringen.
-
-Die vier großen Protestbewegungen gehören dazu:
-
-**Protestbewegungen** (Mobilisierung in Tausend Teilnehmenden):
-
-**Demokratiebewegung**: Die Demonstrationen gegen Rechts, die Omas gegen Rechts und lokale Bündnisse für Demokratie. Nah an SPD, Grünen und Zivilgesellschaft.
-
-Mobilisierung: [+ demo_strength +] Tausend
-
-Radikalisierung: [+ demo_radicalism : militancy +]
-
-**Klimabewegung**: Fridays for Future und radikalere Gruppen. Nah an Grünen und Linken.
-
-Mobilisierung: [+ klima_strength +] Tausend
-
-Radikalisierung: [+ klima_radicalism : militancy +]
-
-**Bauern- und Mittelstandsproteste**: Landwirte, Handwerker und Spediteure, die gegen Kürzungen und Auflagen protestieren. Teilweise von Rechtsextremen unterwandert.
-
-Mobilisierung: [+ bauern_strength +] Tausend
-
-Radikalisierung: [+ bauern_radicalism : militancy +]
-
-**Rechte Straßenmobilisierung**: Neonazis, Reichsbürger und das Umfeld der AfD.
-
-Mobilisierung: [+ rechts_strength +] Tausend
-
-Radikalisierung: [+ rechts_radicalism : militancy +]
-
-**Staatliche Sicherheitsbehörden:**
-
-**Bundeswehr**: [+ bundeswehr_strength +] Tausend Soldatinnen und Soldaten.
-
-Verfassungstreue: [+ bundeswehr_loyalty : loyalty +]
-
-**Landespolizeien** (Länder, in denen wir regieren): [+ prussian_police_strength +] Tausend Beamtinnen und Beamte.
-
-Verfassungstreue: [+ prussian_police_loyalty : loyalty +]
-
-
-
-@factions
-go-to: factions_linke if player = "linke"; factions_spd if player = "spd"
-
-@factions_spd
-# party: spd
-# Die Texte der Strömungen müssen wörtlich gleich GRP.FAC_DESC in groups_data.scene.dry bleiben (Politik-Reiter).
-go-to: neorevisionists if neorevisionism > 0; menu if neorevisionism <= 0
-
-**Strömungen in der SPD**
-
-Gesamter Unmut: [+ dissent_percent : dissent +]
-
-**SPD-Linke**
-
-Die Parlamentarische Linke, die Jusos und das Forum DL21. Sie wollen eine Vermögensteuer, eine friedensorientierte Außenpolitik und sind offen für Rot-Grün-Rot.
-
-Stärke: [+ left_strength : strength +]
-
-Unmut: [+ left_dissent : dissent +]
-
-**Parteimitte**
-
-Das Netzwerk Berlin und der Parteiapparat. Ihnen geht es um Regierungsfähigkeit und Geschlossenheit.
-
-Stärke: [+ center_strength : strength +]
-
-Unmut: [+ center_dissent : dissent +]
-
-**Gewerkschaftsflügel**
-
-Die Arbeitsgemeinschaft für Arbeitnehmerfragen und die DGB-nahen Abgeordneten. Löhne, Tarifbindung, Rente und Industriearbeitsplätze stehen für sie im Mittelpunkt.
-
-Stärke: [+ labor_strength : strength +]
-
-Unmut: [+ labor_dissent : dissent +]
-
-**Seeheimer Kreis**
-
-Pragmatisch und wirtschaftsnah, mit Schwerpunkt auf innerer und äußerer Sicherheit. Offen für die Koalition mit der Union. [? if spd_prussia : In den SPD-geführten Ländern haben sie großen Einfluss. ?]
-
-Stärke: [+ reformist_strength : strength +]
-
-Unmut: [+ reformist_dissent : dissent +]
-
-@neorevisionists
-# party: spd
-go-to: menu
-
-**Dänischer Kurs**
-
-Nach dem Vorbild der dänischen Sozialdemokraten verbinden sie eine harte Linie in der Migrationspolitik mit einem starken Sozialstaat. Sie setzen auf einfache Botschaften und emotionale Kampagnen und wollen die SPD wieder als Volkspartei aufstellen.
-
-Stärke: [+ neorevisionist_strength : strength +]
-
-Unmut: [+ neorevisionist_dissent : dissent +]
-
 
 @figures
 title: Grafiken
@@ -580,52 +405,3 @@ if (d3 && window) {
 = Wirtschaftsentwicklung
 
 {!<svg id="economic_history" style="width: 500px; height: 300px;"> </svg>!}
-
-
-@factions_linke
-# Die Texte der Strömungen müssen wörtlich gleich GRP.FAC_DESC in groups_data.scene.dry bleiben (Politik-Reiter).
-go-to: menu
-
-**Strömungen in der Linken**
-
-Gesamter Unmut: [+ dissent_percent : dissent +]
-
-Nach der Abspaltung des BSW im Januar 2024 hat sich die Linke neu sortiert. Die alten Lager um Sahra Wagenknecht gibt es nicht mehr; heute prägen fünf Strömungen die Partei. Die Namen im Spiel fassen mehrere reale Zusammenschlüsse zusammen.
-
-**Sozialistische Linke**
-
-Antikapitalistische Linke, Sozialistische Linke und Marx21: Systemkritik, Antimilitarismus und Nähe zu Bewegungen. Regierungsbeteiligungen sehen sie skeptisch.
-
-Stärke: [+ left_strength : strength +]
-
-Unmut: [+ left_dissent : dissent +]
-
-**Bewegungslinke**
-
-Die Bewegungslinke und der Parteivorstand um Ines Schwerdtner und Jan van Aken. Sie setzen auf Organizing, Haustürgespräche und Sozialsprechstunden und auf wenige klare Themen: Mieten, Preise, Löhne.
-
-Stärke: [+ center_strength : strength +]
-
-Unmut: [+ center_dissent : dissent +]
-
-**Gewerkschaftsflügel**
-
-Gewerkschafterinnen, Betriebsräte und Sozialpolitiker. Tarifbindung, Rente und bezahlbares Wohnen stehen für sie im Mittelpunkt.
-
-Stärke: [+ labor_strength : strength +]
-
-Unmut: [+ labor_dissent : dissent +]
-
-**Reformer\*innen**
-
-Das Forum Demokratischer Sozialismus und die Regierungslinke, vor allem aus den ostdeutschen Landesverbänden: pragmatisch, regierungserfahren, offen für Rot-Grün-Rot.
-
-Stärke: [+ reformist_strength : strength +]
-
-Unmut: [+ reformist_dissent : dissent +]
-
-[? if neorevisionism > 0 : **Friedensflügel** ?]
-
-[? if neorevisionism > 0 : Linkskonservative Mitglieder, die dem BSW nicht gefolgt sind. Sie wollen Verhandlungen mit Russland, keine Waffenlieferungen und eine restriktivere Migrationspolitik. Stärke: [+ neorevisionist_strength : strength +], Unmut: [+ neorevisionist_dissent : dissent +] ?]
-
-Quer zu allen Strömungen verläuft der Streit um Nahost: Wo endet Kritik an der israelischen Regierung, wo beginnt Antisemitismus? [? if linke_parteitag_2025_seen : Seit dem Parteitag in Chemnitz gilt die Jerusalemer Erklärung als Arbeitsdefinition. ?] [? if palestine_debate >= 3 : Der Konflikt ist derzeit heftig und kostet die Partei Kraft. ?][? if palestine_debate >= 1 and palestine_debate < 3 : Der Konflikt schwelt. ?]

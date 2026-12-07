@@ -326,6 +326,8 @@
       while ((tn = walker.nextNode())) {
           if (/\s[.,;!?]/.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(/(\S)\s+([.,;!?])(?=\s|$|["“”»)])/g, '$1$2');
       }
+      // Glossar-Begriffe als Tooltips (glossar.js)
+      if (window.GLOSSAR) { window.GLOSSAR.cleanup(); window.GLOSSAR.link(content); }
       content.querySelectorAll('a.card').forEach(function(a) {
           if (a.querySelector('.card-title')) return;
           var cap = document.createElement('span');
@@ -810,9 +812,8 @@
       }).join('') +
           '<div class="kl_panel kl_panel_prices"><div class="kl_panel_title">Energiepreise</div><div class="kl_levels">' +
           prices.map(function(p) {
-              return '<div class="kl_level" tabindex="0"><div class="kl_level_name">' + p.name + '</div>' +
-                  '<div class="kl_level_word l' + p.lv + '">' + KL_WORDS[p.lv] + '</div>' +
-                  '<div class="viz_tip kl_level_tip" role="tooltip">' + p.tip + '</div></div>';
+              return '<div class="kl_level" tabindex="0" data-tip="' + grpEsc(p.tip) + '"><div class="kl_level_name">' + p.name + '</div>' +
+                  '<div class="kl_level_word l' + p.lv + '">' + KL_WORDS[p.lv] + '</div></div>';
           }).join('') + '</div></div></div>';
       box.innerHTML = vizSeg(KL_VIEWS, view, go, 'Ansicht') +
           '<div id="kl_graph" class="viz_card"></div>' +
@@ -880,6 +881,7 @@
   var grpDis = function(x) { var s = grpStep(GRP_DIS, x); return [s[0], s[1], GRP_REL[s[2]][2]]; };
   var grpRad = function(x) { return x < 0.05 ? 'keine' : x < 0.14 ? 'sehr gering' : x < 0.24 ? 'gering' : x < 0.44 ? 'eher gering' : x < 0.69 ? 'mittel' : x < 1 ? 'hoch' : 'sehr hoch'; };
   var grpEsc = function(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  window.grpStrengthWord = function(x) { return grpStep(GRP_STR, x || 0)[1]; }; // für glossar_daten.js
   var grpWord = function(txt, col) { return '<b class="grp_word" style="color:' + col + '">' + txt + '</b>'; };
   var grpList = function(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1]; };
   // lange Beschriftungen auf zwei Zeilen: am Leerzeichen, das der Mitte am nächsten liegt
