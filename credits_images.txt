@@ -203,8 +203,6 @@ portraits/Kukies.jpg: Lukasz Kobus / European Union, 2025 / C - Audiovisual Serv
 
 portraits/Lindner.jpg: Sandro Halank, Wikimedia Commons. „2020-02-14 Christian Lindner (Bundestagsprojekt 2020) by Sandro Halank–2.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2020-02-14_Christian_Lindner_(Bundestagsprojekt_2020)_by_Sandro_Halank%E2%80%932.jpg. Lizenz: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 
-brandmauer_demo.jpg: RobbieIanMorrison. „Street musicians Brandmauer demo Berlin 2 Feb 2025 tight shot.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Street_musicians_Brandmauer_demo_Berlin_2_Feb_2025_tight_shot.jpg. Lizenz: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
-
 portraits/Gysi.jpg: Sandro Halank, Wikimedia Commons. „2025-01-18 Außerordentlicher Bundesparteitag Die Linke 2025 in Berlin by Sandro Halank–177.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2025-01-18_Au%C3%9Ferordentlicher_Bundesparteitag_Die_Linke_2025_in_Berlin_by_Sandro_Halank%E2%80%93177.jpg. Lizenz: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 
 portraits/Bartsch.jpg: Sandro Halank, Wikimedia Commons. „2018-06-09 Bundesparteitag Die Linke 2018 in Leipzig by Sandro Halank–141.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018-06-09_Bundesparteitag_Die_Linke_2018_in_Leipzig_by_Sandro_Halank%E2%80%93141.jpg. Lizenz: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
@@ -262,3 +260,5 @@ portraits/Berthold.jpg: Whitezombie68. „Thomas Berthold 2014.JPG“. Wikimedia
 portraits/Wuest.jpg: Raimond Spekking. „Eröffnung ICE-Instandhaltungswerk Köln-Nippes-9251 (cropped).jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Er%C3%B6ffnung_ICE-Instandhaltungswerk_K%C3%B6ln-Nippes-9251_(cropped).jpg. Lizenz: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 
 portraits/Soeder.jpg: Sandro Halank, Wikimedia Commons. „2023-10-08 Wahlabend Bayern by Sandro Halank–052.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2023-10-08_Wahlabend_Bayern_by_Sandro_Halank%E2%80%93052.jpg. Lizenz: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+brandmauer_demo.jpg: Stephan Sprinz. „Aufstand der Anständigen 02. Februar 2025 Berlin 11.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aufstand_der_Anst%C3%A4ndigen_02._Februar_2025_Berlin_11.jpg. Lizenz: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
