@@ -55,7 +55,7 @@ Branchenräte handeln jetzt allgemeinverbindliche Branchentarife aus und reden b
 
 @nationalize_1
 title: Schlüsselindustrien schrittweise in öffentliche Hand holen.
-subtitle: -1 Haushaltsspielraum – Netze, Stahl und Wohnungen aufkaufen und gemeinsam mit Beschäftigten und Verbraucher\*innen führen.
+subtitle: -1 politisches Kapital – Netze, Stahl und Wohnungen aufkaufen und gemeinsam mit Beschäftigten und Verbraucher\*innen führen.
 on-arrival: economic_democracy += 1; capital_strike_progress += 1; budget -= 1; socializations += 1; workers_spd += 6*(1-dissent); unemployed_spd += 3*(1-dissent); coalition_dissent += 1 if in_grand_coalition; capital_strike_progress += 1 if black_thursday_seen; impuls_alq -= 0.5 if unemployed > 5.5; impuls_bip += 0.2 if economic_growth < 5
 choose-if: budget >= 1
 max-visits: 3
@@ -64,7 +64,7 @@ Der Bund steigt bei Stromnetzen, Stahlwerken und großen Wohnungsbeständen ein.
 
 @cooperatives_1
 title: Genossenschaften fördern.
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 on-arrival: economic_democracy += 1; cooperatives += 1; workers_spd += 4*(1-dissent); unemployed_spd += 4*(1-dissent); budget -= 1; impuls_alq -= 0.5 if unemployed > 5.5; impuls_bip += 0.2
 choose-if: budget >= 1
 max-visits: 3

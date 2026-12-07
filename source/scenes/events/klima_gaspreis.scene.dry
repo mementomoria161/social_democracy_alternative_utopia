@@ -27,18 +27,18 @@ Ein früher Kälteeinbruch, Ausfälle bei Flüssiggaslieferungen und knappe Spei
 
 @bremse
 view-if: spd_in_government
-subtitle: -2 Haushaltsspielraum.
+subtitle: -2 politisches Kapital.
 choose-if: budget >= 2
-unavailable-subtitle: Dafür fehlt der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt das politische Kapital.
 on-arrival: cl_bremse = 6; budget -= 2; workers_spd += 2*(1-dissent); rentner_spd += 2*(1-dissent); old_middle_spd += 1*(1-dissent); gr_bda += 4; gr_vdk += 3; gr_klima -= 2
 
 Für 80 Prozent des Vorjahresverbrauchs gilt ein Höchstpreis, den Rest zahlt der Bund. Die Menschen sind erleichtert, Ökonom\*innen warnen vor den Kosten.
 
 @sozial
 view-if: spd_in_government
-subtitle: -1 Haushaltsspielraum.
+subtitle: -1 politisches Kapital.
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt das politische Kapital.
 on-arrival: budget -= 1; unemployed_spd += 2*(1-dissent); workers_spd += 1*(1-dissent); rentner_spd += 0.5*(1-dissent); gr_vdk += 5; old_middle_spd -= 0.5; gr_bda -= 2
 
 Wohngeldbeziehende, Rentner\*innen mit Grundsicherung und Studierende bekommen einen Heizkostenzuschuss, Stadtwerke bieten Sozialtarife an. Der Mittelstand fühlt sich übergangen.

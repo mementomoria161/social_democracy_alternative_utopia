@@ -24,7 +24,7 @@ Q.profil_text = pf < 1 ? 'kaum erkennbar' : pf < 2 ? 'schwach' : pf < 3 ? 'erken
 # Lagebeschreibung, früher als Text über der Hand (main.scene.dry)
 [? if year = 2024 and month = 11 : Die Ampel ist Geschichte. Bis zur Neuwahl regieren SPD und Grüne ohne eigene Mehrheit. ?]
 
-Verfügbare Ressourcen: [+ resources +]
+Parteiressourcen: [+ resources +]
 
 Rolle [+ pp_dat +]: [? if spd_toleration : Tolerierung ?][? if spd_in_government : Regierung – ?][? if spd_toleration == 0 and spd_in_government == 0 and spd_caretaker == 0 : Opposition ?][? if spd_caretaker : geschäftsführende Regierung ?]
 [? if spd_in_government or spd_toleration : [+ coalition_name +] ?]
@@ -37,7 +37,9 @@ Rolle [+ pp_dat +]: [? if spd_toleration : Tolerierung ?][? if spd_in_government
 
 Innerparteilicher Unmut: [+ dissent_percent : dissent +]
 
-[? if spd_in_government = 1 : Haushaltsspielraum: [+ budget +] ?]
+[? if spd_in_government = 1 : Politisches Kapital: [+ budget +] ?]
+
+[? if spd_in_government = 1 : Haushaltsspielraum: [+ hh_spielraum +] Mrd. Euro ?]
 
 Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : month +] [+ next_election_year +] ?][? if not election_scheduled : noch nicht terminiert (regulär [+ next_election_month : month +] [+ next_election_year +]) ?]
 
@@ -70,6 +72,15 @@ Klimakurs: [+ cl_status_text +]
 = Klima und Energie
 
 {!<div id="klima_view"></div>!}
+
+@haushalt
+
+= Bundeshaushalt
+
+# Ring und Legende: out/html/game.js, drawHaushalt (reale Sollwerte HH_REAL)
+{!<div id="hh_view"></div>!}
+
+[? if spd_in_government = 0 : Über den Haushalt entscheidet die Regierung. Erst wenn wir regieren, können wir mit der Karte „Bundeshaushalt“ kürzen, Steuern erhöhen und Geld verteilen. ?]
 
 @government
 on-display: {!

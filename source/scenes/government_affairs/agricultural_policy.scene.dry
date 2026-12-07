@@ -21,8 +21,8 @@ Landwirtschaft war nie das Kernthema [+ pp_dat +], doch der Handlungsbedarf ist 
 
 @land_reform
 title: Agrarstrukturgesetz
-subtitle: -1 Haushaltsspielraum – Bodenspekulation stoppen und Land an junge und kleine Betriebe bringen.
-unavailable-subtitle: [? if budget <= 0 : Benötigt 1 Haushaltsspielraum. ?] [? if judicial_reform < 2 : Ohne Rückhalt in der Justiz würde das Gesetz in Karlsruhe scheitern. ?]
+subtitle: -1 politisches Kapital – Bodenspekulation stoppen und Land an junge und kleine Betriebe bringen.
+unavailable-subtitle: [? if budget <= 0 : Benötigt 1 politisches Kapital. ?] [? if judicial_reform < 2 : Ohne Rückhalt in der Justiz würde das Gesetz in Karlsruhe scheitern. ?]
 choose-if: judicial_reform >= 2 and budget > 0
 on-arrival: budget -= 1; land_reform += 1; coalition_dissent += 1; rural_spd += 5*(1-dissent); rural_afd -= 4*(1-dissent); impuls_alq -= 1 if unemployed >= 4; fdp_relation -= 5; union_relation -= 4; left_strength += 8; left_dissent -= 5; rural_sol += 3; rural_policy += 1; coup_progress += 1; agriculture_goal_completed += 1; hindenburg_dissent += 2
 max-visits: 4
@@ -32,7 +32,7 @@ Mit einem bundesweiten Agrarstrukturgesetz bekommen Länder und Landgesellschaft
 
 @agricultural_finance
 title: Höfe sichern
-subtitle: -1 Haushaltsspielraum – Investitionsförderung, Risikoausgleich und Agrardiesel-Ausgleich für kleine Betriebe.
+subtitle: -1 politisches Kapital – Investitionsförderung, Risikoausgleich und Agrardiesel-Ausgleich für kleine Betriebe.
 choose-if: budget >= 1
 on-arrival: budget -= 1; agricultural_finance += 1; rural_spd += 5*(1-dissent); rural_afd -= 3*(1-dissent); peoples_party_support += 1; center_dissent += 5; left_dissent += 4; rural_sol += 4; rural_policy += 1; impuls_bip += 0.2;
 
@@ -41,7 +41,7 @@ Wir legen ein Förderprogramm für kleine und mittlere Höfe auf: günstige Kred
 
 @pro_consumer
 title: Lebensmittel bezahlbar machen
-subtitle: -1 Haushaltsspielraum – Mehrwertsteuer auf Grundnahrungsmittel senken.
+subtitle: -1 politisches Kapital – Mehrwertsteuer auf Grundnahrungsmittel senken.
 choose-if: budget >= 1
 on-arrival: budget -= 1; pro_consumer += 1; workers_spd += 4*(1-dissent); unemployed_spd += 4*(1-dissent); workers_sol += 4; coalition_dissent += 1 if black_thursday_seen; impuls_bip += 0.2;
 
@@ -49,7 +49,7 @@ Obst, Gemüse, Brot und Milchprodukte werden von der Mehrwertsteuer befreit. Fü
 
 @state_buyer
 title: Fairer Preis per Gesetz
-subtitle: -2 Haushaltsspielraum – Eine Preisbeobachtungsstelle und ein Verbot von Einkauf unter Produktionskosten, abgesichert durch eine staatliche Abnahmegarantie. [? if judicial_reform < 2 : Ohne Rückhalt in der Justiz würde das Gesetz in Karlsruhe scheitern. ?]
+subtitle: -2 politisches Kapital – Eine Preisbeobachtungsstelle und ein Verbot von Einkauf unter Produktionskosten, abgesichert durch eine staatliche Abnahmegarantie. [? if judicial_reform < 2 : Ohne Rückhalt in der Justiz würde das Gesetz in Karlsruhe scheitern. ?]
 choose-if: budget >= 2 and judicial_reform >= 2
 on-arrival: budget -= 2; state_buyer = 1; rural_spd += 5*(1-dissent); rural_afd -= 3*(1-dissent); workers_spd += 4*(1-dissent); unemployed_spd += 5*(1-dissent); coalition_dissent += 1 if (in_grand_coalition or in_weimar_coalition); fdp_relation -= 5; union_relation -= 3; peoples_party_support += 1; rural_policy += 2; capital_strike_progress += 1; impuls_bip += 0.4;
 max-visits: 1

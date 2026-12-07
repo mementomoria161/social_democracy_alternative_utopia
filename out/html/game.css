@@ -1011,6 +1011,11 @@ body.dark-mode {
 .kl_arc { cursor: pointer; stroke: var(--viz-surface); stroke-width: 1.5; }
 .kl_arc.dim { opacity: 0.3; }
 .kl_ring_big { fill: currentColor; font-size: 1.3em; }
+/* Haushalt-Reiter (drawHaushalt in game.js): Ring mit Legende, Änderungen in Klammern */
+.hh_panel { text-indent: 0; line-height: 1.4; }
+.hh_panel .kl_ringlegend { font-size: 0.85em; }
+.hh_delta { color: var(--viz-muted); font-variant-numeric: tabular-nums; }
+#hh_ring .kl_arc { cursor: default; }
 .kl_ring_small { fill: var(--viz-muted); font-size: 0.66em; font-family: var(--viz-font); }
 .kl_levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0 1em; }
 .kl_level { padding: 0.3em 0 0.4em; cursor: pointer; line-height: 1.3; }

@@ -92,7 +92,7 @@ Einnahmen aus Spenden: {! <input type="number" id="fundraising_income" name="fun
 Jährliches Einkommen der Partei: {! <input type="number" id="annual_income" name="annual_income" value="0" min="0" max="5"></input>!}
 
 # default: 4
-Haushaltsspielraum zu Beginn: {! <input type="number" id="budget" name="budget" min="0" max="10" value="2"></input>!}
+Politisches Kapital zu Beginn: {! <input type="number" id="budget" name="budget" min="0" max="10" value="2"></input>!}
 
 # default: 1 (normal)
 Unmut in der Partei zu Beginn: {! <select name="starting_dissent" id="starting_dissent"> 

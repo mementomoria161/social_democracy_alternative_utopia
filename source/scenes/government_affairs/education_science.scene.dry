@@ -47,7 +47,7 @@ Die Arbeiterbewegung stand immer für Wissenschaft und Aufklärung. Deutschlands
 
 @kwg
 title: Die Max-Planck-Gesellschaft und die Grundlagenforschung stärken.
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
 on-arrival: budget -= 1; science += 1; kwg_research += 1; impuls_bip += 0.3 if economic_growth <= 8; new_middle_spd += 5*(1-dissent); gruene_relation += 5*(1-dissent); impuls_alq -= 0.1 if unemployed >= 3.5; west_relation += 1; science_funding += 1
 
@@ -55,7 +55,7 @@ Die Max-Planck-Gesellschaft, Nachfolgerin der Kaiser-Wilhelm-Gesellschaft, gehö
 
 @applied
 title: Anwendungsnahe Forschung in Schlüsseltechnologien fördern.
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
 on-arrival: budget -= 1; science += 1; applied_research += 1; impuls_bip += 0.5 if economic_growth <= 8 and applied_research <= 1; impuls_bip += 3 if applied_research > 1; new_middle_spd += 5*(1-dissent); workers_spd += 3*(1-dissent); gruene_relation += 5*(1-dissent); impuls_alq -= 0.25 if unemployed >= 3.5; capital_strike_progress -= 1 if capital_strike_progress > 1; science_funding += 1
 
@@ -64,7 +64,7 @@ Gemeinsam mit Fraunhofer-Instituten, Hochschulen und Industrie fördern wir Fors
 
 @medical
 title: Medizinische Forschung an Universitätskliniken fördern.
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
 on-arrival: budget -= 1; science += 1; medical_research += 1; impuls_bip += 0.4 if economic_growth <= 8; new_middle_spd += 5*(1-dissent); workers_spd += 3*(1-dissent); gruene_relation += 5*(1-dissent); impuls_alq -= 0.1 if unemployed >= 3.5; science_funding += 1
 
@@ -72,7 +72,7 @@ Wir fördern die Forschung an Universitätskliniken zu Krebs, Demenz und seltene
 
 @cut_funding
 title: Bei der Forschung kürzen.
-subtitle: +1 Haushaltsspielraum
+subtitle: +1 politisches Kapital
 choose-if: science_funding >= 1
 unavailable-subtitle: Wir haben die Forschung nicht zusätzlich gefördert.
 on-arrival: budget += 1; science -= 1; science_funding -= 1; applied_research -= 0.33; kwg_research -= 0.33; medical_research -= 0.33; impuls_bip -= 0.5; new_middle_spd -= 5; workers_spd -= 2; gruene_relation -= 5; impuls_alq += 0.15
@@ -93,8 +93,8 @@ Das deutsche Schulsystem sortiert Kinder schon nach der vierten Klasse auf versc
 
 @secularize
 title: Bekenntnisschulen abschaffen und ein gemeinsames Fach Ethik und Religionen einführen.
-subtitle: -1 Haushaltsspielraum
-unavailable-subtitle: -1 Haushaltsspielraum – dafür braucht es eine Mehrheit der Parteien.
+subtitle: -1 politisches Kapital
+unavailable-subtitle: -1 politisches Kapital – dafür braucht es eine Mehrheit der Parteien.
 choose-if: budget >= 1 and (progressive_coalition + fdp_r >= 50)
 view-if: secularized = 0
 
@@ -119,7 +119,7 @@ SPD, [+ gruene_name +], FDP und Linke stimmen für ein Bundesprogramm, das die U
 
 @public_hs
 title: Das Startchancen-Programm ausweiten und Gemeinschaftsschulen fördern.
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
 on-arrival: budget -= 1; public_hs += 1; workers_spd += 6*(1-dissent); unemployed_spd += 3*(1-dissent); prussian_police_loyalty += 0.04; education_science += 0.5; impuls_alq -= 0.1; impuls_bip += 0.2; pro_republic += 4*(1-dissent);
 max-visits: 3

@@ -21,8 +21,8 @@ Die Justiz ist die letzte Verteidigungslinie der Demokratie. Ende 2024 wurde das
 - @cancel_advisor_action
 
 @reform
-subtitle: -1 Haushaltsspielraum
-unavailable-subtitle: Nicht genug Haushaltsspielraum.
+subtitle: -1 politisches Kapital
+unavailable-subtitle: Nicht genug politisches Kapital.
 choose-if: budget >= 1
 on-arrival: budget -= 1; democratization += 2; coalition_dissent += 1 if in_grand_coalition == 1; workers_spd += 5*(1-dissent) if democratization >= 3; judicial_reform += 2; pro_republic += 5*(1-dissent); coup_progress += 1; coalition_dissent += 1 if historical_mode; hindenburg_dissent += 1; hindenburg_relation -= 5
 

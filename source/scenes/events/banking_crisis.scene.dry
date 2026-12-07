@@ -28,7 +28,7 @@ Im Grunde können wir nichts tun.
 
 @stabilization
 view-if: spd_in_government = 1
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
 on-arrival: workers_spd += 3*(1-dissent); new_middle_spd += 3*(1-dissent); old_middle_spd += 2*(1-dissent); rural_spd += 2*(1-dissent); impuls_alq -= 1; impuls_infl += 1 if inflation < 0; budget -= 1; workers_afd -= 3; impuls_bip += 0.9;
 

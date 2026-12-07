@@ -28,7 +28,7 @@ Wir haben ein Wirtschaftsprogramm beschlossen. Jetzt müssen wir es umsetzen.
 
 @wtb_2
 title: Die Investitionsoffensive fortsetzen.
-subtitle: -3 Haushaltsspielraum
+subtitle: -3 politisches Kapital
 unavailable-subtitle: Die Arbeitslosigkeit ist niedrig genug; die Zeit für die Investitionsoffensive ist vorbei.
 view-if: wtb_implemented > 2 and budget >= 3
 choose-if: unemployed > 5
@@ -39,7 +39,7 @@ on-arrival: profil += 1; works_program += 1; budget -= 3; workers_spd += 7*(1-di
 
 @wtb_2_deficit
 title: Die Investitionsoffensive fortsetzen.
-subtitle: -3 Haushaltsspielraum – wir machen neue Schulden.
+subtitle: -3 politisches Kapital – wir machen neue Schulden.
 unavailable-subtitle: Die Arbeitslosigkeit ist zu niedrig, um neue Schulden zu rechtfertigen.
 view-if: wtb_implemented > 2 and budget < 3 and budget >= -3
 choose-if: unemployed > 6
@@ -61,7 +61,7 @@ Der Wirtschaft geht es endlich besser. Selbst Union und FDP räumen ein, dass di
 
 @implement_wtb_no_deficit
 title: Die Investitionsoffensive starten.
-subtitle: -[+ wtb_budget +] Haushaltsspielraum. [? if wtb_budget == 3 : Dank unserer arbeitnehmerfreundlichen Politik wird das Programm günstiger. ?]
+subtitle: -[+ wtb_budget +] politisches Kapital. [? if wtb_budget == 3 : Dank unserer arbeitnehmerfreundlichen Politik wird das Programm günstiger. ?]
 unavailable-subtitle: Die Arbeitslosigkeit ist niedrig genug; die Zeit für die Investitionsoffensive ist vorbei.
 view-if: budget >= wtb_budget and wtb_implemented == 0 and wtb_adopted == 1
 choose-if: unemployed > 5
@@ -74,7 +74,7 @@ Die Investitionsoffensive läuft an. Über einen Deutschlandfonds fließt Geld i
 
 @implement_wtb_deficit
 title: Die Investitionsoffensive starten.
-subtitle: -[+ wtb_budget +] Haushaltsspielraum – wir machen neue Schulden. [? if wtb_budget == 3 : Dank unserer arbeitnehmerfreundlichen Politik wird das Programm günstiger. ?]
+subtitle: -[+ wtb_budget +] politisches Kapital – wir machen neue Schulden. [? if wtb_budget == 3 : Dank unserer arbeitnehmerfreundlichen Politik wird das Programm günstiger. ?]
 unavailable-subtitle: Die Arbeitslosigkeit ist niedrig genug; die Zeit für die Investitionsoffensive ist vorbei.
 view-if: budget < wtb_budget and wtb_implemented == 0 and wtb_adopted == 1
 choose-if: unemployed > 5
@@ -90,7 +90,7 @@ Wir finanzieren das Programm auf Pump[? if sondervermoegen = 2 : , über das Son
 
 @nationalize_1
 title: Den Transformationsplan der Parteilinken umsetzen.
-subtitle: -[+ nationalize_budget +] Haushaltsspielraum. [? if works_councils >= 3 : Dank starker Betriebsräte wird das Programm günstiger. ?] [? if socializations >= 2: Dank bestehender Staatsbeteiligungen wird das Programm günstiger. ?]
+subtitle: -[+ nationalize_budget +] politisches Kapital. [? if works_councils >= 3 : Dank starker Betriebsräte wird das Programm günstiger. ?] [? if socializations >= 2: Dank bestehender Staatsbeteiligungen wird das Programm günstiger. ?]
 view-if: nationalization_adopted == 1 and nationalization_progress == 0
 go-to: nationalize_deficit if budget < nationalize_budget; nationalize_no_deficit if budget >= nationalize_budget
 
@@ -160,7 +160,7 @@ Rechte Gruppen hetzen vor den besetzten Werken gegen „rote Plünderer“. Doch
 
 @nationalize_2
 title: Den Transformationsplan der Parteilinken fortsetzen.
-subtitle: -[+ nationalize_budget +] Haushaltsspielraum. [? if works_councils >= 3 : Dank starker Betriebsräte wird das Programm günstiger. ?] [? if socializations + nationalization_progress >= 2: Dank bestehender Staatsbeteiligungen wird das Programm günstiger. ?]
+subtitle: -[+ nationalize_budget +] politisches Kapital. [? if works_councils >= 3 : Dank starker Betriebsräte wird das Programm günstiger. ?] [? if socializations + nationalization_progress >= 2: Dank bestehender Staatsbeteiligungen wird das Programm günstiger. ?]
 view-if: nationalization_adopted == 1 and nationalization_progress >= 1
 go-to: nationalize_deficit if budget < nationalize_budget; nationalize_no_deficit if budget >= nationalize_budget
 
@@ -169,8 +169,8 @@ go-to: nationalize_deficit if budget < nationalize_budget; nationalize_no_defici
 
 @moderate_plan
 title: Das Bau- und Beschäftigungsprogramm der Strömung [+ f_reformist +] umsetzen.
-subtitle: -2 Haushaltsspielraum.
-unavailable-subtitle: -2 Haushaltsspielraum. [? if budget < 2 : Dafür fehlt uns der Haushaltsspielraum. ?] [? if unemployed < 5 : Die Arbeitslosigkeit ist zu niedrig, um ein Beschäftigungsprogramm zu rechtfertigen. ?]
+subtitle: -2 politisches Kapital.
+unavailable-subtitle: -2 politisches Kapital. [? if budget < 2 : Dafür fehlt uns das politische Kapital. ?] [? if unemployed < 5 : Die Arbeitslosigkeit ist zu niedrig, um ein Beschäftigungsprogramm zu rechtfertigen. ?]
 view-if: moderate_plan_adopted == 1
 choose-if: budget >= 2 and unemployed >= 5
 on-arrival: budget -= 2; works_program += 1; impuls_alq -= 1.5 if unemployed >= 5; impuls_infl += 0.45; workers_spd += 6*(1-dissent); unemployed_spd += 4*(1-dissent); new_middle_spd += 3*(1-dissent); old_middle_spd += 2*(1-dissent); rural_spd += 2*(1-dissent); moderate_plan_progress += 1; linke_coalition_dissent += 1; impuls_infl += 0.3 if unemployed < 6; linke_relation -= 5 if in_popular_front or in_left_front; impuls_bip += 1.6; pro_republic += 3*(1-dissent);
@@ -188,8 +188,8 @@ achievement: wirtschaftspolitik
 
 @moderate_plan_limited_budget
 title: Das Bau- und Beschäftigungsprogramm in abgespeckter Form umsetzen.
-subtitle: -1 Haushaltsspielraum.
-unavailable-subtitle: -1 Haushaltsspielraum. [? if budget < 1 : Dafür fehlt uns der Haushaltsspielraum. ?] [? if unemployed < 5 : Die Arbeitslosigkeit ist zu niedrig, um ein Beschäftigungsprogramm zu rechtfertigen. ?]
+subtitle: -1 politisches Kapital.
+unavailable-subtitle: -1 politisches Kapital. [? if budget < 1 : Dafür fehlt uns das politische Kapital. ?] [? if unemployed < 5 : Die Arbeitslosigkeit ist zu niedrig, um ein Beschäftigungsprogramm zu rechtfertigen. ?]
 view-if: moderate_plan_adopted == 1
 choose-if: budget >= 1 and unemployed >= 5
 on-arrival: budget -= 1; works_program += 1; impuls_alq -= 1 if unemployed >= 5; impuls_infl += 0.3; workers_spd += 4*(1-dissent); unemployed_spd += 2*(1-dissent); new_middle_spd += 2*(1-dissent); old_middle_spd += 1*(1-dissent); rural_spd += 1*(1-dissent); moderate_plan_progress += 1; linke_coalition_dissent += 1; impuls_infl += 0.3 if unemployed < 6; linke_relation -= 5 if in_popular_front or in_left_front; impuls_bip += 0.7; pro_republic += 3*(1-dissent);

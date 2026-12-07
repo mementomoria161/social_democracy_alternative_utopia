@@ -30,9 +30,9 @@ Planfeststellungen werden verkürzt, Umweltverbände können nur noch in engen G
 
 @personal
 view-if: spd_in_government
-subtitle: -1 Haushaltsspielraum.
+subtitle: -1 politisches Kapital.
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt das politische Kapital.
 on-arrival: budget -= 1; invest_bonus += 0.5; shock_bau += 0.3; gr_dgb += 2; gr_klima += 1
 
 Bund und Länder stellen Tausende Planer\*innen und Verwaltungsrichter\*innen ein, Bürger\*innen werden früher beteiligt. Es geht langsamer als erhofft, aber mit weniger Streit.

@@ -406,7 +406,7 @@ go-to: eg_menu if started == 1; root.start_menu_2 if started == 0
 
 [? if game_achievement_wirtschaftspolitik: **Wirtschaftspolitik** – ein Wirtschaftsprogramm umsetzen. ?]
 
-[? if game_achievement_wirtschaftswunder: **Wirtschaftswunder** – ab 2029 weniger Arbeitslosigkeit als zu Spielbeginn, Inflation unter 5 % und Haushaltsspielraum. ?]
+[? if game_achievement_wirtschaftswunder: **Wirtschaftswunder** – ab 2029 weniger Arbeitslosigkeit als zu Spielbeginn, Inflation unter 5 % und politisches Kapital. ?]
 
 [? if game_achievement_paris_kurs: **Auf Paris-Kurs** – am Spielende bleibt die Prognose bis 2045 im Paris-kompatiblen CO2-Budget. ?]
 
@@ -519,7 +519,7 @@ go-to: eg_menu if started == 1; root.start_menu_2 if started == 0
 
 [? if achievement_wirtschaftspolitik: **Wirtschaftspolitik** – ein Wirtschaftsprogramm umsetzen. ?]
 
-[? if achievement_wirtschaftswunder: **Wirtschaftswunder** – ab 2029 weniger Arbeitslosigkeit als zu Spielbeginn, Inflation unter 5 % und Haushaltsspielraum. ?]
+[? if achievement_wirtschaftswunder: **Wirtschaftswunder** – ab 2029 weniger Arbeitslosigkeit als zu Spielbeginn, Inflation unter 5 % und politisches Kapital. ?]
 
 [? if achievement_paris_kurs: **Auf Paris-Kurs** – am Spielende bleibt die Prognose bis 2045 im Paris-kompatiblen CO2-Budget. ?]
 
@@ -630,7 +630,7 @@ go-to: eg_menu if started == 1; root.start_menu_2 if started == 0
 
 [? if not achievement_wirtschaftspolitik: **Wirtschaftspolitik** – ein Wirtschaftsprogramm umsetzen. ?]
 
-[? if not achievement_wirtschaftswunder: **Wirtschaftswunder** – ab 2029 weniger Arbeitslosigkeit als zu Spielbeginn, Inflation unter 5 % und Haushaltsspielraum. ?]
+[? if not achievement_wirtschaftswunder: **Wirtschaftswunder** – ab 2029 weniger Arbeitslosigkeit als zu Spielbeginn, Inflation unter 5 % und politisches Kapital. ?]
 
 [? if not achievement_paris_kurs: **Auf Paris-Kurs** – am Spielende bleibt die Prognose bis 2045 im Paris-kompatiblen CO2-Budget. ?]
 

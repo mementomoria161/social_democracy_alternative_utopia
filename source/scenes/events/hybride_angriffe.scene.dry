@@ -30,9 +30,9 @@ Die Bundesnetzagentur geht gegen Plattformen vor, die gefälschte Konten nicht l
 
 @schutz
 view-if: spd_in_government
-subtitle: -1 Haushaltsspielraum.
+subtitle: -1 politisches Kapital.
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt das politische Kapital.
 on-arrival: budget -= 1; pro_republic += 1; union_relation += 2; left_dissent += 2; rentner_spd += 0.5*(1-dissent)
 
 Bundespolizei und Bundeswehr erhalten zusätzliche Mittel für Drohnenabwehr, Bahn und Netzbetreiber Geld für den Schutz ihrer Anlagen. Die Union lobt die Entschlossenheit, die Parteilinke fürchtet eine Militarisierung des Alltags.

@@ -23,9 +23,9 @@ on-arrival: wehrdienst_choice = 1; bundeswehr_strength += 20; bundeswehr_loyalty
 Die Bedarfswehrpflicht wird aktiviert. Bundeswehr und Union sind zufrieden, bei jungen Wählerinnen und Wählern verlieren wir deutlich.
 
 @freiwillig
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt uns der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt uns das politische Kapital.
 on-arrival: wehrdienst_choice = 2; budget -= 1; bundeswehr_strength += 10; left_dissent -= 3; coalition_dissent += 1 if in_grand_coalition; union_relation -= 2
 
 Mit besserem Sold, Führerscheinzuschuss und Studienplatzvorteilen machen wir den freiwilligen Dienst attraktiver. Die Zahlen steigen, aber langsamer, als die Union es will.

@@ -44,6 +44,7 @@ Browser: `.claude/launch.json` (`python -m http.server 8765 -d out/html`), dann 
 - **Zeitreihen**: `Q.party_support_records`, `Q.economic_records` werden in `post_event` monatlich angehängt. Neue Zeitreihen genauso anlegen und in Spielständen kompakt halten (Zahlen runden).
 - **Strömungstexte**: Die Beschreibungen der Strömungen in der Bibliothek (`library.scene.dry`) und im Politik-Reiter (`GRP.FAC_DESC` in `groups_data.scene.dry`) müssen wörtlich gleich sein. Wer eine ändert, ändert beide.
 - **Verhältnisse** (zu Parteien, Gruppen, zwischen Gruppen) immer auf der Skala 0–100 mit den Wörtern aus `qdisplays/relationships.qdisplay.dry` (feindselig … sehr freundlich); der Politik-Reiter färbt sie von Dunkelrot bis Grün (`GRP_REL` in `game.js`).
+- **Drei Ressourcen**: Parteiressourcen (`resources`), politisches Kapital (`budget`, Kosten der Regierungskarten; hieß früher „Haushaltsspielraum“) und der Haushaltsspielraum in Mrd. Euro (`hh_spielraum`). Der Bundeshaushalt (Reiter „Haushalt“, `drawHaushalt` in `game.js`) sind reale Sollwerte (`HH_REAL`) plus Änderungen je Posten (`hh_soziales`, `hh_verteidigung` …); Karten kürzen einen Posten oder erhöhen Steuern (+ `hh_spielraum`) und verteilen den Spielraum (− `hh_spielraum`, + Posten), siehe `government_affairs/bundeshaushalt` und `fiscal_policy`.
 - **Neue Qualities** immer in `root.start` initialisieren (sonst `undefined` in alten Szenen und Spielständen; im JS defensiv mit `|| 0` lesen).
 
 ## Konventionen für mehrere spielbare Parteien

@@ -38,7 +38,7 @@ Für neue Ehen gilt künftig eine Individualbesteuerung mit übertragbarem Grund
 
 
 @welfare
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget > 0
 on-arrival: welfare += 1; workers_spd += 5*(1-dissent); unemployed_spd += 5*(1-dissent); budget -= 1; womens_rights += 1; coalition_dissent += 1 if welfare >= 1 and unemployed >= 8; impuls_alq -= 0.4; impuls_infl += 0.06; impuls_bip += 0.3;
 

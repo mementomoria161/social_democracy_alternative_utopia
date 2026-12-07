@@ -24,9 +24,9 @@ on-arrival: bundeswehr_loyalty += 0.05; east_relation += 2; west_relation += 1; 
 Deutschland beteiligt sich mit einer Brigade an der Absicherung der Waffenstillstandslinie. Polen und das Baltikum sind erleichtert, in der Partei und im Osten des Landes wächst die Angst vor einer Verwicklung in den Konflikt.
 
 @wiederaufbau
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt uns der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt uns das politische Kapital.
 on-arrival: budget -= 1; east_relation += 1; west_relation += 1; impuls_bip += 0.3; workers_spd += 1
 
 Wir legen ein Wiederaufbauprogramm mit Aufträgen für deutsche Unternehmen auf. Bauindustrie und Maschinenbau freuen sich, und Kyjiw dankt.

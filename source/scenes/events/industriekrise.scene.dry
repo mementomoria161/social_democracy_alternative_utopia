@@ -20,17 +20,17 @@ Einer der größten deutschen Autozulieferer kündigt an, mehrere Werke in Deuts
 - @markt: Das ist eine unternehmerische Entscheidung.
 
 @beteiligung
-subtitle: -2 Haushaltsspielraum
+subtitle: -2 politisches Kapital
 choose-if: budget >= 2
-unavailable-subtitle: Dafür fehlt uns der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt uns das politische Kapital.
 on-arrival: konditionalitaet += 1; kond_time = time if kond_time = 0; budget -= 2; impuls_alq -= 0.3; workers_spd += 5*(1-dissent); workers_afd -= 2; labor_dissent -= 5; left_dissent -= 3; fdp_relation -= 4; union_relation -= 2; socializations += 1; capital_strike_progress += 1
 
 Über einen Transformationsfonds steigt der Bund bei den bedrohten Werken ein, gekoppelt an Standortgarantien und eine Umstellung auf Batterie- und Wärmepumpentechnik. Die Beschäftigten feiern, Ordnungspolitiker der Union sprechen von „Staatswirtschaft“.
 
 @kurzarbeit
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt uns der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt uns das politische Kapital.
 on-arrival: budget -= 1; impuls_alq -= 0.15; workers_spd += 2*(1-dissent); labor_dissent -= 2
 
 Wir verlängern das Kurzarbeitergeld und finanzieren Weiterbildung für Beschäftigte in der Transformation. Das kauft Zeit, ändert aber nichts an den Schließungsplänen.

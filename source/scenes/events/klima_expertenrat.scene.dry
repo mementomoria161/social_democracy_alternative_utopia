@@ -17,7 +17,7 @@ face-image: img/windpark.jpg
 # Maßnahmen rund 40–50 Mt über der UBA-Projektion (468 Mt), weil es Verkehr und Gebäude träger ansetzt.
 # K6 (Weltlage im Ortsverein, Nov. 2026): EU-Lastenteilungsverordnung, Deutschland −50 % bis 2030 gegenüber 2005 für Gebäude,
 # Verkehr, Landwirtschaft und Kleinindustrie; wer verfehlt, kauft Emissionszuweisungen anderer Staaten (Kostenschätzungen in
-# Milliardenhöhe, Stand prüfen). Spielannahme: ab 2029 bei einer Lücke über 30 Mt je Bericht -1 Haushaltsspielraum.
+# Milliardenhöhe, Stand prüfen). Spielannahme: ab 2029 bei einer Lücke über 30 Mt je Bericht -1 politisches Kapital.
 
 = Expertenrat meldet Zielverfehlung
 
@@ -35,9 +35,9 @@ face-image: img/windpark.jpg
 
 @sofort
 view-if: spd_in_government
-subtitle: -2 Haushaltsspielraum.
+subtitle: -2 politisches Kapital.
 choose-if: budget >= 2
-unavailable-subtitle: Dafür fehlt der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt das politische Kapital.
 on-arrival: {!
 Q.budget -= 2;
 Q.kp_ee = Math.max(Q.kp_ee || 0, 1); Q.kp_waerme = Math.max(Q.kp_waerme || 0, 1); Q.kp_bahn = Math.max(Q.kp_bahn || 0, 1);
@@ -51,9 +51,9 @@ Wir legen ein Sofortprogramm vor: mehr Flächen und schnellere Genehmigungen fü
 
 @klein
 view-if: spd_in_government
-subtitle: -1 Haushaltsspielraum.
+subtitle: -1 politisches Kapital.
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt das politische Kapital.
 on-arrival: {!
 Q.budget -= 1;
 if (!Q.kp_bahn) Q.kp_bahn = 1; else if (!Q.kp_industrie) Q.kp_industrie = 1; else Q.kp_ee = Math.max(Q.kp_ee || 0, 1);

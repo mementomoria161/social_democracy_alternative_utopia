@@ -39,7 +39,7 @@ Wir stimmen zu. Die Union feiert die „Rückkehr der Vernunft“, [+ pp_youth +
 
 @kompromiss
 view-if: spd_in_government
-subtitle: -1 Haushaltsspielraum.
+subtitle: -1 politisches Kapital.
 choose-if: budget >= 1
 unavailable-subtitle: Ohne Geld für die Förderung lässt sich die Union nicht auf einen Kompromiss ein.
 on-arrival: budget -= 1; coalition_dissent += 1; gr_klima += 3; gr_bda -= 1; gr_vdk += 2; old_middle_spd += 0.5*(1-dissent); new_middle_spd += 0.5*(1-dissent)

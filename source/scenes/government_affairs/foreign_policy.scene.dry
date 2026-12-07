@@ -57,14 +57,14 @@ Die Union und unsere Verbündeten im Osten fürchten, das könnte als Schwäche 
 
 @soviet_economic_aid_yes_mil
 choose-if: budget >= 1
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 on-arrival: budget -= 1; soviet_relation += 1; bundeswehr_radicalism += 0.2; bundeswehr_loyalty += 0.05; foreign_goal_completed += 1
 
 Die Ukraine begrüßt den Wiederaufbaufonds, und die Bundeswehr soll sich im Fall eines Waffenstillstands an dessen Absicherung beteiligen. In der Truppe kommt das Vertrauen der Regierung gut an.
 
 @soviet_economic_aid_yes
 choose-if: budget >= 1
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 on-arrival: budget -= 1; soviet_relation += 2; coalition_dissent += 1; foreign_goal_completed += 1
 
 Wir legen den Wiederaufbaufonds auf und bieten uns als Vermittler an, ohne militärische Zusagen. Kyjiw ist dankbar, in Teilen der Union spricht man dagegen von „Appeasement“.
@@ -171,7 +171,7 @@ Wir stellen uns öffentlich hinter die österreichische Zivilgesellschaft und di
 
 @support_austria_2
 title: Die demokratischen Kräfte in Österreich auch materiell unterstützen.
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
 view-if: austrian_parliament_seen = 1 and austrian_civil_war_seen = 0
 on-arrival: budget -= 1; sdapo_strength += 3; left_dissent -= 6; center_dissent -= 6

@@ -47,10 +47,10 @@ on-arrival: panzerkreuzer_b_funded = 1
 @not_built
 on-arrival: panzerkreuzer_b_funded = 0; budget += 1 if panzerkreuzer_funded = 0
 
-Unser Nein hat Erfolg, mit den Stimmen [+ op_dat +] und des friedensbewegten Teils von [+ gruene_name +]. Das Paket ist gescheitert! [? if panzerkreuzer_funded == 0 : Ohne Kampfjets und Rüstungspaket haben wir etwas Haushaltsspielraum gewonnen. ?]
+Unser Nein hat Erfolg, mit den Stimmen [+ op_dat +] und des friedensbewegten Teils von [+ gruene_name +]. Das Paket ist gescheitert! [? if panzerkreuzer_funded == 0 : Ohne Kampfjets und Rüstungspaket haben wir etwas politisches Kapital gewonnen. ?]
 
 @ministry
 on-arrival: panzerkreuzer_b_funded = 0; budget += 1 if panzerkreuzer_funded = 0
 view-if: bundeswehr_minister_party == "SPD"
 
-Mit dem Verteidigungsministerium in unserer Hand stoppen wir die Beschaffung und setzen andere Prioritäten. Das Paket kommt nicht. [? if panzerkreuzer_funded == 0 : Ohne Kampfjets und Rüstungspaket haben wir etwas Haushaltsspielraum gewonnen. ?]
+Mit dem Verteidigungsministerium in unserer Hand stoppen wir die Beschaffung und setzen andere Prioritäten. Das Paket kommt nicht. [? if panzerkreuzer_funded == 0 : Ohne Kampfjets und Rüstungspaket haben wir etwas politisches Kapital gewonnen. ?]

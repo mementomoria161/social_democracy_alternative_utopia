@@ -25,9 +25,9 @@ Im Rheinischen Revier geht eine Epoche zu Ende: RWE nimmt die letzten Braunkohle
 
 @programm
 view-if: spd_in_government
-subtitle: -1 Haushaltsspielraum.
+subtitle: -1 politisches Kapital.
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt das politische Kapital.
 on-arrival: revier_choice = 1; budget -= 1; gr_dgb += 4; union_relation += 3; workers_spd += 0.5*(1-dissent); labor_dissent -= 2; shock_industrie += 0.2
 
 Bund und Land legen ein gemeinsames Programm auf. Auf dem Gelände der alten Kraftwerke sollen Gaskraftwerke entstehen, die später Wasserstoff verbrennen, dazu ein Forschungszentrum. Die IG BCE ist zufrieden, ob die Pläne aufgehen, wird sich erst in Jahren zeigen.

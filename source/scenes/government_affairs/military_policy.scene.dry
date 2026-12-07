@@ -19,15 +19,15 @@ Seit der Zeitenwende 2022 fließen Milliarden in die Bundeswehr, die NATO verlan
 - @cancel_advisor_action
 
 @increase_funding
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt uns der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt uns das politische Kapital.
 on-arrival: budget -= 1; coalition_dissent -= 1 if coalition_dissent > 0; bundeswehr_loyalty += 0.07 if bundeswehr_loyalty < 1; bundeswehr_strength += 20; left_dissent += 5; linke_coalition_dissent += 1; west_relation -= 1; east_relation -= 1; reparations_negotiation -= 1; eu_progress -= 1; impuls_bip += 0.1
 
 Bundeswehr und Union sind angenehm überrascht, wie entschlossen wir aufrüsten. Unsere Mitglieder sind weniger begeistert, die Friedensbewegung in der Partei ist empört. Und in Paris und Warschau fragen sich manche, ob Deutschland mit der größten Armee Europas nicht zu viel Gewicht bekommt, zumal wir das Geld lieber national ausgeben als in gemeinsame europäische Projekte. [? if reparations >= 0 : Für die Verhandlungen über die EU-Schuldenregeln ist das nicht hilfreich. ?]
 
 @decrease_funding
-subtitle: +1 Haushaltsspielraum
+subtitle: +1 politisches Kapital
 unavailable-subtitle: Hier gibt es nichts mehr zu kürzen.
 choose-if: bundeswehr_strength > 0
 on-arrival: budget += 1; coalition_dissent += 1 if in_grand_coalition == 1; fdp_relation -= 8; bundeswehr_radicalism -= 1; bundeswehr_strength -= 20; bauern_strength += 15; rechts_strength += 5; bauern_radicalism += 0.05; bundeswehr_loyalty -= 0.05 if bundeswehr_loyalty > 0; coup_progress += 1; coup_progress += 1 if bundeswehr_loyalty < 0.2; coup_progress += 1 if bundeswehr_loyalty < 0.1; coup_progress += 1 if bundeswehr_loyalty <= 0; bundeswehr_goal_completed = 1; impuls_bip -= 0.1; hindenburg_dissent += 1; hindenburg_relation -= 5
@@ -37,9 +37,9 @@ Wir strecken Beschaffungsprojekte und verkleinern den Wehrdienst. In der Truppe 
 Manche frustrierte Soldaten und Reservisten wenden sich den Protestbewegungen und rechten Netzwerken zu, und aus Depots verschwinden Waffen und Munition.
 
 @reform
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1 and bundeswehr_loyalty < 1
-unavailable-subtitle: [? if budget < 1 : Dafür fehlt uns der Haushaltsspielraum. ?][? if bundeswehr_loyalty >= 1 : Die Bundeswehr steht bereits voll hinter der demokratischen Ordnung. ?]
+unavailable-subtitle: [? if budget < 1 : Dafür fehlt uns das politische Kapital. ?][? if bundeswehr_loyalty >= 1 : Die Bundeswehr steht bereits voll hinter der demokratischen Ordnung. ?]
 on-arrival: coalition_dissent += 1 if in_grand_coalition == 1; bundeswehr_loyalty += 0.15; bundeswehr_radicalism -= 0.5 if bundeswehr_loyalty < 0.5; budget -= 1; coup_progress += 1; fdp_relation -= 5; pacifism += 1; democratization += 1; hindenburg_dissent += 1; hindenburg_relation -= 5
 
 Unsere Reform zeigt Wirkung: Der Militärische Abschirmdienst bekommt mehr Personal, Bewerber\*innen werden gründlicher überprüft, und politische Bildung wird fester Teil der Ausbildung. Nach den Skandalen beim KSK entfernen wir Offiziere, die mit Reichsbürgern oder Rechtsextremisten sympathisieren.

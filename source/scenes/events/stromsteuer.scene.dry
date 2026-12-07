@@ -19,9 +19,9 @@ Die Koalition hatte versprochen, die Stromsteuer für alle zu senken. Nun reicht
 - @sozial: Stattdessen ein Klimageld für Haushalte mit kleinen Einkommen durchsetzen.
 
 @alle
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt uns der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt uns das politische Kapital.
 on-arrival: stromsteuer_alle = 1; budget -= 1; workers_spd += 3*(1-dissent); rentner_spd += 3*(1-dissent); new_middle_spd += 2*(1-dissent); coalition_dissent += 1 if in_grand_coalition; impuls_infl -= 0.2
 
 Nach zähem Ringen wird die Stromsteuer für alle gesenkt. Die Haushälter der Union sind verärgert, doch bei den Bürgerinnen und Bürgern kommt die Entlastung an.
@@ -32,9 +32,9 @@ on-arrival: workers_spd -= 2; rentner_spd -= 2; left_dissent += 5; labor_dissent
 Wir tragen den Kompromiss mit. Die Wirtschaft ist zufrieden, doch viele Menschen fühlen sich einmal mehr vergessen.
 
 @sozial
-subtitle: -1 Haushaltsspielraum
+subtitle: -1 politisches Kapital
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt uns der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt uns das politische Kapital.
 on-arrival: kp_klimageld = 1; gr_vdk += 4; gr_klima += 4; budget -= 1; workers_spd += 2*(1-dissent); unemployed_spd += 4*(1-dissent); left_dissent -= 3; gruene_relation += 4; union_relation -= 3; coalition_dissent += 1 if in_grand_coalition
 
 Haushalte mit kleinen Einkommen erhalten ein Klimageld, das die steigenden CO2-Preise ausgleicht. Grüne und Sozialverbände loben uns, die Union spricht von „Umverteilung durch die Hintertür“.

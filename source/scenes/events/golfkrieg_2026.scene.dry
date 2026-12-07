@@ -32,7 +32,7 @@ on-arrival: pro_republic += 1; left_dissent -= 2; west_relation += 1; rentner_sp
 Wir fordern eine europäische Initiative für eine Waffenruhe und freie Seewege und stellen klar, dass sich Deutschland nicht militärisch beteiligt. Das beruhigt viele, ändert aber nichts an den Preisen.
 
 @entlastung
-subtitle: -1 Haushaltsspielraum, wenn wir regieren.
+subtitle: -1 politisches Kapital, wenn wir regieren.
 on-arrival: budget -= 1 if spd_in_government and budget > 0; workers_spd += 1*(1-dissent); rural_spd += 1*(1-dissent); profil += 0.5 if spd_in_government
 
 [? if spd_in_government : Wir setzen in der Koalition ein Entlastungspaket auf die Tagesordnung: höhere Pendlerpauschale für kleine Einkommen, Heizkostenzuschuss für Wohngeldhaushalte. ?][? if not spd_in_government : Wir legen im Bundestag ein Entlastungspaket für Pendler\*innen und Haushalte mit kleinen Einkommen vor. ?] Wirtschaftsforscher\*innen loben, dass es gezielt ist und nicht mit der Gießkanne verteilt.

@@ -36,9 +36,9 @@ Die Gasnetze dürfen länger betrieben werden, die Fristen werden gestreckt. Hau
 
 @quartiere
 view-if: spd_in_government
-subtitle: -1 Haushaltsspielraum.
+subtitle: -1 politisches Kapital.
 choose-if: budget >= 1
-unavailable-subtitle: Dafür fehlt der Haushaltsspielraum.
+unavailable-subtitle: Dafür fehlt das politische Kapital.
 on-arrival: waermeplan = 3; budget -= 1; gr_klima += 4; gr_vdk += 2; shock_bau += 0.3; new_middle_spd += 0.5*(1-dissent); workers_spd += 0.3*(1-dissent)
 
 Der Bund übernimmt einen Teil der Kosten für neue Wärmenetze und ganze Straßenzüge, die gemeinsam auf Wärmepumpen umsteigen. In vielen Städten beginnen die Bauarbeiten noch im Herbst.

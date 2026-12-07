@@ -253,6 +253,14 @@ Q.capital_strike_progress = 0;
 Q.starting_budget = 2;
 Q.budget = 2;
 
+// Bundeshaushalt in Mrd. Euro (Haushalt-Reiter, government_affairs/bundeshaushalt): reale Sollwerte stehen in
+// HH_REAL (out/html/game.js), hier nur die Änderungen durch das Spiel je Posten und der freie Haushaltsspielraum.
+// (budget oben ist seit Dezember 2026 das „politische Kapital“, die Ressource für Regierungsaktionen.)
+Q.hh_spielraum = 0;
+Q.hh_soziales = 0; Q.hh_verteidigung = 0; Q.hh_zinsen = 0; Q.hh_verkehr = 0; Q.hh_bildung = 0;
+Q.hh_gesundheit = 0; Q.hh_wirtschaft = 0; Q.hh_uebrige = 0;
+Q.hh_vermoegensteuer = 0; Q.hh_spitzensteuer = 0; Q.hh_mehrwertsteuer = 0; Q.hh_subventionen = 0;
+
 // Proportion of the different voter groups (they overlap; the results are normalized)
 Q.workers = 30; // Arbeitnehmer*innen ohne Hochschulabschluss
 Q.old_middle = 8; // Selbstständige & Mittelstand
@@ -548,7 +556,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             'shuffle_leadership', 'streetfighting', 'peoples_party',
             'party_disunity', 'buendnis',
             // govt
-            'agricultural_policy', 'domestic_enemies', 'fiscal_policy',
+            'agricultural_policy', 'domestic_enemies', 'fiscal_policy', 'bundeshaushalt',
             'foreign_policy', 'judiciary', 'labor_affairs', 'military_policy',
             'police', 'prussian_affairs', 'shuffle_cabinet', 'social_welfare',
             'homosexual_rights', 'economic_policy', 'coalition_affairs',
@@ -590,6 +598,7 @@ Q.agricultural_policy_timer = 0;
 Q.domestic_enemies_timer = 0;
 Q.economic_policy_timer = 0;
 Q.fiscal_policy_timer = 0;
+Q.bundeshaushalt_timer = 0;
 Q.foreign_policy_timer = 0;
 Q.judiciary_timer = 0;
 Q.labor_affairs_timer = 0;

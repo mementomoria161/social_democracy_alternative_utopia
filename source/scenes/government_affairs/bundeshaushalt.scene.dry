@@ -1,0 +1,199 @@
+title: Bundeshaushalt
+new-page: true
+is-card: true
+tags: govt_affairs, cabinet
+on-arrival: bundeshaushalt_timer = 4; month_actions += 1
+view-if: spd_in_government = 1 and bundeshaushalt_timer = 0
+card-image: img/kabinett.jpg
+go-to: haushalt_menu
+#subtitle: Kürzen, Steuern erhöhen, Geld verteilen.
+
+# Haushalt in Mrd. Euro: reale Sollwerte im Haushalt-Reiter (HH_REAL in out/html/game.js), hier nur die Änderungen
+# hh_<posten> und der freie Haushaltsspielraum hh_spielraum. Alle Beträge sind gerundete Spielannahmen je Jahr;
+# Größenordnungen: Vermögensteuer 1 % ab 2 Mio. Euro rund 15-20 Mrd. (DIW 2021), ein Mehrwertsteuerpunkt rund 16 Mrd.
+# (davon gut die Hälfte für den Bund), Dieselprivileg rund 8 Mrd. (Umweltbundesamt, Umweltschädliche Subventionen 2021).
+
+= Bundeshaushalt
+
+Wer regiert, verteilt jedes Jahr über 500 Milliarden Euro. Doch fast alles ist durch Gesetze, Verträge und Zinsen gebunden. Neuen Spielraum gibt es nur, wenn wir anderswo kürzen oder die Einnahmen erhöhen.
+
+@haushalt_menu
+
+Freier Haushaltsspielraum: [+ hh_spielraum +] Mrd. Euro. Den ganzen Haushalt zeigt der Reiter „Haushalt“.
+
+- @kuerzen: Ausgaben kürzen.
+- @einnahmen: Die Einnahmen erhöhen.
+- @ausgeben: Den Spielraum verteilen.
+- @root: Den Haushalt so lassen.
+- @easy_discard
+
+@kuerzen
+title: Ausgaben kürzen.
+
+Jede Kürzung trifft jemanden. Wo setzen wir den Rotstift an?
+
+- @cut_buergergeld
+- @cut_verteidigung
+- @cut_verkehr
+- @cut_wirtschaft
+- @cut_entwicklung
+- @haushalt_menu: Doch nicht kürzen.
+
+@cut_buergergeld
+title: Bei Bürgergeld und Grundsicherung sparen.
+subtitle: +5 Mrd. Haushaltsspielraum. Sozialverbände und unsere Linke sind empört.
+unavailable-subtitle: Hier ist nichts mehr zu holen.
+choose-if: hh_soziales > -15
+on-arrival: hh_soziales -= 5; hh_spielraum += 5; unemployed_spd -= 5; rentner_spd -= 1; gr_vdk -= 6; gr_dgb -= 3; left_dissent += 6; labor_dissent += 4; union_relation += 3; fdp_relation += 3; linke_coalition_dissent += 1
+
+Wir verschärfen die Sanktionen und deckeln die Wohnkosten in der Grundsicherung. Die Union lobt den „Mut zu Reformen“, Sozialverbände und Gewerkschaften werfen uns vor, beim Sozialstaat die Axt anzulegen.
+
+@cut_verteidigung
+title: Rüstungsprojekte strecken.
+subtitle: +10 Mrd. Haushaltsspielraum. Union und NATO-Partner protestieren.
+unavailable-subtitle: Weiter lässt sich der Verteidigungsetat nicht kürzen.
+choose-if: hh_verteidigung > -20
+on-arrival: hh_verteidigung -= 10; hh_spielraum += 10; union_relation -= 5; fdp_relation -= 3; coalition_dissent += 1 if in_grand_coalition; left_dissent -= 4; center_dissent += 3; reformist_dissent += 2; west_relation -= 1
+
+Wir verschieben Beschaffungen und kaufen weniger auf einmal. Die Friedensbewegung und unsere Parteilinke sind erleichtert, die Union spricht von einem „sicherheitspolitischen Offenbarungseid“, und in Brüssel und Washington wird man nervös.
+
+@cut_verkehr
+title: Investitionen in Straßen und Schienen verschieben.
+subtitle: +5 Mrd. Haushaltsspielraum. Die Wirtschaft warnt vor dem Verfall der Infrastruktur.
+unavailable-subtitle: Noch weniger Investitionen kann sich das Land nicht leisten.
+choose-if: hh_verkehr > -15
+on-arrival: hh_verkehr -= 5; hh_spielraum += 5; impuls_bip -= 0.2; impuls_alq += 0.1; gr_bda -= 3; gr_dgb -= 2; gr_klima -= 2; rural_spd -= 2; workers_spd -= 1
+
+Sanierungen von Brücken und Bahnstrecken werden um ein paar Jahre verschoben. Kurzfristig spart das Geld, langfristig wird es teurer. Bauindustrie und Pendler\*innen sind verärgert.
+
+@cut_wirtschaft
+title: Förderprogramme für Wirtschaft und Klimaschutz streichen.
+subtitle: +4 Mrd. Haushaltsspielraum. Klimabewegung und Grüne protestieren.
+unavailable-subtitle: Die Förderprogramme sind schon zusammengestrichen.
+choose-if: hh_wirtschaft > -10
+on-arrival: hh_wirtschaft -= 4; hh_spielraum += 4; gr_klima -= 6; gruene_relation -= 4; new_middle_spd -= 2; gr_bda -= 1; impuls_bip -= 0.1
+
+Zuschüsse für Wärmepumpen, Gebäudesanierung und klimafreundliche Industrie fallen kleiner aus. Die Klimabewegung wirft uns Wortbruch vor.
+
+@cut_entwicklung
+title: Bei Entwicklungszusammenarbeit und humanitärer Hilfe sparen.
+subtitle: +3 Mrd. Haushaltsspielraum. Kirchen und Hilfsorganisationen sind entsetzt.
+unavailable-subtitle: Hier ist schon gekürzt worden.
+choose-if: hh_uebrige > -6
+on-arrival: hh_uebrige -= 3; hh_spielraum += 3; left_dissent += 3; gruene_relation -= 3; new_middle_spd -= 1; union_relation += 1
+
+Die Mittel für Entwicklung und humanitäre Hilfe sinken weiter. Kirchen, Hilfswerke und die Vereinten Nationen kritisieren Deutschland scharf; in der Bevölkerung bleibt der Protest leise.
+
+@einnahmen
+title: Die Einnahmen erhöhen.
+
+Steuern: hohe Einkommen und Vermögen [+ upper_tax_rates : taxation +], niedrige Einkommen und Konsum [+ lower_tax_rates : taxation +]. Welche Steuer soll es sein?
+
+- @tax_vermoegen
+- @tax_spitze
+- @tax_mwst
+- @tax_subventionen
+- @haushalt_menu: Doch keine neuen Einnahmen.
+
+@tax_vermoegen
+title: Die Vermögensteuer wieder erheben.
+subtitle: +15 Mrd. Haushaltsspielraum. Arbeitgeber, Mittelstand, Union und FDP laufen Sturm.
+unavailable-subtitle: Die Vermögensteuer gibt es schon.
+choose-if: hh_vermoegensteuer = 0
+on-arrival: hh_vermoegensteuer = 1; hh_spielraum += 15; upper_tax_rates += 1; capital_strike_progress += 2; workers_spd += 3*(1-dissent); unemployed_spd += 2*(1-dissent); old_middle_spd -= 5; new_middle_spd -= 2; gr_bda -= 8; gr_dgb += 4; gr_vdk += 3; union_relation -= 5; fdp_relation -= 6; coalition_dissent += 2 if in_grand_coalition; left_dissent -= 6; labor_dissent -= 3; impuls_bip -= 0.1
+
+Seit 1997 wird die Vermögensteuer nicht mehr erhoben. Wir setzen sie wieder in Kraft: 1 % auf Vermögen über zwei Millionen Euro, mit Freibeträgen für Betriebe. Die Wirtschaftsverbände drohen mit Abwanderung, Familienunternehmen fürchten um ihre Substanz, und die Union kündigt eine Klage an.
+
+@tax_spitze
+title: Den Spitzensteuersatz anheben.
+subtitle: +6 Mrd. Haushaltsspielraum. Die gut verdienende Mittelschicht ist verärgert.
+unavailable-subtitle: Der Spitzensteuersatz ist bereits angehoben.
+choose-if: hh_spitzensteuer = 0
+on-arrival: hh_spitzensteuer = 1; hh_spielraum += 6; upper_tax_rates += 1; capital_strike_progress += 1; new_middle_spd -= 4; old_middle_spd -= 3; workers_spd += 2*(1-dissent); gr_bda -= 4; union_relation -= 3; fdp_relation -= 5; coalition_dissent += 1 if in_grand_coalition; left_dissent -= 3; labor_dissent -= 2
+
+Der Spitzensteuersatz steigt von 42 auf 45 %, die Reichensteuer greift früher. Gut verdienende Angestellte und Selbstständige zahlen mehr, wer wenig verdient, merkt nichts davon.
+
+@tax_mwst
+title: Die Mehrwertsteuer um zwei Punkte erhöhen.
+subtitle: +17 Mrd. Haushaltsspielraum. Trifft vor allem kleine Einkommen.
+unavailable-subtitle: Die Mehrwertsteuer ist bereits erhöht.
+choose-if: hh_mehrwertsteuer = 0
+on-arrival: hh_mehrwertsteuer = 1; hh_spielraum += 17; lower_tax_rates += 1; impuls_infl += 0.4; impuls_bip -= 0.2; workers_spd -= 5; unemployed_spd -= 4; rentner_spd -= 3; gr_vdk -= 6; gr_dgb -= 4; left_dissent += 6; labor_dissent += 5; linke_coalition_dissent += 1; fdp_relation += 1
+
+Der Regelsatz steigt von 19 auf 21 %. Das bringt viel Geld und ist einfach umzusetzen, doch es trifft alle, die ihr Einkommen fast ganz ausgeben: Beschäftigte mit kleinem Lohn, Rentner\*innen, Familien. Die Preise steigen spürbar.
+
+@tax_subventionen
+title: Dieselprivileg und Dienstwagenvorteil abbauen.
+subtitle: +8 Mrd. Haushaltsspielraum. Gut fürs Klima, schlecht für Pendler\*innen auf dem Land.
+unavailable-subtitle: Diese Subventionen sind schon abgebaut.
+choose-if: hh_subventionen = 0
+on-arrival: hh_subventionen = 1; hh_spielraum += 8; rural_spd -= 4; old_middle_spd -= 2; workers_spd -= 1; gr_klima += 6; gr_bda -= 2; gruene_relation += 4; union_relation -= 2; fdp_relation -= 3
+
+Diesel wird so besteuert wie Benzin, und teure Dienstwagen verlieren ihren Steuervorteil. Das Umweltbundesamt lobt den Abbau umweltschädlicher Subventionen, Landwirtschaft, Handwerk und Pendler\*innen auf dem Land fühlen sich abkassiert.
+
+@ausgeben
+title: Den Spielraum verteilen.
+
+Wofür setzen wir das Geld ein? (Frei: [+ hh_spielraum +] Mrd. Euro.)
+
+- @spend_rente
+- @spend_verteidigung
+- @spend_verkehr
+- @spend_bildung
+- @spend_gesundheit
+- @spend_klima
+- @haushalt_menu: Lieber noch nichts ausgeben.
+
+@spend_rente
+title: Rente und Grundsicherung im Alter stärken.
+subtitle: -10 Mrd. Haushaltsspielraum. Rentner\*innen und Sozialverbände sind zufrieden.
+unavailable-subtitle: Dafür fehlen 10 Mrd. Euro Haushaltsspielraum.
+choose-if: hh_spielraum >= 10
+on-arrival: hh_soziales += 10; hh_spielraum -= 10; rentner_spd += 4*(1-dissent); unemployed_spd += 2*(1-dissent); workers_spd += 1*(1-dissent); gr_vdk += 6; gr_dgb += 2; left_dissent -= 4; labor_dissent -= 3; fdp_relation -= 2
+
+Der Bundeszuschuss zur Rentenversicherung steigt, die Grundrente wird ausgebaut. Wer ein Leben lang gearbeitet hat, soll im Alter nicht zum Sozialamt müssen.
+
+@spend_verteidigung
+title: Die Bundeswehr besser ausstatten.
+subtitle: -10 Mrd. Haushaltsspielraum. Die Union lobt uns, die Parteilinke murrt.
+unavailable-subtitle: Dafür fehlen 10 Mrd. Euro Haushaltsspielraum.
+choose-if: hh_spielraum >= 10
+on-arrival: hh_verteidigung += 10; hh_spielraum -= 10; bundeswehr_strength += 3; union_relation += 4; fdp_relation += 2; west_relation += 1; left_dissent += 4; center_dissent -= 3; new_middle_spd += 1*(1-dissent); rentner_spd += 1*(1-dissent)
+
+Mehr Geld für Munition, Ersatzteile, Kasernen und Personal. Die NATO-Partner sind zufrieden, die Friedensbewegung fragt, warum für Panzer Geld da ist und für Schulen nicht.
+
+@spend_verkehr
+title: Schienen, Brücken und Nahverkehr sanieren.
+subtitle: -8 Mrd. Haushaltsspielraum. Gut für Konjunktur und Klima.
+unavailable-subtitle: Dafür fehlen 8 Mrd. Euro Haushaltsspielraum.
+choose-if: hh_spielraum >= 8
+on-arrival: hh_verkehr += 8; hh_spielraum -= 8; impuls_bip += 0.3; impuls_alq -= 0.15; gr_dgb += 2; gr_bda += 2; gr_klima += 2; rural_spd += 1*(1-dissent); workers_spd += 1*(1-dissent)
+
+Marode Brücken werden erneuert, die Bahn bekommt neue Strecken und Stellwerke, Busse fahren auf dem Land wieder öfter. Bauwirtschaft und Gewerkschaften begrüßen das.
+
+@spend_bildung
+title: Kitas, Schulen und Forschung ausbauen.
+subtitle: -6 Mrd. Haushaltsspielraum. Familien und die akademische Mittelschicht profitieren.
+unavailable-subtitle: Dafür fehlen 6 Mrd. Euro Haushaltsspielraum.
+choose-if: hh_spielraum >= 6
+on-arrival: hh_bildung += 6; hh_spielraum -= 6; new_middle_spd += 3*(1-dissent); workers_spd += 1*(1-dissent); gruene_relation += 2; reformist_dissent -= 2; impuls_bip += 0.1
+
+Der Bund finanziert mehr Kita-Plätze, Ganztagsschulen und Sanierungen von Schulgebäuden, dazu Forschungsprogramme an den Hochschulen. Die Wirkung zeigt sich erst in Jahren, doch Eltern merken den Unterschied sofort.
+
+@spend_gesundheit
+title: Krankenhäuser und Pflege finanzieren.
+subtitle: -5 Mrd. Haushaltsspielraum. Entlastet die Beitragszahler\*innen.
+unavailable-subtitle: Dafür fehlen 5 Mrd. Euro Haushaltsspielraum.
+choose-if: hh_spielraum >= 5
+on-arrival: hh_gesundheit += 5; hh_spielraum -= 5; rentner_spd += 2*(1-dissent); workers_spd += 1*(1-dissent); gr_vdk += 3; gr_dgb += 2; labor_dissent -= 2
+
+Der Bund übernimmt mehr Kosten der Kranken- und Pflegeversicherung, und Krankenhäuser auf dem Land bekommen Geld für den Umbau statt die Schließung. Die Beiträge steigen langsamer.
+
+@spend_klima
+title: Klimaschutz und bezahlbaren Wohnungsbau fördern.
+subtitle: -8 Mrd. Haushaltsspielraum. Klimabewegung, Mieter\*innen und Grüne sind angetan.
+unavailable-subtitle: Dafür fehlen 8 Mrd. Euro Haushaltsspielraum.
+choose-if: hh_spielraum >= 8
+on-arrival: hh_wirtschaft += 8; hh_spielraum -= 8; gr_klima += 5; gruene_relation += 3; new_middle_spd += 2*(1-dissent); workers_spd += 1*(1-dissent); impuls_bip += 0.2; impuls_alq -= 0.1
+
+Mehr Geld für sozialen Wohnungsbau, Wärmepumpen für Haushalte mit kleinem Einkommen und klimafreundliche Industrie. Die Bauwirtschaft bekommt Aufträge, die Klimabewegung nennt es „einen Anfang“.
