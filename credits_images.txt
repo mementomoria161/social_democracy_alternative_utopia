@@ -262,3 +262,6 @@ portraits/Wuest.jpg: Raimond Spekking. „Eröffnung ICE-Instandhaltungswerk Kö
 portraits/Soeder.jpg: Sandro Halank, Wikimedia Commons. „2023-10-08 Wahlabend Bayern by Sandro Halank–052.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2023-10-08_Wahlabend_Bayern_by_Sandro_Halank%E2%80%93052.jpg. Lizenz: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 
 brandmauer_demo.jpg: Stephan Sprinz. „Aufstand der Anständigen 02. Februar 2025 Berlin 11.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aufstand_der_Anst%C3%A4ndigen_02._Februar_2025_Berlin_11.jpg. Lizenz: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+
+
+hauptmenue.jpg: Stephan Sprinz. „Aufstand der Anständigen 02. Februar 2025 Berlin 15.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aufstand_der_Anst%C3%A4ndigen_02._Februar_2025_Berlin_15.jpg. Lizenz: CC BY 4.0 https://creativecommons.org/licenses/by/4.0

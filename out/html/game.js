@@ -376,7 +376,16 @@
       document.body.classList.toggle('has-resting', resting.length > 0);
       document.body.style.setProperty('--rest-n', resting.length);
       var sceneId = engine && engine.state && engine.state.sceneId ? String(engine.state.sceneId) : '';
+      // Hauptmenü und Vorspiel (Einleitung, Parteiwahl, Chronik, Ende der Ampel) im Vollbild ohne Seitenleiste (game.css „Hauptmenü“)
+      var titel = /^root\.start_menu/.test(sceneId);
+      document.body.classList.toggle('titelbild', titel);
+      document.body.classList.toggle('vorspiel', titel || !!(engine && engine.state &&
+          (!engine.state.qualities.started || !engine.state.qualities.ampel_aus_seen || /^ampel_aus/.test(sceneId))));
       if (playedCard && sceneId.split('.')[0] != playedCard.id.split('.')[0]) playedCard = null;
+      // Eventkarten, die das Monatsende erzwingt (post_event.cards_choice), liegen genauso links wie ausgespielte
+      var topId = sceneId.split('.')[0], top = scenes && scenes[topId];
+      if (!playedCard && top && top.tags && top.tags.indexOf('eventkarte') >= 0)
+          playedCard = {id: topId, title: top.title || '', img: top.cardImage || ''};
       if (engine && engine.state && engine.state.qualities.debug_autoplay > (engine.state.qualities.time || 0) && !debugBusy) {
           debugBusy = true;
           setTimeout(debugStep, 0);
@@ -1620,6 +1629,9 @@
         if (ztTimer) return;
         ztTimer = setTimeout(function() { ztTimer = null; window.decorateContent(); }, 0);
     }).observe(document.getElementById('content'), {childList: true, subtree: true}); // Karten ersetzt die Engine innerhalb der Listen
+    window.decorateContent(); // die erste Seite (Hauptmenü) steht schon, bevor der Observer läuft
+    // Einstellungen und Speichern/Laden öffnen als Kasten in der Spielfläche statt über der ganzen Seite (game.css „Fenster“)
+    ['options', 'save'].forEach(function(id) { document.getElementById('mid_panel').appendChild(document.getElementById(id)); });
     // fresh browser profiles have no saved font size yet
     if (typeof window.dendryUI.font_size !== 'number') {
         window.dendryUI.font_size = 1.1;

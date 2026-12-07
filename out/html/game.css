@@ -1285,3 +1285,80 @@ body.hand-view [data-kat]::before {
 }
 .gl-pop.locked .gl-ring-fill { animation: none; stroke-dashoffset: 0; fill: var(--link-color); }
 @keyframes gl-fill { to { stroke-dashoffset: 0; } }
+
+/* ======================================================================================
+   Hauptmenü und Vorspiel (Dez. 2026). JS: decorateContent in game.js setzt
+   body.vorspiel (vor dem Spielstart und bis zum Ende von ampel_aus: ohne Kopf- und Seitenleiste, Szene über die ganze Breite;
+   Laden und Einstellungen stehen dann im Hauptmenü) und body.titelbild (root.start_menu: Kasten mittig über img/hauptmenue.jpg).
+   Kasten und Auswahl sind die normalen (#content, ul.choices); der Titel ist gesetzt wie die Kopfleiste (Archivo fett, Untertitel kursiv).
+   ====================================================================================== */
+body.vorspiel #tools_wrapper, body.vorspiel #view_toggle, body.vorspiel header { display: none; }
+body.vorspiel #mid_panel > .background, body.vorspiel #stage, body.vorspiel.view-info #stage { grid-row: 1 / -1; grid-column: 1 / -1; }
+body.vorspiel.view-info #stage { display: flex; }
+body.titelbild #stage { align-items: center; justify-content: center; }
+body.titelbild #content > p:empty { display: none; }
+.titel { text-align: center; margin: 0.6em 0 1.4em; font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; }
+#content .titel h1 {
+  margin: 0; font: 700 clamp(1.7rem, 7vw, 2.6rem)/1.1 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-transform: none; letter-spacing: 0; text-shadow: none; overflow-wrap: anywhere;
+}
+.titel p { text-indent: 0; margin: 0; }
+.titel .titel-zusatz { font-size: clamp(1.1rem, 4.4vw, 1.5rem); font-weight: 700; line-height: 1.2; margin-top: 0.15em; }
+/* wie der Untertitel der Kopfleiste (header h2): Serifenschrift kursiv, gedämpft */
+.titel .titel-nach { font: italic 15px/1.3 "Minion Pro", Georgia, serif; opacity: 0.75; margin-top: 0.9em; }
+
+/* ======================================================================================
+   Fenster: Einstellungen und Speichern/Laden (Dez. 2026). game.js hängt #options und #save in #mid_panel;
+   sie liegen in der Rasterzelle der Spielfläche (im Vorspiel über der ganzen Breite) und sehen aus wie ein Szenenkasten.
+   Ein Klick neben den Kasten schließt sie (Engine bzw. window.showOptions).
+   ====================================================================================== */
+#mid_panel > .overlay {
+  position: relative; grid-row: 2; grid-column: 2; z-index: 2; width: auto; height: auto; min-height: 0;
+  background: none; overflow: hidden auto; overscroll-behavior: contain; padding: 2em 1.5em; box-sizing: border-box;
+}
+body.vorspiel #mid_panel > .overlay { grid-row: 1 / -1; grid-column: 1 / -1; align-self: center; max-height: 100%; }
+#mid_panel:has(> .overlay[style*="block"]) #stage { visibility: hidden; }
+.overlay_top, table.overlay_top {
+  width: 100%; max-width: 600px; margin: 0 auto; box-sizing: border-box; border: 0;
+  background-color: var(--content-bg-color); color: var(--text-color); box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+  padding: 1em 1.5em 1.5em; font-size: 1.1em; text-align: left;
+}
+table.overlay_top { border-collapse: separate; border-spacing: 0; }
+.overlay h3, #saves_table caption {
+  margin: 0.5em 0 1em; font-size: 1.35em; font-weight: normal; text-align: center; text-transform: uppercase; letter-spacing: 0.1em;
+}
+#saves_table caption { background-color: var(--content-bg-color); margin: 0; padding: 1em 0 0.5em; caption-side: top; }
+.overlay table { width: 100%; border-collapse: collapse; }
+.overlay td { padding: 0.45em 0.3em; vertical-align: middle; white-space: nowrap; }
+.overlay tr { border-bottom: 1px solid var(--border-color); }
+.overlay tr:last-child { border-bottom: 0; }
+/* Speichertabelle ist selbst der Kasten: getrennte Ränder, damit ihr Innenabstand wirkt */
+#saves_table { border-collapse: separate; border-spacing: 0; box-shadow: none; }
+#saves_table td { border-bottom: 1px solid var(--border-color); }
+#saves_table tr:nth-last-child(-n+2) td { border-bottom: 0; }
+.overlay tr:has(hr) { display: none; }
+.options td:first-child { width: 100%; }
+#saves_table td.save_info { width: 100%; white-space: normal; }
+.overlay button {
+  font: inherit; font-size: 0.9em; color: var(--link-color); background: none; cursor: pointer;
+  border: 1px solid #876; border-radius: 4px; padding: 0.2em 0.7em;
+}
+.overlay button:hover { background-color: var(--link-hover-color); }
+.overlay button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 1px; }
+.overlay .save_info { font-size: 0.85em; opacity: 0.8; }
+/* der Port hat keine Musik (Mitwirkende: „im Port ohne Musik“) */
+.overlay .music_player, .overlay tr:has(#music_text) { display: none; }
+@media screen and (max-width: 1023px) {
+  #mid_panel > .overlay { grid-column: 1; padding: 1em 16px; }
+  .overlay_top, table.overlay_top { padding: 0.8em 1em 1em; font-size: 1em; }
+  /* Speicherplätze untereinander: Knöpfe in einer Zeile, Spielstand darunter */
+  #saves_table, #saves_table tbody, #saves_table caption { display: block; }
+  #saves_table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.4em; padding: 0.45em 0; border-bottom: 1px solid var(--border-color); }
+  #saves_table tr:nth-last-child(-n+2) { border-bottom: 0; }
+  #saves_table td, #saves_table td.save_info { padding: 0; border: 0; width: auto; white-space: normal; max-width: 100%; }
+  #saves_table input[type=file] { max-width: 100%; }
+  .overlay button { padding: 0.2em 0.45em; font-size: 0.85em; }
+  #saves_table td:first-child { min-width: 3.2em; }
+  #saves_table td.save_info { order: 9; flex-basis: 100%; }
+  #saves_table td.save_info:empty { display: none; }
+}

@@ -4,23 +4,33 @@ go-to: post_event if started = 1; start_menu if started = 0
 
 @start_menu
 # party-ok: Sozialdemokratie (Spieltitel)
+# Hauptmenü im Vollbild (game.js decorateContent setzt body.titelbild, game.css „Hauptmenü“)
 new-page: true
+set-bg: img/hauptmenue.jpg
 go-to: start_menu_2
 
-= November 2024
+{!<div class="titel"><h1>Sozialdemokratie</h1><p class="titel-zusatz">Eine alternative Utopie</p><p class="titel-nach">nach „Social Democracy: An Alternate History“ von Autumn Chen</p></div>!}
 
 @start_menu_2
 
-- @start: Spiel starten
-- @election_simulation: Wahlsimulation
+- @start: Neues Spiel
+- @menu_laden: Spiel laden
+- @menu_einstellungen: Einstellungen
 - @credits: Mitwirkende
-- @game_over.achievements
-- @debug_start: Debug-Modus
+
+# Laden und Einstellungen öffnen die Fenster aus index.html über dem Hauptmenü (headless in tools/sim.js gibt es kein window)
+@menu_laden
+on-arrival: {! if (typeof window != 'undefined' && window.dendryUI) window.dendryUI.showSaveSlots(); !}
+go-to: start_menu
+
+@menu_einstellungen
+on-arrival: {! if (typeof window != 'undefined' && window.showOptions) window.showOptions(); !}
+go-to: start_menu
 
 
 @debug_start
 # party-ok: SPD (der Debug-Schnellstart spielt immer die SPD)
-subtitle: Überspringt die Einleitung (normale Schwierigkeit, SPD, Neuwahl im Februar 2025) und spielt zufällig bis Januar 2025.
+subtitle: Überspringt Einleitung und Prolog (normale Schwierigkeit, SPD, Neuwahl im Februar 2025) und spielt zufällig bis Januar 2025.
 # Debug: runs the on-arrival actions of the first choices (root.start, choose_spd, ampel_aus.frueh) and jumps to main.
 # debug_autoplay: game.js (debugStep) picks random choices until time reaches this value (3 = Januar 2025).
 on-arrival: {!
@@ -835,6 +845,7 @@ Unterstrichene Begriffe erklären sich, wenn man mit der Maus darauf zeigt. Fül
 - @intro_hard: Beginnen (schwer)
 - @intro_historical: Beginnen (historischer Modus)
 - @intro_custom: Schwierigkeit anpassen
+- @debug_start: Beginnen (Debug)
 
 @intro_easy
 on-arrival: difficulty = -1; resources = 4; dues = 3; starting_demo_strength = 2000; demo_strength = 2000; left_dissent = 10; linke_relation = 29; union_relation = 40; gruene_relation = 60; fdp_relation = 20; starting_budget = 3; budget = 3; hand_size = 4; starting_dissent = 0; starting_relations = 0;

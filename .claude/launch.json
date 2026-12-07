@@ -4,28 +4,65 @@
     {
       "name": "spiel",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765", "-d", "out/html"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "-d",
+        "out/html"
+      ],
       "port": 8765
     },
     {
       "name": "spiel-2",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8769", "-d", "out/html"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8769",
+        "-d",
+        "out/html"
+      ],
       "port": 8769,
       "autoPort": false
     },
     {
       "name": "spiel-3",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8773", "-d", "out/html"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8773",
+        "-d",
+        "out/html"
+      ],
       "port": 8773,
       "autoPort": false
     },
     {
       "name": "muster",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8771", "--bind", "127.0.0.1"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8771",
+        "--bind",
+        "127.0.0.1"
+      ],
       "port": 8771,
+      "autoPort": false
+    },
+    {
+      "name": "spiel-4",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8775",
+        "-d",
+        "out/html"
+      ],
+      "port": 8775,
       "autoPort": false
     }
   ]
