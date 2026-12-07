@@ -9,7 +9,7 @@ max-visits: 1
 on-arrival: {!
 Q.co2_abrechnung_seen = 1;
 // K2 (Weltlage im Ortsverein, Nov. 2026): Folge der Entscheidung in events/klima_ets2 (September 2027). Die Wirkung hängt davon ab,
-// wie die Einnahmen zurückfließen. Gruppengenaue Energiekosten: energie_last in climate_data (K1).
+// wie die Einnahmen zurückfließen.
 var g = Q.spd_in_government, f = 1 - (Q.dissent || 0);
 if (Q.kp_klimageld) {
     Q.co2_weg = 1;

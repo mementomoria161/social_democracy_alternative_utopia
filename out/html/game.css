@@ -1018,9 +1018,11 @@ body.dark-mode {
 #hh_ring .kl_arc { cursor: default; }
 .kl_ring_small { fill: var(--viz-muted); font-size: 0.66em; font-family: var(--viz-font); }
 .kl_levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0 1em; }
-.kl_level { padding: 0.3em 0 0.4em; cursor: pointer; line-height: 1.3; }
-.kl_level:hover, .kl_level.sel { background: var(--viz-soft); }
-.kl_level_name, .kl_level_num { font-size: 0.85em; color: var(--viz-muted); font-variant-numeric: tabular-nums; }
+.kl_level { position: relative; padding: 0.3em 0 0.4em; cursor: help; line-height: 1.3; }
+.kl_level:hover, .kl_level:focus { background: var(--viz-soft); outline: none; }
+.kl_level_tip { display: none; top: 100%; left: 0; margin-top: 2px; width: 18em; white-space: normal; font-size: 0.82em; line-height: 1.4; }
+.kl_level:hover .kl_level_tip, .kl_level:focus .kl_level_tip { display: block; }
+.kl_level_name { font-size: 0.85em; color: var(--viz-muted); font-variant-numeric: tabular-nums; }
 .kl_level_word { font-size: 1.15em; }
 .kl_level_word.l0, .kl_level_word.l1 { color: var(--kl-green); }
 .kl_level_word.l3, .kl_level_word.l4 { color: var(--kl-red); }

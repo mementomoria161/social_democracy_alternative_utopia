@@ -568,18 +568,6 @@
       }).join('') + '</div>';
   };
 
-  // S2: Standortregionen (Q.standort aus post_event: [Lage -2..+2, Gründe]); Balken wie bei den Wirtschaftsbereichen
-  var REGION_NAMES = ['Ruhrgebiet', 'Saarland', 'Niedersachsen', 'Südwesten', 'Mitteldeutschland und Lausitz'];
-  var econRegions = function(Q) {
-      if (!Q.standort || !Q.standort.length) return '';
-      var word = function(v) { return v <= -1 ? 'Krise' : v < -0.3 ? 'angespannt' : v < 0.3 ? 'stabil' : v < 1 ? 'aufwärts' : 'Aufschwung'; };
-      return '<div class="viz_card"><h1>Standortregionen</h1>' + Q.standort.map(function(r, i) {
-          var v = r[0], w = 100 * Math.min(2, Math.abs(v)) / 2 / 2;
-          return '<div class="viz_row" title="' + (r[1] || 'keine besonderen Einflüsse') + '"><span class="viz_row_name">' + REGION_NAMES[i] + '</span><span class="viz_row_val">' + word(v) +
-              '</span><span class="viz_track diverging"><span class="' + (v < 0 ? 'neg' : 'pos') + '" style="width:' + w + '%"></span></span></div>';
-      }).join('') + '<p class="poll_note">Lage der Industrieregionen (Spielmodell). Sie wirkt auf die Landtagswahlen im Saarland, in Niedersachsen und im Osten.' +
-          (Q.standort.some(function(r) { return r[1]; }) ? ' Gründe: ' + Q.standort.map(function(r, i) { return r[1] ? REGION_NAMES[i] + ': ' + r[1] : ''; }).filter(Boolean).join('; ') + '.' : '') + '</p></div>';
-  };
   window.drawEconomy = function() {
       var box = document.getElementById('econ_view');
       var Q = dendryUI.dendryEngine.state.qualities;
@@ -630,7 +618,7 @@
               var cls = diverging ? (v < 0 ? 'neg' : 'pos') : 'one';
               return '<div class="viz_row"><span class="viz_row_name">' + r.s.name + '</span><span class="viz_row_val">' + fmt(r[key]) + '</span>' +
                   '<span class="viz_track' + (diverging ? ' diverging' : '') + '"><span class="' + cls + '" style="width:' + w + '%"></span></span></div>';
-          }).join('') + '</div>' + econRegions(Q);
+          }).join('') + '</div>';
       box.innerHTML = html;
 
       // Liniendiagramm
@@ -650,9 +638,9 @@
       });
   };
 
-  // Klima-Reiter in zwei Abschnitten: unten der aktuelle Stand aller drei Bereiche nebeneinander (Ring der Emissionen nach Sektoren,
-  // Ring des Strommixes, Einschätzung der Energiepreise), oben der Verlauf als Liniendiagramm mit fester Zeitachse 2020-2045 und
-  // zwei Auswahlen, links die Ansicht (Emissionen, Strommix, Energiepreise), rechts ein Filter (Sektor bzw. Preis). Daten und Modell: source/scenes/climate_data.scene.dry
+  // Klima-Reiter in zwei Abschnitten: oben der Verlauf als Liniendiagramm mit fester Zeitachse 2020-2045 in drei Ansichten
+  // (Emissionen gesamt, Emissionen aller Sektoren, Strommix), unten der aktuelle Stand (Ring der Emissionen nach Sektoren,
+  // Ring des Strommixes, Energiepreise für Haushalte und Industrie in fünf Stufen). Daten und Modell: source/scenes/climate_data.scene.dry
   // (dendryUI.game.CLIM), Werte cl_* in den Qualities. Die beschlossenen Maßnahmen stehen auf der Karte „Klimaschutz und Energie“.
   // Reale Werte vor dem Spielstart (Jahresmittel, in der Jahresmitte eingezeichnet):
   // - Treibhausgase gesamt: CLIM.REAL (Umweltbundesamt).
@@ -660,22 +648,20 @@
   // - CO2-Preis Heizen und Tanken (BEHG): 2021 25, 2022 und 2023 je 30, 2024 45 Euro/t.
   // - Sektoren, Strommix, Gas und Industriestrom: real nur 2024 (Startwerte in CLIM).
   var KL_X0 = 2020, KL_X1 = 2045.5, KL_START = 2024 + 10 / 12;
-  var KL_VIEWS = [['emis', 'Emissionen'], ['mix', 'Strommix'], ['preis', 'Energiepreise']];
+  var KL_VIEWS = [['emis', 'Emissionen'], ['sek', 'Sektoren'], ['mix', 'Strommix']];
   // [Name, Einheit, Nachkommastellen, reale Jahreswerte]
   var HISTORY_KLIMA = Object.assign({haushaltsstrom: [], co2_national: [], sektoren: [], strommix: {}, eu_ets: [], gas_haushalte: [], industriestrom: [], geschaetzt: {}},
       window.HISTORY && window.HISTORY.klima);
   // geschätzte Werte (history_data.js, „geschaetzt“) bis einschließlich dieses Jahres, als Zeitpunkt in der Jahresmitte
   var klEst = function(key) { var y = HISTORY_KLIMA.geschaetzt[key]; return y ? y + 0.5 : null; }; // out/html/history_data.js
-  var KL_PRICES = [['Haushaltsstrom', 'ct/kWh', 1, HISTORY_KLIMA.haushaltsstrom],
-                   ['Gas für Haushalte', 'ct/kWh', 1, HISTORY_KLIMA.gas_haushalte, 'gas_haushalte'],
-                   ['Industriestrom', 'ct/kWh', 1, HISTORY_KLIMA.industriestrom, 'industriestrom'],
-                   ['CO2-Preis Heizen und Tanken', 'Euro/t', 0, HISTORY_KLIMA.co2_national]];
   var KL_P0 = [40.9, 12.3, 17.2, 45];
-  // Einschätzung der Preise (ANNAHME des Spiels): Obergrenzen für sehr niedrig, niedrig, mittel, hoch, darüber sehr hoch.
-  // Grob an der Spanne 2020-2024 ausgerichtet (Haushaltsstrom 32-46 ct, Gas 7 bis über 15 ct, Industriestrom 17-43 ct, CO2 25-45 Euro).
-  // Farbe aus Sicht der Verbraucher*innen (grün günstig, rot teuer); beim CO2-Preis ohne Farbe, weil er Klimaschutz bewirkt.
-  var KL_LEVELS = [[28, 34, 40, 46], [7, 9.5, 12, 15], [12, 15, 19, 25], [30, 50, 80, 120]];
+  // Einschätzung der Preise (ANNAHME des Spiels): Obergrenzen für sehr niedrig, niedrig, mittel, hoch, darüber sehr hoch, je Preis in Q.cl_price.
+  // Grob an der Spanne 2020-2024 ausgerichtet (Haushaltsstrom 32-46 ct, Gas 7 bis über 15 ct, Industriestrom 17-43 ct).
+  // Energiepreis Haushalte = Mittel der Stufen von Haushaltsstrom und Gas (gerundet), Industrie = Stufe des Industriestroms.
+  // Farbe aus Sicht der Verbraucher*innen (grün günstig, rot teuer).
+  var KL_LEVELS = [[28, 34, 40, 46], [7, 9.5, 12, 15], [12, 15, 19, 25]];
   var KL_WORDS = ['sehr niedrig', 'niedrig', 'mittel', 'hoch', 'sehr hoch'];
+  var klLevel = function(i, v) { var b = KL_LEVELS[i]; return b.filter(function(x) { return v >= x; }).length; };
   // Strommix im Ring (aktueller Stand): [Name, Indizes in CLIM.MIX, Farbe]
   var KL_MIX_NOW = [['Wind', [0], '--kl-m1'], ['Photovoltaik', [1], '--kl-m2'], ['Biomasse, Wasser u. a.', [2, 3, 4], '--kl-m3'],
                     ['Erdgas', [5], '--kl-m6'], ['Kohle', [6, 7], '--kl-m8'], ['Sonstige', [8], '--kl-m9']];
@@ -684,29 +670,8 @@
                 ['Erdgas', [5], '--kl-m6'], ['Kohle', [6, 7], '--kl-m8']];
   var KL_SEC_COLORS = ['--viz-s1', '--viz-s2', '--viz-s3', '--viz-s4', '--viz-s5', '--viz-s6'];
   window.klView = 'emis';
-  window.klFilter = {emis: '', preis: '0'};
   window.klFocus = null;
 
-  // K1: Energiekosten je Wählergruppe (Q.energie_last aus climate_data, Indexpunkte über 2024 nach Entlastungen)
-  var klLast = function(Q) {
-      var L = Q.energie_last;
-      if (!L) return '';
-      var keys = ['rural', 'rentner', 'workers', 'old_middle', 'new_middle', 'unemployed'];
-      var max = Math.max(10, d3.max(keys, function(k) { return L[k] || 0; }));
-      var rel = [];
-      if (Q.kp_klimageld) rel.push('Klimageld');
-      if ((Q.kp_bahn || 0) >= 1) rel.push('Deutschlandticket');
-      if ((Q.kp_waerme || 0) >= 1) rel.push('sozial gestaffelte Wärmewende');
-      if (Q.waermeplan == 1) rel.push('Preisaufsicht für Fernwärme');
-      if (Q.waermeplan == 3) rel.push('Bundesprogramm für Wärmenetze');
-      return '<h1>Wer trägt die Energiekosten?</h1>' + keys.map(function(k) {
-          var v = L[k] || 0;
-          return '<div class="poll_row"><span class="poll_name">' + POLL_GROUPS[k] + '</span><span class="poll_bar"><span style="width:' +
-              Math.round(100 * v / max) + '%; background: var(' + (v > 5 ? '--viz-s6' : '--viz-s7') + ')"></span></span><span class="poll_val">' +
-              (v > 0 ? '+' : '') + econNum(v, 1) + '</span></div>';
-      }).join('') + '<p class="poll_note">Mehrbelastung durch Strom, Heizen und Tanken gegenüber 2024 (Indexpunkte). Ab 5 Punkten kostet sie die Regierung ' +
-          'Zustimmung in der Gruppe.' + (rel.length ? ' Entlastet durch: ' + rel.join(', ') + '.' : ' Bisher ohne gezielte Entlastung.') + '</p>';
-  };
   // Haushalt-Reiter: Bundeshaushalt in Mrd. Euro als Ring. Reale Sollwerte (Ausgaben je Einzelplan) von bundeshaushalt.de
   // (internalapi/budgetData?year=JJJJ&account=expenses&quota=target&unit=single): 2024 Stand 28.03.2024, 2025 Stand 14.10.2025,
   // 2026 Stand 23.12.2025 (vom Bundestag beschlossen am 28.11.2025). Ohne Sondervermögen (Infrastruktur, KTF, Bundeswehr).
@@ -781,76 +746,61 @@
       var sum = function(a, idx) { return idx.reduce(function(x, k) { return x + (a[k] || 0); }, 0); };
 
       // Serien je Ansicht: {pts, color, cls, label, end}
-      var series = [], unit = '', digits = 0, filter = null, marks = [];
+      var series = [], unit = '', marks = [];
       if (view == 'emis') {
           unit = 'Mio. t CO2-Äquivalente';
-          filter = {key: 'emis', label: 'Sektor', options: [['', 'Gesamt'], ['alle', 'Alle Sektoren']].concat(C.SECTORS.map(function(s, i) { return [String(i), s.name]; }))};
-          var fsec = window.klFilter.emis || '';
-          if (fsec === '') {
-              var proj = Q.cl_proj && Q.cl_proj.length ? Q.cl_proj : null;
-              if (!proj) {
-                  // vor dem ersten Monatswechsel: Prognose auf einer Kopie rechnen
-                  var Qc = Object.assign({}, Q);
-                  C.project(Qc);
-                  proj = Qc.cl_proj;
-              }
-              var past = C.REAL.filter(function(r) { return r[0] >= 2018 && r[0] < 2024; });
-              series.push({pts: hist(past, 650, function(r) { return r.e; }), color: '--kl-game', cls: 'main', label: 'Emissionen'});
-              series.push({pts: proj, color: '--kl-game', cls: 'proj', label: 'Prognose', end: 'Prognose'});
-              series.push({pts: [[KL_START, 650]].concat(C.KSG.map(function(k) { return [k[0] + 0.5, k[1]]; })), color: '--kl-ksg', cls: 'ksg',
-                           label: 'Klimaschutzgesetz', end: 'Gesetz'});
-              var zeroT = 2024 + 2 * C.BUDGET / C.co2Of(C.START);
-              series.push({pts: [[2024, 650], [zeroT, 0], [KL_X1, 0]], color: '--kl-paris', cls: 'paris', label: 'Paris-Pfad', end: 'Paris'});
-              marks.push({t: 2030.5, v: C.TARGET_2030, color: '--kl-ksg', text: 'Ziel 2030'});
-          } else {
-              C.SECTORS.forEach(function(s, i) {
-                  if (fsec != 'alle' && fsec != String(i)) return;
-                  series.push({pts: hist(HISTORY_KLIMA.sektoren[i] || [], C.START[i], function(r) { return r.s[i]; }), color: KL_SEC_COLORS[i], cls: 'main', label: s.name,
-                               end: s.name.split(' ')[0]});
-                  if (fsec != 'alle') marks.push({t: 2030.5, v: s.t2030, color: KL_SEC_COLORS[i], text: 'Ziel 2030: ' + s.t2030});
-              });
+          var proj = Q.cl_proj && Q.cl_proj.length ? Q.cl_proj : null;
+          if (!proj) {
+              // vor dem ersten Monatswechsel: Prognose auf einer Kopie rechnen
+              var Qc = Object.assign({}, Q);
+              C.project(Qc);
+              proj = Qc.cl_proj;
           }
+          var past = C.REAL.filter(function(r) { return r[0] >= 2018 && r[0] < 2024; });
+          series.push({pts: hist(past, 650, function(r) { return r.e; }), color: '--kl-game', cls: 'main', label: 'Emissionen'});
+          series.push({pts: proj, color: '--kl-game', cls: 'proj', label: 'Prognose', end: 'Prognose'});
+          series.push({pts: [[KL_START, 650]].concat(C.KSG.map(function(k) { return [k[0] + 0.5, k[1]]; })), color: '--kl-ksg', cls: 'ksg',
+                       label: 'Klimaschutzgesetz', end: 'Gesetz'});
+          var zeroT = 2024 + 2 * C.BUDGET / C.co2Of(C.START);
+          series.push({pts: [[2024, 650], [zeroT, 0], [KL_X1, 0]], color: '--kl-paris', cls: 'paris', label: 'Paris-Pfad', end: 'Paris'});
+          marks.push({t: 2030.5, v: C.TARGET_2030, color: '--kl-ksg', text: 'Ziel 2030'});
+      } else if (view == 'sek') {
+          unit = 'Mio. t CO2-Äquivalente';
+          C.SECTORS.forEach(function(s, i) {
+              series.push({pts: hist(HISTORY_KLIMA.sektoren[i] || [], C.START[i], function(r) { return r.s[i]; }), color: KL_SEC_COLORS[i], cls: 'main', label: s.name,
+                           end: s.name.split(' ')[0]});
+          });
       } else if (view == 'mix') {
           unit = 'Prozent der Stromerzeugung';
           KL_MIX.forEach(function(g) {
               series.push({pts: hist(HISTORY_KLIMA.strommix[g[0]] || [], sum(C.MIX_2024, g[1]), function(r) { return sum(r.m, g[1]); }), color: g[2],
                            cls: g[0] == 'Erneuerbare' ? 'main bold' : 'main', label: g[0], end: g[0], estTo: g[0] == 'Erneuerbare' ? null : klEst('strommix')});
           });
-      } else {
-          filter = {key: 'preis', label: 'Preis', options: KL_PRICES.map(function(p, i) { return [String(i), p[0]]; })};
-          var pi = Math.max(0, Math.min(3, parseInt(window.klFilter.preis, 10) || 0)), P = KL_PRICES[pi];
-          unit = P[1]; digits = P[2];
-          series.push({pts: hist(P[3], KL_P0[pi], function(r) { return r.p[pi]; }), color: '--kl-game', cls: 'main', label: P[0], estTo: P[4] ? klEst(P[4]) : null});
-          // CO2-Preis im EU-Emissionshandel (Kraftwerke und Industrie) zum Vergleich
-          if (pi == 3) series.push({pts: hist(HISTORY_KLIMA.eu_ets, 65, function(r) { return r.p.length > 4 ? r.p[4] : null; }).filter(function(d) { return d[1] !== null; }),
-                                    color: '--kl-ksg', cls: 'main', label: 'EU-Emissionshandel', end: 'EU-ETS'});
       }
-      if (view == 'preis') series[0].end = econNum(series[0].pts[series[0].pts.length - 1][1], digits);
 
-      // Auswahlen
-      var sel = function(label, options, current, onchange) {
-          return '<label class="poll_select">' + label + ': <select onchange="' + onchange + '">' + options.map(function(o) {
-              return '<option value="' + o[0] + '"' + (o[0] == current ? ' selected' : '') + '>' + o[1] + '</option>';
-          }).join('') + '</select></label>';
-      };
-      // Aktueller Stand, alle drei Bereiche auf einen Blick: Ring der Emissionen nach Sektoren, Ring des Strommixes,
-      // Einschätzung der Energiepreise. Ein Klick wählt den Bereich (und Sektor bzw. Preis) für den Verlauf darüber.
-      var go = function(v, key, val) {
-          return 'window.klView = \'' + v + '\';' + (key ? ' window.klFilter.' + key + ' = \'' + val + '\';' : '') + ' window.drawClimate();';
-      };
+      // Aktueller Stand auf einen Blick: Ring der Emissionen nach Sektoren, Ring des Strommixes, Energiepreise in Worten.
+      // Ein Klick auf einen Ring wählt die Ansicht für den Verlauf darüber.
+      var go = function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.drawClimate();'; };
       var secNow = nowRec.s, secSum = secNow.reduce(function(a, b) { return a + b; }, 0);
       var rings = [
           {title: 'Emissionen', vals: secNow, colors: KL_SEC_COLORS, names: C.SECTORS.map(function(s) { return s.name; }),
            fmt: function(v) { return econNum(v, 0) + ' Mt'; }, big: econNum(secSum, 0), small: 'Mio. t',
-           pick: function(k) { return go('emis', 'emis', String(k)); },
-           sel: view == 'emis' && /^\d$/.test(window.klFilter.emis) ? window.klFilter.emis : null},
+           pick: function() { return go('sek'); }, sel: null},
           {title: 'Strommix', vals: KL_MIX_NOW.map(function(g) { return sum(nowRec.m, g[1]); }), colors: KL_MIX_NOW.map(function(g) { return g[2]; }),
            names: KL_MIX_NOW.map(function(g) { return g[0]; }), fmt: function(v) { return econNum(v, 0) + ' %'; },
            big: econNum(sum(nowRec.m, [0, 1, 2, 3, 4]), 0) + ' %', small: 'erneuerbar',
            pick: function() { return go('mix'); }, sel: null}
       ];
+      // Energiepreise: [Haushaltsstrom, Gas Haushalte, Industriestrom, CO2 national, CO2 EU-ETS] aus Q.cl_price
+      var cp = Q.cl_price || KL_P0.concat([65]), ct = function(v) { return econNum(v, 1) + ' ct/kWh'; };
+      var prices = [
+          {name: 'Haushalte', lv: Math.round((klLevel(0, cp[0]) + klLevel(1, cp[1])) / 2),
+           tip: 'Haushaltsstrom (' + ct(cp[0]) + ') und Gas für Haushalte (' + ct(cp[1]) + '); im Gaspreis steckt der CO2-Preis fürs Heizen (' + cp[3] + ' Euro/t).'},
+          {name: 'Industrie', lv: klLevel(2, cp[2]),
+           tip: 'Industriestrom (' + ct(cp[2]) + '); im Strompreis steckt der CO2-Preis im EU-Emissionshandel (' + (cp[4] || 65) + ' Euro/t).'}
+      ];
       var top = '<div class="kl_now_grid">' + rings.map(function(r, j) {
-          return '<div class="kl_panel' + ((j == 0 && view == 'emis') || (j == 1 && view == 'mix') ? ' sel' : '') + '"><div class="kl_panel_title">' + r.title + '</div>' +
+          return '<div class="kl_panel' + ((j == 0 && view != 'mix') || (j == 1 && view == 'mix') ? ' sel' : '') + '"><div class="kl_panel_title">' + r.title + '</div>' +
               '<svg id="kl_ring' + j + '" class="kl_ring" width="120" height="120" role="img" aria-label="' + r.title + '"></svg><div class="kl_ringlegend">' +
               r.vals.map(function(v, k) {
                   return '<div class="kl_leg' + (r.sel === String(k) ? ' sel' : '') + '" onclick="' + r.pick(k) + '">' +
@@ -858,17 +808,15 @@
                       '<span class="kl_leg_name">' + r.names[k] + '</span><span class="kl_leg_val">' + r.fmt(v) + '</span></div>';
               }).join('') + '</div></div>';
       }).join('') +
-          '<div class="kl_panel kl_panel_prices' + (view == 'preis' ? ' sel' : '') + '"><div class="kl_panel_title">Energiepreise</div><div class="kl_levels">' +
-          KL_PRICES.map(function(p, i) {
-              var v = nowRec.p[i], lv = KL_LEVELS[i].filter(function(b) { return v >= b; }).length;
-              return '<div class="kl_level' + (view == 'preis' && String(i) == window.klFilter.preis ? ' sel' : '') + '" onclick="' + go('preis', 'preis', i) + '">' +
-                  '<div class="kl_level_name">' + p[0] + '</div><div class="kl_level_word' + (i < 3 ? ' l' + lv : '') + '">' + KL_WORDS[lv] + '</div>' +
-                  '<div class="kl_level_num">' + econNum(v, p[2]) + ' ' + p[1] + '</div></div>';
+          '<div class="kl_panel kl_panel_prices"><div class="kl_panel_title">Energiepreise</div><div class="kl_levels">' +
+          prices.map(function(p) {
+              return '<div class="kl_level" tabindex="0"><div class="kl_level_name">' + p.name + '</div>' +
+                  '<div class="kl_level_word l' + p.lv + '">' + KL_WORDS[p.lv] + '</div>' +
+                  '<div class="viz_tip kl_level_tip" role="tooltip">' + p.tip + '</div></div>';
           }).join('') + '</div></div></div>';
-      box.innerHTML = vizSeg(KL_VIEWS, view, function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.drawClimate();'; }, 'Ansicht') +
-          (filter ? sel(filter.label, filter.options, window.klFilter[filter.key], 'window.klFilter.' + filter.key + ' = this.value; window.drawClimate();') : '') +
+      box.innerHTML = vizSeg(KL_VIEWS, view, go, 'Ansicht') +
           '<div id="kl_graph" class="viz_card"></div>' +
-          '<h1>Aktueller Stand</h1>' + top + klLast(Q);
+          '<h1>Aktueller Stand</h1>' + top;
       rings.forEach(function(r, j) {
           var R = 56, g0 = d3.select('#kl_ring' + j).append('g').attr('transform', 'translate(60,60)');
           g0.selectAll(null).data(d3.pie().sort(null)(r.vals.map(function(v) { return Math.max(0, v); }))).enter().append('path')
@@ -885,19 +833,19 @@
       // statt leere Vergangenheit zu zeigen. Historische Werte: out/html/history_data.js
       var firstT = d3.min(series, function(s) { return d3.min(s.pts.filter(function(d) { return d[1] !== null && d[1] !== undefined; }), function(d) { return d[0]; }); });
       var x0 = Math.max(KL_X0, Math.floor(firstT));
-      var shortUnit = view == 'mix' ? ' %' : view == 'preis' ? ' ' + unit : ' Mio. t';
+      var shortUnit = view == 'mix' ? ' %' : ' Mio. t';
       var col = function(c) { return 'var(' + c + ')'; };
       var hiV = d3.max(series, function(s) { return d3.max(s.pts.filter(function(d) { return d[0] >= x0 - 1; }), function(d) { return d[1]; }); }) || 1;
       marks.forEach(function(mk) { hiV = Math.max(hiV, mk.v); });
       VIZ.line(document.getElementById('kl_graph'), {
-          label: filter ? filter.label : unit, unit: unit, legend: true, area: true,
+          label: unit, unit: unit, legend: true, area: true,
           focus: window.klFocus, onFocus: function(k) { window.klFocus = k; },
           xDomain: [x0, KL_X1], yDomain: [0, hiV * 1.08],
           xTicks: [2020, 2025, 2030, 2035, 2040, 2045],
           past: {to: KL_START, label: 'bisher'},
           snap: function(t) { return t < KL_START ? Math.floor(t) + 0.5 : Math.floor(t * 12 + 0.001) / 12; },
           title: function(t) { return t < KL_START ? String(Math.floor(t)) : econDate(new Date(Math.floor(t), Math.floor((t % 1) * 12 + 0.001))); },
-          value: function(v) { return econNum(Math.max(0, v), view == 'preis' ? digits : 0) + shortUnit; },
+          value: function(v) { return econNum(Math.max(0, v), 0) + shortUnit; },
           marks: marks.map(function(mk) { return {x: mk.t, y: mk.v, color: col(mk.color), text: mk.text}; }),
           series: series.map(function(s, i) {
               return {key: String(i), name: s.label, color: col(s.color), points: s.pts, range: 0.5, estTo: s.estTo,

@@ -10,7 +10,7 @@ on-arrival: waermeplan_seen = 1; gm_vdk += 1
 
 # K3 (Weltlage im Ortsverein, Nov. 2026). Real: Wärmeplanungsgesetz (in Kraft seit 1.1.2024): Kommunen über 100.000 Einwohner
 # legen ihre Wärmepläne bis 30.06.2026 vor, alle übrigen bis 30.06.2028. Debatten und Entscheidungen Fiktion. waermeplan:
-# 1 Preisaufsicht Fernwärme, 2 Gasnetze länger, 3 Bundesprogramm Quartiere; wirkt in climate_data auf energie_last (K1).
+# 1 Preisaufsicht Fernwärme, 2 Gasnetze länger, 3 Bundesprogramm Quartiere.
 
 = Der Wärmeplan in deiner Stadt
 
