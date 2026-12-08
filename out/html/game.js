@@ -286,17 +286,58 @@
   // Spielfläche rechts (game.css „Layout“): Karten als Spielkarten mit Titel, Hand und Berater als Fächer,
   // die gespielte Karte bleibt neben dem Szenenfenster liegen, bis ihre Szene vorbei ist.
   var playedCard = null;
+  // Lage einer Karte auf dem Bildschirm für die Flug-Animationen: Mitte (Mitte des Begrenzungsrechtecks, gilt auch gedreht),
+  // Drehung und Breite aus den Transformationen aller Vorfahren. Unabhängig davon, wie game.css Fächer und Ablage baut.
+  var cardPose = function(el) {
+      var r = el.getBoundingClientRect(), rot = 0, scale = 1;
+      for (var n = el; n && n != document.body; n = n.parentElement) {
+          var m = new DOMMatrix(getComputedStyle(n).transform);
+          rot += Math.atan2(m.b, m.a) * 180 / Math.PI;
+          scale *= Math.hypot(m.a, m.b);
+      }
+      return {x: r.left + r.width / 2, y: r.top + r.height / 2, w: el.offsetWidth * scale, rot: rot};
+  };
+  var reducedMotion = function() { return !document.body.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   document.addEventListener('click', function(e) {
       // Capture-Phase: läuft vor dem Klick-Handler der Engine, die danach den Inhalt ersetzt
+      if (e.target.closest && e.target.closest('#content ul.choices a')) { backState = null; return; } // gewählt: kein Zurück mehr
       var a = e.target.closest && e.target.closest('#content ul.hand a.card, #content ul.pinned-cards a.card');
       if (!a || a.parentNode.classList.contains('unavailable-card')) return;
-      var img = a.querySelector('.card-img');
-      playedCard = {id: a.getAttribute('card-id') || '', title: a.getAttribute('title') || '', img: img ? img.getAttribute('src') : ''};
-      // Eventkarten lassen sich zurück auf die Hand legen: Spielstand vor dem Ausspielen merken (decorateContent)
-      var eng = window.dendryUI && window.dendryUI.dendryEngine;
-      backState = a.parentNode.getAttribute('data-kat') == 'event' && eng ? {id: playedCard.id, json: JSON.stringify(eng.getExportableState())} : null;
+      var img = a.querySelector('.card-img'), kat = a.parentNode.getAttribute('data-kat');
+      playedCard = {id: a.getAttribute('card-id') || '', title: a.getAttribute('title') || '', img: img ? img.getAttribute('src') : '',
+          // Startpunkt, Drehung und Rahmenfarbe für die Ausspiel-Animation (Ende von decorateContent)
+          from: cardPose(a),
+          kat: getComputedStyle(a).borderTopColor};
+      // „Zurück auf die Hand“ (decorateContent): Spielstand vor dem Ausspielen merken. Aktionskarten nur, wenn das Zurücklegen
+      // nicht abgeschaltet ist (gleiche Regel wie easy_discard).
+      var eng = window.dendryUI && window.dendryUI.dendryEngine, Q = eng && eng.state.qualities;
+      backState = eng && (kat == 'event' || kat == 'berater' || !(Q.difficulty > 0 && Q.discard_disabled)) ?
+          {id: playedCard.id, json: JSON.stringify(eng.getExportableState())} : null;
   }, true);
   var backState = null;
+  var returning = null; // Karte, die gerade auf die Hand zurückfliegt (Zurück-Knopf → Handansicht)
+  // Ziel des Rückflugs: die Karte in ihrer endgültigen Lage im Fächer (cardPose). Laufende CSS-Übergänge ihres li (Fächerwinkel,
+  // Absinken wartender Berater*innen) werden dafür sofort beendet, sonst landet sie in einer Zwischenlage.
+  var flyBack = function(content) {
+      var ret = returning;
+      returning = null;
+      var target = ret && content.querySelector('a.card[card-id="' + ret.id + '"]');
+      if (!target || reducedMotion()) return;
+      var li = target.parentNode;
+      li.getAnimations({subtree: true}).forEach(function(an) { an.finish(); });
+      var to = cardPose(target);
+      var el = ret.el, kat = getComputedStyle(target).borderTopColor;
+      el.style.cssText = 'position:fixed;margin:0;z-index:1000;pointer-events:none;left:' + ret.rect.left + 'px;top:' + ret.rect.top + 'px';
+      document.body.appendChild(el);
+      li.style.visibility = 'hidden'; // samt Marke der Kartenart, bis die Karte liegt
+      var dx = to.x - (ret.rect.left + ret.rect.width / 2), dy = to.y - (ret.rect.top + ret.rect.height / 2);
+      var done = function() { li.style.visibility = ''; el.remove(); };
+      el.animate([
+          {transform: 'none'},
+          {transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + to.rot + 'deg) scale(' + (to.w / el.offsetWidth) + ')',
+           borderColor: kat, borderWidth: '3px'}
+      ], {duration: 550, easing: 'cubic-bezier(.4,0,.2,1)'}).finished.then(done, done);
+  };
   // Debug-Modus (root.debug_start setzt Q.debug_autoplay): zufällige Auswahl, bis Q.time den Wert erreicht
   var debugBusy = false, debugSteps = 0;
   var debugStep = function() {
@@ -361,10 +402,15 @@
           fan.sort(function(a, b) { return rank(a) - rank(b) || lis.indexOf(a) - lis.indexOf(b); });
           // Zeile unter der Hand: Aktionskarten und Wartezeit der Berater*innen
           var desc = content.querySelector('.pinned-text-description'), cur = engine && engine.state, scene = cur && window.dendryUI.game.scenes[cur.sceneId];
+          // zwei Leisten (game.css): Aktionskarten unter den Stapeln, Wartezeit der Berater*innen nur, solange sie warten (unten rechts)
           if (desc && scene) {
-              var timer = cur.qualities.advisor_action_timer || 0;
-              desc.textContent = ((cur.currentHands[cur.sceneId] || []).length) + ' von ' + scene.maxCards + ' Aktionskarten · ' +
-                  (timer <= 0 ? 'Berater verfügbar' : 'Berater in ' + timer + (timer == 1 ? ' Monat' : ' Monaten'));
+              var timer = cur.qualities.advisor_action_timer || 0, decks = content.querySelector('ul.decks');
+              desc.textContent = timer > 0 ? 'Berater in ' + timer + (timer == 1 ? ' Monat' : ' Monaten') : '';
+              if (decks) {
+                  var info = decks.querySelector('.deck-info') || decks.appendChild(document.createElement('li'));
+                  info.className = 'deck-info';
+                  info.textContent = ((cur.currentHands[cur.sceneId] || []).length) + ' von ' + scene.maxCards + ' Aktionskarten';
+              }
           }
           [resting, fan].forEach(function(group, g) {
               group.forEach(function(li, i) {
@@ -375,6 +421,7 @@
       }
       document.body.classList.toggle('has-resting', resting.length > 0);
       document.body.style.setProperty('--rest-n', resting.length);
+      if (hand) flyBack(content); // erst hier: has-resting verschiebt die Hand
       var sceneId = engine && engine.state && engine.state.sceneId ? String(engine.state.sceneId) : '';
       // Hauptmenü und Vorspiel (Einleitung, Parteiwahl, Chronik, Ende der Ampel) im Vollbild ohne Seitenleiste (game.css „Hauptmenü“)
       var titel = /^root\.start_menu/.test(sceneId);
@@ -390,19 +437,38 @@
           debugBusy = true;
           setTimeout(debugStep, 0);
       }
-      // „Zurück auf die Hand“ nur auf der ersten Seite der Eventkarte, solange nichts gewählt ist
-      if (backState && sceneId != backState.id) backState = null;
-      if (backState && !content.querySelector('.zurueck-hand')) {
+      // „Zurück auf die Hand“ (Dez. 2026): einheitlich als Knopf unten rechts statt als Auswahlpunkt. Die Zurück-Optionen der Szenen
+      // (easy_discard, cancel_advisor_action, „Zurück“ bei Beratern und Kabinett) verschwinden aus der Liste und laufen über den
+      // Knopf. Solange auf einer frisch ausgespielten Karte nichts gewählt ist, stellt er den Spielstand vor dem Ausspielen her.
+      if (hand) backState = null;
+      var backChoice = null;
+      if (engine && engine.state && content.querySelector('ul.choices')) {
+          var adv = !!(top && top.tags && top.tags.indexOf('advisor') >= 0);
+          (engine.getCurrentChoices() || []).forEach(function(c, i) {
+              if (!(/^(easy_discard|cancel_advisor_action)$/.test(c.id) || (adv && (c.id == 'cabinet.back' || (c.id == 'root' && c.title == 'Zurück'))))) return;
+              var ca = content.querySelector('ul.choices a[data-choice="' + i + '"]');
+              if (!ca) return;
+              ca.parentNode.style.display = 'none';
+              if (backChoice === null) backChoice = i;
+          });
+      }
+      // Seiten ohne new-page hängen an: ein Knopf, der nicht mehr am Ende steht, gehört zur vorigen Seite
+      var oldBack = content.querySelector('.zurueck-hand'), wantBack = !!backState || backChoice !== null;
+      if (oldBack && (!wantBack || oldBack !== content.lastElementChild)) oldBack.remove();
+      if (wantBack && !content.querySelector('.zurueck-hand')) {
           var back = document.createElement('p'), link = document.createElement('a');
           back.className = 'zurueck-hand';
           link.href = '#';
           link.textContent = 'Zurück auf die Hand';
           link.addEventListener('click', function(ev) {
               ev.preventDefault();
+              var pc = document.querySelector('#played_card .card');
+              returning = pc && playedCard ? {id: playedCard.id, el: pc.cloneNode(true), rect: pc.getBoundingClientRect()} : null;
               var saved = backState;
               backState = null;
               playedCard = null;
               if (saved) engine.setState(JSON.parse(saved.json));
+              else engine.choose(backChoice);
           });
           back.appendChild(link);
           content.appendChild(back);
@@ -428,6 +494,20 @@
       t.textContent = playedCard.title;
       card.appendChild(t);
       box.appendChild(card);
+      // Ausspielen: Karte fliegt aus der Hand an ihren Platz und wächst, der Kartenart-Rahmen blendet dabei aus, dann klappt der Text auf
+      var from = playedCard.from;
+      playedCard.from = null;
+      if (!from || reducedMotion()) return;
+      var to = card.getBoundingClientRect(), fly = 650;
+      var start = 'translate(' + (from.x - to.left - to.width / 2) + 'px,' + (from.y - to.top - to.height / 2) + 'px) rotate(' + from.rot + 'deg) scale(' + (from.w / card.offsetWidth) + ')';
+      card.animate([
+          {transform: start, borderColor: playedCard.kat, borderWidth: '3px'},
+          {transform: 'none'}
+      ], {duration: fly, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards'});
+      content.animate([
+          {opacity: 0, clipPath: 'inset(0 100% 0 0)'},
+          {opacity: 1, clipPath: 'inset(0 0 0 0)'}
+      ], {duration: 450, delay: fly, easing: 'ease-out', fill: 'backwards'});
   };
 
 
@@ -493,6 +573,7 @@
       $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));
       dendryUI.dendryEngine._runActions(scene.onDisplay);
       window.drawAktuell();
+      window.drawEnergie();
       window.drawPolls();
       window.drawEconomy();
       window.drawGroups();
@@ -635,7 +716,7 @@
 
   // Klima-Reiter in zwei Abschnitten: oben der Verlauf als Liniendiagramm mit fester Zeitachse 2020-2045 in drei Ansichten
   // (Emissionen gesamt, Emissionen aller Sektoren, Strommix), unten der aktuelle Stand (Ring der Emissionen nach Sektoren,
-  // Ring des Strommixes, Energiepreise für Haushalte und Industrie in fünf Stufen). Daten und Modell: source/scenes/climate_data.scene.dry
+  // Ring des Strommixes; Energiepreise in fünf Stufen stehen im Status, drawEnergie). Daten und Modell: source/scenes/climate_data.scene.dry
   // (dendryUI.game.CLIM), Werte cl_* in den Qualities. Die beschlossenen Maßnahmen stehen auf der Karte „Klimaschutz und Energie“.
   // Reale Werte vor dem Spielstart (Jahresmittel, in der Jahresmitte eingezeichnet):
   // - Treibhausgase gesamt: CLIM.REAL (Umweltbundesamt).
@@ -773,7 +854,7 @@
           });
       }
 
-      // Aktueller Stand auf einen Blick: Ring der Emissionen nach Sektoren, Ring des Strommixes, Energiepreise in Worten.
+      // Aktueller Stand auf einen Blick: Ring der Emissionen nach Sektoren, Ring des Strommixes (Energiepreise: drawEnergie im Status).
       // Ein Klick auf einen Ring wählt die Ansicht für den Verlauf darüber.
       var go = function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.drawClimate();'; };
       var secNow = nowRec.s, secSum = secNow.reduce(function(a, b) { return a + b; }, 0);
@@ -786,14 +867,6 @@
            big: econNum(sum(nowRec.m, [0, 1, 2, 3, 4]), 0) + ' %', small: 'erneuerbar',
            pick: function() { return go('mix'); }, sel: null}
       ];
-      // Energiepreise: [Haushaltsstrom, Gas Haushalte, Industriestrom, CO2 national, CO2 EU-ETS] aus Q.cl_price
-      var cp = Q.cl_price || KL_P0.concat([65]), ct = function(v) { return econNum(v, 1) + ' ct/kWh'; };
-      var prices = [
-          {name: 'Haushalte', lv: Math.round((klLevel(0, cp[0]) + klLevel(1, cp[1])) / 2),
-           tip: 'Haushaltsstrom (' + ct(cp[0]) + ') und Gas für Haushalte (' + ct(cp[1]) + '); im Gaspreis steckt der CO2-Preis fürs Heizen (' + cp[3] + ' Euro/t).'},
-          {name: 'Industrie', lv: klLevel(2, cp[2]),
-           tip: 'Industriestrom (' + ct(cp[2]) + '); im Strompreis steckt der CO2-Preis im EU-Emissionshandel (' + (cp[4] || 65) + ' Euro/t).'}
-      ];
       var top = '<div class="kl_now_grid">' + rings.map(function(r, j) {
           return '<div class="kl_panel' + ((j == 0 && view != 'mix') || (j == 1 && view == 'mix') ? ' sel' : '') + '"><div class="kl_panel_title">' + r.title + '</div>' +
               '<svg id="kl_ring' + j + '" class="kl_ring" width="120" height="120" role="img" aria-label="' + r.title + '"></svg><div class="kl_ringlegend">' +
@@ -802,12 +875,7 @@
                       '<span class="econ_swatch" style="background:var(' + r.colors[k] + ')"></span>' +
                       '<span class="kl_leg_name">' + r.names[k] + '</span><span class="kl_leg_val">' + r.fmt(v) + '</span></div>';
               }).join('') + '</div></div>';
-      }).join('') +
-          '<div class="kl_panel kl_panel_prices"><div class="kl_panel_title">Energiepreise</div><div class="kl_levels">' +
-          prices.map(function(p) {
-              return '<div class="kl_level" tabindex="0" data-tip="' + grpEsc(p.tip) + '"><div class="kl_level_name">' + p.name + '</div>' +
-                  '<div class="kl_level_word l' + p.lv + '">' + KL_WORDS[p.lv] + '</div></div>';
-          }).join('') + '</div></div></div>';
+      }).join('') + '</div>';
       box.innerHTML = vizSeg(KL_VIEWS, view, go, 'Ansicht') +
           '<div id="kl_graph" class="viz_card"></div>' +
           '<h1>Aktueller Stand</h1>' + top;
@@ -1351,6 +1419,24 @@
       [2027, 5, 'Landtagswahlen in NRW, Schleswig-Holstein und Bremen'], [2027, 10, 'Landtagswahl in Niedersachsen'],
       [2028, 10, 'Landtagswahlen in Bayern und Hessen'], [2029, 9, 'Landtagswahlen in Brandenburg, Sachsen und Thüringen']];
   var AKTUELL_MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  // Energiepreise in Worten als Zeilen im Status-Abschnitt „Wirtschaft und Klima“ (#energie_view), Zahlen im Tooltip.
+  // Q.cl_price = [Haushaltsstrom, Gas Haushalte, Industriestrom, CO2 national, CO2 EU-ETS]
+  window.drawEnergie = function() {
+      var box = document.getElementById('energie_view');
+      if (!box) return;
+      var Q = dendryUI.dendryEngine.state.qualities;
+      var cp = Q.cl_price || KL_P0.concat([65]), ct = function(v) { return econNum(v, 1) + ' ct/kWh'; };
+      var prices = [
+          {name: 'Haushalte', lv: Math.round((klLevel(0, cp[0]) + klLevel(1, cp[1])) / 2),
+           tip: 'Haushaltsstrom (' + ct(cp[0]) + ') und Gas für Haushalte (' + ct(cp[1]) + '); im Gaspreis steckt der CO2-Preis fürs Heizen (' + cp[3] + ' Euro/t).'},
+          {name: 'Industrie', lv: klLevel(2, cp[2]),
+           tip: 'Industriestrom (' + ct(cp[2]) + '); im Strompreis steckt der CO2-Preis im EU-Emissionshandel (' + (cp[4] || 65) + ' Euro/t).'}
+      ];
+      box.innerHTML = prices.map(function(p) {
+          return '<p>Energiepreise ' + p.name + ': <span class="kl_word l' + p.lv + '" tabindex="0" data-tip="' + grpEsc(p.tip) + '">' + KL_WORDS[p.lv] + '</span></p>';
+      }).join('');
+  };
+
   window.drawAktuell = function() {
       var box = document.getElementById('aktuell_view');
       var Q = dendryUI.dendryEngine.state.qualities;
@@ -1479,30 +1565,27 @@
           return v;
       };
 
-      var select = function(label, current, varName) {
-          return '<label class="poll_select">' + label + ': <select onchange="window.' + varName + ' = this.value; window.drawPolls();">' +
+      // eine Auswahl der Wählergruppe für Verlauf und aktuelle Umfrage
+      var select = function(current, varName) {
+          return '<label class="poll_select">Wählergruppe: <select onchange="window.' + varName + ' = this.value; window.drawPolls();">' +
               '<option value="">Alle Wähler*innen</option>' + groups.map(function(c) {
                   return '<option value="' + c + '"' + (c == current ? ' selected' : '') + '>' + POLL_GROUPS[c] + '</option>';
               }).join('') + '</select></label>';
       };
-      var nowGroup = groups.indexOf(window.pollNowGroup) >= 0 ? window.pollNowGroup : '';
-      var html = select(group ? 'Verlauf' : 'Verlauf seit Januar 2023', group, 'pollGroup') +
+      // darunter Unterreiter: aktuelle Umfrage (für die gewählte Gruppe) oder Übersicht aller Wählergruppen
+      var view = window.pollView == 'gruppen' ? 'gruppen' : 'umfrage';
+      var html = select(group, 'pollGroup') +
           '<div id="poll_graph" class="viz_card"></div>' +
-          (group ? '<p class="poll_note">Umfragen nach Wählergruppen werden nicht monatlich veröffentlicht. Vor dem Spielstart ist der Verlauf geschätzt: ' +
-              'die Gesamtumfrage des Monats, verschoben um den Abstand der Gruppe ' +
-              (group == 'rural' ? 'bei der Bundestagswahl 2021 (amtliches Ergebnis in sehr ländlichen Kreisen, offene Punkte) und beim Spielstart.' :
-                  'bei den Wahltagsbefragungen von infratest dimap (offene Punkte) und beim Spielstart. ' +
-                  'Bei der Europawahl gab es keine Fünf-Prozent-Hürde, deshalb wählten mehr Menschen kleine Parteien.') + '</p>' : '') +
           pollWhy(Q, names) +
-          select('Aktuelle Umfrage', nowGroup, 'pollNowGroup') +
-          bars(nowGroup ? groupValues(nowGroup) : now) +
-          '<div class="poll_select">Wählergruppenübersicht</div><div class="poll_bars">' +
-          groups.map(function(c) {
+          vizSeg([['umfrage', 'Aktuelle Umfrage'], ['gruppen', 'Wählergruppen']], view,
+              function(v) { return "window.pollView = '" + v + "'; window.drawPolls();"; }, 'Ansicht') +
+          (view == 'umfrage' ? bars(group ? groupValues(group) : now) :
+          '<div class="poll_bars">' + groups.map(function(c) {
               var v = groupValues(c);
               var top = parties.reduce(function(a, b) { return v[b] > v[a] ? b : a; });
               return '<div class="poll_overview"><span class="poll_group_name">' + POLL_GROUPS[c] + '</span> <span class="poll_top">' +
                   names[top] + ' ' + Math.round(v[top]) + ' %</span>' + stack(v) + '</div>';
-          }).join('') + '</div>';
+          }).join('') + '</div>');
       box.innerHTML = html;
 
       VIZ.line(document.getElementById('poll_graph'), {

@@ -18,9 +18,6 @@ Q.profil_text = pf < 1 ? 'kaum erkennbar' : pf < 2 ? 'schwach' : pf < 3 ? 'erken
 
 [+ month : month +] [+ year +]
 
-# Aktuell: die eine wichtigste Sache des Monats (out/html/game.js, drawAktuell; ersetzt das Lagebild über der Hand)
-{!<div id="aktuell_view"></div>!}
-
 # Lagebeschreibung, früher als Text über der Hand (main.scene.dry)
 [? if year = 2024 and month = 11 : Die Ampel ist Geschichte. Bis zur Neuwahl regieren SPD und Grüne ohne eigene Mehrheit. ?]
 
@@ -43,7 +40,7 @@ Innerparteilicher Unmut: [+ dissent_percent : dissent +]
 
 Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : month +] [+ next_election_year +] ?][? if not election_scheduled : noch nicht terminiert (regulär [+ next_election_month : month +] [+ next_election_year +]) ?]
 
-= Wirtschaft
+= Wirtschaft und Klima
 
 Inflation: [+ inflation_2 +] %
 
@@ -51,15 +48,19 @@ Arbeitslosenquote: [+ unemployed_2 +] %
 
 Wirtschaftswachstum: [+ economic_growth_2 +] %
 
-= Klima
-
 Treibhausgase: [+ cl_total_i +] Mio. t im Jahr (Ziel 2030: 438)
 
 Erneuerbare am Strom: [+ cl_ee_i +] %
 
 Klimakurs: [+ cl_status_text +]
 
+# Energiepreise in Worten: out/html/game.js, drawEnergie
+{!<div id="energie_view"></div>!}
+
 [? if cl_gap2030 > 30 and year >= 2027 : Verfehlt Deutschland das EU-Ziel für Gebäude und Verkehr, drohen ab 2029 Zahlungen an andere EU-Staaten. ?]
+
+# Aktuell: die eine wichtigste Sache des Monats (out/html/game.js, drawAktuell), ganz unten im Status
+{!<div id="aktuell_view"></div>!}
 
 @economy
 
@@ -215,6 +216,6 @@ Q.socialism_disp = Math.round(Q.socialism);
 
 = Sonntagsfrage
 
-{!<div id="poll_view"> </div>!}
-
 Vertrauen in die Demokratie: [+ pro_republic_disp +] %
+
+{!<div id="poll_view"> </div>!}

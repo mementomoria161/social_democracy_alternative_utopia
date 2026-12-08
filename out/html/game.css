@@ -660,7 +660,7 @@ body.player-linke .seat.linke {
   display: flex;
   height: 7px;
   gap: 1px;
-  margin: 0.3em 0 0 1.1em;
+  margin: 0.3em 0 0;
   overflow: hidden;
 }
 .poll_group .poll_bars {
@@ -780,7 +780,7 @@ body.dark-mode .poll_bar .union, body.dark-mode .poll_stack .union {
 
 /* ---------- Diagramme: gemeinsame Farben und Bausteine (Zeichencode: charts.js und game.js) ----------
    Stil wie eine gedruckte Statistik: keine Karten, Schatten oder Rundungen. Grafiken stehen auf dem Papier der Seitenleiste,
-   oben eine kräftige Linie, unten eine feine. Daten- und Achsenschrift Archivo schmal, große Zahlen in der Serifenschrift.
+   oben eine kräftige Linie, unten eine feine. Alle Schrift in der Serifenschrift der Seite (Abschnitt „Seitenleiste“ am Ende).
    Reihenfarben s1–s6 wie Druckfarben (Preußischblau, Zinnober, Grün, Ocker, Violett, Karmin) in fester Reihenfolge,
    geprüft auf Farbfehlsichtigkeit und Kontrast (hell auf #f3f3f3, dunkel auf #242424). Texte tragen nie die Reihenfarbe. */
 body {
@@ -1002,7 +1002,6 @@ body.dark-mode {
 .kl_now_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 1.2em; margin: 0 0 0.5em; text-indent: 0; line-height: 1.4; }
 .kl_panel { min-width: 0; padding: 0.4em 0 0.6em; }
 .kl_panel_title { font-variant: small-caps; font-weight: bold; margin: 0 0 0.3em; }
-.kl_panel_prices { grid-column: 1 / -1; }
 .kl_ring { display: block; margin: 0 auto 0.4em; }
 .kl_ringlegend { font-size: 0.8em; }
 .kl_leg { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4em; padding: 0.05em 0; cursor: pointer; }
@@ -1019,13 +1018,10 @@ body.dark-mode {
 .hh_delta { color: var(--viz-muted); font-variant-numeric: tabular-nums; }
 #hh_ring .kl_arc { cursor: default; }
 .kl_ring_small { fill: var(--viz-muted); font-size: 0.66em; font-family: var(--viz-font); }
-.kl_levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0 1em; }
-.kl_level { position: relative; padding: 0.3em 0 0.4em; cursor: help; line-height: 1.3; }
-.kl_level:hover, .kl_level:focus { background: var(--viz-soft); outline: none; }
-.kl_level_name { font-size: 0.85em; color: var(--viz-muted); font-variant-numeric: tabular-nums; }
-.kl_level_word { font-size: 1.15em; }
-.kl_level_word.l0, .kl_level_word.l1 { color: var(--kl-green); }
-.kl_level_word.l3, .kl_level_word.l4 { color: var(--kl-red); }
+/* Energiepreise im Status (drawEnergie): Wort in Ampelfarbe, Zahlen im Tooltip */
+.kl_word { cursor: help; }
+.kl_word.l0, .kl_word.l1 { color: var(--kl-green); }
+.kl_word.l3, .kl_word.l4 { color: var(--kl-red); }
 
 /* Dropdown-Auswahllisten deckend (keine Transparenz) */
 select option, select optgroup {
@@ -1202,11 +1198,16 @@ body.hand-view .card-in-hand:hover, body.hand-view .pinned-card:hover,
 body.hand-view .card-in-hand:focus-within, body.hand-view .pinned-card:focus-within {
   transform: rotate(calc(var(--o, 0) * var(--fan-step))) translateY(-40px); z-index: 50 !important;
 }
-body.hand-view .pinned-text-description {
-  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); margin: 0; text-indent: 0; white-space: nowrap;
+/* Zwei Leisten (decorateContent): Aktionskarten auf der Hand unter den Stapeln (li.deck-info in ul.decks, mittig in einer
+   Zeile darunter), Wartezeit der Berater*innen bei den wartenden Karten, nur solange sie warten */
+body.hand-view .pinned-text-description, body.hand-view .deck-info {
+  margin: 0; text-indent: 0; white-space: nowrap;
   font-size: 0.85em; padding: 0.1em 0.8em; border-radius: 10px; background-color: var(--content-bg-color);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
+body.hand-view .deck-info { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 0.9em; list-style: none; }
+body.hand-view .pinned-text-description { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+body.hand-view .pinned-text-description:empty { display: none; }
 /* Wartezeit der Berater*innen (li.resting, von decorateContent): grau und halb unter dem unteren Rand,
    die spielbaren Karten rücken zur Seite; beim Überfahren taucht eine Karte ganz auf. */
 body.hand-view.has-resting { --peek: 0.55; --rest-w: calc(var(--cw) * (1 + (var(--rest-n) - 1) * 0.72)); }
@@ -1362,3 +1363,33 @@ table.overlay_top { border-collapse: separate; border-spacing: 0; }
   #saves_table td.save_info { order: 9; flex-basis: 100%; }
   #saves_table td.save_info:empty { display: none; }
 }
+
+/* ======================================================================================
+   Seitenleiste: einheitliche Schrift (Dez. 2026). Maßstab sind die Reiter Status und Regierung.
+   - Eine Schrift: die Serifenschrift der Seite, auch in Diagrammen, Legenden und Auswahllisten (früher Archivo schmal).
+   - Zwei Textgrößen: 1em für Text und für Listen mit Werten (Bundestag, Umfrage, Haushalt, Strommix, Wirtschaftsbereiche),
+     --side-small für Legenden über Diagrammen, Hinweise, Rollen und Veränderungen. Größer nur die Kennzahlen.
+   - Überschriften: h1 = Abschnitt (Versalien, gesperrt, mittig), h2 = Unterabschnitt (Kapitälchen, fett, links; ebenso
+     Felder in Klima und Wirtschaft), eine Auswahl (.poll_select) steht als eigene Zeile darunter.
+   - Werte in Listen halbfett mit Tabellenziffern, Farbkästchen überall gleich groß, Balken gleich dick.
+   ====================================================================================== */
+body { --viz-font: "Minion Pro", Georgia, serif; --side-small: 0.85em; }
+.viz, .poll_select select { font-stretch: normal; }
+#qualities h1 { margin: 1.6em 0 0.7em; }
+#qualities > h1:first-child { margin-top: 0.4em; }
+#qualities h2, .kl_panel_title, .viz_tile_label { font-size: 1em; font-variant: small-caps; font-weight: bold; letter-spacing: 0.02em; }
+#qualities h2 { margin: 1.3em 0 0.45em; text-align: left; }
+.poll_select, #klima_view .poll_select { display: block; margin: 0 0 0.8em; }
+.poll_select select { font-family: inherit; font-size: 0.9em; padding: 0.15em 0.4em; margin-left: 0.3em; }
+.viz_key, .viz_note, .viz_unit, .viz_tip, .poll_note, .poll_why, .poll_real, .econ_legend, .econ_label, .econ_trend,
+.gov_role, .gov_party, .viz_tile_delta, .grp_trend { font-size: var(--side-small); }
+.poll_why .poll_note { font-size: 1em; }
+.poll_row, .poll_top, .kl_ringlegend, .hh_panel .kl_ringlegend, .viz_row, .gov_table, .gov_card, .grp_card { font-size: 1em; }
+.poll_val, .kl_leg_val, .viz_row_val, .gov_table td:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.box, .econ_swatch, .viz_tile_label i {
+  width: 0.8em; height: 0.8em; margin-right: 0.35em; vertical-align: -0.05em; outline: 1px solid var(--border-color);
+}
+.poll_bar, .poll_stack, .viz_track { height: 7px; }
+.poll_overview { margin: 0 0 0.6em; }
+/* Klima „Aktueller Stand“: Ringe nur nebeneinander, wenn die Legende in voller Größe daneben passt */
+.kl_now_grid { grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); }
