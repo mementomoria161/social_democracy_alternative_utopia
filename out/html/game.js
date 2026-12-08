@@ -12,6 +12,11 @@
   var main = function(dendryUI) {
     ui = dendryUI;
     game = ui.game;
+    // Dossier startet geschlossen, kein Reiter ist gewählt (game.css „Seitenleiste als Dossier“)
+    if (window.matchMedia('(min-width: 1024px)').matches) {
+        document.body.classList.add('dossier-zu');
+        document.getElementById('main_tab').classList.remove('active');
+    }
 
     // Zentrale Zahlenformatierung für alle `[+ wert +]`-Einfügungen in Szenentexten.
     // Die Engine ruft ohne Anzeigeformat `value.toString()` auf und liefert dann
@@ -1616,6 +1621,17 @@
           window.alert('Im historischen Modus sind keine Umfragen verfügbar.');
           return;
       }
+      // Dossier (game.css „Seitenleiste als Dossier“): aktiver Reiter klappt zu
+      var dossier = window.matchMedia('(min-width: 1024px)').matches;
+      var q = document.getElementById('qualities');
+      var zu = document.body.classList.contains('dossier-zu');
+      if (dossier && !zu && newTab == window.statusTab) {
+          document.body.classList.add('dossier-zu');
+          document.getElementById(tabId).classList.remove('active');
+          return;
+      }
+      document.body.classList.remove('dossier-zu');
+      q.scrollTop = 0;
       var tabButton = document.getElementById(tabId);
       var tabButtons = document.getElementsByClassName('tab_button');
       for (i = 0; i < tabButtons.length; i++) {
