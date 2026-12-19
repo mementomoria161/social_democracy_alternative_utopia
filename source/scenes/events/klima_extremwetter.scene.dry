@@ -5,7 +5,7 @@ tags: eventkarte
 is-pinned-card: true
 card-image: img/hochwasser.jpg
 view-if: year >= 2026 and month >= 7 and month <= 9 and (duerre_year = year or flut_year = year) and extremwetter_last_year != year and chancellor_party != "AfD"
-max-visits: 3
+max-visits: 1
 on-arrival: {!
 Q.klima_extremwetter_seen += 1; Q.extremwetter_last_year = Q.year;
 Q.klima_strength += 40; Q.gm_klima += 2;

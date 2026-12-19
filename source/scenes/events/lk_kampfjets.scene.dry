@@ -1,15 +1,13 @@
 title: Kampfjets
 subtitle: Kitas statt Kampfjets?
-tags: eventkarte
-is-pinned-card: true
-card-image: img/kampfjet.jpg
 new-page: true
 face-image: img/kampfjet.jpg
-view-if: player = "linke" and not spd_in_government and panzerkreuzer_seen = 0 and year = 2026 and month >= 8
+view-if: player = "linke" and not spd_in_government and lk_kampfjets_seen = 0 and ((year = 2026 and month >= 8) or year = 2027)
 max-visits: 1
-on-arrival: panzerkreuzer_seen = 1; panzerkreuzer_funded = 1
+on-arrival: lk_kampfjets_seen = 1
 
 # Linke-Gegenstück zu panzerkreuzer/panzerkreuzer_ministry in der Opposition (Durchgang 4.3). Die Jets werden bestellt.
+# Dez. 2026: Option der Karte „Kundgebung“; die Bestellung selbst (panzerkreuzer_seen/_funded) setzt post_event im August 2026.
 
 = Kampfjets
 

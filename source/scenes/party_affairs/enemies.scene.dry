@@ -1,6 +1,6 @@
 title: Wer ist unser Gegner?
 new-page: true
-view-if: year <= 2027 and enemies_timer <= 0
+view-if: year <= 2029 and enemies_timer <= 0
 on-arrival: month_actions += 1; enemies_timer = 18
 max-visits: 3
 is-card: true
@@ -21,6 +21,7 @@ Gegen wen richten wir unsere Kampagnen? Eine Partei, die alle gleichzeitig angre
 - @kpd: Die Linke.
 - @lk_spd: Die SPD, die Hartz IV erfunden hat und jetzt den Sozialabbau der Union mitträgt.
 - @bourgeois: Die Union und die FDP.
+- @understanding_enemy
 - @lk_bourgeois: Die Parteien der Reichen: Union und FDP, allen voran Friedrich Merz.
 - @easy_discard
 

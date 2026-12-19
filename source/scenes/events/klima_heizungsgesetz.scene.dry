@@ -1,9 +1,6 @@
 title: Streit um das Heizungsgesetz
 subtitle: Die Union will die 65-Prozent-Regel abschaffen.
 new-page: true
-tags: eventkarte
-is-pinned-card: true
-card-image: img/waermepumpe.jpg
 view-if: year = 2026 and month >= 2 and month <= 6 and union_in_government and kp_waerme >= 0 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: {!
@@ -12,6 +9,8 @@ Q.klima_heizungsgesetz_seen = 1; Q.gm_bda += 1; Q.gm_klima += 1;
 if (!Q.spd_in_government) Q.kp_waerme = (Q.cl_pressure || 0) >= 2 ? 0 : -1;
 !}
 face-image: img/waermepumpe.jpg
+# Dez. 2026: keine Eventkarte mehr, sondern Option in der Karte „Klimaschutz und Energie / Klimakampagne“ (Streichliste im Artefakt „Ereignisse im Spielverlauf“).
+# Entscheidet die Koalition ohne uns, setzt post_event im Juli 2026 kp_waerme wie unten.
 
 # Durchgang 4.6 (Klima). Real: Der Koalitionsvertrag von Union und SPD (April 2025) kündigt an, das Heizungsgesetz abzuschaffen und durch
 # ein „technologieoffeneres, flexibleres und einfacheres“ Gesetz zu ersetzen. Der Verlauf ab 2026 ist Fiktion. Setzt kp_waerme.

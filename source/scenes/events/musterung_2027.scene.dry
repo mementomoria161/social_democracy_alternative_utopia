@@ -1,13 +1,9 @@
 title: Post vom Karrierecenter
 subtitle: Die ersten jungen Männer werden gemustert.
 new-page: true
-tags: eventkarte
-is-pinned-card: true
-card-image: img/kampfjet.jpg
-view-if: year = 2027 and month >= 7 and musterung_seen = 0 and chancellor_party != "AfD"
+view-if: (year > 2027 or (year = 2027 and month >= 7)) and musterung_seen = 0 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: musterung_seen = 1
-go-to: linke if player = "linke"; opposition if player = "spd" and not spd_in_government
 
 # G1 (Weltlage im Ortsverein, Nov. 2026). Real: Das Gesetz zur Modernisierung des Wehrdienstes gilt seit dem 1.1.2026; alle
 # Männer ab Jahrgang 2008 müssen ab dem 1.7.2027 zur Musterung, der Dienst bleibt freiwillig, eine Bedarfswehrpflicht braucht

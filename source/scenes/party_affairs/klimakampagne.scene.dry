@@ -20,7 +20,30 @@ card-image: img/klimastreik.jpg
 - @zusammen
 - @revier
 - @druck
+- @opp_heizung
+- @opp_waermeplan
+- @opp_revier2030
 - @easy_discard
+
+# Dez. 2026: frühere Eventkarten, in der Opposition hier (in der Regierung in „Klimaschutz und Energie“). go-to prüft view-if nicht,
+# deshalb stehen die Bedingungen der Ereignisse hier noch einmal.
+@opp_heizung
+title: Streit um das Heizungsgesetz
+subtitle: Die Union will die 65-Prozent-Regel abschaffen.
+view-if: not spd_in_government and klima_heizungsgesetz_seen = 0 and year = 2026 and month >= 2 and month <= 6 and union_in_government and chancellor_party != "AfD"
+go-to: klima_heizungsgesetz
+
+@opp_waermeplan
+title: Der Wärmeplan in deiner Stadt
+subtitle: Bis Ende Juni legen auch die kleineren Kommunen ihre Wärmepläne vor.
+view-if: not spd_in_government and waermeplan_seen = 0 and (year > 2028 or (year = 2028 and month >= 5)) and chancellor_party != "AfD"
+go-to: waermeplan_2028
+
+@opp_revier2030
+title: Schicht im Rheinischen Revier
+subtitle: Die letzten Braunkohleblöcke gehen vom Netz.
+view-if: not spd_in_government and revier_seen = 0 and year = 2030 and month >= 3 and chancellor_party != "AfD"
+go-to: revier_2030
 
 @antrag
 title: Im Bundestag Anträge für Tempolimit, Klimageld und ein Sofortprogramm stellen.

@@ -24,6 +24,7 @@ Freier Haushaltsspielraum: [+ hh_spielraum +] Mrd. Euro. Den ganzen Haushalt zei
 - @kuerzen: Ausgaben kürzen.
 - @einnahmen: Die Einnahmen erhöhen.
 - @ausgeben: Den Spielraum verteilen.
+- @haushaltswoche
 - @root: Den Haushalt so lassen.
 - @easy_discard
 

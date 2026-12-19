@@ -224,6 +224,14 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
         }
     }
     Q.party_support_records.push(party_support_results);
+    // Dez. 2026: Folgen früherer Eventkarten, die jetzt Karten sind und deshalb nicht in jedem Spiel kommen.
+    // BSW ein Jahr unter 5 % -> events/linke_bsw_rueckkehrer; Heizungsgesetz ohne uns (sonst events/klima_heizungsgesetz);
+    // Kampfjets im Linke-Spiel in der Opposition (sonst panzerkreuzer/panzerkreuzer_ministry).
+    Q.bsw_unter5 = (Q.bsw_normalized || 0) * 100 < 5 ? (Q.bsw_unter5 || 0) + 1 : 0;
+    if (Q.year == 2026 && Q.month == 7 && !Q.klima_heizungsgesetz_seen && !Q.spd_in_government && Q.union_in_government && Q.kp_waerme >= 0 && Q.chancellor_party != "AfD") {
+        Q.klima_heizungsgesetz_seen = 1; Q.kp_waerme = (Q.cl_pressure || 0) >= 2 ? 0 : -1;
+    }
+    if (Q.player == "linke" && Q.year == 2026 && Q.month == 8 && !Q.spd_in_government && !Q.panzerkreuzer_seen) { Q.panzerkreuzer_seen = 1; Q.panzerkreuzer_funded = 1; }
     Q.economic_records.push({'date': new Date(Q.year, Q.month - 1),
                              'inflation': Math.round(Q.inflation * 100) / 100,
                              'unemployment': Math.round(Q.unemployed * 100) / 100,

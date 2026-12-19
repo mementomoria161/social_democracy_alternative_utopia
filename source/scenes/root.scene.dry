@@ -824,6 +824,11 @@ Q.hybrid_seen = 0; Q.br_wahl_2030_seen = 0; Q.br_wahl_score = 0; Q.br_wahl_resul
 Q.waermeplan_seen = 0; Q.waermeplan = 0; Q.extremwetter_vorsorge = 0; Q.revier_seen = 0; Q.revier_choice = 0;
 Q.fachkraefte_seen = 0; Q.fachkraefte_choice = 0;
 Q.planung_seen = 0; Q.china_seen = 0; Q.china_choice = 0; Q.eu_kredite_seen = 0; Q.eu_kredite = 0;
+// Dez. 2026 (Artefakt „Ereignisse im Spielverlauf“): frühere Eventkarten als Karten. einwanderung/mietenkampagne: neue Karten,
+// mietwucher_n: Wiederholungen des Mietwucher-Rechners, lk_kampfjets_seen: Option der Kundgebung,
+// bsw_unter5: Monate in Folge mit dem BSW unter 5 % (post_event, löst events/linke_bsw_rueckkehrer aus), bsw_rueckkehr: 1 offen, 2 einzeln, 3 nein.
+Q.timers.push('einwanderung', 'mietenkampagne'); Q.einwanderung_timer = 0; Q.mietenkampagne_timer = 0; Q.mietwucher_n = 0;
+Q.lk_kampfjets_seen = 0; Q.bsw_unter5 = 0; Q.bsw_rueckkehr = 0; Q.mietenstopp_ja = 0; Q.mk_spd = 0;
 // Eventkarten (post_event): 1, wenn am Monatsende noch eine Eventkarte offen ist
 Q.event_card_due = 0;
 !}

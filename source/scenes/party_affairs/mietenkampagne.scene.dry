@@ -1,0 +1,79 @@
+title: Mietenkampagne
+subtitle: Bezahlbares Wohnen zum Thema machen.
+new-page: true
+is-card: true
+tags: party_affairs
+on-arrival: gm_vdk += 2 if mietenstopp_kampagne_seen = 0; mietenstopp_kampagne_seen = 1; mietenkampagne_timer = 8; month_actions += 1
+# Nur ziehen, solange noch eine Option wählbar ist: mk_spd zählt die einmaligen SPD-Optionen, mietenstopp_ja den Mietenstopp.
+view-if: mietenkampagne_timer <= 0 and ((player = "linke" and n_elections >= 1 and (resources >= 1 or mietenstopp_ja = 0)) or (player = "spd" and year >= 2026 and mk_spd < 3))
+card-image: img/mietendemo.jpg
+
+# Dez. 2026: ersetzt die Eventkarten mietenstopp_kampagne und linke_mietenkampagne (Entwurf im Artefakt „Ereignisse im Spielverlauf“).
+# Real: Kampagne „Mietenstopp“ von Mieterbund, DGB und Paritätischem seit 2019; Mietwucher-Rechner der Linken (2025); Volksentscheid
+# „Deutsche Wohnen & Co. enteignen“ in Berlin 2021 (59,1 Prozent Ja). mietenkampagne: Stärke der Mieten-Kampagne der Linken
+# (auch Parteiorganisationen; zählt bei der Berlin-Wahl im September 2026). Mietenstopp und Mietendeckel sind eine Option.
+
+= Mietenkampagne
+
+In München, Berlin, Hamburg und Frankfurt zahlen viele Haushalte mehr als ein Drittel ihres Einkommens für die Miete. Mieterbund, Initiativen, Gewerkschaften und Sozialverbände fordern einen bundesweiten Mietenstopp: Sechs Jahre lang sollen die Mieten in angespannten Wohnungsmärkten höchstens mit der Inflation steigen. Vermieter- und Wirtschaftsverbände warnen, das würge den Wohnungsbau ab.
+
+[? if player = "spd" : In der Partei streiten Parteilinke und Seeheimer Kreis, ob strengere Regeln helfen oder nur mehr Neubau. ?][? if player = "linke" : Mieten sind das Thema, mit dem wir 2025 in die Großstädte zurückgekommen sind. Mit unserem Online-Rechner haben Tausende ihre Miete geprüft und Geld zurückgefordert. ?]
+
+Womit gehen wir in die Kampagne?
+
+- @unterstuetzen
+- @mietpreisbremse
+- @bauen
+- @mietwucher
+- @enteignen
+- @easy_discard
+
+@unterstuetzen
+title: Den Mietenstopp unterstützen und im Bundestag beantragen.
+subtitle: Kostenlos. Streit, wenn wir mit der Union regieren.
+max-visits: 1
+on-arrival: mietenstopp_ja = 1; mk_spd += 1 if player = "spd"; gr_vdk += 15; gm_vdk += 1; gr_bda -= 5; left_dissent -= 4 if player = "spd"; labor_dissent -= 3 if player = "linke"; center_dissent -= 3 if player = "linke"; reformist_dissent += 3; workers_spd += 0.5*(1-dissent); new_middle_spd += 0.5*(1-dissent); old_middle_spd -= 0.5; coalition_dissent += 1 if spd_in_government and union_in_government; mietenkampagne += 1 if player = "linke"; linke_relation += 1 if player = "linke"
+
+Wir bringen den Mietenstopp in den Bundestag ein und stehen mit dem Bündnis auf der Bühne. Die Mieterbewegung feiert uns, Eigentümerverbände sprechen von Enteignung durch die Hintertür.
+
+@mietpreisbremse
+title: Die Mietpreisbremse verschärfen und Schlupflöcher schließen.
+subtitle: Kostenlos
+view-if: player = "spd"
+max-visits: 1
+on-arrival: mk_spd += 1; gr_vdk += 6; center_dissent -= 2; new_middle_spd += 0.3*(1-dissent)
+
+Wir wollen die Ausnahmen bei möblierten Wohnungen und Kurzzeitvermietung streichen und Verstöße bestrafen. Der Mieterbund nennt das einen Anfang, mehr nicht.
+
+@bauen
+title: Bauen, bauen, bauen: Nur mehr Wohnungen senken die Mieten.
+subtitle: Kostenlos
+view-if: player = "spd"
+max-visits: 1
+on-arrival: mk_spd += 1; gr_vdk -= 8; gr_bda += 4; reformist_dissent -= 3; left_dissent += 4
+
+Wir werben für schnellere Genehmigungen und mehr Neubau. Die Bauwirtschaft lobt uns. Mieterinitiativen erinnern daran, dass Neubauwohnungen für 20 Euro pro Quadratmeter niemandem helfen.
+
+@mietwucher
+title: Den Mietwucher-Rechner bundesweit bewerben und überhöhte Mieten anzeigen.
+subtitle: -1 Ressource. Bei jeder Wiederholung halb so wirksam.
+view-if: player = "linke"
+choose-if: resources >= 1
+unavailable-subtitle: Dafür fehlen uns die Mittel.
+on-arrival: {!
+var f = Math.pow(0.5, Q.mietwucher_n || 0), d = 1 - (Q.dissent || 0);
+Q.mietwucher_n = (Q.mietwucher_n || 0) + 1;
+Q.resources -= 1; Q.mietenkampagne += 2; Q.lk_orga += 1;
+Q.new_middle_spd += 2 * d * f; Q.unemployed_spd += 1.5 * d * f; Q.workers_spd += 1 * d * f; Q.center_strength += 3 * f;
+!}
+
+Zehntausende Mieter\*innen geben ihre Daten ein. In jedem zweiten Fall liegt die Miete über der Mietpreisbremse. Lokalzeitungen berichten über Vermieter, die nach unseren Anzeigen Geld zurückzahlen müssen.
+
+@enteignen
+title: In Berlin die Umsetzung des Volksentscheids zur Vergesellschaftung erzwingen.
+subtitle: Kostenlos. Nur bis zur Berliner Wahl im September 2026.
+view-if: player = "linke" and (year < 2026 or (year = 2026 and month <= 9))
+max-visits: 1
+on-arrival: mietenkampagne += 2; left_strength += 4; left_dissent -= 4; reformist_dissent += 3; new_middle_spd += 1*(1-dissent); old_middle_spd -= 1; nationalization_support += 1
+
+Gemeinsam mit der Initiative werben wir für ein Vergesellschaftungsgesetz. Die Immobilienlobby warnt vor dem „Ende des Standorts Berlin“. In Neukölln und Wedding hängen die gelb-lila Plakate wieder in den Fenstern.

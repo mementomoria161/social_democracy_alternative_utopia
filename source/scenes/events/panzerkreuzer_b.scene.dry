@@ -1,12 +1,9 @@
 title: Neues Rüstungspaket
 subtitle: Eine politische Frage
-tags: eventkarte
-is-pinned-card: true
-card-image: img/kampfjet.jpg
 on-arrival: panzerkreuzer_b_seen = 1
 new-page: true
 face-image: img/kampfjet.jpg
-view-if: panzerkreuzer_b_seen = 0 and year = 2028 and month >= 2 and (spd_in_government = 1 or spd_toleration = 1)
+view-if: panzerkreuzer_b_seen = 0 and (year > 2028 or (year = 2028 and month >= 2)) and (spd_in_government = 1 or spd_toleration = 1)
 
 = Neues Rüstungspaket
 
