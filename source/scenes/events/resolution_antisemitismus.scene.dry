@@ -4,7 +4,8 @@ new-page: true
 tags: eventkarte
 is-pinned-card: true
 card-image: img/synagoge.jpg
-view-if: year = 2024 and month = 11
+# Dez. 2026: im SPD-Spiel erst im Dezember, um den vollen November (Ampel-Aus, K-Frage) zu entzerren.
+view-if: year = 2024 and ((month = 11 and player = "linke") or (month = 12 and player = "spd"))
 max-visits: 1
 priority: 2
 on-arrival: resolution_antisemitismus_seen = 1
@@ -17,7 +18,7 @@ face-image: img/synagoge.jpg
 = „Nie wieder ist jetzt“
 
 # party-ok: SPD (reale Antragsteller der Resolution vom 7. November 2024)
-Einen Tag nach dem Bruch der Ampel stimmt der Bundestag über eine Resolution ab, die SPD, Union, Grüne und FDP nach monatelangen Verhandlungen gemeinsam eingebracht haben: „Nie wieder ist jetzt: Jüdisches Leben in Deutschland schützen, bewahren und stärken“. Sie stützt sich auf die Antisemitismus-Definition der Internationalen Allianz für Holocaust-Gedenken (IHRA) und will verhindern, dass öffentliches Geld an Projekte geht, die Antisemitismus verbreiten oder das Existenzrecht Israels in Frage stellen.
+[? if player = "linke" : Einen Tag nach dem Bruch der Ampel ?][? if player = "spd" : Noch vor der Auflösung ?] stimmt der Bundestag über eine Resolution ab, die SPD, Union, Grüne und FDP nach monatelangen Verhandlungen gemeinsam eingebracht haben: „Nie wieder ist jetzt: Jüdisches Leben in Deutschland schützen, bewahren und stärken“. Sie stützt sich auf die Antisemitismus-Definition der Internationalen Allianz für Holocaust-Gedenken (IHRA) und will verhindern, dass öffentliches Geld an Projekte geht, die Antisemitismus verbreiten oder das Existenzrecht Israels in Frage stellen.
 
 Jüdische Gemeinden begrüßen die Resolution nach einem Jahr mit so vielen antisemitischen Vorfällen wie nie zuvor. Wissenschaftler\*innen, Künstler\*innen und Jurist\*innen warnen dagegen vor Eingriffen in die Kunst- und Wissenschaftsfreiheit, die Palästina-Bewegung spricht von einem Maulkorb. [? if player = "linke" : Die Linke ist nicht beteiligt worden. In der Gruppe im Bundestag gehen die Meinungen weit auseinander. ?][? if player = "spd" : Die SPD-Fraktion hat die Resolution mitverhandelt, doch in der SPD-Linken und bei den Jusos gibt es Unbehagen. ?]
 

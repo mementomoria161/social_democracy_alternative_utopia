@@ -4,7 +4,8 @@ new-page: true
 tags: eventkarte
 is-pinned-card: true
 card-image: img/parteitag.jpg
-view-if: wahlprogramm_seen = 0 and bundestag_dissolved = 1 and n_elections = 0
+# Dez. 2026: im Januar wie die realen Parteitage (Dezember nur bei Wahl im Januar), entzerrt den vollen Dezember.
+view-if: wahlprogramm_seen = 0 and bundestag_dissolved = 1 and n_elections = 0 and (year = 2025 or next_election_month = 1)
 max-visits: 1
 priority: 0
 on-arrival: wahlprogramm_seen = 1
