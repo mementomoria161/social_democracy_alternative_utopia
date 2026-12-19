@@ -167,7 +167,9 @@ document.getElementById('bundestag_table').innerHTML = table +
     'Regierungsparteien (fett): <b>' + govSeats + '</b> von ' + seats + ' Sitzen, ' + (govSeats >= needed ? 'eigene Mehrheit' : 'keine eigene Mehrheit') + ' (' + needed + ' nötig).' +
     (seats != 630 ? ' „Sonstige“: fraktionslose Abgeordnete, darunter der SSW.' : '');
 
-var width = document.getElementById('qualities').offsetWidth;
+// Innenbreite des Fensters (ohne Innenabstand und Scrollleiste)
+var qEl = document.getElementById('qualities'), qCs = getComputedStyle(qEl);
+var width = qEl.clientWidth - parseFloat(qCs.paddingLeft) - parseFloat(qCs.paddingRight);
 var svg = document.getElementById('bundestag_sidebar');
 svg.style.width = width + 'px';
 svg.style.height = width / 2 + 'px';
@@ -215,7 +217,5 @@ Q.socialism_disp = Math.round(Q.socialism);
 !}
 
 = Sonntagsfrage
-
-Vertrauen in die Demokratie: [+ pro_republic_disp +] %
 
 {!<div id="poll_view"> </div>!}

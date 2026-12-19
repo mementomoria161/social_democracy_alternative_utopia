@@ -818,6 +818,19 @@ body {
 .viz_zero, .viz_base { stroke: var(--viz-zero); stroke-width: 1; }
 .viz_past_label { fill: var(--viz-muted); font-size: 10px; font-style: italic; }
 .viz_event { stroke: var(--viz-ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.viz_now { stroke: var(--viz-ink); stroke-width: 1.5; }
+.viz_now_label { fill: var(--viz-ink); font-size: 10px; font-weight: bold; }
+/* Sonntagsfrage (drawPolls): Liste wie .gov_table, rechts daneben Säulen; Klick hebt eine Partei im Verlauf hervor */
+.poll_sonntag { display: flex; align-items: stretch; gap: 1.5em; margin: 0 0 0.6em; }
+.poll_list { flex: none; }
+#poll_view [data-pick], .econ_list tr { cursor: pointer; }  /* klickbar nur im Umfragen-Reiter (pollPickBind), nicht in „Aktuell“ */
+.poll_list tr.dim, .poll_cols span.dim { opacity: 0.35; }
+.poll_list tr:focus-visible { outline: 2px solid var(--link-color); }
+.poll_cols {
+  flex: 1; min-width: 0; max-width: 18em; display: flex; align-items: flex-end; gap: 4px; padding: 0.4em 0 0;
+  border-bottom: 1px solid var(--viz-ink);
+}
+.poll_cols span { flex: 1; max-width: 2.2em; min-height: 1px; }
 .viz_event_label { fill: var(--viz-ink); font-size: 10px; font-weight: 600; }
 .viz_line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .viz_line.bold { stroke-width: 3; }
@@ -850,28 +863,24 @@ body {
 .viz_key b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .viz_key:hover, .viz_key.sel { font-weight: 600; }
 .viz_key.dim { opacity: 0.4; }
-/* Untertabs (Klima, Politik, Wirtschaftsbereiche) sehen aus wie die Reiterleiste oben */
-.viz_seg, .grp_views { display: flex; flex-wrap: wrap; margin: 0 0 0.7em; background-color: var(--tab-bg-color); }
+/* Untertabs (Klima, Politik, Wirtschaftsbereiche) als Pillen im Karton der Ordner (Farben: Abschnitt
+   „Seitenleiste als Ordnerreihe“): die gewählte Pille ist gefüllt und fett, die anderen nur umrandet */
+.viz_seg, .grp_views { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 0.8em; padding: 0; background: none; }
 .viz_seg button, .grp_view_btn {
-  font: inherit; font-size: 0.9em; color: var(--text-color); background-color: var(--tab-color);
-  border: none; outline: none; padding: 6px 10px; cursor: pointer;
+  padding: 0.3em 0.95em; cursor: pointer;
+  font: 500 0.82em/1.2 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text-color);
+  background: none; border: 1.5px solid var(--mappe-kante); border-radius: 999px; opacity: 0.75;
 }
-.viz_seg button:hover, .grp_view_btn:hover { background-color: var(--tab-hover-color); }
-.viz_seg button.active, .grp_view_btn.active { background-color: var(--content-bg-color); }
-/* Kennzahlen: drei Felder wie im Klima-Reiter, Farbquadrat als Schlüssel zur Linie im Verlauf */
-.viz_tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.2em; margin: 0.2em 0 0; }
-.viz_tile {
-  display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; font: inherit; color: var(--viz-ink);
-  background: none; border: 0; padding: 0.4em 0 0.3em; cursor: pointer; line-height: 1.25;
-}
-.viz_tile.dim { opacity: 0.45; }
-.viz_tile_label { font-variant: small-caps; font-weight: bold; white-space: nowrap; }
-.viz_tile_label i { display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.3em; background: var(--tile); }
-.viz_tile_value { font-family: "Minion Pro", Georgia, serif; font-size: 2.1em; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-.viz_tile_value small { font-size: 0.5em; color: var(--viz-muted); }
-.viz_tile_delta { font-size: 0.85em; color: var(--viz-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.viz_tile_delta.good { color: var(--viz-good); }
-.viz_tile_delta.bad { color: var(--viz-bad); }
+.viz_seg button:hover, .grp_view_btn:hover { background: var(--mappe-hell); color: var(--tinte); opacity: 1; }
+.viz_seg button.active, .grp_view_btn.active { background: var(--mappe); color: var(--tinte); font-weight: 700; opacity: 1; }
+.viz_seg button:focus-visible, .grp_view_btn:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+/* Kennzahlen im Wirtschafts-Reiter: Liste wie .gov_table (Klickverhalten wie die Sonntagsfrage, .poll_list), Veränderung blass */
+.econ_list { margin: 0.2em 0 0; }
+.gov_table.econ_list td:last-child { font-weight: normal; padding-left: 0.6em; font-size: var(--side-small); color: var(--viz-muted); white-space: nowrap; }
+.econ_list td:nth-child(3) { font-weight: 600; font-variant-numeric: tabular-nums; }
+.econ_list td.econ_delta.good { color: var(--viz-good); }
+.econ_list td.econ_delta.bad { color: var(--viz-bad); }
+.econ_list + .viz_note { text-align: left; }
 .viz_note { font-size: 0.8em; color: var(--viz-muted); text-align: right; text-indent: 0; margin: 0.25em 0 0.7em; }
 /* Rangliste: Name und Wert, darunter ein schmaler Balken mit geraden Enden */
 .viz_row { display: grid; grid-template-columns: 1fr auto; gap: 0.05em 0.8em; margin: 0 0 0.55em; font-size: 0.85em; }
@@ -956,32 +965,15 @@ body.dark-mode .grp_party.union { fill: #888; }
 }
 .grp_line.neg { border-top-color: var(--viz-neg); }
 .grp_line { border-top-width: 3px; }
-.grp_card {
-  padding: 0.5em 0;
-  margin: 0.5em 0;
-  font-size: 0.9em;
-  min-height: 3em;
-}
-.grp_card > div { margin: 0.2em 0; }
-.grp_card_head { display: flex; align-items: center; gap: 0.4em; }
-.grp_card_stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4em 1.2em;
-  align-items: flex-end;
-}
-.grp_card_stats .econ_value small { font-size: 0.55em; opacity: 0.7; }
 .econ_trend.up { color: var(--viz-good); opacity: 1; }
 .econ_trend.down { color: var(--viz-bad); opacity: 1; }
 .grp_scale { white-space: nowrap; }
 .grp_scale i { display: inline-block; width: 0.8em; height: 0.6em; vertical-align: middle; }
-.grp_card_text { margin: 0.4em 0 0.1em; line-height: 1.4; }
 .grp_word { font-weight: bold; }
 /* Übersicht unter der Grafik: Zeilen wie die übrigen Absätze des Reiters, anklickbar */
 .grp_item { cursor: pointer; }
 .grp_item:hover, .grp_item.sel { background: var(--viz-soft); }
 .grp_trend { font-size: 0.8em; }
-.grp_card:empty { display: none; }
 .grp_trend.up { color: var(--viz-good); }
 .grp_trend.down { color: var(--viz-bad); }
 
@@ -1377,16 +1369,15 @@ body { --viz-font: "Minion Pro", Georgia, serif; --side-small: 0.85em; }
 .viz, .poll_select select { font-stretch: normal; }
 #qualities h1 { margin: 1.6em 0 0.7em; }
 #qualities > h1:first-child { margin-top: 0.4em; }
-#qualities h2, .kl_panel_title, .viz_tile_label { font-size: 1em; font-variant: small-caps; font-weight: bold; letter-spacing: 0.02em; }
+#qualities h2, .kl_panel_title { font-size: 1em; font-variant: small-caps; font-weight: bold; letter-spacing: 0.02em; }
 #qualities h2 { margin: 1.3em 0 0.45em; text-align: left; }
 .poll_select, #klima_view .poll_select { display: block; margin: 0 0 0.8em; }
 .poll_select select { font-family: inherit; font-size: 0.9em; padding: 0.15em 0.4em; margin-left: 0.3em; }
 .viz_key, .viz_note, .viz_unit, .viz_tip, .poll_note, .poll_why, .poll_real, .econ_legend, .econ_label, .econ_trend,
-.gov_role, .gov_party, .viz_tile_delta, .grp_trend { font-size: var(--side-small); }
+.gov_role, .gov_party, .grp_trend { font-size: var(--side-small); }
 .poll_why .poll_note { font-size: 1em; }
-.poll_row, .poll_top, .kl_ringlegend, .hh_panel .kl_ringlegend, .viz_row, .gov_table, .gov_card, .grp_card { font-size: 1em; }
-.poll_val, .kl_leg_val, .viz_row_val, .gov_table td:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
-.box, .econ_swatch, .viz_tile_label i {
+.poll_row, .poll_top, .kl_ringlegend, .hh_panel .kl_ringlegend, .viz_row, .gov_table, .gov_card, .poll_val, .kl_leg_val, .viz_row_val, .gov_table td:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.box, .econ_swatch {
   width: 0.8em; height: 0.8em; margin-right: 0.35em; vertical-align: -0.05em; outline: 1px solid var(--border-color);
 }
 .poll_bar, .poll_stack, .viz_track { height: 7px; }
@@ -1395,97 +1386,75 @@ body { --viz-font: "Minion Pro", Georgia, serif; --side-small: 0.85em; }
 .kl_now_grid { grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); }
 
 /* ======================================================================================
-   Seitenleiste als Dossier (Dez. 2026, nur ab 1024 px). Flach gezeichnet (2D): klare Kanten, harte Schatten,
-   keine Verläufe. Aufbau: Rückendeckel (.tools) mit Blattstapel (#qualities), rechts Registerkarten (.tab_button).
-   Geschlossen (body.dossier-zu, Startzustand): nur der Vorderdeckel (#deckel) mit Schild und Stempel.
-   Klick auf den aktiven Reiter klappt zu (changeTab in game.js). Offen und zu gleich groß.
+   Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px; ersetzt die Aktenmappe). Die Spielfläche reicht über die ganze
+   Breite. Oben links liegt je Reiter (Briefing) ein kleiner Ordner mit Titel und gezeichnetem Symbol nebeneinander (wie die Stapel oben rechts). Ein Klick öffnet
+   darunter links ein scrollbares Fenster (#qualities, so breit wie die frühere Seitenleiste: 40 %, mindestens 420 px),
+   das aus dem Ordner aufspringt (changeTab in game.js); Szenentext und Karten rücken so lange nach rechts.
+   Noch einmal auf den Ordner schließt (body.ordner-zu, Startzustand). Flach gezeichnet:
+   Karton mit klarer Kante und hartem Schatten, keine Verläufe.
    ====================================================================================== */
-#deckel { display: none; }
+.ordner_icon { display: none; }
+body {
+  --mappe: #e2c98f; --mappe-hell: #f4e6c0; --mappe-kante: #b8995a; --mappe-ruecken: #cfb173; --tinte: #3b2f1c;
+  --schatten: rgba(40, 30, 10, 0.35);
+}
+body.dark-mode {
+  --mappe: #7a6640; --mappe-hell: #9a8456; --mappe-kante: #4d3f24; --mappe-ruecken: #66542f; --tinte: #f3ead6;
+  --schatten: rgba(0, 0, 0, 0.55);
+}
 @media screen and (min-width: 1024px) {
   body {
-    --mappe: #e2c98f; --mappe-kante: #b8995a; --mappe-ruecken: #cfb173; --tinte: #3b2f1c;
-    --blatt: #fdfaf2; --blatt-kante: #d8cfb8; --stempel: #b3261e; --schatten: rgba(40, 30, 10, 0.28);
+    --ordner-b: max(420px, 40vw); --ordner-w: clamp(54px, 4.8vw, 82px); --ordner-reihe: calc(var(--ordner-w) * 0.8 + 8px);
   }
-  body.dark-mode {
-    --mappe: #7a6640; --mappe-kante: #4d3f24; --mappe-ruecken: #66542f; --tinte: #f3ead6;
-    --blatt: #25231f; --blatt-kante: #47423a; --stempel: #e0675f; --schatten: rgba(0, 0, 0, 0.55);
-  }
-  /* A4 hochkant (1 : 1,414): so hoch wie die Spielfläche erlaubt (Kopfleiste ≈ 50 px, Rand 44 px), höchstens 46 % der Breite */
-  body { --mappe-b: min(calc((100dvh - 96px) / 1.414), 46vw); }
-  #mid_panel { grid-template-columns: calc(var(--mappe-b) + 68px) minmax(0, 1fr); }
-  #mid_panel > .background { grid-column: 1 / -1; }
+  #mid_panel { grid-template-columns: minmax(0, 1fr); }
+  #mid_panel > .background, #stage { grid-column: 1; }
+  /* Ebene über der Spielfläche; nur Ordner und Fenster nehmen Klicks an */
   #tools_wrapper {
-    grid-row: 2; grid-column: 1; overflow: visible; background: none; border: 0; box-shadow: none; z-index: 2;
-    padding: 20px 48px 24px 20px; box-sizing: border-box; min-height: 0;
+    grid-row: 2; grid-column: 1; z-index: 2; pointer-events: none; overflow: visible;
+    padding: 2em 1.5em; box-sizing: border-box; background: none; border: 0; box-shadow: none;
   }
-  /* Rückendeckel: Karton mit Kante, links zwei Rilllinien (Falz) */
   .tools, .tools.left, body.dark-mode .tools {
-    position: relative; width: var(--mappe-b); height: auto; aspect-ratio: 1 / 1.414; box-sizing: border-box; padding: 10px 10px 10px 22px;
-    background: var(--mappe-ruecken); border: 1.5px solid var(--mappe-kante); border-radius: 2px 8px 8px 2px;
-    /* ein gemeinsamer harter Schatten für Mappe und Reiter */
-    box-shadow: none; filter: drop-shadow(6px 6px 0 var(--schatten));
+    position: relative; display: flex; flex-direction: column; gap: 14px; width: var(--ordner-b); height: 100%;
+    padding: 0; background: none; border: 0; box-shadow: none;
   }
-  .tools::before {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 7px; width: 6px; pointer-events: none;
-    border-left: 1.5px solid var(--mappe-kante); border-right: 1.5px solid var(--mappe-kante); opacity: 0.6;
-  }
-  /* Blattstapel: oberstes Blatt, zwei Blätter darunter als versetzte Kanten */
-  #qualities {
-    height: 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;
-    padding: 0.6em 1.4em 2em; background-color: var(--blatt); border: 1px solid var(--blatt-kante);
-    box-shadow: 3px 3px 0 -1px var(--blatt), 3px 3px 0 0 var(--blatt-kante),
-                6px 6px 0 -1px var(--blatt), 6px 6px 0 0 var(--blatt-kante);
-  }
-  /* Registerkarten im Stil einer Aktenmappen-Lasche: schräge, gerundete Schultern (Trapez per Perspektive auf ::before),
-     Kontur und Karton wie die Mappe, bündig an deren Kante. Beschriftung in der Schrift der Titelzeile.
-     Der aktive Reiter ist heller (Karton der Vorderseite) und fett. */
   .tab_container {
-    position: absolute; left: 100%; top: 24px; margin: 0; padding: 0; background: none;
-    display: flex; flex-direction: column; gap: 2px; z-index: 1;
+    position: static; display: flex; gap: 10px; flex: none; margin: 0; padding: 0; background: none; pointer-events: auto;
   }
   .tab_button {
-    position: relative; z-index: 0; writing-mode: vertical-rl; margin: 0 0 0 -1.5px; padding: 15px 8px 15px 7px; cursor: pointer;
-    font: 600 0.88em/1 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;  /* Schrift der Titelzeile */
-    color: var(--tinte); background: none; border: 0; box-shadow: none;
+    position: relative; flex: none; width: var(--ordner-w); height: calc(var(--ordner-w) * 0.8); margin-top: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; padding: 0 2px 5px;
+    font: 600 clamp(9.5px, 0.85vw, 14px)/1 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinte);
+    background: var(--mappe); border: 1.5px solid var(--mappe-kante); border-radius: 0 6px 6px 6px;
+    box-shadow: 4px 4px 0 var(--schatten); cursor: pointer; transition: transform 0.15s;
   }
+  /* Lasche oben links */
   .tab_button::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; transform-origin: left center; transform: perspective(50px) rotateY(20deg);
-    background: var(--mappe-ruecken); border: 1.5px solid var(--mappe-kante); border-left: 0; border-radius: 0 9px 9px 0;
+    content: ""; position: absolute; left: -1.5px; bottom: 100%; width: 42%; height: 7px;
+    background: var(--mappe-ruecken); border: 1.5px solid var(--mappe-kante); border-bottom: 0; border-radius: 5px 5px 0 0;
   }
-  body.dossier-zu .tab_button::before { background: var(--mappe); }
-  .tab_button:hover, .tab_button.active, body.dossier-zu .tab_button:hover { background: none; }
-  .tab_button:hover::before { background: var(--mappe); filter: brightness(1.04); }
-  .tab_button.active::before { background: var(--mappe); }
-  .tab_button.active { font-weight: 800; }
-  .tab_button:focus-visible, #deckel:focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
-
-  /* Geschlossen: Vorderdeckel in derselben Größe wie die offene Mappe, Reiter schauen rechts heraus */
-  body.dossier-zu .tools { padding: 0; background: none; border: 0; box-shadow: none; }
-  body.dossier-zu .tools::before, body.dossier-zu #qualities { display: none; }
-  #deckel { font: inherit; color: var(--tinte); text-align: center; cursor: pointer; }
-  body.dossier-zu #deckel {
-    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-    width: 100%; height: 100%; box-sizing: border-box; padding: 60px 28px 24px 40px;
-    background: var(--mappe); border: 1.5px solid var(--mappe-kante); border-radius: 2px 8px 8px 2px;
-    /* Rückendeckel lugt unten rechts hervor */
-    box-shadow: 4px 4px 0 -1.5px var(--mappe-ruecken), 4px 4px 0 0 var(--mappe-kante);
+  /* Symbole als Strichzeichnung in index.html (24er-Raster), in der Tintenfarbe des Ordners */
+  .ordner_icon {
+    display: block; width: calc(var(--ordner-w) * 0.4); height: calc(var(--ordner-w) * 0.4);
+    fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
   }
-  #deckel::before {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 9px; width: 6px;
-    border-left: 1.5px solid var(--mappe-kante); border-right: 1.5px solid var(--mappe-kante); opacity: 0.6;
+  .tab_button:hover { background: var(--mappe); transform: translateY(-4px); }
+  .tab_button.active, .tab_button.active::before { background: var(--mappe-hell); }
+  .tab_button.active { font-weight: 800; transform: translateY(-6px); }
+  .tab_button:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
+  /* Fenster: wie das Szenenfenster (#content) */
+  #qualities {
+    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
+    padding: 0.6em 1.4em 2em; box-sizing: border-box;
+    background-color: var(--content-bg-color); box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
   }
-  #deckel:hover { filter: brightness(1.03); }
-  .deckel_schild {
-    display: flex; flex-direction: column; gap: 4px; width: 100%; box-sizing: border-box; padding: 10px 12px 12px;
-    background: var(--blatt); border: 1.5px solid var(--mappe-kante); outline: 1px solid var(--blatt-kante); outline-offset: -5px;
-    font-size: 1.15em; font-weight: bold; letter-spacing: 0.03em; line-height: 1.25;
-  }
-  .deckel_schild small {
-    font-size: 0.62em; font-weight: normal; text-transform: uppercase; letter-spacing: 0.18em; opacity: 0.75;
-  }
-  .deckel_stempel {
-    margin-top: 70px; padding: 4px 12px 3px; transform: rotate(-9deg);
-    color: var(--stempel); border: 2.5px solid var(--stempel); border-radius: 3px; outline: 1px solid var(--stempel); outline-offset: 2px;
-    font: 700 1em/1.2 "Archivo", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.22em; opacity: 0.85;
-  }
+  body.dark-mode #qualities { border: 4px double #888; }
+  body.ordner-zu #qualities { display: none; }
+  /* Spielfläche: Szenen beginnen unter der Ordnerreihe (die Stapel der Handansicht stehen mit ihr in einer Zeile),
+     bei offenem Fenster rechts daneben */
+  #stage { transition: padding-left 0.3s ease; }
+  body:not(.hand-view):not(.vorspiel) #stage { padding-top: calc(2em + var(--ordner-reihe) + 14px); }
+  body:not(.ordner-zu):not(.vorspiel) #stage { padding-left: calc(1.5em + var(--ordner-b) + 1.5em); }
+  /* bei offenem Fenster ist die gespielte Karte kleiner, unter 1280 px fehlt sie ganz, damit der Szenentext lesbar bleibt */
+  body:not(.ordner-zu) .card.played { --cw: 160px; --ch: 230px; font-size: 1em; }
 }
+@media screen and (min-width: 1024px) and (max-width: 1279px) { body:not(.ordner-zu) #played_card { display: none; } }

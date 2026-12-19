@@ -12,7 +12,7 @@
  *     focus: key, onFocus(key) hervorgehobene Reihe (Klick in der Legende),
  *     area: true,              Fläche unter der einzigen bzw. hervorgehobenen Reihe
  *     dots: true,              Punkt je Wert (wenige Werte, z. B. Wahlen)
- *     past: {to: x, label},    hinterlegter Bereich (Werte vor dem Spielstart)
+ *     now: x,                  senkrechter Strich „heute“, nur wenn die x-Achse darüber hinausreicht (Prognosen)
  *     marks: [{x, y, color, text}], unit, label (aria)
  *     events: [{x, label, title}]  senkrechte Linie mit kurzer Beschriftung (z. B. Wahlen); title erscheint im Tooltip
  *     anchors: [{x, label, values: {key: v}}]  einzelne belegte Werte ohne Verlauf (z. B. Wahltagsbefragungen):
@@ -105,18 +105,10 @@ window.VIZ = (function() {
         svg.append('defs').append('clipPath').attr('id', clip).append('rect')
             .attr('x', m.left - 5).attr('y', 0).attr('width', width - m.left - m.right + 10).attr('height', height - m.bottom + 4);
 
-        if (o.past && o.past.to > xDom[0]) {
-            // Zeit vor dem Spielstart fein schraffiert wie in einer gedruckten Statistik
-            var px = Math.min(x(o.past.to), width - m.right), hatch = clip + '_hatch';
-            svg.select('defs').append('pattern').attr('id', hatch).attr('width', 5).attr('height', 5)
-                .attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
-                .append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 5).style('stroke', 'var(--viz-hatch)').attr('stroke-width', 1.2);
-            svg.append('rect').attr('x', m.left).attr('y', m.top).attr('fill', 'url(#' + hatch + ')')
-                .attr('width', Math.max(0, px - m.left)).attr('height', height - m.top - m.bottom);
-            svg.append('line').attr('class', 'viz_grid').attr('x1', px).attr('x2', px).attr('y1', m.top).attr('y2', height - m.bottom);
-            if (o.past.label && px - m.left > 56) {
-                svg.append('text').attr('class', 'viz_past_label').attr('x', m.left + 6).attr('y', m.top + 12).text(o.past.label);
-            }
+        // Heute-Strich nur, wenn das Diagramm über heute hinausreicht (Prognosen); endet es heute, ist der rechte Rand der Ist-Zustand
+        if (has(o.now) && o.now > xDom[0] && x(o.now) < width - m.right - 4) {
+            svg.append('line').attr('class', 'viz_now').attr('x1', x(o.now)).attr('x2', x(o.now)).attr('y1', m.top).attr('y2', height - m.bottom);
+            svg.append('text').attr('class', 'viz_now_label').attr('x', x(o.now) + 4).attr('y', m.top + 10).text('heute');
         }
 
         var yg = svg.append('g').attr('class', 'viz_axis');
@@ -229,6 +221,7 @@ window.VIZ = (function() {
                 tip.style('left', Math.max(0, left) + 'px');
             })
             .on('pointerleave', hide);
+
     }
 
     return {line: line, num: num};

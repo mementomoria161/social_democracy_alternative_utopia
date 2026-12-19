@@ -12,9 +12,9 @@
   var main = function(dendryUI) {
     ui = dendryUI;
     game = ui.game;
-    // Dossier startet geschlossen, kein Reiter ist gewählt (game.css „Seitenleiste als Dossier“)
+    // Ordner starten geschlossen, kein Reiter ist gewählt (game.css „Seitenleiste als Ordnerreihe“)
     if (window.matchMedia('(min-width: 1024px)').matches) {
-        document.body.classList.add('dossier-zu');
+        document.body.classList.add('ordner-zu');
         document.getElementById('main_tab').classList.remove('active');
     }
 
@@ -661,19 +661,21 @@
       var game = records.concat([now]);
 
       var data = REAL_ECON.concat(game);
-      // Kacheln: aktueller Wert und Veränderung zum Wert vor etwa einem Jahr; Klick hebt die Reihe im Verlauf hervor
+      // Kennzahlen als Liste wie die Bundestagsliste im Reiter Regierung: Kästchen (Farbe der Linie), Name, Wert, Veränderung zum
+      // Wert vor etwa einem Jahr; Klick hebt die Reihe im Verlauf hervor
       var yearAgo = new Date(now.date.getFullYear() - 1, now.date.getMonth());
       var before = data.reduce(function(a, d) { return Math.abs(new Date(d.date) - yearAgo) < Math.abs(new Date(a.date) - yearAgo) ? d : a; });
-      var html = '<div class="viz_tiles">' + ECON_LINES.map(function(l) {
+      var html = '<table class="gov_table poll_list econ_list">' + ECON_LINES.map(function(l) {
           var v = now[l[0]], delta = v - before[l[0]], flat = Math.abs(delta) < 0.05;
           var mood = flat ? '' : (delta > 0) == l[3] ? ' good' : ' bad';
           var sel = window.econFocus == l[0];
-          return '<button type="button" class="viz_tile' + (sel ? ' sel' : window.econFocus ? ' dim' : '') + '" aria-pressed="' + sel + '"' +
-              ' style="--tile:var(' + l[2] + ')" onclick="window.econFocus = ' + (sel ? 'null' : '\'' + l[0] + '\'') + '; window.drawEconomy();">' +
-              '<span class="viz_tile_label"><i></i>' + l[1] + '</span>' +
-              '<span class="viz_tile_value">' + econNum(v) + '<small> %</small></span>' +
-              '<span class="viz_tile_delta' + mood + '">' + (flat ? '±' : delta > 0 ? '▲ ' : '▼ ') + econNum(Math.abs(delta)) + ' Pkt.</span></button>';
-      }).join('') + '</div><p class="viz_note">Veränderung zum Vorjahr</p><div id="econ_graph" class="viz_card"></div>';
+          return '<tr tabindex="0"' + (window.econFocus && !sel ? ' class="dim"' : '') + ' aria-pressed="' + sel + '"' +
+              ' onclick="window.econFocus = ' + (sel ? 'null' : '\'' + l[0] + '\'') + '; window.drawEconomy();"' +
+              ' onkeydown="if (event.key == \'Enter\') this.click();">' +
+              '<td><span class="box" style="background-color:var(' + l[2] + ')"></span></td><td>' + l[1] + '</td>' +
+              '<td style="text-align:right">' + econNum(v) + ' %</td>' +
+              '<td class="econ_delta' + mood + '">' + (flat ? '±' : delta > 0 ? '▲ ' : '▼ ') + econNum(Math.abs(delta)) + ' Pkt.</td></tr>';
+      }).join('') + '</table><p class="viz_note">Veränderung zum Vorjahr</p><div id="econ_graph" class="viz_card"></div>';
 
       // Sektoren: schlichte Listen wie die Parteien im Reiter Regierung
       var started = Q.sector_value && Q.sector_value.length == ECON_SECTORS.length;
@@ -709,7 +711,6 @@
       VIZ.line(document.getElementById('econ_graph'), {
           time: true, area: true, legend: false, focus: window.econFocus, label: 'Wachstum, Arbeitslosenquote und Inflation seit 2019',
           xDomain: [new Date(2019, 0, 1).getTime(), d3.max(data, time)],
-          past: {to: GAME_START.getTime(), label: 'Jahreswerte'},
           xFormat: function(t) { return d3.timeFormat('%Y')(new Date(t)); },
           title: function(t) { return realTimes[t] ? 'Jahr ' + new Date(t).getFullYear() : econDate(t); },
           value: function(v) { return econNum(v) + ' %'; },
@@ -909,7 +910,7 @@
           focus: window.klFocus, onFocus: function(k) { window.klFocus = k; },
           xDomain: [x0, KL_X1], yDomain: [0, hiV * 1.08],
           xTicks: [2020, 2025, 2030, 2035, 2040, 2045],
-          past: {to: KL_START, label: 'bisher'},
+          now: nowT,
           snap: function(t) { return t < KL_START ? Math.floor(t) + 0.5 : Math.floor(t * 12 + 0.001) / 12; },
           title: function(t) { return t < KL_START ? String(Math.floor(t)) : econDate(new Date(Math.floor(t), Math.floor((t % 1) * 12 + 0.001))); },
           value: function(v) { return econNum(Math.max(0, v), 0) + shortUnit; },
@@ -1093,8 +1094,7 @@
           return '<button class="grp_view_btn' + (view == v[0] ? ' active' : '') + '" onclick="window.grpView=\'' + v[0] + '\'; window.grpSel=null; window.drawGroups();">' + v[1] + '</button>';
       }).join('') + '</div>' +
           '<svg id="grp_graph" class="grp" role="img" aria-label="Parteien, Strömungen und Interessengruppen"></svg>' +
-          '<div class="econ_legend grp_legend">' + legend + '<span>Größe = Stärke</span></div>' +
-          '<div id="grp_card" class="grp_card"></div>';
+          '<div class="econ_legend grp_legend">' + legend + '<span>Größe = Stärke</span></div>';
 
       // Übersicht im Stil der übrigen Abschnitte des Reiters (Überschrift, je Eintrag eine Zeile); Klick wählt in der Grafik aus
       var arrow = function(m) { return m > 0 ? ' <span class="grp_trend up">▲</span>' : m < 0 ? ' <span class="grp_trend down">▼</span>' : ''; };
@@ -1103,19 +1103,20 @@
       };
       var colTxt = function(txt, col) { return '<span style="color:' + col + '">' + txt + '</span>'; };
       var relTxt = function(r) { var s = grpRel(r); return 'Verhältnis ' + colTxt(s[1], s[2]); };
-      html += '<h1>Parteien</h1>';
-      PL.forEach(function(p) {
+      // unter der Grafik nur der Abschnitt der gewählten Ansicht
+      if (view == 'parties') html += '<h1>Parteien</h1>';
+      if (view == 'parties') PL.forEach(function(p) {
           html += line('p:' + p, 'parties', partyName[p], econNum(votes(p), 0) + ' %' + (Q[p + '_relation'] !== undefined ? ', ' + relTxt(Q[p + '_relation']) : ''));
       });
-      html += '<h1>Strömungen</h1>';
-      facs.forEach(function(f) {
+      if (view == 'facs') html += '<h1>Strömungen</h1>';
+      if (view == 'facs') facs.forEach(function(f) {
           // Konjunktur: Veränderung der Stärke über die letzten Monate (groups_data, fac_hist), ab einem Prozentpunkt
           var dis = grpDis(Q[f[0] + '_dissent'] || 0), h = (Q.fac_hist || {})[f[0]] || [];
           var ft = h.length >= 2 && Math.abs(h[h.length - 1] - h[0]) >= 1 ? h[h.length - 1] - h[0] : 0;
           html += line('f:' + f[0], 'facs', grpEsc(facName[f[0]]), grpStep(GRP_FSTR, Q[f[0] + '_strength'] || 0)[1] + arrow(ft) + ', Unmut ' + colTxt(dis[1], dis[2]));
       });
-      html += '<h1>Interessengruppen</h1>';
-      G.forEach(function(d) {
+      if (view == 'groups') html += '<h1>Interessengruppen</h1>';
+      if (view == 'groups') G.forEach(function(d) {
           html += line(d.id, 'groups', grpEsc(d.g.short), grpStep(GRP_STR, d.s)[1] + arrow(d.m > 0.4 ? 1 : d.m < -0.4 ? -1 : 0) + ', ' + relTxt(d.r) + (d.a ? '' : ' (kaum aktiv)'));
       });
       box.innerHTML = html;
@@ -1205,16 +1206,12 @@
           edgeSel.classed('dim', function(e) { return e.a != key && e.b != key; }).classed('hi', function(e) { return e.a == key || e.b == key; });
           nodeSel.classed('dim', function(nd) { return !nb[nd.key]; }).classed('sel', function(nd) { return nd.key == key; });
       };
-      var stat = function(label, word) { return '<div><span class="econ_label">' + label + '</span> ' + word + '</div>'; };
+      var stat = function(label, word) { return label + ' ' + word; };
+      var facts = function() { return '<p class="gl-facts">' + [].slice.call(arguments).filter(Boolean).join('<br>') + '</p>'; };
       var relTo = function(r) { var s = grpRel(r); return stat('Verhältnis ' + zur + ':', grpWord(s[1], s[2])); };
+      // Erklärung zu einem Knoten als Tooltip (glossar.js, data-tip-title / data-tip): [Titel, HTML]
       var card = function(key) {
-          var el = document.getElementById('grp_card');
-          if (!el) return;
-          if (!key) {
-              el.innerHTML = '';
-              return;
-          }
-          var h = '';
+          var t = '', h = '';
           if (byId[key]) {
               var d = byId[key], g = d.g;
               var infl = g.infl[P] || {}, up = [], down = [];
@@ -1232,10 +1229,9 @@
               else if (opp.length) txt += ' Im Konflikt mit ' + grpList(opp) + '.';
               if (up.length || down.length) txt += ' In ' + (Q.pp_dat || 'der Partei') + ' ' + (up.length ? 'stärkt sie ' + grpList(up) : '') + (up.length && down.length ? ' und ' : '') +
                   (down.length ? 'schwächt ' + grpList(down) : '') + (d.s > g.base + 5 ? ', derzeit spürbar, weil sie stärker ist als gewöhnlich' : '') + '.';
-              h = '<div class="grp_card_head"><span class="econ_swatch" style="background:' + g.color + '"></span><b>' + grpEsc(g.name) + '</b></div>' +
-                  (d.a ? '' : '<div class="poll_note">derzeit kaum aktiv</div>') +
-                  '<div class="grp_card_stats">' + stat('Stärke:', '<b>' + grpStep(GRP_STR, d.s)[1] + '</b>, ' + trendWord(d.m)) + relTo(d.r) + '</div>' +
-                  '<p class="grp_card_text">' + grpEsc(txt) + '</p>';
+              t = '<span class="econ_swatch" style="background:' + g.color + '"></span> ' + grpEsc(g.name);
+              h = facts(d.a ? '' : 'derzeit kaum aktiv', stat('Stärke:', '<b>' + grpStep(GRP_STR, d.s)[1] + '</b>, ' + trendWord(d.m)), relTo(d.r)) +
+                  '<p>' + grpEsc(txt) + '</p>';
           } else if (key.slice(0, 2) == 'f:') {
               var fk = key.slice(2), up2 = [], down2 = [];
               G.forEach(function(d) {
@@ -1246,35 +1242,35 @@
               var ftxt = (GRP.FAC_DESC[P] || {})[fk] || '';
               if (fk == 'reformist' && P == 'spd' && Q.spd_prussia) ftxt += ' In den SPD-geführten Ländern haben sie großen Einfluss.'
               var ext = (up2.length ? 'Von außen gestärkt durch ' + grpList(up2) : '') + (up2.length && down2.length ? ', geschwächt durch ' : down2.length ? 'Von außen geschwächt durch ' : '') + grpList(down2);
-              h = '<div class="grp_card_head"><b>' + grpEsc(facName[fk] || fk) + '</b></div>' +
-                  '<div class="grp_card_stats">' + stat('Stärke:', '<b>' + grpStep(GRP_FSTR, Q[fk + '_strength'] || 0)[1] + '</b>') + stat('Unmut:', grpWord(dis[1], dis[2])) + '</div>' +
-                  '<p class="grp_card_text">' + grpEsc(ftxt) + (ext ? ' <span class="poll_note">' + grpEsc(ext) + '.</span>' : '') + '</p>';
+              t = grpEsc(facName[fk] || fk);
+              h = facts(stat('Stärke:', '<b>' + grpStep(GRP_FSTR, Q[fk + '_strength'] || 0)[1] + '</b>'), stat('Unmut:', grpWord(dis[1], dis[2]))) +
+                  '<p>' + grpEsc(ftxt) + '</p>' + (ext ? '<p class="gl-facts">' + grpEsc(ext) + '.</p>' : '');
           } else if (key.slice(0, 2) == 'p:') {
               var pk = key.slice(2), o = parties.filter(function(x) { return x.p == pk; })[0];
-              h = '<div class="grp_card_head"><b>' + partyName[pk] + '</b></div>' +
-                  '<div class="grp_card_stats">' + stat('Umfrage:', '<b>' + econNum(votes(pk), 0) + ' %</b>') + (Q[pk + '_relation'] !== undefined ? relTo(Q[pk + '_relation']) : '') + '</div>' +
-                  (splitOf[pk] ? '<p class="grp_card_text">Abspaltung ' + grpEsc(Q.pp_dat || 'der SPD') + ': ' + splitOf[pk] + ' hat die Partei verlassen und tritt mit eigenen Listen an.</p>' : '') +
-                  (o.members.length ? '<p class="grp_card_text">Nahestehende Gruppen: ' + grpList(o.members.map(function(id) { return byId[id].g.short; })) + '.</p>' : '');
+              t = partyName[pk];
+              h = facts(stat('Umfrage:', '<b>' + econNum(votes(pk), 0) + ' %</b>'), Q[pk + '_relation'] !== undefined ? relTo(Q[pk + '_relation']) : '') +
+                  (splitOf[pk] ? '<p>Abspaltung ' + grpEsc(Q.pp_dat || 'der SPD') + ': ' + splitOf[pk] + ' hat die Partei verlassen und tritt mit eigenen Listen an.</p>' : '') +
+                  (o.members.length ? '<p>Nahestehende Gruppen: ' + grpList(o.members.map(function(id) { return byId[id].g.short; })) + '.</p>' : '');
           } else {
               var act = G.filter(function(d) { return d.a; });
               var good = act.filter(function(d) { return d.r >= 54.9; }), bad = act.filter(function(d) { return d.r < 29.9; });
               var names = function(a) { return grpList(a.map(function(d) { return d.g.short; })) || 'keine'; };
               var dis2 = grpDis(Q.dissent_percent || 0);
-              h = '<div class="grp_card_head"><b>' + grpEsc(Q.pp_Full || partyName.spd) + '</b></div>' +
-                  '<div class="grp_card_stats">' + stat('Umfrage:', '<b>' + econNum(votes('spd'), 0) + ' %</b>') + stat('Unmut in der Partei:', grpWord(dis2[1], dis2[2])) + '</div>' +
-                  '<p class="grp_card_text">Gutes Verhältnis (warm oder besser): ' + names(good) + '. Schlechtes Verhältnis (kalt oder schlechter): ' + names(bad) + '.</p>';
+              t = grpEsc(Q.pp_Full || partyName.spd);
+              h = facts(stat('Umfrage:', '<b>' + econNum(votes('spd'), 0) + ' %</b>'), stat('Unmut in der Partei:', grpWord(dis2[1], dis2[2]))) +
+                  '<p>Gutes Verhältnis (warm oder besser): ' + names(good) + '. Schlechtes Verhältnis (kalt oder schlechter): ' + names(bad) + '.</p>';
           }
-          el.innerHTML = h;
+          return [t, h];
       };
-      nodeSel.on('mouseenter', function(ev, nd) { highlight(nd.key); card(nd.key); })
-          .on('mouseleave', function() { highlight(window.grpSel); card(window.grpSel); })
-          .on('click', function(ev, nd) { window.grpSel = window.grpSel == nd.key ? null : nd.key; highlight(window.grpSel); card(window.grpSel); })
-          .on('keydown', function(ev, nd) { if (ev.key == 'Enter' || ev.key == ' ') { ev.preventDefault(); window.grpSel = nd.key; highlight(nd.key); card(nd.key); } });
+      nodeSel.each(function(nd) { var c = card(nd.key); this.setAttribute('data-tip-title', c[0]); this.setAttribute('data-tip', c[1]); })
+          .on('mouseenter', function(ev, nd) { highlight(nd.key); })
+          .on('mouseleave', function() { highlight(window.grpSel); })
+          .on('click', function(ev, nd) { window.grpSel = window.grpSel == nd.key ? null : nd.key; highlight(window.grpSel); })
+          .on('keydown', function(ev, nd) { if (ev.key == 'Enter' || ev.key == ' ') { ev.preventDefault(); window.grpSel = nd.key; highlight(nd.key); } });
       highlight(window.grpSel);
-      card(window.grpSel);
   };
 
-  // Umfrage-Tab: Verlauf seit Januar 2023, gesamt oder je Wählergruppe
+  // Umfrage-Tab: Verlauf seit der Bundestagswahl 2021, gesamt oder je Wählergruppe
   if (window.d3) {
       d3.timeFormatDefaultLocale({dateTime: '%A, der %e. %B %Y, %X', date: '%d.%m.%Y', time: '%H:%M:%S',
           periods: ['AM', 'PM'], days: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
@@ -1282,12 +1278,29 @@
           months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
           shortMonths: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']});
   }
-  // Realer Verlauf vor Spielbeginn (6. November 2024): Monatsmittel aller Institute Januar 2023 bis Oktober 2024 aus
+  // Realer Verlauf vor Spielbeginn (6. November 2024): Monatsmittel aller Institute Oktober 2021 bis Oktober 2024 aus
   // de.wikipedia.org/wiki/Bundestagswahl_2025/Umfragen_und_Prognosen, Tabelle „Monatliche Mittelwerte“/„Ältere Mittelwerte“
   // (Linke April-Oktober 2024 aus den Einzelumfragen gemittelt, BSW ab der Gründung im Januar 2024). Sonstige = Rest auf 100.
+  // Erster Punkt September 2021 = amtliches Ergebnis der Bundestagswahl vom 26.09.2021 (Bundeswahlleiterin, wie REAL_ELECTIONS).
   // Ab November 2024 Spielverlauf (bis November 2026 mit der Umfrageschwerkraft aus post_event). Wählergruppen liegen dafür nicht vor.
   var REAL_POLLS = [
       // Jahr, Monat, Union, AfD, SPD, Grüne, Linke, BSW, FDP
+      [2021, 9, 24.1, 10.3, 25.7, 14.8, 4.9, null, 11.5],
+      [2021, 10, 20.1, 10.3, 26.9, 16.2, 4.8, null, 13.8],
+      [2021, 11, 21.3, 10.6, 25.7, 16.0, 5.3, null, 13.1],
+      [2021, 12, 22.2, 10.8, 26.6, 15.5, 5.2, null, 11.8],
+      [2022, 1, 23.5, 10.9, 25.7, 16.0, 5.7, null, 10.8],
+      [2022, 2, 26.0, 11.0, 23.3, 15.9, 6.2, null, 10.0],
+      [2022, 3, 25.6, 9.9, 25.1, 16.9, 5.4, null, 9.6],
+      [2022, 4, 25.3, 10.3, 25.0, 18.3, 4.4, null, 9.0],
+      [2022, 5, 27.2, 9.7, 22.1, 20.1, 4.1, null, 8.8],
+      [2022, 6, 27.2, 9.8, 20.5, 22.0, 4.1, null, 8.4],
+      [2022, 7, 26.5, 10.7, 19.6, 22.7, 4.7, null, 7.7],
+      [2022, 8, 27.0, 11.8, 18.8, 22.6, 4.9, null, 7.4],
+      [2022, 9, 27.4, 13.2, 18.6, 20.5, 5.2, null, 7.3],
+      [2022, 10, 27.1, 14.7, 19.1, 19.4, 5.0, null, 7.2],
+      [2022, 11, 27.7, 14.2, 19.8, 19.1, 4.9, null, 6.6],
+      [2022, 12, 28.1, 14.1, 19.5, 18.4, 4.9, null, 6.9],
       [2023, 1, 27.9, 14.4, 19.7, 18.1, 5.0, null, 6.9],
       [2023, 2, 28.2, 14.9, 20.5, 17.0, 4.9, null, 6.8],
       [2023, 3, 29.0, 14.8, 19.9, 16.9, 4.9, null, 6.7],
@@ -1311,8 +1324,8 @@
       [2024, 9, 32.3, 18.1, 14.7, 10.8, 2.9, 8.6, 4.0],
       [2024, 10, 31.5, 18.0, 15.9, 10.7, 3.0, 7.9, 3.9]
   ].map(function(r) {
-      // Monatsmittel in der Monatsmitte
-      var date = new Date(r[0], r[1] - 1, 15);
+      // Monatsmittel in der Monatsmitte, das Wahlergebnis am Wahltag
+      var date = new Date(r[0], r[1] - 1, r[0] == 2021 && r[1] == 9 ? 26 : 15);
       var rec = {'date': date, 'union': r[2], 'afd': r[3], 'spd': r[4], 'gruene': r[5], 'linke': r[6],
                  'bsw': r[7], 'fdp': r[8]};
       rec.other = Math.round((100 - r.slice(2).reduce(function(s, x) { return s + (x || 0); }, 0)) * 10) / 10;
@@ -1351,7 +1364,7 @@
           old_middle: ['Selbstständige', 30, 9, 15, 10, 17, 2, 6, 11],
           new_middle: ['hohe Bildung', 27, 13, 18, 7, 10, 3, 6, 16]}}
   ];
-  // SCHÄTZUNG der Monatswerte einer Wählergruppe vor dem Spielstart (Januar 2023 bis Oktober 2024): Gesamtumfrage des Monats
+  // SCHÄTZUNG der Monatswerte einer Wählergruppe vor dem Spielstart (September 2021 bis Oktober 2024): Gesamtumfrage des Monats
   // mal Verhältnis Gruppe/alle je Partei. Das Verhältnis stammt aus den Wahltagsbefragungen (EXIT_POLLS, Gruppe geteilt durch
   // Gesamtergebnis derselben Befragung) und aus dem ersten Spielmonat (Startwerte in root.start) und wird dazwischen linear
   // über die Zeit verschoben; davor und danach bleibt es gleich. Danach auf 100 % normiert.
@@ -1413,6 +1426,35 @@
   var pollNames = function(Q) {
       return {'spd': Q.pp_name || 'SPD', 'linke': Q.op_name || 'Linke', 'gruene': Q.gruene_name || 'Grüne', 'union': 'CDU/CSU', 'fdp': 'FDP',
               'bsw': 'BSW', 'afd': 'AfD', 'other': 'Sonstige', 'sapd': 'Soziale Linke', 'srpd': 'Neue Mitte'};
+  };
+
+  // Sonntagsfrage (Umfragen-Reiter und Status „Aktuell“): Liste wie die Bundestagsliste im Regierungs-Reiter, rechts Säulen.
+  // values: Prozent je Partei. Mit onPick(p) sind Zeilen und Säulen klickbar; der Klick hängt an data-pick (pollPickBind),
+  // nicht an onclick-Attributen, damit das Glossar die Parteinamen verlinkt (glossar.js überspringt [onclick]).
+  var pollSonntag = function(values, Q, focus) {
+      var names = pollNames(Q);
+      var colors = Object.assign({}, POLL_COLORS, {'spd': Q.pp_color || POLL_COLORS.spd, 'linke': Q.op_color || POLL_COLORS.linke});
+      var col = function(p) { return p == 'union' ? 'var(--party-union)' : colors[p]; }; // im Dunkelmodus grau wie im Verlauf
+      var sorted = Q.parties.filter(function(p) { return values[p] >= 0.05; }).sort(function(a, b) { return values[b] - values[a]; });
+      var maxV = sorted.length ? values[sorted[0]] : 1;
+      var attr = function(p) { return ' data-pick="' + p + '"' + (focus && focus != p ? ' class="dim"' : ''); };
+      return '<div class="poll_sonntag"><table class="gov_table poll_list">' + sorted.map(function(p) {
+              return '<tr' + attr(p) + '><td><span class="box" style="background-color:' + col(p) + '"></span></td><td>' + names[p] + '</td>' +
+                  '<td style="text-align:right">' + VIZ.num(values[p], 1) + ' %</td></tr>';
+          }).join('') + '</table>' +
+          '<div class="poll_cols" aria-hidden="true">' + sorted.map(function(p) {
+              return '<span' + attr(p) + ' title="' + names[p] + ' ' + VIZ.num(values[p], 1) + ' %" style="height:' +
+                  (100 * values[p] / maxV) + '%;background:' + col(p) + '"></span>';
+          }).join('') + '</div></div>';
+  };
+  var pollPickBind = function(box, onPick) {
+      box.querySelectorAll('[data-pick]').forEach(function(el) {
+          if (el.tagName == 'TR') {
+              el.tabIndex = 0;
+              el.onkeydown = function(ev) { if (ev.key == 'Enter') onPick(el.getAttribute('data-pick')); };
+          }
+          el.onclick = function(ev) { if (!ev.target.closest('.gl')) onPick(el.getAttribute('data-pick')); };
+      });
   };
 
   // Status-Reiter „Aktuell“ (Nov. 2026, ersetzt das Lagebild über der Hand): nur die eine wichtigste Sache des Monats.
@@ -1479,19 +1521,9 @@
       var html = '<div class="viz_card"><h1>Aktuell</h1><p class="aktuell_text"><b>' + title + '.</b> ' + text + '</p>';
       // Umfragen erst nach dem ersten Monatswechsel (vorher noch nicht normalisiert)
       if (polls && (Q.spd_normalized || 0) > 0) {
-          var names = pollNames(Q), recs = Q.party_support_records || [], old = recs.length > 3 ? recs[recs.length - 4] : null;
-          var colors = Object.assign({}, POLL_COLORS, {'spd': Q.pp_color || POLL_COLORS.spd, 'linke': Q.op_color || POLL_COLORS.linke});
-          var rows = Q.parties.filter(function(p) { return p != 'other' && (Q[p + '_normalized'] || 0) >= 0.01; })
-              .map(function(p) { return [p, 100 * Q[p + '_normalized']]; }).sort(function(a, b) { return b[1] - a[1]; });
-          var maxV = Math.max(1, rows.length ? rows[0][1] : 1);
-          // gleiche Balken wie die Sonntagsfrage (drawPolls, bars), Veränderung in der blassen Zusatzspalte
-          html += '<div class="poll_bars">' + rows.map(function(r) {
-              var d = old && old[r[0]] !== undefined ? r[1] - old[r[0]] : null;
-              return '<div class="poll_row"><span class="poll_name">' + names[r[0]] + '</span>' +
-                  '<span class="poll_bar"><span class="' + r[0] + '" style="width:' + (100 * r[1] / maxV) + '%;background:' + colors[r[0]] + '"></span></span>' +
-                  '<span class="poll_val">' + Math.round(r[1]) + ' %</span>' +
-                  (old ? '<span class="poll_real">' + (d === null || Math.abs(d) < 0.05 ? '' : (d > 0 ? '+' : '') + de(d)) + '</span>' : '') + '</div>';
-          }).join('') + '</div>' + (old ? '<p class="poll_note">Rechts: Veränderung zu vor drei Monaten in Prozentpunkten.</p>' : '');
+          var values = {};
+          Q.parties.forEach(function(p) { values[p] = 100 * (Q[p + '_normalized'] || 0); });
+          html += pollSonntag(values, Q, null);
       }
       box.innerHTML = html + '</div>';
   };
@@ -1544,20 +1576,6 @@
           estTo = new Date(records[real.length - 1].date).getTime();
       }
 
-      // real: Q.poll_real (post_event, bis November 2026) = reale Monatsmittel je Slot zum Vergleich mit unserem Verlauf
-      var bars = function(values, real) {
-          var sorted = parties.filter(function(p) { return values[p] > 0; })
-              .sort(function(a, b) { return values[b] - values[a]; });
-          var max = values[sorted[0]] || 1;
-          return '<div class="poll_bars">' + sorted.map(function(p) {
-              return '<div class="poll_row"><span class="poll_name">' + names[p] + '</span>' +
-                  '<span class="poll_bar"><span class="' + p + '" style="width:' + (100 * values[p] / max) +
-                  '%;background:' + colors[p] + '"></span></span>' +
-                  '<span class="poll_val">' + Math.round(values[p]) + ' %</span>' +
-                  (real ? '<span class="poll_real">' + (real[p] !== undefined ? real[p].toFixed(1).replace('.', ',') : '–') + '</span>' : '') + '</div>';
-          }).join('') + '</div>';
-      };
-      var real_now = !group && Q.poll_real ? Q.poll_real : 0;
       var stack = function(values) {
           return '<span class="poll_stack">' + parties.filter(function(p) { return values[p] > 0; }).map(function(p) {
               return '<span class="' + p + '" title="' + names[p] + ' ' + Math.round(values[p]) + ' %" style="flex-grow:' +
@@ -1577,31 +1595,28 @@
                   return '<option value="' + c + '"' + (c == current ? ' selected' : '') + '>' + POLL_GROUPS[c] + '</option>';
               }).join('') + '</select></label>';
       };
-      // darunter Unterreiter: aktuelle Umfrage (für die gewählte Gruppe) oder Übersicht aller Wählergruppen
-      var view = window.pollView == 'gruppen' ? 'gruppen' : 'umfrage';
-      var html = select(group, 'pollGroup') +
-          '<div id="poll_graph" class="viz_card"></div>' +
-          pollWhy(Q, names) +
-          vizSeg([['umfrage', 'Aktuelle Umfrage'], ['gruppen', 'Wählergruppen']], view,
-              function(v) { return "window.pollView = '" + v + "'; window.drawPolls();"; }, 'Ansicht') +
-          (view == 'umfrage' ? bars(group ? groupValues(group) : now) :
-          '<div class="poll_bars">' + groups.map(function(c) {
+      // drei Abschnitte: Sonntagsfrage (Liste wie die Bundestagsliste im Regierungs-Reiter, rechts Säulen; Klick auf eine Partei
+      // hebt sie im Verlauf hervor), Umfrageentwicklung (Verlauf, wählbar nach Gruppe), Wählergruppen (Übersicht)
+      var focus = parties.indexOf(window.pollFocus) >= 0 && now[window.pollFocus] >= 0.05 ? window.pollFocus : null;
+      var html = pollSonntag(now, Q, focus) +
+          '<p>Vertrauen in die Demokratie: ' + Math.round(Q.pro_republic || 0) + '\u00a0%</p>' +
+          '<h1>Umfrageentwicklung</h1>' + select(group, 'pollGroup') +
+          '<div id="poll_graph" class="viz_card"></div>' + pollWhy(Q, names) +
+          '<h1>Wählergruppen</h1><div class="poll_bars">' + groups.map(function(c) {
               var v = groupValues(c);
               var top = parties.reduce(function(a, b) { return v[b] > v[a] ? b : a; });
               return '<div class="poll_overview"><span class="poll_group_name">' + POLL_GROUPS[c] + '</span> <span class="poll_top">' +
                   names[top] + ' ' + Math.round(v[top]) + ' %</span>' + stack(v) + '</div>';
-          }).join('') + '</div>');
+          }).join('') + '</div>';
       box.innerHTML = html;
+      pollPickBind(box, function(p) { window.pollFocus = window.pollFocus == p ? null : p; window.drawPolls(); });
 
       VIZ.line(document.getElementById('poll_graph'), {
-          time: true, legend: 'values', label: 'Umfrageverlauf seit Januar 2023',
-          focus: window.pollFocus, onFocus: function(k) { window.pollFocus = k; },
-          past: {to: GAME_START.getTime(), label: group ? '' : 'reale Umfragen'},
+          time: true, legend: false, label: 'Umfrageverlauf seit der Bundestagswahl 2021', focus: focus,
           xFormat: function(t) {
               var d = new Date(t);
               return d.getMonth() ? ['', 'Feb', 'März', 'Apr', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'][d.getMonth()] : String(d.getFullYear());
           },
-          anchors: group ? exitAnchors(group, Q) : null,
           // Bundestagswahlen (reale vor dem Spielstart und die im Spiel, events/bundestagswahl)
           events: REAL_ELECTIONS.concat(Q.election_records || []).map(function(e) {
               var d = new Date(e.date);
@@ -1621,16 +1636,12 @@
           window.alert('Im historischen Modus sind keine Umfragen verfügbar.');
           return;
       }
-      // Dossier (game.css „Seitenleiste als Dossier“): aktiver Reiter klappt zu
-      var dossier = window.matchMedia('(min-width: 1024px)').matches;
+      // Ordnerreihe (game.css „Seitenleiste als Ordnerreihe“): Klick auf den offenen Ordner schließt ihn
+      var ordner = window.matchMedia('(min-width: 1024px)').matches;
       var q = document.getElementById('qualities');
-      var zu = document.body.classList.contains('dossier-zu');
-      if (dossier && !zu && newTab == window.statusTab) {
-          document.body.classList.add('dossier-zu');
-          document.getElementById(tabId).classList.remove('active');
-          return;
-      }
-      document.body.classList.remove('dossier-zu');
+      var zu = document.body.classList.contains('ordner-zu');
+      if (ordner && !zu && newTab == window.statusTab) { window.closeOrdner(); return; }
+      document.body.classList.remove('ordner-zu');
       q.scrollTop = 0;
       var tabButton = document.getElementById(tabId);
       var tabButtons = document.getElementsByClassName('tab_button');
@@ -1638,8 +1649,21 @@
         tabButtons[i].className = tabButtons[i].className.replace(' active', '');
       }
       tabButton.className += ' active';
+      // Fenster springt aus dem Ordner auf (wie das Szenenfenster beim Ausspielen einer Karte)
+      if (ordner && zu && !reducedMotion()) {
+          var b = tabButton.getBoundingClientRect(), r = q.getBoundingClientRect();
+          q.style.transformOrigin = (b.left + b.width / 2 - r.left) + 'px ' + (b.bottom - r.top) + 'px';
+          q.animate([{transform: 'scale(0.1)', opacity: 0}, {transform: 'none', opacity: 1}],
+                    {duration: 380, easing: 'cubic-bezier(.2,.7,.3,1)'});
+      }
       window.statusTab = newTab;
       window.updateSidebar();
+  };
+
+  window.closeOrdner = function() {
+      document.body.classList.add('ordner-zu');
+      var b = document.querySelector('.tab_button.active');
+      if (b) b.classList.remove('active');
   };
 
   window.onDisplayContent = function() {

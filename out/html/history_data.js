@@ -56,9 +56,10 @@ window.HISTORY = {
     // Reihen ohne belegte Werte (Stand der Arbeit: November 2026). Anzeige beginnt beim Spielstart.
     // Quellen zum Nachtragen: Gas und Industriestrom: BDEW-Gaspreisanalyse bzw. Strompreisanalyse (Jahresmittel, gleiche Abnahmefälle wie im Spiel).
     // Umfragen nach Wählergruppen: monatlich nicht öffentlich (Politbarometer/GLES nur über GESIS, Veröffentlichung genehmigungspflichtig).
-    // Eingezeichnet sind die Wahltagsbefragungen 2021 und 2024 (game.js, EXIT_POLLS); für den ländlichen Raum gibt es keine.
+    // Die Wahltagsbefragungen 2021 und 2024 (game.js, EXIT_POLLS) gehen als Verhältnis Gruppe/alle in die Schätzung ein und
+    // werden nicht als eigene Punkte gezeichnet; für den ländlichen Raum gibt es keine.
     // Geschätzt statt belegt (siehe oben): Strommix 2020 nach Energieträgern, Gaspreis für Haushalte, Industriestrompreis,
-    // Umfragen nach Wählergruppen Januar 2023 bis Oktober 2024 (game.js, estimateGroup).
+    // Umfragen nach Wählergruppen September 2021 bis Oktober 2024 (game.js, estimateGroup).
     missing: [
         'Strommix 2020 nach Energieträgern (geschätzt)',
         'Gaspreis für Haushalte 2020-2023 (geschätzt)',

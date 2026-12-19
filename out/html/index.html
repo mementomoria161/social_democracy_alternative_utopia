@@ -348,19 +348,14 @@
             <div id="tools_wrapper">
                 <div id='stats_sidebar' class='tools left'>
                     <div class="tab_container">
-                        <button class="tab_button active" id="main_tab" title="Aufschlagen; noch einmal klicken zum Zuklappen" onclick="window.changeTab('status', 'main_tab');">Status</button>
-                        <button class="tab_button" id="government_tab" title="Aufschlagen; noch einmal klicken zum Zuklappen" onclick="window.changeTab('status.government', 'government_tab');">Regierung</button>
-                        <button class="tab_button" id="haushalt_tab" title="Aufschlagen; noch einmal klicken zum Zuklappen" onclick="window.changeTab('status.haushalt', 'haushalt_tab');">Haushalt</button>
-                        <button class="tab_button" id="poll_tab" title="Aufschlagen; noch einmal klicken zum Zuklappen" onclick="window.changeTab('status.polls', 'poll_tab');">Umfragen</button>
-                        <button class="tab_button" id="paramilitary_tab" title="Aufschlagen; noch einmal klicken zum Zuklappen" onclick="window.changeTab('status.paramilitaries', 'paramilitary_tab');">Politik</button>
-                        <button class="tab_button" id="econ_tab" title="Aufschlagen; noch einmal klicken zum Zuklappen" onclick="window.changeTab('status.economy', 'econ_tab');">Wirtschaft</button>
-                        <button class="tab_button" id="klima_tab" title="Aufschlagen; noch einmal klicken zum Zuklappen" onclick="window.changeTab('status.klima', 'klima_tab');">Klima</button>
+                        <button class="tab_button active" id="main_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status', 'main_tab');"><svg class="ordner_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V2.6h6V4M8 10h8M8 13.5h8M8 17h5"/></svg>Status</button>
+                        <button class="tab_button" id="government_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status.government', 'government_tab');"><svg class="ordner_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4.5 18h15M6 18v-6.5M10 18v-6.5M14 18v-6.5M18 18v-6.5M3.5 11.5h17L12 6zM12 6V2.5l3 1-3 1"/></svg>Regierung</button>
+                        <button class="tab_button" id="haushalt_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status.haushalt', 'haushalt_tab');"><svg class="ordner_icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15 8.8A4.2 4.2 0 1 0 15 15.2M7.5 11h6M7.5 13.5h6"/></svg>Haushalt</button>
+                        <button class="tab_button" id="poll_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status.polls', 'poll_tab');"><svg class="ordner_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><rect x="5.5" y="12" width="3.2" height="8.5"/><rect x="10.4" y="6.5" width="3.2" height="14"/><rect x="15.3" y="9.5" width="3.2" height="11"/></svg>Umfragen</button>
+                        <button class="tab_button" id="paramilitary_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status.paramilitaries', 'paramilitary_tab');"><svg class="ordner_icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><circle cx="16" cy="8" r="2.7"/><path d="M3.5 19.5c0-3 2-5.2 4.5-5.2s4.5 2.2 4.5 5.2M11.5 19.5c0-3 2-5.2 4.5-5.2s4.5 2.2 4.5 5.2"/></svg>Politik</button>
+                        <button class="tab_button" id="econ_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status.economy', 'econ_tab');"><svg class="ordner_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V11l5 3v-3l5 3v-3l4 2.4V4h3.5v16.5zM2 20.5h20M6.5 17.5h2M11.5 17.5h2"/></svg>Wirtschaft</button>
+                        <button class="tab_button" id="klima_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status.klima', 'klima_tab');"><svg class="ordner_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5C5 10.5 11 5 20 4c0 9-5.5 15.5-15 15.5zM5 19.5l8.5-8.5M9.5 15h4M12 12.5V9"/></svg>Klima</button>
                     </div>
-                    <!-- Deckel der geschlossenen Mappe (nur ab 1024 px, game.css „Seitenleiste als Dossier“) -->
-                    <button id="deckel" type="button" onclick="window.changeTab('status', 'main_tab');" aria-label="Dossier aufschlagen">
-                        <span class="deckel_schild"><small>Akte</small>Lage der Republik<small>Bundesrepublik Deutschland</small></span>
-                        <span class="deckel_stempel">Vertraulich</span>
-                    </button>
                     <div id="qualities">
                     </div>
                 </div>
