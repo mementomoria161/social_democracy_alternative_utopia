@@ -192,6 +192,19 @@
       save_element.style.display = "none";
   };
 
+  // Fächer der Kopfleiste (Dez. 2026): Einstellungen ('options') und Speichern/Laden ('save'). Die Symbole schalten ihr Fach um,
+  // es ist immer höchstens eines offen; null schließt alle. Offen heißt style.display = block (so setzt es auch die Engine).
+  window.kopfFachOffen = function() {
+      return ['options', 'save'].some(function(id) { var el = document.getElementById(id); return el && el.style.display == 'block'; });
+  };
+  window.kopfFach = function(id) {
+      var war = id && document.getElementById(id).style.display == 'block';
+      window.hideOptions();
+      window.dendryUI.hideSaveSlots();
+      if (war || !id) return;
+      if (id == 'options') window.showOptions(); else window.dendryUI.showSaveSlots();
+  };
+
   window.disableBg = function() {
       window.dendryUI.disable_bg = true;
       document.body.style.backgroundImage = 'none';
@@ -596,9 +609,32 @@
   // brauchen die Breite), danach werden die anderen ausgeblendet. Die Wahl merkt sich window.sidebarSec je Ordner; ein
   // Abschnitt mit [data-hinweis] (Aktuell) bekommt einen roten Punkt. Erklärungen aus dem Glossar, die an den früheren
   // Überschriften hingen, hängen jetzt an der Pille bzw. am Ordnertitel (SEC_GL, data-gl, glossar_daten.js).
+  // Höchstens eine Pillenebene (Dez. 2026): Hat ein Abschnitt selbst Ansichten (SEC_SUB), stehen sie als eigene Pillen in derselben
+  // Leiste statt als zweite Pillenreihe im Abschnitt. Eine solche Pille wählt den Abschnitt und setzt window[key] auf ihre Ansicht;
+  // reset nennt Auswahlen, die beim Wechsel verfallen. Auch ein einzelner Abschnitt mit Ansichten bekommt so seine Pillen (Politik).
   window.sidebarSec = {};
   var SEC_PILL = {'Staatliche Institutionen': 'Institutionen'};
   var SEC_GL = {'Sonntagsfrage': 'sonntagsfrage', 'Parteien, Strömungen und Interessengruppen': 'politik_reiter'};
+  var SEC_SUB = {
+      'Wirtschaftsbereiche': {key: 'econView', views: [['rate', 'Branchenwachstum'], ['share', 'Wertschöpfung'], ['jobShare', 'Beschäftigte']]},
+      'Verlauf': {key: 'klView', reset: ['klFocus'], views: [['emis', 'Emissionen'], ['sek', 'Sektoren'], ['mix', 'Strommix']]},
+      'Parteien, Strömungen und Interessengruppen': {key: 'grpView', reset: ['grpSel'],
+          views: [['parties', 'Parteien'], ['facs', 'Strömungen'], ['groups', 'Interessengruppen']]}
+  };
+  var subView = function(sub) {
+      var v = window[sub.key];
+      return sub.views.some(function(x) { return x[0] == v; }) ? v : sub.views[0][0];
+  };
+  // aktive Pille nachziehen, wenn ein Diagramm die Ansicht selbst wechselt (Klick in eine Liste), ohne den Ordner neu zu bauen
+  window.syncSecPills = function() {
+      var k = window.sidebarSec[window.statusTab] || 0;
+      document.querySelectorAll('#qualities .sec_pills button').forEach(function(b) {
+          var sub = b.dataset.sub && SEC_SUB[b.dataset.sub];
+          var on = b.dataset.sec == k && (!sub || subView(sub) == b.dataset.view);
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on);
+      });
+  };
   function sidebarPills() {
       var q = document.getElementById('qualities');
       var secs = [];
@@ -613,32 +649,47 @@
       secs.forEach(function(sec) { sec.head.classList.add('sec_kopf'); });
       if (secs.length == 1 && SEC_GL[secs[0].name]) titel.setAttribute('data-gl', SEC_GL[secs[0].name]);
       q.insertBefore(titel, q.firstChild);
-      if (secs.length < 2) return;
-      var tab = window.statusTab, k = Math.min(window.sidebarSec[tab] || 0, secs.length - 1);
+      var tab = window.statusTab, k = Math.min(window.sidebarSec[tab] || 0, Math.max(secs.length - 1, 0));
+      secs.forEach(function(sec, i) { sec.els.forEach(function(el) { el.classList.toggle('sec_aus', i != k); }); });
+      var pills = [];
+      secs.forEach(function(sec, i) {
+          var sub = SEC_SUB[sec.name];
+          var hinweis = sec.els.some(function(el) { return el.matches('[data-hinweis]') || el.querySelector('[data-hinweis]'); });
+          if (!sub) { pills.push({sec: i, label: SEC_PILL[sec.name] || sec.name, title: SEC_PILL[sec.name] ? sec.name : '', gl: SEC_GL[sec.name], hinweis: hinweis}); return; }
+          sub.views.forEach(function(v, j) {
+              pills.push({sec: i, sub: sec.name, view: v[0], label: v[1], title: secs.length > 1 ? sec.name + ': ' + v[1] : '', hinweis: hinweis && j == 0});
+          });
+      });
+      if (pills.length < 2) return;
       var bar = document.createElement('div');
       bar.className = 'sec_pills';
       bar.setAttribute('role', 'tablist');
-      secs.forEach(function(sec, i) {
+      pills.forEach(function(p) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.textContent = SEC_PILL[sec.name] || sec.name;
-          if (SEC_PILL[sec.name]) b.title = sec.name;
-          if (SEC_GL[sec.name]) b.setAttribute('data-gl', SEC_GL[sec.name]);
+          b.textContent = p.label;
+          if (p.title) b.title = p.title;
+          if (p.gl) b.setAttribute('data-gl', p.gl);
           b.setAttribute('role', 'tab');
-          b.setAttribute('aria-selected', i == k);
-          if (i == k) b.className = 'active';
-          if (sec.els.some(function(el) { return el.matches('[data-hinweis]') || el.querySelector('[data-hinweis]'); }))
-              b.classList.add('hinweis');
+          b.dataset.sec = p.sec;
+          if (p.sub) { b.dataset.sub = p.sub; b.dataset.view = p.view; }
+          if (p.hinweis) b.classList.add('hinweis');
           b.onclick = function() {
-              if (window.sidebarSec[tab] == i) return;
-              window.sidebarSec[tab] = i;
+              var sub = p.sub && SEC_SUB[p.sub];
+              var gleich = (window.sidebarSec[tab] || 0) == p.sec;
+              if (gleich && (!sub || subView(sub) == p.view)) return;
+              window.sidebarSec[tab] = p.sec;
+              if (sub) {
+                  window[sub.key] = p.view;
+                  (sub.reset || []).forEach(function(r) { window[r] = null; });
+              }
               window.updateSidebar();
-              q.scrollTop = 0;
+              if (!gleich) q.scrollTop = 0;
           };
-          sec.els.forEach(function(el) { el.classList.toggle('sec_aus', i != k); });
           bar.appendChild(b);
       });
       q.insertBefore(bar, titel.nextSibling);
+      window.syncSecPills();
   }
 
   // Wirtschafts-Reiter (Durchgang 4.4)
@@ -697,13 +748,6 @@
   var econDate = function(d) { return d3.timeFormat('%b %Y')(new Date(d)); };
   window.econOpen = {};
   window.econFocus = null; // hervorgehobene Reihe im Verlauf (Klick auf eine Kachel)
-  // Umschalter statt Auswahlliste: [[Wert, Beschriftung]]
-  var vizSeg = function(options, current, onclick, label) {
-      return '<div class="viz_seg" role="group" aria-label="' + label + '">' + options.map(function(o) {
-          return '<button type="button" class="' + (o[0] == current ? 'active' : '') + '" aria-pressed="' + (o[0] == current) + '" onclick="' + onclick(o[0]) + '">' + o[1] + '</button>';
-      }).join('') + '</div>';
-  };
-
   window.drawEconomy = function() {
       var box = document.getElementById('econ_view');
       var Q = dendryUI.dendryEngine.state.qualities;
@@ -750,8 +794,8 @@
       var maxV = Math.max(diverging ? 3 : 1, d3.max(rows, function(r) { return Math.abs(r[key] || 0); }));
       // eigener Abschnitt „Wirtschaftsbereiche“ (Pille, status.scene.dry); ältere Szenenstände: unter dem Verlauf
       var secBox = document.getElementById('econ_sectors_view');
-      var sec = vizSeg(VIEWS.map(function(v) { return [v[0], v[1]]; }), key,
-                       function(v) { return 'window.econView = \'' + v + '\'; window.drawEconomy();'; }, 'Anzeige');
+      // Ansicht (Wachstum, Wertschöpfung, Beschäftigte) wählen die Pillen des Ordners (SEC_SUB)
+      var sec = '';
       var pie = null;
       if (diverging) {
           // Wachstum: Balken nach beiden Seiten
@@ -947,7 +991,6 @@
 
       // Aktueller Stand auf einen Blick: Ring der Emissionen nach Sektoren, Ring des Strommixes (Energiepreise: drawEnergie im Status).
       // Ein Klick auf einen Ring wählt die Ansicht für den Verlauf darüber.
-      var go = function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.drawClimate();'; };
       // aus „Aktueller Stand“ zur Pille „Verlauf“ (erster Abschnitt) mit der passenden Ansicht
       var goVerlauf = function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.sidebarSec[window.statusTab] = 0; window.updateSidebar();'; };
       var secNow = nowRec.s, secSum = secNow.reduce(function(a, b) { return a + b; }, 0);
@@ -971,7 +1014,8 @@
       }).join('') + '</div>';
       // zwei Abschnitte (Pillen, status.scene.dry): Verlauf (#klima_view) und Aktueller Stand (#klima_now_view)
       var nowBox = document.getElementById('klima_now_view');
-      box.innerHTML = vizSeg(KL_VIEWS, view, go, 'Ansicht') + '<div id="kl_graph" class="viz_card"></div>' +
+      // Ansicht (Emissionen, Sektoren, Strommix) wählen die Pillen des Ordners (SEC_SUB)
+      box.innerHTML = '<div id="kl_graph" class="viz_card"></div>' +
           (nowBox ? '' : '<h1>Aktueller Stand</h1>' + top);
       if (nowBox) nowBox.innerHTML = top;
       rings.forEach(function(r, j) {
@@ -1170,7 +1214,6 @@
       }
 
       // HTML-Gerüst: Ansichten, Grafik, kurze Legende, Infokarte
-      var views = [['parties', 'Parteien'], ['facs', 'Strömungen'], ['groups', 'Interessengruppen']];
       var scale = function(steps, from, to) {
           return '<span class="grp_scale">' + from + ' ' + steps.map(function(s) { return '<i style="background:' + s[0] + '" title="' + s[1] + '"></i>'; }).join('') + ' ' + to + '</span>';
       };
@@ -1179,16 +1222,14 @@
           ? '<span>Linien zur Partei: Unmut ' + scale(GRP_DIS.map(function(s) { return [GRP_REL[s[2]][2], s[1]]; }), 'gering', 'hoch') + '</span>' +
             '<span><span class="grp_line pos"></span>stärkt</span><span><span class="grp_line neg"></span>schwächt die Strömung</span>'
           : '<span>Verhältnis ' + relScale + '</span>';
-      var html = '<div class="grp_views">' + views.map(function(v) {
-          return '<button class="grp_view_btn' + (view == v[0] ? ' active' : '') + '" onclick="window.grpView=\'' + v[0] + '\'; window.grpSel=null; window.drawGroups();">' + v[1] + '</button>';
-      }).join('') + '</div>' +
-          '<svg id="grp_graph" class="grp" role="img" aria-label="Parteien, Strömungen und Interessengruppen"></svg>' +
+      // Ansichten (Parteien, Strömungen, Interessengruppen) wählen die Pillen des Ordners (SEC_SUB)
+      var html = '<svg id="grp_graph" class="grp" role="img" aria-label="Parteien, Strömungen und Interessengruppen"></svg>' +
           '<div class="econ_legend grp_legend">' + legend + '<span>Größe = Stärke</span></div>';
 
       // Übersicht im Stil der übrigen Abschnitte des Reiters (Überschrift, je Eintrag eine Zeile); Klick wählt in der Grafik aus
       var arrow = function(m) { return m > 0 ? ' <span class="grp_trend up">▲</span>' : m < 0 ? ' <span class="grp_trend down">▼</span>' : ''; };
       var line = function(key, v, name, txt) {
-          return '<p class="grp_item' + (window.grpSel == key ? ' sel' : '') + '" onclick="window.grpView=\'' + v + '\'; window.grpSel=\'' + key + '\'; window.drawGroups();">' + name + ': ' + txt + '</p>';
+          return '<p class="grp_item' + (window.grpSel == key ? ' sel' : '') + '" onclick="window.grpView=\'' + v + '\'; window.grpSel=\'' + key + '\'; window.drawGroups(); window.syncSecPills();">' + name + ': ' + txt + '</p>';
       };
       var colTxt = function(txt, col) { return '<span style="color:' + col + '">' + txt + '</span>'; };
       var relTxt = function(r) { var s = grpRel(r); return 'Verhältnis ' + colTxt(s[1], s[2]); };
@@ -2017,8 +2058,15 @@
         ztTimer = setTimeout(function() { ztTimer = null; window.decorateContent(); }, 0);
     }).observe(document.getElementById('content'), {childList: true, subtree: true}); // Karten ersetzt die Engine innerhalb der Listen
     window.decorateContent(); // die erste Seite (Hauptmenü) steht schon, bevor der Observer läuft
-    // Einstellungen und Speichern/Laden öffnen als Kasten in der Spielfläche statt über der ganzen Seite (game.css „Fenster“)
-    ['options', 'save'].forEach(function(id) { document.getElementById('mid_panel').appendChild(document.getElementById(id)); });
+    // Einstellungen und Speichern/Laden klappen als Teil der Kopfleiste auf und legen sich über die Seite (game.css „Fenster“)
+    ['options', 'save'].forEach(function(id) { document.querySelector('#mid_panel > header').appendChild(document.getElementById(id)); });
+    // ein Klick außerhalb der Kopfleiste schließt ein offenes Fach und wirkt sonst nicht (keine Karte versehentlich ausspielen)
+    document.addEventListener('click', function(evt) {
+        if (!window.kopfFachOffen() || evt.target.closest('header')) return;
+        evt.preventDefault(); evt.stopPropagation();
+        window.kopfFach(null);
+    }, true);
+    document.addEventListener('keydown', function(evt) { if (evt.key == 'Escape' && window.kopfFachOffen()) window.kopfFach(null); });
     // fresh browser profiles have no saved font size yet
     if (typeof window.dendryUI.font_size !== 'number') {
         window.dendryUI.font_size = 1.1;

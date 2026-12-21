@@ -863,17 +863,6 @@ body {
 .viz_key b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .viz_key:hover, .viz_key.sel { font-weight: 600; }
 .viz_key.dim { opacity: 0.4; }
-/* Untertabs (Klima, Politik, Wirtschaftsbereiche) als Pillen im Karton der Ordner (Farben: Abschnitt
-   „Seitenleiste als Ordnerreihe“): die gewählte Pille ist gefüllt und fett, die anderen nur umrandet */
-.viz_seg, .grp_views { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 0.8em; padding: 0; background: none; }
-.viz_seg button, .grp_view_btn {
-  padding: 0.3em 0.95em; cursor: pointer;
-  font: 500 0.82em/1.2 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text-color);
-  background: none; border: 1.5px solid var(--mappe-kante); border-radius: 999px; opacity: 0.75;
-}
-.viz_seg button:hover, .grp_view_btn:hover { background: var(--mappe-hell); color: var(--tinte); opacity: 1; }
-.viz_seg button.active, .grp_view_btn.active { background: var(--mappe); color: var(--tinte); font-weight: 700; opacity: 1; }
-.viz_seg button:focus-visible, .grp_view_btn:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
 /* Kennzahlen im Wirtschafts-Reiter: Liste wie .gov_table (Klickverhalten wie die Sonntagsfrage, .poll_list), Veränderung blass */
 .econ_list { margin: 0.2em 0 0; }
 .gov_table.econ_list td:last-child { font-weight: normal; padding-left: 0.6em; font-size: var(--side-small); color: var(--viz-muted); white-space: nowrap; }
@@ -1086,21 +1075,19 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
 .lage_datum { display: inline-block; font-weight: 800; font-size: 16px; white-space: nowrap; }
 .lage_pfeil { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
 .lage_monat:hover .lage_pfeil, .lage_monat:focus-within .lage_pfeil, .lage_monat.offen .lage_pfeil { transform: rotate(180deg); }
-.lage_pop {
-  display: none; position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; box-sizing: border-box;
-  width: min(760px, 86vw); padding: 12px 22px 12px; cursor: default; color: var(--text-color);
-  background: var(--content-bg-color); border: 1px solid var(--card-border-color); border-top: 3px solid var(--de-gold);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-}
-.lage_pop::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 16px; } /* Brücke für die Maus */
+/* Zeitleiste: Fach der Kopfleiste (Abschnitt „Fächer der Kopfleiste“); der Monat ist nicht positioniert, damit sie an der ganzen
+   Kopfleiste hängt. Die Brücke über dem Fach hält den Hover auf dem Weg vom Monat nach unten. */
+.lage_monat { position: static; }
+.lage_pop { display: none; }
+.lage_pop > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.lage_pop::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26px; }
 .lage_monat:hover .lage_pop, .lage_monat:focus-within .lage_pop, .lage_monat.offen .lage_pop { display: block; }
-.lage_pop_titel { font-weight: 700; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.75; margin-bottom: 8px; }
 .lage_pop_note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; opacity: 0.85; white-space: normal; }
 .zl_legende { display: inline-block; width: 9px; height: 9px; margin: 0 3px 0 6px; vertical-align: -1px; }
 .zl_legende:first-child { margin-left: 0; }
 .zl_legende.btw { background: var(--viz-s2); transform: rotate(45deg); }
 .zl_legende.ltw { border-radius: 50%; border: 1.5px solid currentColor; }
-.lage_zeit { position: relative; height: 30px; margin: 0 6px; }
+.lage_zeit { position: relative; height: 30px; }
 .zl_linie { position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: color-mix(in srgb, var(--text-color) 18%, transparent); }
 .zl_fill { width: 0; height: 100%; background: var(--link-color); transition: width 0.9s cubic-bezier(.2,.7,.3,1); }
 .zl_jahr { position: absolute; top: 0; transform: translateX(-50%); font-size: 11px; line-height: 11px; opacity: 0.7; }
@@ -1148,7 +1135,6 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
   #lage { order: 4; flex: 1 0 100%; justify-content: space-between; margin: 6px 0 -2px; }
   #header-links { margin-left: auto; }
   .lage_res { gap: 6px; }
-  .lage_pop { right: -10px; }
 }
 @media screen and (max-width: 700px) {
   .lage_rn { display: none; }
@@ -1179,19 +1165,19 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
   position: relative; grid-row: 2; grid-column: 2; width: auto; height: auto; min-height: 0;
   background-attachment: scroll; background-position: center; z-index: 0;
 }
-/* Im Spiel (nicht im Hauptmenü, body.titelbild) liegt alles vor hellem Sandstein wie an der Fassade des Reichstagsgebäudes
-   (Dez. 2026, ersetzt Milchglas und kurz darauf den Eichentisch): img/sandstein.jpg (CC0, nahtlose Kachel) als Hintergrund von
-   #mid_panel; das Bild aus set-bg zeigt nur noch das Hauptmenü. Darüber ein warmer, heller Schleier (der Stein ist im Foto grauer als am Reichstag) und dunklere Ränder
-   (--stein-licht), damit die hellen Karten und Fenster vor dem Stein stehen; Größe der Quader über --stein-kachel. */
+/* Im Spiel (nicht im Hauptmenü, body.titelbild) liegt alles vor dem Stein des Reichstagsgebäudes (Dez. 2026, ersetzt Milchglas,
+   Eichentisch und eine allgemeine Sandsteinkachel): img/reichstag_saeule.jpg, Nahaufnahme einer Säule am Westportal (Haupteingang)
+   mit der scharrierten Oberfläche und den Fugen der Trommeln (CC BY-SA 2.5, Metoc; Nachweis in credits_images.txt), als Hintergrund
+   von #mid_panel, deckend skaliert. Das Bild aus set-bg zeigt nur noch das Hauptmenü. Darüber ein leichter, warmer Schleier und
+   dunklere Ränder (--stein-licht), damit die hellen Karten und Fenster vor dem Stein stehen. */
 body {
-  --stein-kachel: 900px;
-  --stein-licht: linear-gradient(rgba(236, 214, 170, 0.28), rgba(236, 214, 170, 0.28)),
-                 radial-gradient(ellipse 120% 100% at 50% 40%, transparent 60%, rgba(70, 52, 28, 0.22) 100%);
+  --stein-licht: linear-gradient(rgba(236, 220, 186, 0.22), rgba(236, 220, 186, 0.22)),
+                 radial-gradient(ellipse 120% 100% at 50% 40%, transparent 55%, rgba(60, 46, 26, 0.28) 100%);
 }
-body.dark-mode { --stein-licht: linear-gradient(rgba(10, 9, 8, 0.72), rgba(10, 9, 8, 0.72)),
+body.dark-mode { --stein-licht: linear-gradient(rgba(10, 9, 8, 0.74), rgba(10, 9, 8, 0.74)),
   radial-gradient(ellipse 120% 100% at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.6) 100%); }
 /* Der Stein liegt unter der ganzen Spielfläche (#mid_panel), unabhängig von set-bg und vom Überblenden der Bildebenen */
-body:not(.titelbild) #mid_panel { background: var(--stein-licht), url(img/sandstein.jpg) 0 0 / var(--stein-kachel) repeat #cfc6b4; }
+body:not(.titelbild) #mid_panel { background: var(--stein-licht), url(img/reichstag_saeule.jpg) center / cover no-repeat #d9d3c6; }
 body:not(.titelbild) #mid_panel > .background { display: none !important; } /* setBg (dendrynexus) zeigt die Ebenen inline */
 #stage { grid-row: 2; grid-column: 2; position: relative; z-index: 1; }
 #played_card:empty, body.hand-view #played_card { display: none; }
@@ -1388,7 +1374,7 @@ body.hand-view [data-kat]::before {
    Laden und Einstellungen stehen dann im Hauptmenü) und body.titelbild (root.start_menu: Kasten mittig über img/reichstag_flagge.jpg).
    Kasten und Auswahl sind die normalen (#content, ul.choices); der Titel ist gesetzt wie die Kopfleiste (Archivo fett, Untertitel kursiv).
    ====================================================================================== */
-body.vorspiel #tools_wrapper, body.vorspiel #view_toggle, body.vorspiel header { display: none; }
+body.vorspiel #tools_wrapper, body.vorspiel #view_toggle { display: none; } /* Kopfleiste: Abschnitt „Fächer der Kopfleiste“ */
 body.vorspiel #mid_panel > .background, body.vorspiel #stage, body.vorspiel.view-info #stage { grid-row: 1 / -1; grid-column: 1 / -1; }
 body.vorspiel.view-info #stage { display: flex; }
 body.titelbild #stage { align-items: center; justify-content: center; }
@@ -1404,56 +1390,63 @@ body.titelbild #content > p:empty { display: none; }
 .titel .titel-nach { font: italic 15px/1.3 "Minion Pro", Georgia, serif; opacity: 0.75; margin-top: 0.9em; }
 
 /* ======================================================================================
-   Fenster: Einstellungen und Speichern/Laden (Dez. 2026). game.js hängt #options und #save in #mid_panel;
-   sie liegen in der Rasterzelle der Spielfläche (im Vorspiel über der ganzen Breite) und sehen aus wie ein Szenenkasten.
-   Ein Klick neben den Kasten schließt sie (Engine bzw. window.showOptions).
+   Fächer der Kopfleiste (Dez. 2026, ersetzt die Kästen in der Spielfläche): Einstellungen (#options), Speichern/Laden (#save)
+   und die Zeitleiste (.lage_pop aus drawLage) klappen als Verlängerung der schwarzen Kopfleiste nach unten auf und legen sich
+   über Ordner, Karten und Szene; die Flaggenstreifen wandern an ihre Unterkante. game.js hängt #options und #save in den
+   header; die Symbole schalten über window.kopfFach um, ein Klick außerhalb der Kopfleiste oder Esc schließt. Farben: die
+   Variablen der Kopfleiste (Abschnitt „Deutschland-Design“), Schrift Archivo. Vor dem Spielstart (body.vorspiel) erscheint
+   die Kopfleiste nur, solange ein Fach offen ist.
    ====================================================================================== */
-#mid_panel > .overlay {
-  position: relative; grid-row: 2; grid-column: 2; z-index: 2; width: auto; height: auto; min-height: 0;
-  background: none; overflow: hidden auto; overscroll-behavior: contain; padding: 2em 1.5em; box-sizing: border-box;
+header > .overlay, .lage_pop {
+  position: absolute; top: 100%; bottom: auto; left: 0; right: 0; z-index: 40; box-sizing: border-box; width: auto; height: auto;
+  max-height: calc(100dvh - 72px); overflow: hidden auto; overscroll-behavior: contain;
+  padding: 16px 28px 22px; cursor: default; text-align: left;
+  font: 500 14px/1.45 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--de-schwarz); color: var(--text-color); border: 0; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 3px 0 var(--de-rot), 0 6px 0 var(--de-gold), 0 16px 32px rgba(0, 0, 0, 0.45);
 }
-body.vorspiel #mid_panel > .overlay { grid-row: 1 / -1; grid-column: 1 / -1; align-self: center; max-height: 100%; }
-#mid_panel:has(> .overlay[style*="block"]) #stage { visibility: hidden; }
+body.vorspiel header:not(:has(> .overlay[style*="block"])) { display: none; }
+body.vorspiel header { grid-row: 1; grid-column: 1 / -1; align-self: start; }
 .overlay_top, table.overlay_top {
-  width: 100%; max-width: 600px; margin: 0 auto; box-sizing: border-box; border: 0;
-  background-color: var(--content-bg-color); color: var(--text-color); box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
-  padding: 1em 1.5em 1.5em; font-size: 1.1em; text-align: left;
+  position: static; width: 100%; max-width: 760px; margin: 0 auto; box-sizing: border-box; border: 0;
+  background: none; color: inherit; box-shadow: none; padding: 0; font-size: 1em; text-align: left;
 }
 table.overlay_top { border-collapse: separate; border-spacing: 0; }
-.overlay h3, #saves_table caption {
-  margin: 0.5em 0 1em; font-size: 1.35em; font-weight: normal; text-align: center; text-transform: uppercase; letter-spacing: 0.1em;
+.overlay h3, #saves_table caption, .lage_pop_titel {
+  margin: 0 0 10px; padding: 0; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  text-align: left; color: var(--de-gold); opacity: 1; background: none;
 }
-#saves_table caption { background-color: var(--content-bg-color); margin: 0; padding: 1em 0 0.5em; caption-side: top; }
+#saves_table caption { caption-side: top; }
 .overlay table { width: 100%; border-collapse: collapse; }
-.overlay td { padding: 0.45em 0.3em; vertical-align: middle; white-space: nowrap; }
-.overlay tr { border-bottom: 1px solid var(--border-color); }
+.overlay td { padding: 0.4em 0.3em; vertical-align: middle; white-space: nowrap; }
+.overlay tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .overlay tr:last-child { border-bottom: 0; }
-/* Speichertabelle ist selbst der Kasten: getrennte Ränder, damit ihr Innenabstand wirkt */
-#saves_table { border-collapse: separate; border-spacing: 0; box-shadow: none; }
-#saves_table td { border-bottom: 1px solid var(--border-color); }
+#saves_table td { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 #saves_table tr:nth-last-child(-n+2) td { border-bottom: 0; }
 .overlay tr:has(hr) { display: none; }
 .options td:first-child { width: 100%; }
 #saves_table td.save_info { width: 100%; white-space: normal; }
 .overlay button {
-  font: inherit; font-size: 0.9em; color: var(--link-color); background: none; cursor: pointer;
-  border: 1px solid #876; border-radius: 4px; padding: 0.2em 0.7em;
+  font: inherit; font-size: 0.92em; color: var(--de-gold); background: none; cursor: pointer;
+  border: 1px solid rgba(255, 204, 0, 0.45); border-radius: 999px; padding: 0.2em 0.85em;
 }
-.overlay button:hover { background-color: var(--link-hover-color); }
-.overlay button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 1px; }
-.overlay .save_info { font-size: 0.85em; opacity: 0.8; }
+.overlay button:hover { background: rgba(255, 204, 0, 0.14); border-color: var(--de-gold); }
+.overlay button:focus-visible { outline: 2px solid var(--de-gold); outline-offset: 1px; }
+.overlay .close_button { color: var(--text-color); border-color: rgba(255, 255, 255, 0.35); }
+.overlay input[type=radio] { accent-color: var(--de-gold); }
+.overlay input[type=file] { color: inherit; font: inherit; font-size: 0.9em; }
+.overlay .save_info { font-size: 0.88em; opacity: 0.75; }
 /* der Port hat keine Musik (Mitwirkende: „im Port ohne Musik“) */
 .overlay .music_player, .overlay tr:has(#music_text) { display: none; }
 @media screen and (max-width: 1023px) {
-  #mid_panel > .overlay { grid-column: 1; padding: 1em 16px; }
-  .overlay_top, table.overlay_top { padding: 0.8em 1em 1em; font-size: 1em; }
+  header > .overlay, .lage_pop { padding: 12px 16px 18px; }
   /* Speicherplätze untereinander: Knöpfe in einer Zeile, Spielstand darunter */
   #saves_table, #saves_table tbody, #saves_table caption { display: block; }
-  #saves_table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.4em; padding: 0.45em 0; border-bottom: 1px solid var(--border-color); }
+  #saves_table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.4em; padding: 0.45em 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
   #saves_table tr:nth-last-child(-n+2) { border-bottom: 0; }
   #saves_table td, #saves_table td.save_info { padding: 0; border: 0; width: auto; white-space: normal; max-width: 100%; }
   #saves_table input[type=file] { max-width: 100%; }
-  .overlay button { padding: 0.2em 0.45em; font-size: 0.85em; }
+  .overlay button { padding: 0.2em 0.6em; font-size: 0.85em; }
   #saves_table td:first-child { min-width: 3.2em; }
   #saves_table td.save_info { order: 9; flex-basis: 100%; }
   #saves_table td.save_info:empty { display: none; }
@@ -1565,11 +1558,11 @@ body.dark-mode {
 
 /* ======================================================================================
    Deutschland-Design (Dez. 2026): Schwarz-Rot-Gold zieht sich als Farbschema durch die App, die Spielfläche liegt vor
-   Sandstein wie am Reichstagsgebäude (Abschnitt „Layout“). Bundesfarben nach dem Erscheinungsbild der Bundesregierung (Schwarz, Rot #DD0000,
+   dem Stein einer Säule des Reichstagsgebäudes (Abschnitt „Layout“). Bundesfarben nach dem Erscheinungsbild der Bundesregierung (Schwarz, Rot #DD0000,
    Gold #FFCC00); für Text auf hellem Papier ein dunkleres Rot, auf dunklem Grund Gold als Linkfarbe.
    - Papier (Szenenfenster, Ordnerfenster, Karten): warmes Weiß, Schrift fast schwarz.
    - Kopfleiste: schwarz, darunter ein roter und ein goldener Streifen, zusammen die Flagge.
-   - Auswahl und Pillen (.viz_seg, .sec_pills, .grp_views): aktiv schwarz mit goldener Schrift, im Dunkelmodus gold mit schwarzer.
+   - Pillen (.sec_pills, höchstens eine Ebene: Ansichten eines Abschnitts stehen mit in der Leiste): aktiv schwarz mit goldener Schrift, im Dunkelmodus gold mit schwarzer.
    - Ordnerfenster: oben ein Titel (Name des Ordners), darunter die Pillen der Abschnitte (sidebarPills in game.js).
    - Ordner: Manila wie bisher, ohne Farbakzente.
    Parteifarben und die Diagrammreihen --viz-s1 … bleiben unverändert.
@@ -1613,16 +1606,16 @@ header h2 { opacity: 0.65; }
 ul.choices li:hover, ul.choices li:focus-within { background-color: var(--link-hover-color); }
 body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } /* weißer Schein der alten Überschriften */
 
-/* Pillen: Abschnitte eines Ordners (.sec_pills aus sidebarPills in game.js) und Ansichten in Diagrammen */
-.viz_seg button, .grp_view_btn, .sec_pills button {
+/* Pillen: Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in game.js) */
+.sec_pills button {
   font: 600 0.88em/1.2 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.01em;
   padding: 0.38em 0.95em; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--card-border-color); background: color-mix(in srgb, var(--text-color) 5%, var(--content-bg-color)); color: var(--text-color);
 }
-.viz_seg button:hover, .grp_view_btn:hover, .sec_pills button:hover {
+.sec_pills button:hover {
   background: color-mix(in srgb, var(--de-gold) 22%, var(--content-bg-color)); color: var(--text-color); border-color: var(--de-gold-text);
 }
-.viz_seg button.active, .grp_view_btn.active, .sec_pills button.active {
+.sec_pills button.active {
   background: var(--pille-aktiv-bg); color: var(--pille-aktiv-fg); border-color: var(--pille-aktiv-bg); font-weight: 700;
 }
 .sec_pills {
