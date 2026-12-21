@@ -1024,7 +1024,7 @@ select option, select optgroup {
 
 /* ======================================================================================
    Layout (Nov. 2026): Kopfleiste über die ganze Breite, links feste Seitenleiste, rechts die Spielfläche
-   auf der Deutschlandkarte (Hintergrund aus set-bg). Stapel oben rechts, Hand und Berater als Kartenfächer unten,
+   vor dem Reichstag (Hintergrund img/reichstag_flagge.jpg aus set-bg). Stapel oben rechts, Hand und Berater als Kartenfächer unten,
    gespielte Karte groß neben dem Szenenfenster. Farben und Inhalte wie im klassischen Design.
    Zugehöriges JS: decorateContent in game.js (Kartentitel, Fächerwinkel, body.hand-view, #played_card).
    Schrift der Kopfleiste: Archivo (SIL Open Font License, fonts/OFL-Archivo.txt; Fontsource 5.3).
@@ -1067,6 +1067,95 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
 #header-links a { color: var(--text-color); padding: 0 0 0 18px; }
 #header-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Lageleiste (Dez. 2026, drawLage und markCardCosts in game.js): in der Kopfleiste rechts vor „Speichern/Laden“ die
+   Ressourcen als Pillen, daneben der Monat. Überfahren, Fokus oder Antippen des Monats klappt darunter die Zeitleiste auf
+   (Nov. 2024 bis Dez. 2030, Bundestagswahlen als Raute, Landtagswahlen als Punkt, „heute“ als Marke in Linkfarbe, die beim
+   Monatswechsel weiterrückt). Dieselben Symbole stehen als Kostenmarke oben rechts auf den Handkarten. */
+#lage {
+  order: 2; flex: none; display: flex; align-items: center; gap: 14px; align-self: center;
+  margin: 0 0 0 auto; padding: 0;
+  font: 500 13.5px "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#lage[hidden] { display: none; }
+#header-links { margin-left: 22px; } /* #lage steht davor (order), schiebt beides nach rechts */
+.lage_monat {
+  position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 12px; cursor: pointer; outline: none;
+  border: 1px solid var(--de-gold); border-radius: 999px; color: var(--de-gold);
+}
+.lage_monat:hover, .lage_monat:focus-visible, .lage_monat.offen { background: var(--de-gold); color: var(--de-schwarz); }
+.lage_datum { display: inline-block; font-weight: 800; font-size: 16px; white-space: nowrap; }
+.lage_pfeil { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.lage_monat:hover .lage_pfeil, .lage_monat:focus-within .lage_pfeil, .lage_monat.offen .lage_pfeil { transform: rotate(180deg); }
+.lage_pop {
+  display: none; position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; box-sizing: border-box;
+  width: min(760px, 86vw); padding: 12px 22px 12px; cursor: default; color: var(--text-color);
+  background: var(--content-bg-color); border: 1px solid var(--card-border-color); border-top: 3px solid var(--de-gold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.lage_pop::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 16px; } /* Brücke für die Maus */
+.lage_monat:hover .lage_pop, .lage_monat:focus-within .lage_pop, .lage_monat.offen .lage_pop { display: block; }
+.lage_pop_titel { font-weight: 700; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.75; margin-bottom: 8px; }
+.lage_pop_note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; opacity: 0.85; white-space: normal; }
+.zl_legende { display: inline-block; width: 9px; height: 9px; margin: 0 3px 0 6px; vertical-align: -1px; }
+.zl_legende:first-child { margin-left: 0; }
+.zl_legende.btw { background: var(--viz-s2); transform: rotate(45deg); }
+.zl_legende.ltw { border-radius: 50%; border: 1.5px solid currentColor; }
+.lage_zeit { position: relative; height: 30px; margin: 0 6px; }
+.zl_linie { position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: color-mix(in srgb, var(--text-color) 18%, transparent); }
+.zl_fill { width: 0; height: 100%; background: var(--link-color); transition: width 0.9s cubic-bezier(.2,.7,.3,1); }
+.zl_jahr { position: absolute; top: 0; transform: translateX(-50%); font-size: 11px; line-height: 11px; opacity: 0.7; }
+.zl_jahr::after {
+  content: ""; position: absolute; left: 50%; top: 13px; height: 9px;
+  border-left: 1px solid color-mix(in srgb, var(--text-color) 35%, transparent);
+}
+.zl_mark { position: absolute; bottom: 9.5px; box-sizing: border-box; transform: translate(-50%, 50%); cursor: help; outline: none; }
+.zl_mark::before { content: ""; position: absolute; inset: -6px; } /* größere Fläche für den Tooltip */
+.zl_mark.ltw {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--content-bg-color); border: 1.5px solid color-mix(in srgb, var(--text-color) 65%, transparent);
+}
+.zl_mark.btw { width: 11px; height: 11px; background: var(--viz-s2); border: 1.5px solid var(--content-bg-color); transform: translate(-50%, 50%) rotate(45deg); }
+.zl_mark:hover, .zl_mark:focus-visible { border-color: var(--link-color); }
+.zl_mark.btw:hover, .zl_mark.btw:focus-visible { outline: 2px solid var(--link-color); }
+.zl_jetzt {
+  position: absolute; bottom: 9.5px; z-index: 2; width: 13px; height: 13px; box-sizing: border-box; border-radius: 50%;
+  transform: translate(-50%, 50%); background: var(--link-color); border: 2px solid var(--content-bg-color);
+  box-shadow: 0 0 0 1.5px var(--link-color); pointer-events: none; transition: left 0.9s cubic-bezier(.2,.7,.3,1);
+}
+.lage_res { flex: none; display: flex; gap: 8px; }
+.lage_r {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 8px; white-space: nowrap; cursor: help; outline: none;
+  border: 1px solid var(--card-border-color); border-radius: 999px;
+  background: color-mix(in srgb, var(--text-color) 6%, var(--content-bg-color));
+}
+.lage_r:focus-visible { outline: 2px solid var(--link-color); }
+.lage_r b { font-size: 15px; font-weight: 800; }
+.lage_r.leer b { color: var(--viz-neg); }
+.lage_icon {
+  flex: none; width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+/* Kostenmarke auf Handkarten: dunkel wie Tinte (die Kartenart-Marken oben sind farbig); reicht die Ressource nicht, hell mit roter Schrift */
+.card-cost { position: absolute; top: 8px; right: -9px; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; pointer-events: none; }
+.cc_teil {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px 7px 3px 5px; border-radius: 999px;
+  font: 700 13px/1 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--text-color); color: var(--content-bg-color); border: 1.5px solid var(--text-color); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.cc_teil .lage_icon { width: 14px; height: 14px; }
+.cc_teil.knapp { background: var(--content-bg-color); color: var(--viz-bad); border-color: var(--viz-bad); }
+@media screen and (max-width: 1023px) {
+  #lage { order: 4; flex: 1 0 100%; justify-content: space-between; margin: 6px 0 -2px; }
+  #header-links { margin-left: auto; }
+  .lage_res { gap: 6px; }
+  .lage_pop { right: -10px; }
+}
+@media screen and (max-width: 700px) {
+  .lage_rn { display: none; }
+  .lage_r { padding: 2px 9px 2px 6px; gap: 4px; }
+  .lage_datum { font-size: 14px; }
+}
+
 /* Seitenleiste: feste Spalte mit eigener Scrollleiste, Reiter bleiben oben stehen */
 #tools_wrapper {
   position: static; max-width: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
@@ -1090,6 +1179,21 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
   position: relative; grid-row: 2; grid-column: 2; width: auto; height: auto; min-height: 0;
   background-attachment: scroll; background-position: center; z-index: 0;
 }
+/* Im Spiel (nicht im Hauptmenü, body.titelbild) liegt alles auf einem Tisch aus deutscher Eiche (Dez. 2026, ersetzt das
+   Bild hinter Milchglas): img/eichentisch.jpg (CC0, nahtlose Kachel) als Hintergrund von #mid_panel; das Bild aus set-bg
+   zeigt nur noch das Hauptmenü. Darüber Licht von oben und dunklere Ränder (--tisch-licht), damit Karten und Ordner auf
+   dem Holz stehen; Größe der Maserung über --tisch-kachel; im Dunkelmodus ein Abend am Tisch. */
+body {
+  --tisch-kachel: 760px;
+  --tisch-licht: radial-gradient(ellipse 85% 75% at 50% 38%, rgba(255, 240, 210, 0.16), transparent 70%),
+                 radial-gradient(ellipse 120% 100% at 50% 45%, transparent 55%, rgba(30, 15, 5, 0.42) 100%);
+}
+body.dark-mode { --tisch-licht: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+  radial-gradient(ellipse 70% 65% at 50% 35%, rgba(255, 220, 160, 0.1), transparent 70%),
+  radial-gradient(ellipse 120% 100% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.6) 100%); }
+/* Der Tisch liegt unter der ganzen Spielfläche (#mid_panel), unabhängig von set-bg und vom Überblenden der Bildebenen */
+body:not(.titelbild) #mid_panel { background: var(--tisch-licht), url(img/eichentisch.jpg) 0 0 / var(--tisch-kachel) repeat #8a5a32; }
+body:not(.titelbild) #mid_panel > .background { display: none !important; } /* setBg (dendrynexus) zeigt die Ebenen inline */
 #stage { grid-row: 2; grid-column: 2; position: relative; z-index: 1; }
 #played_card:empty, body.hand-view #played_card { display: none; }
 body.hand-view #stage { overflow: hidden; }
@@ -1135,10 +1239,10 @@ body.hand-view #stage { overflow: hidden; }
   .card.played { --cw: 110px !important; --ch: 160px !important; font-size: 1em; }
 }
 
-/* Spielkarten: abgerundet, Bild oben, Titel in der Karte */
+/* Spielkarten: leicht abgerundet (Dez. 2026: 6 px statt 12 px), Bild oben, Titel in der Karte */
 a.card, .card.played {
   display: flex; flex-direction: column; box-sizing: border-box; width: var(--cw); height: var(--ch);
-  padding: 7px; margin: 0; border: 1px solid var(--card-border-color); border-radius: 12px;
+  padding: 7px; margin: 0; border: 1px solid var(--card-border-color); border-radius: 6px;
   background-color: var(--content-bg-color); color: var(--text-color);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); position: relative; left: auto; top: auto;
   transition: box-shadow 0.15s;
@@ -1146,7 +1250,7 @@ a.card, .card.played {
 a.card:hover { left: auto; top: auto; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
 a.card:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
 a.card .card-img, .card.played .card-img {
-  display: block; width: 100%; height: auto; flex: 0 0 64%; min-height: 0; border-radius: 7px; object-fit: cover;
+  display: block; width: 100%; height: auto; flex: 0 0 64%; min-height: 0; border-radius: 3px; object-fit: cover;
   max-width: none; max-height: none;
 }
 .card-title {
@@ -1282,7 +1386,7 @@ body.hand-view [data-kat]::before {
 /* ======================================================================================
    Hauptmenü und Vorspiel (Dez. 2026). JS: decorateContent in game.js setzt
    body.vorspiel (vor dem Spielstart und bis zum Ende von ampel_aus: ohne Kopf- und Seitenleiste, Szene über die ganze Breite;
-   Laden und Einstellungen stehen dann im Hauptmenü) und body.titelbild (root.start_menu: Kasten mittig über img/hauptmenue.jpg).
+   Laden und Einstellungen stehen dann im Hauptmenü) und body.titelbild (root.start_menu: Kasten mittig über img/reichstag_flagge.jpg).
    Kasten und Auswahl sind die normalen (#content, ul.choices); der Titel ist gesetzt wie die Kopfleiste (Archivo fett, Untertitel kursiv).
    ====================================================================================== */
 body.vorspiel #tools_wrapper, body.vorspiel #view_toggle, body.vorspiel header { display: none; }
@@ -1391,7 +1495,7 @@ body { --viz-font: "Minion Pro", Georgia, serif; --side-small: 0.85em; }
    darunter links ein scrollbares Fenster (#qualities, so breit wie die frühere Seitenleiste: 40 %, mindestens 420 px),
    das aus dem Ordner aufspringt (changeTab in game.js); Szenentext und Karten rücken so lange nach rechts.
    Noch einmal auf den Ordner schließt (body.ordner-zu, Startzustand). Flach gezeichnet:
-   Karton mit klarer Kante und hartem Schatten, keine Verläufe.
+   Karton mit klarer Kante und hartem Schatten, keine Verläufe; fast eckig (1 px) und leicht durchscheinend (--ordner-deck).
    ====================================================================================== */
 .ordner_icon { display: none; }
 body {
@@ -1405,6 +1509,7 @@ body.dark-mode {
 @media screen and (min-width: 1024px) {
   body {
     --ordner-b: max(420px, 40vw); --ordner-w: clamp(54px, 4.8vw, 82px); --ordner-reihe: calc(var(--ordner-w) * 0.8 + 8px);
+    --ordner-deck: 82%;
   }
   #mid_panel { grid-template-columns: minmax(0, 1fr); }
   #mid_panel > .background, #stage { grid-column: 1; }
@@ -1424,21 +1529,21 @@ body.dark-mode {
     position: relative; flex: none; width: var(--ordner-w); height: calc(var(--ordner-w) * 0.8); margin-top: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; padding: 0 2px 5px;
     font: 600 clamp(9.5px, 0.85vw, 14px)/1 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinte);
-    background: var(--mappe); border: 1.5px solid var(--mappe-kante); border-radius: 0 6px 6px 6px;
-    box-shadow: 4px 4px 0 var(--schatten); cursor: pointer; transition: transform 0.15s;
+    background: color-mix(in srgb, var(--mappe) var(--ordner-deck), transparent); border: 1.5px solid var(--mappe-kante); border-radius: 0 1px 1px 1px;
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); box-shadow: 4px 4px 0 var(--schatten); cursor: pointer; transition: transform 0.15s;
   }
   /* Lasche oben links */
   .tab_button::before {
     content: ""; position: absolute; left: -1.5px; bottom: 100%; width: 42%; height: 7px;
-    background: var(--mappe-ruecken); border: 1.5px solid var(--mappe-kante); border-bottom: 0; border-radius: 5px 5px 0 0;
+    background: color-mix(in srgb, var(--mappe-ruecken) var(--ordner-deck), transparent); border: 1.5px solid var(--mappe-kante); border-bottom: 0; border-radius: 1px 1px 0 0;
   }
   /* Symbole als Strichzeichnung in index.html (24er-Raster), in der Tintenfarbe des Ordners */
   .ordner_icon {
     display: block; width: calc(var(--ordner-w) * 0.4); height: calc(var(--ordner-w) * 0.4);
     fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
   }
-  .tab_button:hover { background: var(--mappe); transform: translateY(-4px); }
-  .tab_button.active, .tab_button.active::before { background: var(--mappe-hell); }
+  .tab_button:hover { background: color-mix(in srgb, var(--mappe) var(--ordner-deck), transparent); transform: translateY(-4px); }
+  .tab_button.active, .tab_button.active::before { background: color-mix(in srgb, var(--mappe-hell) 92%, transparent); }
   .tab_button.active { font-weight: 800; transform: translateY(-6px); }
   .tab_button:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
   /* Fenster: wie das Szenenfenster (#content) */
@@ -1458,3 +1563,109 @@ body.dark-mode {
   body:not(.ordner-zu) .card.played { --cw: 160px; --ch: 230px; font-size: 1em; }
 }
 @media screen and (min-width: 1024px) and (max-width: 1279px) { body:not(.ordner-zu) #played_card { display: none; } }
+
+/* ======================================================================================
+   Deutschland-Design (Dez. 2026): Schwarz-Rot-Gold zieht sich als Farbschema durch die App, die Spielfläche ist ein
+   Eichentisch (Abschnitt „Layout“). Bundesfarben nach dem Erscheinungsbild der Bundesregierung (Schwarz, Rot #DD0000,
+   Gold #FFCC00); für Text auf hellem Papier ein dunkleres Rot, auf dunklem Grund Gold als Linkfarbe.
+   - Papier (Szenenfenster, Ordnerfenster, Karten): warmes Weiß, Schrift fast schwarz.
+   - Kopfleiste: schwarz, darunter ein roter und ein goldener Streifen, zusammen die Flagge.
+   - Auswahl und Pillen (.viz_seg, .sec_pills, .grp_views): aktiv schwarz mit goldener Schrift, im Dunkelmodus gold mit schwarzer.
+   - Ordner: Manila wie bisher, die Lasche des offenen Ordners rot.
+   Parteifarben und die Diagrammreihen --viz-s1 … bleiben unverändert.
+   ====================================================================================== */
+body {
+  --de-schwarz: #151515; --de-rot: #dd0000; --de-gold: #ffcc00;
+  --de-rot-text: #b0000d; --de-gold-text: #8a6400;
+  --bg-color: #efe9dc;
+  --content-bg-color: #fbf8f1;
+  --text-color: #1d1a16;
+  --link-color: var(--de-rot-text);
+  --link-hover-color: rgba(221, 0, 0, 0.06);
+  --card-border-color: #d8cfbd;
+  --card-bg-color: #ece5d6;
+  --tab-bg-color: #e4dccb;
+  --pille-aktiv-bg: var(--de-schwarz); --pille-aktiv-fg: var(--de-gold);
+}
+body.dark-mode {
+  --bg-color: #0c0b0a;
+  --content-bg-color: #1f1d1b;
+  --text-color: #f2ede4;
+  --link-color: var(--de-gold);
+  --link-hover-color: rgba(255, 204, 0, 0.08);
+  --card-border-color: #3e3934;
+  --card-bg-color: #2b2825;
+  --tab-bg-color: #2b2825;
+  --pille-aktiv-bg: var(--de-gold); --pille-aktiv-fg: var(--de-schwarz);
+}
+body.dark-mode #content, body.dark-mode #qualities { border: 1px solid var(--card-border-color); }
+
+/* Kopfleiste schwarz; die Variablen gelten nur in ihr (Ressourcen-Pillen, Zeitleiste). Streifen Rot und Gold darunter. */
+header {
+  --content-bg-color: #151515; --text-color: #f4efe6; --card-border-color: #3c3c3c; --link-color: var(--de-gold);
+  background-color: var(--de-schwarz); color: var(--text-color); border-bottom: 0;
+  box-shadow: 0 3px 0 var(--de-rot), 0 6px 0 var(--de-gold), 0 8px 18px rgba(0, 0, 0, 0.35); margin-bottom: 6px;
+}
+header h2 { opacity: 0.65; }
+
+/* Szenen: Überschriften mit schmalem Rot-Gold-Strich, Auswahl in Rot */
+#content h1 { border-bottom: 0; }
+#content > h1:first-of-type::after, #qualities h1::after {
+  content: ""; display: block; width: 3.2em; height: 3px; margin: 0.35em auto 0;
+  background: linear-gradient(to right, var(--de-schwarz) 0 33.3%, var(--de-rot) 33.3% 66.6%, var(--de-gold) 66.6%);
+}
+body.dark-mode #content > h1:first-of-type::after, body.dark-mode #qualities h1::after {
+  background: linear-gradient(to right, #8a8a8a 0 33.3%, var(--de-rot) 33.3% 66.6%, var(--de-gold) 66.6%);
+}
+ul.choices li:hover, ul.choices li:focus-within { background-color: var(--link-hover-color); }
+body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } /* weißer Schein der alten Überschriften */
+
+/* Pillen: Abschnitte eines Ordners (.sec_pills aus sidebarPills in game.js) und Ansichten in Diagrammen */
+.viz_seg button, .grp_view_btn, .sec_pills button {
+  font: 600 0.88em/1.2 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.01em;
+  padding: 0.38em 0.95em; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--card-border-color); background: color-mix(in srgb, var(--text-color) 5%, var(--content-bg-color)); color: var(--text-color);
+}
+.viz_seg button:hover, .grp_view_btn:hover, .sec_pills button:hover {
+  background: color-mix(in srgb, var(--de-gold) 22%, var(--content-bg-color)); color: var(--text-color); border-color: var(--de-gold-text);
+}
+.viz_seg button.active, .grp_view_btn.active, .sec_pills button.active {
+  background: var(--pille-aktiv-bg); color: var(--pille-aktiv-fg); border-color: var(--pille-aktiv-bg); font-weight: 700;
+}
+.sec_pills {
+  display: flex; flex-wrap: wrap; gap: 6px; position: sticky; top: -0.6em; z-index: 3;
+  margin: -0.6em -1.4em 0.4em; padding: 0.7em 1.4em 0.6em;
+  background: var(--content-bg-color); border-bottom: 1px solid var(--card-border-color);
+}
+.sec_pills button { position: relative; }
+.sec_pills button.hinweis::after { /* etwas los im Abschnitt (Aktuell) */
+  content: ""; position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--de-rot); border: 2px solid var(--content-bg-color);
+}
+.sec_pills button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+#qualities .sec_aus { display: none !important; }
+#qualities .sec_pills + h1 { margin-top: 0.5em; }
+
+/* Ordner: Lasche des offenen Ordners rot, Schrift darunter wie bisher */
+@media screen and (min-width: 1024px) {
+  .tab_button.active::before { background: var(--de-rot); border-color: #8f0000; }
+  #qualities { border-top: 4px solid var(--de-rot); }
+}
+
+/* Kopfleiste ab 1024 px als Raster: links Titel mit Untertitel darunter, rechts Lageleiste und die beiden Links übereinander.
+   Unter 1440 px tragen die Ressourcen-Pillen nur Symbol und Wert (Name im Tooltip). */
+@media screen and (min-width: 1024px) {
+  header {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto auto; align-items: center;
+    gap: 0 26px; padding: 10px 28px 10px;
+  }
+  header h1 { grid-column: 1; grid-row: 1; }
+  header h2 { grid-column: 1; grid-row: 2; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #lage { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+  #header-links { grid-column: 3; grid-row: 1 / 3; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+  #header-links a { padding: 0; }
+}
+@media screen and (min-width: 1024px) and (max-width: 1439px) {
+  .lage_rn { display: none; }
+  .lage_r { padding: 3px 10px 3px 7px; }
+}

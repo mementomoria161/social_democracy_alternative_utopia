@@ -1,6 +1,6 @@
 title: Nächster Monat
 # party-ok: SPD (die reale rot-grüne Minderheitsregierung im November 2024)
-set-bg: img/map_2.jpg
+set-bg: img/reichstag_flagge.jpg
 is-hand: true
 max-cards: 3
 # alle Prioritäten zeigen (sonst blendet eine Eventkarte mit priority 2 Stapel und Berater aus, engine __filterByPriority)
@@ -16,7 +16,7 @@ min-choices: 99
 - @shuffle_leadership_pinned
 
 @main_easy
-set-bg: img/map_2.jpg
+set-bg: img/reichstag_flagge.jpg
 is-hand: true
 max-cards: 4
 min-choices: 99

@@ -424,6 +424,7 @@
               });
           });
       }
+      if (hand && engine && engine.state) window.markCardCosts(content); // Kostenmarken auf den Handkarten (Lageleiste)
       document.body.classList.toggle('has-resting', resting.length > 0);
       document.body.style.setProperty('--rest-n', resting.length);
       if (hand) flyBack(content); // erst hier: has-resting verschiebt die Hand
@@ -563,6 +564,7 @@
 
   // TODO: have some code for tabbed sidebar browsing.
   window.updateSidebar = function() {
+      window.drawLage();
       $('#qualities').empty();
       // Startmenü: Vor Spielbeginn sind alle Werte 0 („Rolle 0“, „regulär 0 0“); dann nur einen Hinweis zeigen.
       if (!dendryUI.dendryEngine.state.qualities.year) {
@@ -584,7 +586,49 @@
       window.drawGroups();
       window.drawClimate();
       window.drawHaushalt();
+      sidebarPills();
   };
+
+  // Abschnitte eines Ordners als Pillen (Dez. 2026): Jede Überschrift „= …“ der Szene in status.scene.dry (h1 direkt in
+  // #qualities) beginnt einen Abschnitt; oben steht je Abschnitt eine Pille, gezeigt wird nur der gewählte, damit jeder Ordner
+  // auf eine Seite passt. Gezeichnet wird vorher alles (Diagramme brauchen die Breite), danach werden die anderen ausgeblendet.
+  // Die Wahl merkt sich window.sidebarSec je Ordner; ein Abschnitt mit [data-hinweis] (Aktuell) bekommt einen roten Punkt.
+  // Kürzere Beschriftung der Pille als die Überschrift: SEC_PILL.
+  window.sidebarSec = {};
+  var SEC_PILL = {'Parteien, Strömungen und Interessengruppen': 'Kräfte', 'Staatliche Institutionen': 'Institutionen'};
+  function sidebarPills() {
+      var q = document.getElementById('qualities');
+      var secs = [];
+      Array.prototype.forEach.call(q.children, function(el) {
+          if (el.tagName == 'H1') secs.push({head: el, els: []});
+          if (secs.length) secs[secs.length - 1].els.push(el);
+      });
+      if (secs.length < 2) return;
+      var tab = window.statusTab, k = Math.min(window.sidebarSec[tab] || 0, secs.length - 1);
+      var bar = document.createElement('div');
+      bar.className = 'sec_pills';
+      bar.setAttribute('role', 'tablist');
+      secs.forEach(function(sec, i) {
+          var name = sec.head.textContent.trim(), b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = SEC_PILL[name] || name;
+          if (SEC_PILL[name]) b.title = name;
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', i == k);
+          if (i == k) b.className = 'active';
+          if (sec.els.some(function(el) { return el.querySelector && (el.matches('[data-hinweis]') || el.querySelector('[data-hinweis]')); }))
+              b.classList.add('hinweis');
+          b.onclick = function() {
+              if (window.sidebarSec[tab] == i) return;
+              window.sidebarSec[tab] = i;
+              window.updateSidebar();
+              q.scrollTop = 0;
+          };
+          sec.els.forEach(function(el) { el.classList.toggle('sec_aus', i != k); });
+          bar.appendChild(b);
+      });
+      q.insertBefore(bar, secs[0].head);
+  }
 
   // Wirtschafts-Reiter (Durchgang 4.4)
   // Reale Jahreswerte vor dem Spielstart: Arbeitslosenquote der Bundesagentur für Arbeit (Jahresdurchschnitt, bezogen auf alle
@@ -693,16 +737,46 @@
       var key = view[0], diverging = view[2];
       var fmt = function(v) { return v === null || v === undefined ? '–' : (diverging && v > 0 ? '+' : '') + econNum(v) + ' %'; };
       var maxV = Math.max(diverging ? 3 : 1, d3.max(rows, function(r) { return Math.abs(r[key] || 0); }));
-      html += '<div class="viz_card"><h1>Wirtschaftsbereiche</h1>' +
-          vizSeg(VIEWS.map(function(v) { return [v[0], v[1]]; }), key,
-                 function(v) { return 'window.econView = \'' + v + '\'; window.drawEconomy();'; }, 'Anzeige') +
-          rows.slice().sort(function(a, b) { return (b[key] || 0) - (a[key] || 0); }).map(function(r) {
-              var v = r[key] || 0, w = 100 * Math.abs(v) / maxV / (diverging ? 2 : 1);
-              var cls = diverging ? (v < 0 ? 'neg' : 'pos') : 'one';
+      // eigener Abschnitt „Wirtschaftsbereiche“ (Pille, status.scene.dry); ältere Szenenstände: unter dem Verlauf
+      var secBox = document.getElementById('econ_sectors_view');
+      var sec = vizSeg(VIEWS.map(function(v) { return [v[0], v[1]]; }), key,
+                       function(v) { return 'window.econView = \'' + v + '\'; window.drawEconomy();'; }, 'Anzeige');
+      var pie = null;
+      if (diverging) {
+          // Wachstum: Balken nach beiden Seiten
+          sec += rows.slice().sort(function(a, b) { return (b[key] || 0) - (a[key] || 0); }).map(function(r) {
+              var v = r[key] || 0, w = 100 * Math.abs(v) / maxV / 2;
               return '<div class="viz_row"><span class="viz_row_name">' + r.s.name + '</span><span class="viz_row_val">' + fmt(r[key]) + '</span>' +
-                  '<span class="viz_track' + (diverging ? ' diverging' : '') + '"><span class="' + cls + '" style="width:' + w + '%"></span></span></div>';
-          }).join('') + '</div>';
+                  '<span class="viz_track diverging"><span class="' + (v < 0 ? 'neg' : 'pos') + '" style="width:' + w + '%"></span></span></div>';
+          }).join('');
+      } else {
+          // Anteile (Wertschöpfung, Beschäftigte) ergeben zusammen 100 %: Kreisdiagramm nach den acht Farbgruppen (ECON_GROUPS),
+          // die kleinen Bereiche zusammen als „Übrige“; die einzelnen Bereiche im Tooltip
+          var GC = ['--viz-s1', '--viz-s2', '--viz-s3', '--viz-s4', '--viz-s5', '--viz-s6', '--viz-s7', '--viz-other'];
+          pie = ECON_GROUPS.map(function(name, g) {
+              var members = rows.filter(function(r) { return r.s.group == g; });
+              return {name: g == 7 ? 'Übrige' : name, full: name, color: GC[g], v: members.reduce(function(a, r) { return a + r[key]; }, 0),
+                      tip: members.map(function(r) { return r.s.name + ' ' + econNum(r[key]) + ' %'; }).join(', ')};
+          });
+          var other = pie.pop();
+          pie.sort(function(a, b) { return b.v - a.v; }).push(other);
+          sec += '<div class="hh_panel econ_pie"><svg id="econ_pie" class="kl_ring" width="200" height="200" role="img" aria-label="' +
+              view[1] + ' nach Wirtschaftsbereichen"></svg><div class="kl_ringlegend">' + pie.map(function(d) {
+                  return '<div class="kl_leg" title="' + grpEsc(d.tip) + '"><span class="econ_swatch" style="background:var(' + d.color + ')"></span>' +
+                      '<span class="kl_leg_name">' + d.name + '</span><span class="kl_leg_val">' + econNum(d.v) + ' %</span></div>';
+              }).join('') + '</div></div>' +
+              '<p class="poll_note">' + (key == 'share' ? 'Anteile an der Bruttowertschöpfung' : 'Anteile an den Erwerbstätigen (' +
+              econNum(jTotal / 1000) + ' Mio.)') + '; Übrige: ' + other.tip + '.</p>';
+      }
+      if (secBox) secBox.innerHTML = sec; else html += '<div class="viz_card"><h1>Wirtschaftsbereiche</h1>' + sec + '</div>';
       box.innerHTML = html;
+      if (pie) {
+          var R = 96, g0 = d3.select('#econ_pie').append('g').attr('transform', 'translate(100,100)');
+          g0.selectAll(null).data(d3.pie().sort(null)(pie.map(function(d) { return Math.max(0, d.v); }))).enter().append('path')
+              .attr('class', 'kl_arc').style('fill', function(d, k) { return 'var(' + pie[k].color + ')'; })
+              .attr('d', d3.arc().innerRadius(0).outerRadius(R))
+              .append('title').text(function(d, k) { return pie[k].full + ': ' + econNum(pie[k].v) + ' % (' + pie[k].tip + ')'; });
+      }
 
       // Liniendiagramm
       var time = function(d) { return new Date(d.date).getTime(); };
@@ -863,15 +937,17 @@
       // Aktueller Stand auf einen Blick: Ring der Emissionen nach Sektoren, Ring des Strommixes (Energiepreise: drawEnergie im Status).
       // Ein Klick auf einen Ring wählt die Ansicht für den Verlauf darüber.
       var go = function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.drawClimate();'; };
+      // aus „Aktueller Stand“ zur Pille „Verlauf“ (erster Abschnitt) mit der passenden Ansicht
+      var goVerlauf = function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.sidebarSec[window.statusTab] = 0; window.updateSidebar();'; };
       var secNow = nowRec.s, secSum = secNow.reduce(function(a, b) { return a + b; }, 0);
       var rings = [
           {title: 'Emissionen', vals: secNow, colors: KL_SEC_COLORS, names: C.SECTORS.map(function(s) { return s.name; }),
            fmt: function(v) { return econNum(v, 0) + ' Mt'; }, big: econNum(secSum, 0), small: 'Mio. t',
-           pick: function() { return go('sek'); }, sel: null},
+           pick: function() { return goVerlauf('sek'); }, sel: null},
           {title: 'Strommix', vals: KL_MIX_NOW.map(function(g) { return sum(nowRec.m, g[1]); }), colors: KL_MIX_NOW.map(function(g) { return g[2]; }),
            names: KL_MIX_NOW.map(function(g) { return g[0]; }), fmt: function(v) { return econNum(v, 0) + ' %'; },
            big: econNum(sum(nowRec.m, [0, 1, 2, 3, 4]), 0) + ' %', small: 'erneuerbar',
-           pick: function() { return go('mix'); }, sel: null}
+           pick: function() { return goVerlauf('mix'); }, sel: null}
       ];
       var top = '<div class="kl_now_grid">' + rings.map(function(r, j) {
           return '<div class="kl_panel' + ((j == 0 && view != 'mix') || (j == 1 && view == 'mix') ? ' sel' : '') + '"><div class="kl_panel_title">' + r.title + '</div>' +
@@ -882,9 +958,11 @@
                       '<span class="kl_leg_name">' + r.names[k] + '</span><span class="kl_leg_val">' + r.fmt(v) + '</span></div>';
               }).join('') + '</div></div>';
       }).join('') + '</div>';
-      box.innerHTML = vizSeg(KL_VIEWS, view, go, 'Ansicht') +
-          '<div id="kl_graph" class="viz_card"></div>' +
-          '<h1>Aktueller Stand</h1>' + top;
+      // zwei Abschnitte (Pillen, status.scene.dry): Verlauf (#klima_view) und Aktueller Stand (#klima_now_view)
+      var nowBox = document.getElementById('klima_now_view');
+      box.innerHTML = vizSeg(KL_VIEWS, view, go, 'Ansicht') + '<div id="kl_graph" class="viz_card"></div>' +
+          (nowBox ? '' : '<h1>Aktueller Stand</h1>' + top);
+      if (nowBox) nowBox.innerHTML = top;
       rings.forEach(function(r, j) {
           var R = 56, g0 = d3.select('#kl_ring' + j).append('g').attr('transform', 'translate(60,60)');
           g0.selectAll(null).data(d3.pie().sort(null)(r.vals.map(function(v) { return Math.max(0, v); }))).enter().append('path')
@@ -1517,8 +1595,10 @@
           title = (Q.economic_growth || 0) < 0 ? 'Die Wirtschaft schrumpft' : 'Hohe Arbeitslosigkeit';
           text = 'Arbeitslosenquote ' + de(Q.unemployed || 0) + ' %, Wachstum ' + de(Q.economic_growth || 0) + ' %.';
       }
-      if (!title) { box.innerHTML = ''; return; }
-      var html = '<div class="viz_card"><h1>Aktuell</h1><p class="aktuell_text"><b>' + title + '.</b> ' + text + '</p>';
+      // eigener Abschnitt (Pille) im Status; ist etwas los, bekommt die Pille einen roten Punkt (sidebarPills, data-hinweis)
+      if (!title) { box.removeAttribute('data-hinweis'); box.innerHTML = '<p class="poll_note">In diesem Monat steht nichts Besonderes an.</p>'; return; }
+      box.setAttribute('data-hinweis', '1');
+      var html = '<div class="viz_card"><p class="aktuell_text"><b>' + title + '.</b> ' + text + '</p>';
       // Umfragen erst nach dem ersten Monatswechsel (vorher noch nicht normalisiert)
       if (polls && (Q.spd_normalized || 0) > 0) {
           var values = {};
@@ -1526,6 +1606,175 @@
           html += pollSonntag(values, Q, null);
       }
       box.innerHTML = html + '</div>';
+  };
+
+  // ---------- Lageleiste (Dez. 2026, Rückmeldung aus dem ersten Testspiel: Datum und Ressourcen standen nur im Status-Ordner) ----------
+  // Zweite Zeile der Kopfleiste (#lage in index.html, game.css „Lageleiste“): Datum, Zeitleiste vom Spielstart (Nov. 2024) bis zur
+  // Bilanz Ende 2030 (events/1934_end) mit Bundes- und Landtagswahlen, dazu die Ressourcen. Die Marke „heute“ rückt beim Monatswechsel
+  // per CSS-Übergang weiter; deshalb wird das Gerüst nur neu gebaut, wenn sich die Wahltermine ändern.
+  // Symbole (24er-Raster wie die Ordner): Münzstapel = Parteiressourcen, Häkchen im Kasten = politisches Kapital,
+  // Euro-Zeichen wie der Ordner „Haushalt“ = Haushaltsspielraum. Die Kostenmarken auf den Handkarten (decorateContent) nutzen dieselben.
+  var LAGE_ICON = {
+      resources: '<svg class="lage_icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v4.5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 10.5V15c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4.5M5 15v3.4C5 19.8 8.1 21 12 21s7-1.2 7-2.6V15"/></svg>',
+      budget: '<svg class="lage_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12.5l3 3 5.5-6.5"/></svg>',
+      hh: '<svg class="lage_icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15 8.8A4.2 4.2 0 1 0 15 15.2M7.5 11h6M7.5 13.5h6"/></svg>'
+  };
+  var LAGE_NAME = {resources: 'Parteiressourcen', budget: 'Politisches Kapital', hh: 'Haushaltsspielraum'};
+  var LAGE_FROM = 2024 * 12 + 10, LAGE_TO = 2030 * 12 + 11; // Monatsindex Jahr * 12 + (Monat - 1): November 2024 bis Dezember 2030
+  var lagePos = function(y, m) { return Math.max(0, Math.min(100, (y * 12 + m - 1 - LAGE_FROM) / (LAGE_TO - LAGE_FROM) * 100)); };
+  var lageLast = {};
+  var lageVar = function(v) { return getComputedStyle(document.body).getPropertyValue(v).trim(); }; // Farbe für Animationen
+  window.drawLage = function() {
+      var box = document.getElementById('lage');
+      if (!box) return;
+      var Q = dendryUI.dendryEngine.state.qualities;
+      if (!Q.year) { box.hidden = true; return; }
+      box.hidden = false;
+      var month = AKTUELL_MONTHS[(Q.month || 1) - 1] + ' ' + Q.year;
+      // Wahltermine: vergangene Bundestagswahlen im Spiel, die nächste (angesetzt oder regulär), Landtagswahlen nach dem Wahlkalender
+      var marks = [], seen = {};
+      (Q.election_records || []).forEach(function(e) {
+          var d = new Date(e.date), y = d.getFullYear(), m = d.getMonth() + 1;
+          seen[y * 12 + m] = true;
+          marks.push({y: y, m: m, k: 'btw', t: 'Bundestagswahl ' + AKTUELL_MONTHS[m - 1] + ' ' + y});
+      });
+      if (Q.next_election_year && !seen[Q.next_election_year * 12 + Q.next_election_month])
+          marks.push({y: Q.next_election_year, m: Q.next_election_month, k: 'btw next',
+                      t: (Q.election_scheduled ? 'Nächste Bundestagswahl: ' : 'Nächste Bundestagswahl, regulär: ') +
+                         AKTUELL_MONTHS[Q.next_election_month - 1] + ' ' + Q.next_election_year});
+      AKTUELL_LTW.forEach(function(l) { marks.push({y: l[0], m: l[1], k: 'ltw', t: l[2] + ', ' + AKTUELL_MONTHS[l[1] - 1] + ' ' + l[0]}); });
+      var key = marks.map(function(k) { return k.y + '-' + k.m + k.k; }).join('|');
+      if (box.getAttribute('data-key') != key) {
+          box.setAttribute('data-key', key);
+          var years = '';
+          for (var y = 2025; y <= 2030; y++) years += '<span class="zl_jahr" style="left:' + lagePos(y, 1) + '%">' + y + '</span>';
+          // links die Ressourcen, rechts daneben der Monat; die Zeitleiste klappt beim Überfahren (oder Antippen) des Monats auf
+          box.innerHTML = '<div class="lage_res"></div>' +
+              '<div class="lage_monat" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false"' +
+              ' onclick="this.classList.toggle(\'offen\'); this.setAttribute(\'aria-expanded\', this.classList.contains(\'offen\'));"' +
+              ' onmouseleave="this.classList.remove(\'offen\'); this.setAttribute(\'aria-expanded\', \'false\');">' +
+              '<span class="lage_datum"></span><svg class="lage_pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>' +
+              '<div class="lage_pop"><div class="lage_pop_titel">Spielzeit November 2024 bis Dezember 2030</div>' +
+              '<div class="lage_zeit" role="img"><div class="zl_linie"><div class="zl_fill"></div></div>' + years +
+              marks.map(function(k) {
+                  return '<span class="zl_mark ' + k.k + '" style="left:' + lagePos(k.y, k.m) + '%" tabindex="0" data-tip="' + grpEsc(k.t) + '"></span>';
+              }).join('') +
+              '<span class="zl_jetzt"></span></div>' +
+              '<p class="lage_pop_note"><span class="zl_legende btw"></span> Bundestagswahl <span class="zl_legende ltw"></span> Landtagswahl. ' +
+              'Jede Aktionskarte (Partei- oder Regierungsangelegenheiten) kostet einen Monat; Eventkarten kosten keinen, ' +
+              'offene Eventkarten müssen vor dem Monatswechsel gespielt werden.</p></div></div>';
+      }
+      var now = lagePos(Q.year, Q.month || 1);
+      var datum = box.querySelector('.lage_datum');
+      if (datum.textContent != month) {
+          datum.textContent = month;
+          if (lageLast.month && !reducedMotion())
+              datum.animate([{color: lageVar('--link-color'), transform: 'scale(1.12)'}, {transform: 'none'}], {duration: 900, easing: 'ease-out'});
+          lageLast.month = month;
+      }
+      box.querySelector('.zl_fill').style.width = now + '%';
+      box.querySelector('.zl_jetzt').style.left = now + '%';
+      box.querySelector('.lage_zeit').setAttribute('aria-label', 'Zeitleiste November 2024 bis Dezember 2030, heute ' + month);
+      // Ressourcen: politisches Kapital und Haushaltsspielraum nur in der Regierung (wie im Status-Ordner)
+      var gov = !!Q.spd_in_government;
+      var res = [{k: 'resources', v: Q.resources || 0, txt: String(Q.resources || 0),
+                  tip: 'Geld, Personal und Ehrenamt der Partei. Viele Parteikarten kosten 1 bis 3; die Kosten stehen auf der Karte (Münzstapel) und unter jeder Option. ' +
+                       'Nachschub bringen vor allem die Karte „Parteifinanzen“ (Mitgliedsbeiträge, Spenden) und manche Berater*innen.' +
+                       ((Q.annual_income || 0) > 0 ? ' Jedes Jahr im Januar kommen ' + Q.annual_income + ' dazu.' : '')}];
+      if (gov) {
+          res.push({k: 'budget', v: Q.budget || 0, txt: String(Q.budget || 0),
+                    tip: 'Rückhalt in Koalition und Fraktion, um Vorhaben durchzusetzen. Regierungskarten kosten meist 1 bis 2 (Häkchen auf der Karte); ' +
+                         'Kürzungen und Zugeständnisse bringen Kapital zurück. Unter null lässt sich kaum noch etwas durchsetzen.'});
+          res.push({k: 'hh', v: Q.hh_spielraum || 0, txt: econNum(Q.hh_spielraum || 0, (Q.hh_spielraum || 0) % 1 ? 1 : 0) + ' Mrd. €',
+                    tip: 'Frei verteilbares Geld im Bundeshaushalt: Kürzungen und Steuererhöhungen schaffen Spielraum, neue Ausgaben verbrauchen ihn. Einzelheiten im Ordner „Haushalt“.'});
+      }
+      var rbox = box.querySelector('.lage_res');
+      var rkey = res.map(function(r) { return r.k; }).join(',');
+      if (rbox.getAttribute('data-key') != rkey) {
+          rbox.setAttribute('data-key', rkey);
+          rbox.innerHTML = res.map(function(r) {
+              return '<span class="lage_r" data-r="' + r.k + '" tabindex="0" data-tip-title="' + LAGE_NAME[r.k] + '">' + LAGE_ICON[r.k] +
+                     '<span class="lage_rn">' + LAGE_NAME[r.k] + '</span><b></b></span>';
+          }).join('');
+      }
+      res.forEach(function(r) {
+          var el = rbox.querySelector('[data-r="' + r.k + '"]'), b = el.querySelector('b');
+          el.setAttribute('data-tip', '<p>' + grpEsc(r.tip) + '</p>');
+          el.setAttribute('aria-label', LAGE_NAME[r.k] + ': ' + r.txt);
+          el.classList.toggle('leer', r.k == 'hh' ? r.v < 0 : r.v <= 0); // rot: nichts mehr da (Haushalt erst im Minus)
+          if (b.textContent == r.txt) return;
+          var old = lageLast[r.k];
+          b.textContent = r.txt;
+          lageLast[r.k] = r.v;
+          if (old !== undefined && old != r.v && !reducedMotion())
+              el.animate([{backgroundColor: lageVar(r.v > old ? '--viz-pos' : '--viz-neg'), color: lageVar('--content-bg-color')}, {}], {duration: 1200, easing: 'ease-out'});
+      });
+  };
+
+  // Kosten einer Karte (Dez. 2026) für die Marke auf der Handkarte: billigster und teuerster Weg durch die Karte in Parteiressourcen
+  // und politischem Kapital, gelesen aus on-arrival (resources -= n, budget -= n) aller Szenen auf dem Weg: sichtbare Optionen,
+  // Unterszenen und go-to, auch in eine andere Karte (Parteiorganisationen -> Medien). Zurück-Optionen und root zählen nicht.
+  // Kosten als Zahl (resources -= 2) oder als Wert einer anderen Quality (budget -= nationalize_budget, aktueller Stand)
+  var COST_RE = /Q\['(resources|budget)'\] = \(Q\['\1'\] \|\| 0\) - (?:(\d+(?:\.\d+)?)|\(Q\['(\w+)'\] \|\| 0\))/g;
+  var COST_SKIP = /^(easy_discard|cancel_advisor_action|return|root|main)$/;
+  function sceneCost(sc) {
+      var c = {resources: 0, budget: 0};
+      var Q = dendryUI.dendryEngine.state.qualities;
+      (sc.onArrival || []).forEach(function(f) {
+          String(f).replace(COST_RE, function(_, q, n, v) { c[q] += n !== undefined ? +n : Math.max(0, +Q[v] || 0); });
+      });
+      return c;
+  }
+  function cardCost(id, seen) {
+      var scenes = dendryUI.game.scenes, sc = scenes[id], c = sc ? sceneCost(sc) : {resources: 0, budget: 0};
+      var out = {resources: [c.resources, c.resources], budget: [c.budget, c.budget]};
+      seen = seen || {};
+      if (!sc || seen[id] || Object.keys(seen).length > 40) return out;
+      seen[id] = true;
+      // go-to springt sofort weiter (Alternativen je nach Bedingung), sonst die sichtbaren Optionen
+      var next = [];
+      if (sc.goTo && sc.goTo.length) next = sc.goTo.map(function(g) { return g.id; });
+      else {
+          var ids = {};
+          (sc.options || []).forEach(function(o) { if (o.id && o.id.charAt(0) == '@') ids[o.id.slice(1)] = true; });
+          next = Object.keys(dendryUI.dendryEngine.__filterViewable(ids));
+      }
+      next = next.filter(function(n) { return n && scenes[n] && !COST_SKIP.test(n) && !seen[n]; });
+      next.forEach(function(n, i) {
+          var sub = cardCost(n, Object.assign({}, seen));
+          ['resources', 'budget'].forEach(function(q) {
+              out[q][0] = i ? Math.min(out[q][0], c[q] + sub[q][0]) : c[q] + sub[q][0];
+              out[q][1] = i ? Math.max(out[q][1], c[q] + sub[q][1]) : c[q] + sub[q][1];
+          });
+      });
+      // Optionen, die zurück auf die Hand führen, sind ein kostenloser Weg
+      if (!(sc.goTo && sc.goTo.length) && (sc.options || []).some(function(o) { return COST_SKIP.test(String(o.id).slice(1)); }) && next.length)
+          ['resources', 'budget'].forEach(function(q) { out[q][0] = Math.min(out[q][0], c[q]); });
+      return out;
+  }
+  // Marke oben rechts auf der Handkarte: höchste Kosten je Ressource; rot, wenn die Ressource dafür nicht reicht
+  window.markCardCosts = function(content) {
+      var Q = dendryUI.dendryEngine.state.qualities;
+      content.querySelectorAll('ul.hand > li > a.card[card-id], ul.pinned-cards > li > a.card[card-id]').forEach(function(a) {
+          var li = a.parentNode;
+          if (li.getAttribute('data-kat') == 'event' || a.hasAttribute('data-cost')) return;
+          a.setAttribute('data-cost', '');
+          var cost = cardCost(a.getAttribute('card-id')), parts = [], knapp = false, tip = [];
+          ['resources', 'budget'].forEach(function(q) {
+              var lo = cost[q][0], hi = cost[q][1];
+              if (hi <= 0) return;
+              var miss = (Q[q] || 0) < hi;
+              knapp = knapp || miss;
+              parts.push('<span class="cc_teil' + (miss ? ' knapp' : '') + '">' + LAGE_ICON[q] + hi + '</span>');
+              tip.push(LAGE_NAME[q] + ': ' + (lo == hi ? hi : lo + ' bis ' + hi) + (miss ? ' (du hast ' + (Q[q] || 0) + ')' : ''));
+          });
+          if (!parts.length) return;
+          var chip = document.createElement('span');
+          chip.className = 'card-cost' + (knapp ? ' knapp' : '');
+          chip.setAttribute('aria-label', 'Kosten: ' + tip.join('; '));
+          chip.innerHTML = parts.join('');
+          a.appendChild(chip);
+      });
   };
 
   window.drawPolls = function() {
@@ -1598,17 +1847,21 @@
       // drei Abschnitte: Sonntagsfrage (Liste wie die Bundestagsliste im Regierungs-Reiter, rechts Säulen; Klick auf eine Partei
       // hebt sie im Verlauf hervor), Umfrageentwicklung (Verlauf, wählbar nach Gruppe), Wählergruppen (Übersicht)
       var focus = parties.indexOf(window.pollFocus) >= 0 && now[window.pollFocus] >= 0.05 ? window.pollFocus : null;
+      // drei Abschnitte der Szene (Pillen): #poll_view, #poll_trend_view, #poll_groups_view (status.scene.dry)
+      var trendBox = document.getElementById('poll_trend_view'), groupsBox = document.getElementById('poll_groups_view');
       var html = pollSonntag(now, Q, focus) +
-          '<p>Vertrauen in die Demokratie: ' + Math.round(Q.pro_republic || 0) + '\u00a0%</p>' +
-          '<h1>Umfrageentwicklung</h1>' + select(group, 'pollGroup') +
-          '<div id="poll_graph" class="viz_card"></div>' + pollWhy(Q, names) +
-          '<h1>Wählergruppen</h1><div class="poll_bars">' + groups.map(function(c) {
+          '<p>Vertrauen in die Demokratie: ' + Math.round(Q.pro_republic || 0) + '\u00a0%</p>';
+      var htmlTrend = select(group, 'pollGroup') +
+          '<div id="poll_graph" class="viz_card"></div>' + pollWhy(Q, names);
+      var htmlGroups = '<div class="poll_bars">' + groups.map(function(c) {
               var v = groupValues(c);
               var top = parties.reduce(function(a, b) { return v[b] > v[a] ? b : a; });
               return '<div class="poll_overview"><span class="poll_group_name">' + POLL_GROUPS[c] + '</span> <span class="poll_top">' +
                   names[top] + ' ' + Math.round(v[top]) + ' %</span>' + stack(v) + '</div>';
           }).join('') + '</div>';
       box.innerHTML = html;
+      if (trendBox) trendBox.innerHTML = htmlTrend; else box.innerHTML += htmlTrend;
+      if (groupsBox) groupsBox.innerHTML = htmlGroups; else box.innerHTML += htmlGroups;
       pollPickBind(box, function(p) { window.pollFocus = window.pollFocus == p ? null : p; window.drawPolls(); });
 
       VIZ.line(document.getElementById('poll_graph'), {

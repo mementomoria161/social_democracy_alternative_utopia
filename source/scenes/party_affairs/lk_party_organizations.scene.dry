@@ -24,10 +24,11 @@ Die Linke will eine Partei sein, die im Alltag hilft: mit Sozialsprechstunden, M
 - @easy_discard
 
 @newspapers
-choose-if: resources > 0
-unavailable-subtitle: Nicht genug Ressourcen.
-subtitle: -1 Ressourcen
-on-arrival: resources -= 1; media_timer = 0;
+# Dez. 2026 (Testspiel): früher -1 Ressourcen und media_timer = 0. Die Medien-Optionen kosten selbst, der Umweg kassierte also doppelt,
+# und die Ankunft in media (media_timer += 6, month_actions += 1) nahm die Karte „Medien“ von der Hand und ließ bei „Zurück auf die
+# Hand“ den Monat trotzdem verstreichen. Jetzt wie bei Klüssendorf: Sperre und Monatszähler von media ausgleichen.
+subtitle: Kostet selbst nichts; die Maßnahmen dort haben eigene Kosten. Die Karte „Medien“ wird dabei nicht verbraucht.
+on-arrival: media_timer -= 6; month_actions -= 1
 go-to: media
 
 @welfare

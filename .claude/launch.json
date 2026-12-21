@@ -5,10 +5,9 @@
       "name": "spiel",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "-I",
+        "tools/serve.py",
         "8765",
-        "-d",
         "out/html"
       ],
       "port": 8765
@@ -17,10 +16,9 @@
       "name": "spiel-2",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "-I",
+        "tools/serve.py",
         "8769",
-        "-d",
         "out/html"
       ],
       "port": 8769,
@@ -30,10 +28,9 @@
       "name": "spiel-3",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "-I",
+        "tools/serve.py",
         "8773",
-        "-d",
         "out/html"
       ],
       "port": 8773,
@@ -56,10 +53,9 @@
       "name": "spiel-4",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "-I",
+        "tools/serve.py",
         "8775",
-        "-d",
         "out/html"
       ],
       "port": 8775,

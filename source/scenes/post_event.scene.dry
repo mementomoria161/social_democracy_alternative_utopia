@@ -864,6 +864,8 @@ go-to: cards_choice if event_card_due = 1; events_choice if has_event = 1 and ev
 - #event
 
 @cards_choice
+# alle offenen Eventkarten zur Auswahl zeigen (sonst zeigt __filterByPriority nur die mit der höchsten Priorität, wie in main)
+min-choices: 99
 
 Bevor der Monat endet:
 

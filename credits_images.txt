@@ -5,7 +5,7 @@ Die Bildnachweise des Originalspiels (Weimarer Republik) wurden entfernt, da die
 
 bankenviertel.jpg: Jorge Franganillo. „Frankfurt Bankenviertel (50569447522).jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Frankfurt_Bankenviertel_(50569447522).jpg. Lizenz: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
 
-bildung.jpg: MaxEmanuel. „Klassenzimmer Münster Mühlenhof.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Klassenzimmer_M%C3%BCnster_M%C3%BChlenhof.jpg. Lizenz: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+bildung.jpg: MaxEmanuel. „Klassenzimmer Münster Mühlenhof.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Klassenzimmer_M%C3%BCnster_M%C3%BChlenhof.jpg. Lizenz: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en. Bearbeitung: auf 1400 px verkleinert, als JPEG gespeichert; als nahtlose Kachel für den Tisch (Spielfläche)
 
 boerse.jpg: Ank Kumar. „Frankfurt Stock Exchange (Ank Kumar) 04.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Frankfurt_Stock_Exchange_(Ank_Kumar)_04.jpg. Lizenz: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 
@@ -265,3 +265,7 @@ brandmauer_demo.jpg: Stephan Sprinz. „Aufstand der Anständigen 02. Februar 20
 
 
 hauptmenue.jpg: Stephan Sprinz. „Aufstand der Anständigen 02. Februar 2025 Berlin 15.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aufstand_der_Anst%C3%A4ndigen_02._Februar_2025_Berlin_15.jpg. Lizenz: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+
+reichstag_flagge.jpg: Ввласенко. „Flag of the Federal Republic of Germany before of the Reichstag. Berlin, Germany.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Flag_of_the_Federal_Republic_of_Germany_before_of_the_Reichstag._Berlin,_Germany.jpg. Lizenz: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+eichentisch.jpg: Rico Cilliers (Processing) Charlotte Baglioni (Scanning) Dimitrios Savva Jenelle van Heerden (Scanning) Amal Kumar Rob Tuytel Dario Barresi (Processing). „Oak wood planks diff 8k (PNG).png“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Oak_wood_planks_diff_8k_(PNG).png. Lizenz: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en

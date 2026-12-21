@@ -14,7 +14,8 @@ var pf = Q.profil || 0;
 Q.profil_text = pf < 1 ? 'kaum erkennbar' : pf < 2 ? 'schwach' : pf < 3 ? 'erkennbar' : 'klar';
 !}
 
-= Status
+# Abschnitte als Pillen (game.js, sidebarPills): Überblick und Aktuell. Wirtschaft und Klima stehen in ihren eigenen Ordnern.
+= Überblick
 
 [+ month : month +] [+ year +]
 
@@ -40,39 +41,37 @@ Innerparteilicher Unmut: [+ dissent_percent : dissent +]
 
 Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : month +] [+ next_election_year +] ?][? if not election_scheduled : noch nicht terminiert (regulär [+ next_election_month : month +] [+ next_election_year +]) ?]
 
-= Wirtschaft und Klima
+= Aktuell
 
-Inflation: [+ inflation_2 +] %
+# die eine wichtigste Sache des Monats (out/html/game.js, drawAktuell); eigener Abschnitt (Pille) im Status
+{!<div id="aktuell_view"></div>!}
 
-Arbeitslosenquote: [+ unemployed_2 +] %
+@economy
 
-Wirtschaftswachstum: [+ economic_growth_2 +] %
+# zwei Abschnitte (Pillen): Kennzahlen mit Verlauf, Wirtschaftsbereiche (game.js, drawEconomy)
+= Konjunktur
 
-Treibhausgase: [+ cl_total_i +] Mio. t im Jahr (Ziel 2030: 438)
+{!<div id="econ_view"></div>!}
 
-Erneuerbare am Strom: [+ cl_ee_i +] %
+= Wirtschaftsbereiche
 
-Klimakurs: [+ cl_status_text +]
+{!<div id="econ_sectors_view"></div>!}
+
+@klima
+
+# zwei Abschnitte (Pillen): Verlauf (drawClimate), aktueller Stand mit Ringen und Energiepreisen (drawClimate, drawEnergie)
+= Verlauf
+
+{!<div id="klima_view"></div>!}
+
+= Aktueller Stand
+
+{!<div id="klima_now_view"></div>!}
 
 # Energiepreise in Worten: out/html/game.js, drawEnergie
 {!<div id="energie_view"></div>!}
 
 [? if cl_gap2030 > 30 and year >= 2027 : Verfehlt Deutschland das EU-Ziel für Gebäude und Verkehr, drohen ab 2029 Zahlungen an andere EU-Staaten. ?]
-
-# Aktuell: die eine wichtigste Sache des Monats (out/html/game.js, drawAktuell), ganz unten im Status
-{!<div id="aktuell_view"></div>!}
-
-@economy
-
-= Wirtschaft
-
-{!<div id="econ_view"></div>!}
-
-@klima
-
-= Klima und Energie
-
-{!<div id="klima_view"></div>!}
 
 @haushalt
 
@@ -191,12 +190,7 @@ Koalition: [+ coalition_name +][? if spd_toleration : (von [+ pp_dat +] tolerier
 
 {!<div id="bundestag_table"></div>!}
 
-@paramilitaries
-
-= Parteien, Strömungen und Interessengruppen
-
-{!<div id="groups_view"></div>!}
-
+# aus dem Ordner Politik hierher verschoben (Dez. 2026), dritte Pille
 = Staatliche Institutionen
 
 Bundeswehr: [+ bundeswehr_strength +] Tsd. Soldatinnen und Soldaten
@@ -209,6 +203,12 @@ Verfassungstreue der Landespolizeien: [+ prussian_police_loyalty : loyalty +]
 
 [? if spd_in_government : Verfassungstreue von Bundespolizei und Verfassungsschutz: [+ interior_police_loyalty : loyalty +] ?]
 
+@paramilitaries
+
+= Parteien, Strömungen und Interessengruppen
+
+{!<div id="groups_view"></div>!}
+
 @polls
 on-arrival: {!
 Q.pro_republic_disp = Math.round(Q.pro_republic);
@@ -216,6 +216,15 @@ Q.nationalism_disp = Math.round(Q.nationalism);
 Q.socialism_disp = Math.round(Q.socialism);
 !}
 
+# drei Abschnitte (Pillen), gezeichnet von drawPolls in out/html/game.js
 = Sonntagsfrage
 
 {!<div id="poll_view"> </div>!}
+
+= Umfrageentwicklung
+
+{!<div id="poll_trend_view"> </div>!}
+
+= Wählergruppen
+
+{!<div id="poll_groups_view"> </div>!}

@@ -6,7 +6,7 @@ go-to: post_event if started = 1; start_menu if started = 0
 # party-ok: Sozialdemokratie (Spieltitel)
 # Hauptmenü im Vollbild (game.js decorateContent setzt body.titelbild, game.css „Hauptmenü“)
 new-page: true
-set-bg: img/hauptmenue.jpg
+set-bg: img/reichstag_flagge.jpg
 go-to: start_menu_2
 
 {!<div class="titel"><h1>Sozialdemokratie</h1><p class="titel-zusatz">Eine alternative Utopie</p><p class="titel-nach">nach „Social Democracy: An Alternate History“ von Autumn Chen</p></div>!}
@@ -832,7 +832,7 @@ Q.lk_kampfjets_seen = 0; Q.bsw_unter5 = 0; Q.bsw_rueckkehr = 0; Q.mietenstopp_ja
 // Eventkarten (post_event): 1, wenn am Monatsende noch eine Eventkarte offen ist
 Q.event_card_due = 0;
 !}
-set-bg: img/map_2.jpg
+set-bg: img/reichstag_flagge.jpg
 new-page: true
 
 = November 2024
@@ -909,7 +909,7 @@ Die SPD liegt in den Umfragen bei 15 Prozent, die Union bei über 30, die AfD be
 
 @party_choice
 new-page: true
-set-bg: img/map_2.jpg
+set-bg: img/reichstag_flagge.jpg
 
 = Welche Partei führst du?
 
