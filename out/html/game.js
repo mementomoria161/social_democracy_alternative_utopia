@@ -589,34 +589,45 @@
       sidebarPills();
   };
 
-  // Abschnitte eines Ordners als Pillen (Dez. 2026): Jede Überschrift „= …“ der Szene in status.scene.dry (h1 direkt in
-  // #qualities) beginnt einen Abschnitt; oben steht je Abschnitt eine Pille, gezeigt wird nur der gewählte, damit jeder Ordner
-  // auf eine Seite passt. Gezeichnet wird vorher alles (Diagramme brauchen die Breite), danach werden die anderen ausgeblendet.
-  // Die Wahl merkt sich window.sidebarSec je Ordner; ein Abschnitt mit [data-hinweis] (Aktuell) bekommt einen roten Punkt.
-  // Kürzere Beschriftung der Pille als die Überschrift: SEC_PILL.
+  // Kopf eines Ordners (Dez. 2026): oben genau eine Überschrift mit dem Namen des Ordners (Text des Ordnerknopfs), darunter die
+  // Pillen. Jede Überschrift „= …“ der Szene in status.scene.dry (h1 direkt in #qualities) beginnt einen Abschnitt; sie wird
+  // ausgeblendet, ihr Text ist die Beschriftung der Pille (kürzer: SEC_PILL). Gezeigt wird nur der gewählte Abschnitt, damit
+  // jeder Ordner auf eine Seite passt; mit nur einem Abschnitt gibt es keine Pillen. Gezeichnet wird vorher alles (Diagramme
+  // brauchen die Breite), danach werden die anderen ausgeblendet. Die Wahl merkt sich window.sidebarSec je Ordner; ein
+  // Abschnitt mit [data-hinweis] (Aktuell) bekommt einen roten Punkt. Erklärungen aus dem Glossar, die an den früheren
+  // Überschriften hingen, hängen jetzt an der Pille bzw. am Ordnertitel (SEC_GL, data-gl, glossar_daten.js).
   window.sidebarSec = {};
-  var SEC_PILL = {'Parteien, Strömungen und Interessengruppen': 'Kräfte', 'Staatliche Institutionen': 'Institutionen'};
+  var SEC_PILL = {'Staatliche Institutionen': 'Institutionen'};
+  var SEC_GL = {'Sonntagsfrage': 'sonntagsfrage', 'Parteien, Strömungen und Interessengruppen': 'politik_reiter'};
   function sidebarPills() {
       var q = document.getElementById('qualities');
       var secs = [];
       Array.prototype.forEach.call(q.children, function(el) {
-          if (el.tagName == 'H1') secs.push({head: el, els: []});
+          if (el.tagName == 'H1') secs.push({head: el, name: el.textContent.trim(), els: []});
           if (secs.length) secs[secs.length - 1].els.push(el);
       });
+      var knopf = document.querySelector('.tab_button.active');
+      var titel = document.createElement('h1');
+      titel.className = 'ordner_titel';
+      titel.textContent = knopf ? knopf.textContent.trim() : (secs[0] ? secs[0].name : '');
+      secs.forEach(function(sec) { sec.head.classList.add('sec_kopf'); });
+      if (secs.length == 1 && SEC_GL[secs[0].name]) titel.setAttribute('data-gl', SEC_GL[secs[0].name]);
+      q.insertBefore(titel, q.firstChild);
       if (secs.length < 2) return;
       var tab = window.statusTab, k = Math.min(window.sidebarSec[tab] || 0, secs.length - 1);
       var bar = document.createElement('div');
       bar.className = 'sec_pills';
       bar.setAttribute('role', 'tablist');
       secs.forEach(function(sec, i) {
-          var name = sec.head.textContent.trim(), b = document.createElement('button');
+          var b = document.createElement('button');
           b.type = 'button';
-          b.textContent = SEC_PILL[name] || name;
-          if (SEC_PILL[name]) b.title = name;
+          b.textContent = SEC_PILL[sec.name] || sec.name;
+          if (SEC_PILL[sec.name]) b.title = sec.name;
+          if (SEC_GL[sec.name]) b.setAttribute('data-gl', SEC_GL[sec.name]);
           b.setAttribute('role', 'tab');
           b.setAttribute('aria-selected', i == k);
           if (i == k) b.className = 'active';
-          if (sec.els.some(function(el) { return el.querySelector && (el.matches('[data-hinweis]') || el.querySelector('[data-hinweis]')); }))
+          if (sec.els.some(function(el) { return el.matches('[data-hinweis]') || el.querySelector('[data-hinweis]'); }))
               b.classList.add('hinweis');
           b.onclick = function() {
               if (window.sidebarSec[tab] == i) return;
@@ -627,7 +638,7 @@
           sec.els.forEach(function(el) { el.classList.toggle('sec_aus', i != k); });
           bar.appendChild(b);
       });
-      q.insertBefore(bar, secs[0].head);
+      q.insertBefore(bar, titel.nextSibling);
   }
 
   // Wirtschafts-Reiter (Durchgang 4.4)

@@ -268,4 +268,5 @@ hauptmenue.jpg: Stephan Sprinz. „Aufstand der Anständigen 02. Februar 2025 Be
 
 reichstag_flagge.jpg: Ввласенко. „Flag of the Federal Republic of Germany before of the Reichstag. Berlin, Germany.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Flag_of_the_Federal_Republic_of_Germany_before_of_the_Reichstag._Berlin,_Germany.jpg. Lizenz: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
 
-eichentisch.jpg: Rico Cilliers (Processing) Charlotte Baglioni (Scanning) Dimitrios Savva Jenelle van Heerden (Scanning) Amal Kumar Rob Tuytel Dario Barresi (Processing). „Oak wood planks diff 8k (PNG).png“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Oak_wood_planks_diff_8k_(PNG).png. Lizenz: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+sandstein.jpg: Sisters.seamless. „Cream sandstone textured finish brick seamless building wall texture.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Cream_sandstone_textured_finish_brick_seamless_building_wall_texture.jpg. Lizenz: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en. Bearbeitung: auf 1200 px verkleinert; nahtlose Kachel für die Spielfläche

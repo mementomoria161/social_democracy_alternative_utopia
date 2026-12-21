@@ -1179,20 +1179,19 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
   position: relative; grid-row: 2; grid-column: 2; width: auto; height: auto; min-height: 0;
   background-attachment: scroll; background-position: center; z-index: 0;
 }
-/* Im Spiel (nicht im Hauptmenü, body.titelbild) liegt alles auf einem Tisch aus deutscher Eiche (Dez. 2026, ersetzt das
-   Bild hinter Milchglas): img/eichentisch.jpg (CC0, nahtlose Kachel) als Hintergrund von #mid_panel; das Bild aus set-bg
-   zeigt nur noch das Hauptmenü. Darüber Licht von oben und dunklere Ränder (--tisch-licht), damit Karten und Ordner auf
-   dem Holz stehen; Größe der Maserung über --tisch-kachel; im Dunkelmodus ein Abend am Tisch. */
+/* Im Spiel (nicht im Hauptmenü, body.titelbild) liegt alles vor hellem Sandstein wie an der Fassade des Reichstagsgebäudes
+   (Dez. 2026, ersetzt Milchglas und kurz darauf den Eichentisch): img/sandstein.jpg (CC0, nahtlose Kachel) als Hintergrund von
+   #mid_panel; das Bild aus set-bg zeigt nur noch das Hauptmenü. Darüber ein warmer, heller Schleier (der Stein ist im Foto grauer als am Reichstag) und dunklere Ränder
+   (--stein-licht), damit die hellen Karten und Fenster vor dem Stein stehen; Größe der Quader über --stein-kachel. */
 body {
-  --tisch-kachel: 760px;
-  --tisch-licht: radial-gradient(ellipse 85% 75% at 50% 38%, rgba(255, 240, 210, 0.16), transparent 70%),
-                 radial-gradient(ellipse 120% 100% at 50% 45%, transparent 55%, rgba(30, 15, 5, 0.42) 100%);
+  --stein-kachel: 900px;
+  --stein-licht: linear-gradient(rgba(236, 214, 170, 0.28), rgba(236, 214, 170, 0.28)),
+                 radial-gradient(ellipse 120% 100% at 50% 40%, transparent 60%, rgba(70, 52, 28, 0.22) 100%);
 }
-body.dark-mode { --tisch-licht: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-  radial-gradient(ellipse 70% 65% at 50% 35%, rgba(255, 220, 160, 0.1), transparent 70%),
-  radial-gradient(ellipse 120% 100% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.6) 100%); }
-/* Der Tisch liegt unter der ganzen Spielfläche (#mid_panel), unabhängig von set-bg und vom Überblenden der Bildebenen */
-body:not(.titelbild) #mid_panel { background: var(--tisch-licht), url(img/eichentisch.jpg) 0 0 / var(--tisch-kachel) repeat #8a5a32; }
+body.dark-mode { --stein-licht: linear-gradient(rgba(10, 9, 8, 0.72), rgba(10, 9, 8, 0.72)),
+  radial-gradient(ellipse 120% 100% at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.6) 100%); }
+/* Der Stein liegt unter der ganzen Spielfläche (#mid_panel), unabhängig von set-bg und vom Überblenden der Bildebenen */
+body:not(.titelbild) #mid_panel { background: var(--stein-licht), url(img/sandstein.jpg) 0 0 / var(--stein-kachel) repeat #cfc6b4; }
 body:not(.titelbild) #mid_panel > .background { display: none !important; } /* setBg (dendrynexus) zeigt die Ebenen inline */
 #stage { grid-row: 2; grid-column: 2; position: relative; z-index: 1; }
 #played_card:empty, body.hand-view #played_card { display: none; }
@@ -1565,13 +1564,14 @@ body.dark-mode {
 @media screen and (min-width: 1024px) and (max-width: 1279px) { body:not(.ordner-zu) #played_card { display: none; } }
 
 /* ======================================================================================
-   Deutschland-Design (Dez. 2026): Schwarz-Rot-Gold zieht sich als Farbschema durch die App, die Spielfläche ist ein
-   Eichentisch (Abschnitt „Layout“). Bundesfarben nach dem Erscheinungsbild der Bundesregierung (Schwarz, Rot #DD0000,
+   Deutschland-Design (Dez. 2026): Schwarz-Rot-Gold zieht sich als Farbschema durch die App, die Spielfläche liegt vor
+   Sandstein wie am Reichstagsgebäude (Abschnitt „Layout“). Bundesfarben nach dem Erscheinungsbild der Bundesregierung (Schwarz, Rot #DD0000,
    Gold #FFCC00); für Text auf hellem Papier ein dunkleres Rot, auf dunklem Grund Gold als Linkfarbe.
    - Papier (Szenenfenster, Ordnerfenster, Karten): warmes Weiß, Schrift fast schwarz.
    - Kopfleiste: schwarz, darunter ein roter und ein goldener Streifen, zusammen die Flagge.
    - Auswahl und Pillen (.viz_seg, .sec_pills, .grp_views): aktiv schwarz mit goldener Schrift, im Dunkelmodus gold mit schwarzer.
-   - Ordner: Manila wie bisher, die Lasche des offenen Ordners rot.
+   - Ordnerfenster: oben ein Titel (Name des Ordners), darunter die Pillen der Abschnitte (sidebarPills in game.js).
+   - Ordner: Manila wie bisher, ohne Farbakzente.
    Parteifarben und die Diagrammreihen --viz-s1 … bleiben unverändert.
    ====================================================================================== */
 body {
@@ -1608,15 +1608,8 @@ header {
 }
 header h2 { opacity: 0.65; }
 
-/* Szenen: Überschriften mit schmalem Rot-Gold-Strich, Auswahl in Rot */
+/* Szenen: Auswahl in Rot */
 #content h1 { border-bottom: 0; }
-#content > h1:first-of-type::after, #qualities h1::after {
-  content: ""; display: block; width: 3.2em; height: 3px; margin: 0.35em auto 0;
-  background: linear-gradient(to right, var(--de-schwarz) 0 33.3%, var(--de-rot) 33.3% 66.6%, var(--de-gold) 66.6%);
-}
-body.dark-mode #content > h1:first-of-type::after, body.dark-mode #qualities h1::after {
-  background: linear-gradient(to right, #8a8a8a 0 33.3%, var(--de-rot) 33.3% 66.6%, var(--de-gold) 66.6%);
-}
 ul.choices li:hover, ul.choices li:focus-within { background-color: var(--link-hover-color); }
 body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } /* weißer Schein der alten Überschriften */
 
@@ -1634,7 +1627,7 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 }
 .sec_pills {
   display: flex; flex-wrap: wrap; gap: 6px; position: sticky; top: -0.6em; z-index: 3;
-  margin: -0.6em -1.4em 0.4em; padding: 0.7em 1.4em 0.6em;
+  margin: 0 -1.4em 0.9em; padding: 0.5em 1.4em 0.7em;
   background: var(--content-bg-color); border-bottom: 1px solid var(--card-border-color);
 }
 .sec_pills button { position: relative; }
@@ -1644,15 +1637,13 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 }
 .sec_pills button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
 #qualities .sec_aus { display: none !important; }
-#qualities .sec_pills + h1 { margin-top: 0.5em; }
+/* Ordnertitel (sidebarPills) statt der Abschnittsüberschriften der Szene */
+#qualities h1.sec_kopf { display: none; }
+#qualities > h1.ordner_titel { margin: 0.5em 0 0.5em; }
 
-/* Ordner: Lasche des offenen Ordners rot, Schrift darunter wie bisher */
-@media screen and (min-width: 1024px) {
-  .tab_button.active::before { background: var(--de-rot); border-color: #8f0000; }
-  #qualities { border-top: 4px solid var(--de-rot); }
-}
 
-/* Kopfleiste ab 1024 px als Raster: links Titel mit Untertitel darunter, rechts Lageleiste und die beiden Links übereinander.
+/* Kopfleiste ab 1024 px als Raster: links Titel mit Untertitel darunter, rechts Lageleiste und die Symbole für Speichern/Laden
+   und Einstellungen (index.html, Name im Tooltip).
    Unter 1440 px tragen die Ressourcen-Pillen nur Symbol und Wert (Name im Tooltip). */
 @media screen and (min-width: 1024px) {
   header {
@@ -1662,10 +1653,18 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
   header h1 { grid-column: 1; grid-row: 1; }
   header h2 { grid-column: 1; grid-row: 2; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #lage { grid-column: 2; grid-row: 1 / 3; margin: 0; }
-  #header-links { grid-column: 3; grid-row: 1 / 3; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-  #header-links a { padding: 0; }
+  #header-links { grid-column: 3; grid-row: 1 / 3; margin: 0; }
 }
 @media screen and (min-width: 1024px) and (max-width: 1439px) {
   .lage_rn { display: none; }
   .lage_r { padding: 3px 10px 3px 7px; }
 }
+
+/* Speichern/Laden und Einstellungen als Symbole in der Kopfleiste (alle Breiten) */
+#header-links { display: flex; align-items: center; gap: 4px; }
+#header-links a {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  color: var(--text-color);
+}
+#header-links a:hover, #header-links a:focus-visible { background: rgba(255, 255, 255, 0.1); color: var(--de-gold); text-decoration: none; }
+.kopf_icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

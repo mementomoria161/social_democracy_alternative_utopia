@@ -178,7 +178,7 @@ parliament.enter.fromCenter(false).smallToBig(false);
 d3.select(svg).datum(rows.map(function(x) { return {id: x.id, legend: P[x.id][0], name: P[x.id][0], seats: x.seats}; })).call(parliament);
 !}
 
-= Regierung
+= Bundesregierung
 
 Koalition: [+ coalition_name +][? if spd_toleration : (von [+ pp_dat +] toleriert) ?]
 
