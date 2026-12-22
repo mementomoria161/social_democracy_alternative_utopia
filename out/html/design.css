@@ -1,27 +1,18 @@
 /* ======================================================================================
-   Design „Magazin“ (Standard; Dez. 2026), angelehnt an „Das Grundgesetz als Magazin“ (dasgrundgesetz.de), verbunden mit dem Schwarz-Rot-Gold
-   und der Reichstagszeichnung von vorher. Übernommen ist nur die Art der Gestaltung, keine Bilder oder Texte:
-   - Drei Schriften, mehr sollen es nicht werden (Lizenzen in fonts/): Quaderni (--titel) für große Titel; Instrument Serif (--serif) für alles, was man
-     liest: Karten, Szenentext, Auswahl; TeX Gyre Heros Cn (--sans) für alles Bediente und Gemessene: Knöpfe, Ordner, Pillen, Zahlen, Diagramme.
-     Alle drei sind schmal gebaut. Archivo (game.css) gehört nur zu „Klassisch“.
+   Aussehen (Dez. 2026), angelehnt an „Das Grundgesetz als Magazin“ (dasgrundgesetz.de), verbunden mit Schwarz-Rot-Gold und der
+   Reichstagszeichnung. Übernommen ist nur die Art der Gestaltung, keine Bilder oder Texte. Lädt nach game.css.
+   - Schriften: Quaderni (--titel) für große Titel; Serifenschrift (--serif, game.css) für alles, was man liest; Archivo
+     (--sans, @font-face in game.css) für alles Bediente und Gemessene: Knöpfe, Ordner, Pillen, Zahlen, Diagramme.
    - Überschriften groß, eng und immer in Versalien (aus ß wird dabei von selbst SS).
    - Volle Farbflächen ohne Verlauf, Rundung oder Schlagschatten; das Szenenfenster ist eine weiße Seite im schwarzen Rahmen.
-   - Ausnahme sind die Karten: Sie sehen in beiden Designs aus wie Sammelkarten (weiß, abgerundet, eingebettetes Bild; game.css „Spielkarten“).
-   - Auswahlmöglichkeiten wie im klassischen Design im umrahmten Kasten. Gelb (Textmarker) heißt bei Pillen und Kopfleiste: gewählt.
-   - Alle Ordner sind zweifarbig: Rückwand mit Lasche anthrazit (--anthrazit), Deckel schwarz wie die Kopfleiste; das Fenster übernimmt das Schwarz als Rahmen und Pillenleiste; gewählt ist, was golden ist.
-   Lädt nach game.css und enthält nur, was sich vom anderen Design unterscheidet (siehe AGENTS.md, „Zwei Designs“).
-   Umschalten: Einstellungen → Design (menue.js), window.setzeDesign im Kopf von index.html.
+   - Ausnahme sind die Karten: Sammelkarten (weiß, abgerundet, eingebettetes Bild; game.css „Spielkarten“).
+   - Gelb (Textmarker) heißt bei Pillen und Kopfleiste: gewählt.
+   - Alle Ordner sind zweifarbig: Rückwand mit Lasche anthrazit (--anthrazit), Deckel schwarz wie die Kopfleiste; das Fenster übernimmt das Schwarz als Rahmen und Pillenleiste.
    ====================================================================================== */
-/* Quaderni und Instrument Serif haben keinen fetten Schnitt; sie sind für alle Stärken angemeldet, sonst verfettet der Browser sie künstlich.
-   Hervorhebung im Lesetext deshalb über Größe oder --sans. size-adjust gleicht aus, dass die schmalen Schriften kleiner wirken,
+/* Quaderni hat keinen fetten Schnitt und ist für alle Stärken angemeldet, sonst verfettet der Browser sie künstlich.
    ascent/descent-override setzt die Titel mittig in die Zeile. */
 @font-face { font-family: "Quaderni"; font-display: swap; font-weight: 100 900; ascent-override: 88%; descent-override: 16%; line-gap-override: 0%; src: url(fonts/quaderni.woff) format("woff"); }
-@font-face { font-family: "Instrument Serif"; font-style: normal; font-display: swap; font-weight: 100 900; size-adjust: 118%; src: url(fonts/instrumentserif.woff) format("woff"); }
-@font-face { font-family: "Instrument Serif"; font-style: italic; font-display: swap; font-weight: 100 900; size-adjust: 118%; src: url(fonts/instrumentserif-italic.woff) format("woff"); }
-@font-face { font-family: "TeX Gyre Heros Cn"; font-style: normal; font-display: swap; font-weight: 100 500; size-adjust: 108%; src: url(fonts/texgyreheroscn-regular.woff) format("woff"); }
-@font-face { font-family: "TeX Gyre Heros Cn"; font-style: normal; font-display: swap; font-weight: 600 900; size-adjust: 108%; src: url(fonts/texgyreheroscn-bold.woff) format("woff"); }
-@font-face { font-family: "TeX Gyre Heros Cn"; font-style: italic; font-display: swap; font-weight: 100 900; size-adjust: 108%; src: url(fonts/texgyreheroscn-italic.woff) format("woff"); }
-body { --sans: "TeX Gyre Heros Cn", system-ui, -apple-system, "Segoe UI", sans-serif; --serif: "Instrument Serif", Georgia, serif; --titel: "Quaderni", "TeX Gyre Heros Cn", sans-serif; }
+body { --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --titel: "Quaderni", "Archivo", sans-serif; }
 @media screen and (max-width: 700px) { body.hand-view ul.decks { gap: 0.7em; } }
 
 /* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie. Eventkarten = Ereignisse im Monat ihres Datums, Partei-/Regierungsangelegenheiten = Aktionskarten. */
@@ -121,9 +112,8 @@ body.dark-mode:not(.hand-view) #content { outline: 1px solid var(--card-border-c
 #content h1:first-child { margin-top: 0.3em; }
 #content select, #content button, #content input { font-family: var(--sans); }
 
-/* Auswahl und „Zurück auf die Hand“ wie im klassischen Design (game.css: umrahmter Kasten, Links in Rot), hier nur Rahmenfarbe und Schrift */
+/* Auswahl und „Zurück auf die Hand“ (game.css: umrahmter Kasten, Links in Rot), hier nur die Rahmenfarbe */
 ul.choices, ul.choices li { border-color: color-mix(in srgb, var(--text-color) 50%, transparent); }
-#content :is(b, strong) { font: 700 0.92em var(--sans); }
 
 /* Karten: Aussehen in game.css („Spielkarten“), hier nur Schrift und Marken */
 .card-title { font-size: 1.08em; line-height: 1.05; }
@@ -153,7 +143,7 @@ body.hand-view .pinned-text-description, body.hand-view .deck-info {
 #header-links a.offen { background: var(--de-gold); color: var(--de-schwarz); }
 #view_toggle button[aria-pressed="true"] { border-top-color: var(--de-gold); }
 
-/* Hauptmenü: Aufbau wie im klassischen Design (breiter Kasten, Auswahl darunter), Titel in den Schriften des Magazins */
+/* Hauptmenü: breiter Kasten, Auswahl darunter */
 .titel .titel-nach { font: 500 0.66em/1.45 var(--sans); opacity: 0.75; margin-top: 0.9em; }
 #content .titel h1 { font: 400 clamp(1.9rem, 11vw, 3.6rem)/1.1 var(--titel); text-transform: uppercase; letter-spacing: 0; white-space: nowrap; hyphens: none; -webkit-hyphens: none; }
 .titel .titel-zusatz { font: italic 400 clamp(1.05rem, 5vw, 1.6rem)/1.2 var(--serif); letter-spacing: -0.01em; color: var(--de-rot-text); margin-top: 0.3em; }

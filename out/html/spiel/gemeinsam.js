@@ -3,7 +3,6 @@
 (function() {
   var SPIEL = window.SPIEL = {};
 
-  var klassisch = function() { return document.documentElement.getAttribute('data-design') == 'klassisch'; }; // Design (index.html)
   var reducedMotion = function() { return document.body.classList.contains('ohne-bewegung') || window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var econNum = function(x, digits) {
       return (x < 0 ? '−' : '') + Math.abs(x).toFixed(digits === undefined ? 1 : digits).replace('.', ',');
@@ -27,5 +26,5 @@
   }
   var AKTUELL_MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
-  Object.assign(SPIEL, {reducedMotion: reducedMotion, AKTUELL_MONTHS: AKTUELL_MONTHS, econNum: econNum, grpEsc: grpEsc, econDate: econDate, klassisch: klassisch, tinte: tinte});
+  Object.assign(SPIEL, {reducedMotion: reducedMotion, AKTUELL_MONTHS: AKTUELL_MONTHS, econNum: econNum, grpEsc: grpEsc, econDate: econDate, tinte: tinte});
 }());

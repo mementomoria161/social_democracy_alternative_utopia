@@ -908,11 +908,11 @@ select option, select optgroup {
 /* ======================================================================================
    Layout (Nov. 2026): Kopfleiste über die ganze Breite, links feste Seitenleiste, rechts die Spielfläche
    vor dem Reichstag (Hintergrund img/reichstag_flagge.jpg aus set-bg). Stapel oben rechts, Hand und Berater als Kartenfächer unten,
-   gespielte Karte groß neben dem Szenenfenster. Farben und Inhalte wie im klassischen Design.
+   gespielte Karte groß neben dem Szenenfenster. 
    Zugehöriges JS: decorateContent in spiel/karten.js (Kartentitel, Fächerwinkel, body.hand-view, #played_card).
-   Schrift der Oberfläche (--sans) und alles, was sich zwischen den Designs unterscheidet: design_magazin.css, design_klassisch.css.
+   Schrift der Oberfläche (--sans), Farben und Ordner: design.css.
    ====================================================================================== */
-body { --serif: "Minion Pro", Georgia, serif; } /* --sans: je Design */
+body { --serif: "Minion Pro", Georgia, serif; } /* --sans: design.css */
 /* Seite immer genau so hoch wie das Fenster: Kopfleiste fest, gescrollt wird nur in Seitenleiste und Spielfläche */
 html, body { height: 100%; overflow: hidden; }
 body { margin: 0; --cw: 150px; --ch: 220px; --fan-step: 8deg; --fan-r: 1000px; }
@@ -949,6 +949,7 @@ header {
 }
 #lage[hidden] { display: none; }
 .lage_wahl { white-space: nowrap; font-weight: 700; }
+.lage_wahl .m_kurz { display: none; }
 .lage_monat {
   position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 12px; cursor: pointer; outline: none;
   border: 1px solid var(--de-gold); border-radius: 999px; color: var(--de-gold);
@@ -1019,13 +1020,18 @@ header {
 }
 @media screen and (max-width: 700px) {
   /* zwei Zeilen: oben Monat und Symbole, darunter die Ressourcen */
-  header { align-items: center; }
+  header { align-items: center; column-gap: 8px; }
   #lage { display: contents; }
   .lage_res { order: 1; flex: 1 0 100%; font: 500 13.5px var(--sans); }
   .lage_monat { font-family: var(--sans); }
   .lage_rn { display: none; }
   .lage_r { padding: 2px 9px 2px 6px; gap: 4px; }
   .lage_datum { font-size: 14px; }
+  .lage_wahl { font-size: 11.5px; }
+  .lage_wahl .m_lang { display: none; }
+  .lage_wahl .m_kurz { display: inline; }
+  .lage_monat { padding-right: 6px; }
+  header #header-links a { padding-left: 10px; }
 }
 
 /* Seitenleiste: feste Spalte mit eigener Scrollleiste, Reiter bleiben oben stehen */
@@ -1054,7 +1060,8 @@ header {
 /* Im Spiel (nicht im Hauptmenü, body.titelbild) liegt alles vor einer Illustration des Reichstagsgebäudes (Dez. 2026, ersetzt
    Milchglas, Eichentisch, Sandstein und Säulenfoto): img/reichstag_illustration.svg, das Foto des Hauptmenüs in gleicher
    Perspektive nachgezeichnet, schwarze Konturen auf Grau, Flagge in Farbe (erzeugt von tools/reichstag_svg.py, CC BY-SA 3.0 wie
-   die Vorlage). Oben bündig (unten laufen nur die Säulen weiter), deckend skaliert; das Bild aus set-bg zeigt nur noch das Hauptmenü. Im Dunkelmodus ein dunkler Schleier. */
+   die Vorlage). Um bis zu 10 % der Fensterhöhe nach unten gerückt (oben Grau wie der Himmel, Flagge mittiger), bei sehr breiten Fenstern weniger,
+   damit die Inschrift „Dem deutschen Volke“ im Bild bleibt; deckend skaliert; das Bild aus set-bg zeigt nur noch das Hauptmenü. Im Dunkelmodus ein dunkler Schleier. */
 body { --buehne-licht: linear-gradient(transparent, transparent); --buehne-grau: #b9b9b9; }
 body.dark-mode { --buehne-licht: linear-gradient(rgba(10, 9, 8, 0.72), rgba(10, 9, 8, 0.72)); }
 /* Die Illustration liegt als eigene Ebene (::before, ein Rasterelement) unter der Fläche unterhalb der Kopfleiste, damit die
@@ -1062,7 +1069,7 @@ body.dark-mode { --buehne-licht: linear-gradient(rgba(10, 9, 8, 0.72), rgba(10, 
 body:not(.titelbild) #mid_panel { background: var(--buehne-grau); }
 body:not(.titelbild) #mid_panel::before {
   content: ""; grid-row: 2; grid-column: 1 / -1; z-index: 0; pointer-events: none;
-  background: var(--buehne-licht), url(img/reichstag_illustration.svg) center top / cover no-repeat var(--buehne-grau);
+  background: var(--buehne-licht), url(img/reichstag_illustration.svg) 50% min(10vh, calc(100vh - 55px - 46vw)) / cover no-repeat var(--buehne-grau);
 }
 body.vorspiel:not(.titelbild) #mid_panel::before { grid-row: 1 / -1; }
 body:not(.titelbild) #mid_panel > .background { display: none !important; } /* setBg (dendrynexus) zeigt die Ebenen inline */
@@ -1136,7 +1143,7 @@ li.unavailable-card a.card { filter: grayscale(0.85); opacity: 0.6; cursor: defa
   left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 10px; width: 210px; max-width: none;
   border-radius: 6px; padding: 0.4em 0.6em; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); font-weight: normal;
 }
-/* Kartenart (--kat, --kat-name: je Design): farbiger Rahmen, Marke auf der Oberkante */
+/* Kartenart (--kat, --kat-name: in design.css): farbiger Rahmen, Marke auf der Oberkante */
 [data-kat] > a.card { border: 3px solid var(--kat); }
 body.hand-view [data-kat]::before {
   content: var(--kat-name); position: absolute; top: -0.7em; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
@@ -1292,14 +1299,14 @@ body.vorspiel header { grid-row: 1; grid-column: 1 / -1; align-self: start; }
 
 /* ======================================================================================
    Seitenleiste: einheitliche Schrift (Dez. 2026). Maßstab sind die Reiter Status und Regierung.
-   - Eine Schrift (--viz-font: Archivo bzw. klassisch die Serifenschrift), auch in Diagrammen, Legenden und Auswahllisten.
+   - Eine Schrift (--viz-font: Archivo), auch in Diagrammen, Legenden und Auswahllisten.
    - Zwei Textgrößen: 1em für Text und für Listen mit Werten (Bundestag, Umfrage, Haushalt, Strommix, Wirtschaftsbereiche),
      --side-small für Legenden über Diagrammen, Hinweise, Rollen und Veränderungen. Größer nur die Kennzahlen.
    - Überschriften: h1 = Abschnitt (fett, links), h2 = Unterabschnitt (fett, links; ebenso
      Felder in Klima und Wirtschaft), eine Auswahl (.poll_select) steht als eigene Zeile darunter.
    - Werte in Listen halbfett mit Tabellenziffern, Farbkästchen überall gleich groß, Balken gleich dick.
    ====================================================================================== */
-body { --side-small: 0.85em; } /* --viz-font: je Design */
+body { --side-small: 0.85em; } /* --viz-font: design.css */
 .viz, .poll_select select { font-stretch: normal; }
 #qualities h1 { margin: 1.6em 0 0.7em; }
 #qualities > h1:first-child { margin-top: 0.4em; }
@@ -1320,12 +1327,12 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
    Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px). Die Spielfläche reicht über die ganze Breite, oben links liegt je
    Reiter ein Ordner. Ein Klick öffnet darunter links ein Fenster (#ordner_fenster, 40 % breit, mindestens 420 px, so hoch wie sein Inhalt):
    oben fest die Pillen (#ordner_pillen), darunter der Inhalt (#qualities), der allein scrollt, wenn der Platz nicht reicht;
-   noch einmal schließt es (body.ordner-zu, Startzustand). Aussehen der Ordner und des Fensters: je Design.
+   noch einmal schließt es (body.ordner-zu, Startzustand). Aussehen der Ordner und des Fensters: in design.css.
    ====================================================================================== */
 .ordner_icon { display: none; }
 @media screen and (min-width: 1024px) {
   body {
-    --ordner-steg: 14px; /* --ordner-w (Breite), --ordner-reihe (Höhe), --ordner-luecke (Abstand): je Design */
+    --ordner-steg: 14px; /* --ordner-w (Breite), --ordner-reihe (Höhe), --ordner-luecke (Abstand): in design.css */
     --ordner-b: max(420px, 40vw, calc(6 * var(--ordner-w) + 5 * var(--ordner-luecke))); /* nie schmaler als die sechs Ordner */
   }
   #mid_panel { grid-template-columns: minmax(0, 1fr); }
@@ -1365,7 +1372,7 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
    Deutschland-Design (Dez. 2026): Schwarz-Rot-Gold zieht sich als Farbschema durch die App, die Spielfläche liegt vor
    einer Illustration des Reichstagsgebäudes in Schwarz auf Gold (Abschnitt „Layout“). Bundesfarben nach dem Erscheinungsbild der Bundesregierung (Schwarz, Rot #DD0000,
    Gold #FFCC00); für Text auf hellem Papier ein dunkleres Rot, auf dunklem Grund Gold als Linkfarbe.
-   - Papier (Szenenfenster, Ordnerfenster): je Design (weiß bzw. warmes Weiß).
+   - Papier (Szenenfenster, Ordnerfenster): in design.css (weiß bzw. warmes Weiß).
    - Kopfleiste: schwarz, darunter ein roter und ein goldener Streifen, zusammen die Flagge.
    Parteifarben und die Diagrammreihen --viz-s1 … bleiben unverändert.
    ====================================================================================== */
@@ -1386,7 +1393,7 @@ header {
 ul.choices li:hover, ul.choices li:focus-within { background-color: var(--link-hover-color); }
 body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } /* weißer Schein der alten Überschriften */
 
-/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js), Aussehen je Design */
+/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js), Aussehen in design.css */
 .sec_pills { display: flex; flex-wrap: wrap; }
 .sec_pills:empty { display: none; } /* nur ein Abschnitt (Haushalt) */
 .sec_pills button { position: relative; }
@@ -1422,8 +1429,6 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 .fach_knopf { padding: 9px 14px; border: 1.5px solid var(--de-gold); background: var(--de-gold); color: var(--de-schwarz); }
 .fach_knopf.neben { margin-left: auto; background: none; border-color: rgba(255, 255, 255, 0.4); color: #fff; }
 .fach_knopf:hover { background: #fff; border-color: #fff; color: var(--de-schwarz); }
-.fach_zu { position: absolute; top: 14px; right: 20px; padding: 6px 8px; border: 0; background: none; color: #fff; }
-.fach_zu:hover { background: var(--de-gold); color: var(--de-schwarz); }
 
 .wahl { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 0; padding: 9px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
 .wahl legend { float: left; padding: 0; font: 600 15px/1.25 var(--sans); }
@@ -1465,12 +1470,9 @@ body.ohne-bewegung, body.ohne-bewegung * { transition: none !important; }
 
 @media screen and (max-width: 1023px) {
   .fach_seite { padding-top: 4px; }
-  .fach_kopf { padding-right: 90px; }
-  .fach_zu { top: 10px; right: 10px; }
   #meldung { bottom: 84px; }
 }
 @media screen and (max-width: 700px) {
-  .fach_kopf { padding-right: 0; }
   .fach_kopf h3 { font-size: 24px; flex: 1 0 100%; }
   .stand { grid-template-columns: minmax(0, 1fr) auto; }
   .stand_knoepfe { grid-column: 1 / -1; min-width: 0; justify-content: flex-start; margin-left: -10px; }

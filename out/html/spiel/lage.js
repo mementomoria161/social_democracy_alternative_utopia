@@ -1,7 +1,7 @@
 // Lageleiste in der Kopfleiste
 (function() {
   var SPIEL = window.SPIEL;
-  var AKTUELL_MONTHS = SPIEL.AKTUELL_MONTHS, grpEsc = SPIEL.grpEsc, reducedMotion = SPIEL.reducedMotion, klassisch = SPIEL.klassisch, econNum = SPIEL.econNum; // gemeinsam.js
+  var AKTUELL_MONTHS = SPIEL.AKTUELL_MONTHS, grpEsc = SPIEL.grpEsc, reducedMotion = SPIEL.reducedMotion, econNum = SPIEL.econNum; // gemeinsam.js
 
   // Termine der Landtagswahlen wie die Eventkarten in source/scenes/events (landtagswahlen_*, saarland_2027 usw.).
   var AKTUELL_LTW = [[2025, 3, 'Bürgerschaftswahl in Hamburg'], [2026, 3, 'Landtagswahlen in Baden-Württemberg und Rheinland-Pfalz'],
@@ -64,14 +64,15 @@
               '<span class="lage_wahl" tabindex="0"></span><div class="lage_res"></div>';
       }
       var wahl = box.querySelector('.lage_wahl'), wm = Q.next_election_month, wj = Q.next_election_year;
-      wahl.textContent = wj ? 'Wahl: ' + AKTUELL_MONTHS[wm - 1] + ' ' + wj : '';
+      var lang = wj ? AKTUELL_MONTHS[wm - 1] : '', kurz = lang.length > 4 ? lang.slice(0, 3) + '.' : lang; // Handy: Monat abgekürzt (game.css)
+      wahl.innerHTML = wj ? 'Wahl: <span class="m_lang">' + lang + '</span><span class="m_kurz">' + kurz + '</span> ' + wj : '';
       wahl.setAttribute('data-tip', Q.election_scheduled ? 'Nächste Bundestagswahl, angesetzt' : 'Nächste Bundestagswahl: noch nicht terminiert, regulärer Termin');
       var now = lagePos(Q.year, Q.month || 1);
       var datum = box.querySelector('.lage_datum');
       if (datum.textContent != month) {
           datum.textContent = month;
           if (lageLast.month && !reducedMotion())
-              datum.animate([{color: lageVar(klassisch() ? '--link-color' : '--de-rot'), transform: 'scale(1.12)'}, {transform: 'none'}], {duration: 900, easing: 'ease-out'});
+              datum.animate([{color: lageVar('--de-rot'), transform: 'scale(1.12)'}, {transform: 'none'}], {duration: 900, easing: 'ease-out'});
           lageLast.month = month;
       }
       box.querySelector('.zl_fill').style.width = now + '%';
