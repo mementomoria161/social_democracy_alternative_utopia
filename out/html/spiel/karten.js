@@ -81,22 +81,6 @@
           (has('advisor') || id == 'shuffle_leadership_pinned') ? 'berater' :
           (has('govt_affairs') || /\.govt$/.test(id)) ? 'regierung' : (has('party_affairs') || /\.party$/.test(id)) ? 'partei' : '';
   };
-  // Rubrik über der ersten Überschrift einer Szene („Ereignis · Januar 2025“), gesetzt wie „ARTIKEL 5“ im Grundgesetz-Magazin
-  // (design_magazin.css; im klassischen Design ausgeblendet). Die Kartenart steht in #content[data-kat] und bestimmt die Farbe.
-  var RUBRIK = {event: 'Ereignis', partei: 'Partei', regierung: 'Regierung', berater: 'Beratung'};
-  var setRubrik = function(content, sceneId, Q) {
-      var kat = kartenArt(sceneId.split('.')[0]);
-      if (kat) content.setAttribute('data-kat', kat); else content.removeAttribute('data-kat');
-      var h = content.querySelector('h1');
-      if (!h || !Q || !Q.year || !Q.started || content.querySelector('.rubrik')) return;
-      var monat = AKTUELL_MONTHS[(Q.month || 1) - 1] + ' ' + Q.year;
-      if (h.textContent.indexOf(monat) >= 0) return; // steht schon in der Überschrift
-      var r = document.createElement('p');
-      r.className = 'rubrik';
-      r.textContent = (kat ? RUBRIK[kat] + ' · ' : '') + monat;
-      h.parentNode.insertBefore(r, h);
-  };
-
   window.decorateContent = function() {
       var content = document.getElementById('content');
       if (!content) return;
@@ -173,7 +157,6 @@
       document.body.classList.toggle('titelbild', titel);
       document.body.classList.toggle('vorspiel', titel || !!(engine && engine.state &&
           (!engine.state.qualities.started || !engine.state.qualities.ampel_aus_seen || /^ampel_aus/.test(sceneId))));
-      if (hand || titel) content.removeAttribute('data-kat'); else setRubrik(content, sceneId, engine && engine.state && engine.state.qualities);
       if (playedCard && sceneId.split('.')[0] != playedCard.id.split('.')[0]) playedCard = null;
       // Eventkarten, die das Monatsende erzwingt (post_event.cards_choice), liegen genauso links wie ausgespielte
       var topId = sceneId.split('.')[0], top = scenes && scenes[topId];

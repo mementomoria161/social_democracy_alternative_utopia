@@ -4,10 +4,10 @@
    - Drei Schriften, mehr sollen es nicht werden (Lizenzen in fonts/): Quaderni (--titel) für große Titel; Instrument Serif (--serif) für alles, was man
      liest: Karten, Szenentext, Auswahl; TeX Gyre Heros Cn (--sans) für alles Bediente und Gemessene: Knöpfe, Ordner, Pillen, Zahlen, Diagramme.
      Alle drei sind schmal gebaut. Archivo (game.css) gehört nur zu „Klassisch“.
-   - Überschriften groß, eng und immer in Versalien (aus ß wird dabei von selbst SS), darüber eine gesperrte rote Rubrik (.rubrik aus spiel/karten.js) auf Textmarker.
+   - Überschriften groß, eng und immer in Versalien (aus ß wird dabei von selbst SS).
    - Volle Farbflächen ohne Verlauf, Rundung oder Schlagschatten; das Szenenfenster ist eine weiße Seite im schwarzen Rahmen.
    - Ausnahme sind die Karten: Sie sehen in beiden Designs aus wie Sammelkarten (weiß, abgerundet, eingebettetes Bild; game.css „Spielkarten“).
-   - Auswahlmöglichkeiten gezählt wie die Absätze eines Artikels: (1), (2), (3). Gelb (Textmarker) heißt überall: gewählt.
+   - Auswahlmöglichkeiten wie im klassischen Design im umrahmten Kasten. Gelb (Textmarker) heißt bei Pillen und Kopfleiste: gewählt.
    - Jeder Reiter hat eine eigene Farbe (--kachel), die sein Fenster als Kopf übernimmt. Weiße Schrift hat darauf mindestens 4,5 : 1.
    Lädt nach game.css und enthält nur, was sich vom anderen Design unterscheidet (siehe AGENTS.md, „Zwei Designs“).
    Umschalten: Einstellungen → Design (menue.js), window.setzeDesign im Kopf von index.html.
@@ -118,33 +118,17 @@ body.dark-mode {
 /* Seite */
 #content { border: 6px solid var(--de-schwarz); box-shadow: none; padding: 1.5em 1.7em 1.6em; font-family: var(--serif); }
 body.dark-mode { color-scheme: dark; }
-body.dark-mode:not(.hand-view):not(.titelbild) #content { outline: 1px solid var(--card-border-color); }
+body.dark-mode:not(.hand-view) #content { outline: 1px solid var(--card-border-color); }
 #content p { text-indent: 0; }
 #content h1, #qualities > h1.ordner_titel, header h1, .fach_kopf h3 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; word-spacing: 0.06em; text-shadow: none; }
 #qualities h1 { font-family: var(--sans); text-transform: none; letter-spacing: 0; text-shadow: none; }
 #content h1 { font-size: 2.1em; font-weight: 400; line-height: 1.12; margin: 1.4em 0 0.7em; text-wrap: balance; hyphens: auto; -webkit-hyphens: auto; }
-#content h1:first-child, #content .rubrik + h1 { margin-top: 0.3em; }
-#content .rubrik { margin: 0.2em 0 0; text-align: center; line-height: 1; }
-#content .rubrik { font: 700 0.62em/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--de-rot-text); }
-body.dark-mode #content .rubrik { color: var(--de-gold); }
+#content h1:first-child { margin-top: 0.3em; }
 #content select, #content button, #content input { font-family: var(--sans); }
 
-/* Auswahl */
-#content ul.choices { counter-reset: absatz; margin: 1.3em 0 0; border: 0; border-top: 3px solid var(--text-color); border-radius: 0; }
-#content ul.choices li {
-  counter-increment: absatz; position: relative; padding: 0.7em 0.6em 0.7em 2.5em; border-bottom: 1px solid var(--text-color);
-  font-size: 0.88em; line-height: 1.4;
-}
-#content ul.choices li::before { content: "(" counter(absatz) ")"; position: absolute; left: 0.6em; top: 0.95em; font: 500 0.82em/1.4 var(--sans); }
-#content ul.choices a { color: inherit; font-size: 1.12em; line-height: 1.25; }
+/* Auswahl und „Zurück auf die Hand“ wie im klassischen Design (game.css: umrahmter Kasten, Links in Rot), hier nur Rahmenfarbe und Schrift */
+ul.choices, ul.choices li { border-color: color-mix(in srgb, var(--text-color) 50%, transparent); }
 #content :is(b, strong) { font: 700 0.92em var(--sans); }
-#content ul.choices li div.subtitle { margin: 0.2em 0 0; font: 400 0.95em/1.4 var(--sans); }
-#content ul.choices li.unavailable { color: var(--viz-muted); background: none !important; }
-#content ul.choices li:not(.unavailable):hover, #content ul.choices li:not(.unavailable):focus-within { background-color: var(--de-gold); color: var(--de-schwarz); }
-#content ul.choices li:not(.unavailable):hover .gl, #content ul.choices li:not(.unavailable):focus-within .gl { color: inherit; text-decoration-color: currentColor; }
-#content ul.choices a:focus-visible { outline: 2px solid var(--de-schwarz); outline-offset: 3px; }
-.zurueck-hand a { font: 700 0.85em var(--sans); color: var(--text-color); border-bottom: 2px solid var(--de-gold); }
-.zurueck-hand a:hover { background: var(--de-gold); color: var(--de-schwarz); }
 
 /* Karten: Aussehen in game.css („Spielkarten“), hier nur Schrift und Marken */
 .card-title { font-size: 1.08em; line-height: 1.05; }
@@ -167,7 +151,6 @@ body.hand-view .pinned-text-description, body.hand-view .deck-info {
 .fach_kopf h3 { font-size: 32px; }
 .stand h4 { font-family: var(--serif); }
 @media screen and (min-width: 1024px) { header h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
-header h2 { font: 500 11.5px/1.4 var(--sans); }
 .lage_res { gap: 0; }
 #lage { font-size: 12.5px; }
 .lage_r { background: none; border: 0; border-radius: 0; padding: 2px 13px; }
@@ -179,17 +162,11 @@ header h2 { font: 500 11.5px/1.4 var(--sans); }
 #header-links a.offen { background: var(--de-gold); color: var(--de-schwarz); }
 #view_toggle button[aria-pressed="true"] { border-top-color: var(--de-gold); }
 
-/* Hauptmenü: Titelseite in Gold; eine rote Linie führt vom Untertitel um das Menü herum */
-body.titelbild #content { background: var(--de-gold); color: var(--de-schwarz); border: 14px solid #fff; outline: 0; width: 460px; flex: none; max-width: 100%; box-sizing: border-box; padding: 2.2em 2.2em 2.4em; }
-.titel { margin: 0; }
+/* Hauptmenü: Aufbau wie im klassischen Design (breiter Kasten, Auswahl darunter), Titel in den Schriften des Magazins */
+.titel .titel-nach { font: 500 0.66em/1.45 var(--sans); opacity: 0.75; margin-top: 0.9em; }
 #content .titel h1 { font: 400 clamp(1.9rem, 11vw, 3.6rem)/1.1 var(--titel); text-transform: uppercase; letter-spacing: 0; white-space: nowrap; hyphens: none; -webkit-hyphens: none; }
-.titel .titel-nach { font: 500 0.66em/1.45 var(--sans); opacity: 1; margin: 0.8em auto 0; max-width: 24em; }
-.titel .titel-zusatz { font: italic 400 clamp(1.05rem, 5vw, 1.6rem)/1.2 var(--serif); letter-spacing: -0.01em; color: #c00012; margin-top: 0.3em; }
-body.titelbild #content ul.choices { position: relative; margin: 3.2em 0 0; padding: 1.1em 1.3em 1.1em 0; border: 1.5px solid #c00012; border-left: 0; }
-body.titelbild #content ul.choices::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 2.2em; border-left: 1.5px solid #c00012; }
-body.titelbild #content ul.choices li { border: 0; padding: 0.22em 0.4em; font-size: 1.3em; letter-spacing: -0.02em; }
-body.titelbild #content ul.choices li::before { content: none; }
-body.titelbild #content ul.choices li:hover, body.titelbild #content ul.choices li:focus-within { background: #fff; }
+.titel .titel-zusatz { font: italic 400 clamp(1.05rem, 5vw, 1.6rem)/1.2 var(--serif); letter-spacing: -0.01em; color: var(--de-rot-text); margin-top: 0.3em; }
+body.dark-mode .titel .titel-zusatz { color: var(--de-gold); }
 
 @media screen and (max-width: 1023px) {
   .tab_button.active { background: var(--kachel); color: #fff; }
@@ -204,5 +181,4 @@ body.titelbild #content ul.choices li:hover, body.titelbild #content ul.choices 
   header h1 { font-size: min(4.4vw, 19px); } /* eine Zeile mit den Symbolen */
   .card-title { font-size: 0.8em; }
   .card-cost .cc_teil { font-size: 11px; }
-  body.titelbild #content { padding: 1.8em 1.4em; border-width: 10px; }
 }
