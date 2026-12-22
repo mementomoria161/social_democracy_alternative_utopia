@@ -1300,6 +1300,14 @@ body.titelbild #content > p:empty { display: none; }
 .titel p { text-indent: 0; margin: 0; }
 .titel .titel-zusatz { font-size: clamp(1.1rem, 4.4vw, 1.5rem); font-weight: 700; line-height: 1.2; margin-top: 0.15em; }
 
+/* Chronik (chronik.scene.dry): Kapitel und die vier Bruchpunkte zwischen SPD und Linker, als <span> am Anfang des Absatzes */
+.chronik_kapitel { display: block; margin-top: 1.2em; padding-top: 0.5em; border-top: 2px solid currentColor; font: 700 1.25em/1.2 var(--sans); }
+#content p:has(> .chronik_bruch) { margin: 1.1em 0; padding: 0.7em 0.9em 0.8em; border-left: 6px solid var(--de-rot); background: rgba(221, 0, 0, 0.08); text-indent: 0; }
+#content p:has(> .chronik_kapitel) { text-indent: 0; }
+.chronik_bruch { display: block; margin-bottom: 0.25em; font: 700 1.05em/1.25 var(--sans); color: var(--de-rot-text); }
+body.dark-mode #content p:has(> .chronik_bruch) { background: rgba(221, 0, 0, 0.2); }
+body.dark-mode .chronik_bruch { color: var(--de-gold); }
+
 /* ======================================================================================
    Fächer der Kopfleiste (Dez. 2026, ersetzt die Kästen in der Spielfläche): Einstellungen (#options), Speichern/Laden (#save)
    und die Zeitleiste (.lage_pop aus drawLage) klappen als Verlängerung der schwarzen Kopfleiste nach unten auf und legen sich

@@ -1,67 +1,105 @@
 title: Chronik
-# Chronik der Spielerpartei bis zum Spielstart (früher in der Bibliothek): einmal nach der Parteiwahl, vor der Einleitung.
+# Chronik der Spielerpartei bis zum Spielstart: einmal nach der Parteiwahl, vor der Einleitung. Je Partei eine eigene Geschichte,
+# politisch von links eingeordnet (Klassenpolitik, demokratischer Sozialismus, Kritik an SPD-Führung wie an SED und KPD).
+# Vier Bruchpunkte zwischen Sozialdemokratie und Linker (1914, 1919, 1946, 2003) stehen in beiden Chroniken mit derselben
+# Nummer, jeweils aus Sicht der eigenen Partei. Gestaltung: .chronik_kapitel und .chronik_bruch, game.css „Chronik“.
+# Quellen: Bundeswahlleiterin (Ergebnisse, Sitze), DHM/LeMO und Rosa-Luxemburg-Stiftung (USPD), bpb Deutschland-Chronik (Urabstimmung
+# 1946, Bundestagswahl 1994), Berliner Mieterverein (GSW), taz (WASG), Abschlussbericht der Berliner Expertenkommission (Volksentscheid 2021), Bundestag Textarchiv (Kosovo), Wikipedia (Parteiartikel).
 
 @spd
 # party: spd
 new-page: true
 
-= Chronik der SPD und der Bundesrepublik (bis November 2024)
+= Chronik der SPD
 
-**1863/1875**: Ferdinand Lassalle gründet den Allgemeinen Deutschen Arbeiterverein; 1875 vereinigt er sich mit der Partei von August Bebel und Wilhelm Liebknecht zur späteren SPD.
+Die SPD entsteht als Partei, die den Kapitalismus überwinden will. Gut 160 Jahre später verwaltet sie ihn mit. Vier Bruchpunkte, an denen sich Sozialdemokratie und Linke getrennt haben, sind hervorgehoben.
 
-**1918/19**: Nach der Novemberrevolution ruft Philipp Scheidemann die Republik aus, Friedrich Ebert wird erster Reichspräsident. Frauen erhalten das Wahlrecht.
+{!<span class="chronik_kapitel" role="heading" aria-level="2">Partei der Arbeiterklasse</span>!}
 
-**1933**: Als einzige Partei stimmt die SPD im Reichstag gegen das Ermächtigungsgesetz. Otto Wels: „Freiheit und Leben kann man uns nehmen, die Ehre nicht.“ Kurz darauf wird die Partei verboten.
+**1863–1875**: Ferdinand Lassalle gründet in Leipzig den Allgemeinen Deutschen Arbeiterverein, August Bebel und Wilhelm Liebknecht 1869 in Eisenach die Sozialdemokratische Arbeiterpartei. 1875 vereinigen sich beide in Gotha. Der Streit, ob man den Staat erobern oder überwinden soll, zieht mit ein.
 
-**1949**: Das Grundgesetz tritt in Kraft. Kurt Schumacher führt die SPD in die Opposition gegen Konrad Adenauer.
+**1878–1890**: Bismarck verbietet die Organisationen der Partei und lockt zugleich mit Sozialversicherungen. Es hilft ihm nicht: Die Bewegung wächst in Vereinen, Gewerkschaften und Wahlkämpfen weiter. Seit 1890 heißt sie SPD.
 
-**1959**: Mit dem Godesberger Programm wird die SPD zur Volkspartei.
+**1891–1912**: Das Erfurter Programm verspricht den Sozialismus und fordert Reformen im Hier und Jetzt. Eduard Bernstein will nur noch die Reformen, Rosa Luxemburg hält dagegen: Ohne das Ziel verliere der Kampf seinen Sinn. 1912 wählt mehr als ein Drittel die SPD. Sie ist die stärkste Partei im Reichstag und hat viel zu verlieren, auch einen großen Apparat.
 
-**1969–1982**: Willy Brandt und Helmut Schmidt stellen die Kanzler einer sozialliberalen Koalition. Ostpolitik, Bildungsexpansion und Mitbestimmung prägen die Jahre.
+{!<span class="chronik_kapitel" role="heading" aria-level="2">Krieg und Republik</span>!}
 
-**1990**: Die deutsche Einheit wird vollendet.
+{!<span class="chronik_bruch">Bruchpunkt 1: Der Krieg</span>!} **1914–1917**: Am 4. August 1914 stimmt die Reichstagsfraktion den Kriegskrediten zu; intern waren 14 Abgeordnete dagegen, 78 dafür. Die Partei der internationalen Solidarität schließt Burgfrieden mit Kaiser und Kapital. Wer sich widersetzt, fliegt aus der Fraktion. 1917 gründen die Ausgeschlossenen die USPD.
 
-**1998–2005**: Gerhard Schröder regiert mit den Grünen. Die Agenda 2010 und die Hartz-Reformen spalten die Partei; viele Linke gehen zur WASG, die 2007 mit der PDS zur Linken verschmilzt.
+{!<span class="chronik_bruch">Bruchpunkt 2: Die Revolution</span>!} **1918/19**: Arbeiter- und Soldatenräte stürzen die Monarchie. Achtstundentag, Frauenwahlrecht und Republik sind gewaltige Erfolge. Doch Friedrich Ebert verbündet sich mit der alten Heeresleitung, und Gustav Noske setzt Freikorps gegen Aufständische ein. Freikorps-Offiziere ermorden Rosa Luxemburg und Karl Liebknecht. Konzerne, Großgrundbesitz und Militär behalten ihre Macht.
 
-**2005–2021**: Mit Unterbrechung regiert die SPD als Juniorpartnerin in Großen Koalitionen unter Angela Merkel. Der Mindestlohn wird 2015 eingeführt. 2013 zieht die AfD fast, 2017 erstmals in den Bundestag ein.
+**1920–1932**: Ein Generalstreik rettet die Republik vor dem Kapp-Putsch, danach stürzt die SPD bei der Wahl auf 21,7 Prozent ab. In der Weltwirtschaftskrise toleriert sie Brünings Sparpolitik als kleineres Übel, während die KPD sie als „sozialfaschistisch“ beschimpft. Eine gemeinsame Abwehr gegen die Nazis kommt nicht zustande.
 
-**2021**: Mit 25,7 Prozent wird die SPD unter Olaf Scholz stärkste Kraft. Scholz wird Kanzler einer Ampelkoalition mit Grünen und FDP.
+**1933**: Die KPD-Abgeordneten sind verhaftet, untergetaucht oder auf der Flucht. Allein die SPD stimmt im Reichstag gegen das Ermächtigungsgesetz. Otto Wels: „Freiheit und Leben kann man uns nehmen, die Ehre nicht.“ Im Juni wird die Partei verboten, viele Mitglieder werden verfolgt, eingesperrt und ermordet.
 
-**2022–2024**: Nach Russlands Überfall auf die Ukraine ruft Scholz die Zeitenwende aus: 100 Milliarden Euro für die Bundeswehr, Ende der Abhängigkeit von russischem Gas. Mindestlohn von 12 Euro, Bürgergeld und Deutschlandticket werden eingeführt. Nach dem Haushaltsurteil des Bundesverfassungsgerichts im November 2023 fehlen Milliarden, der Streit in der Koalition wird zum Dauerzustand. Im Januar 2024 demonstrieren Millionen gegen Rechtsextremismus; im September wird die AfD in Thüringen stärkste Kraft.
+{!<span class="chronik_kapitel" role="heading" aria-level="2">Frieden mit dem Markt</span>!}
 
-**6. November 2024**: Scholz entlässt Finanzminister Christian Lindner. Die Ampel zerbricht. Hier beginnt das Spiel.
+{!<span class="chronik_bruch">Bruchpunkt 3: Die Zwangsvereinigung</span>!} **1946**: In der sowjetischen Zone geht die SPD unter Druck in der SED auf, wer sich wehrt, riskiert Haft. In den Westsektoren Berlins lehnen 82 Prozent der Abstimmenden die sofortige Verschmelzung ab. Kurt Schumacher will Schlüsselindustrien vergesellschaften, aber nicht mit Moskau. Im Kalten Krieg gerät dann alles links der SPD unter Verdacht.
+
+**1959**: Nach drei verlorenen Bundestagswahlen verabschiedet sich die SPD in Godesberg vom Marxismus und bekennt sich zum Wettbewerb. Aus der Klassenpartei wird die Volkspartei. 1961 trennt sie sich auch vom Sozialistischen Deutschen Studentenbund.
+
+**1969–1982**: Willy Brandt will „mehr Demokratie wagen“. Ostpolitik, BAföG und mehr Mitbestimmung verbessern das Leben von Millionen, möglich gemacht auch durch Streiks und Bewegungen. Der Radikalenerlass von 1972 trifft vor allem Linke. Unter Helmut Schmidt endet das Reformjahrzehnt mit Sparpolitik und dem Streit um neue Atomraketen; links der SPD entstehen die Grünen.
+
+{!<span class="chronik_kapitel" role="heading" aria-level="2">Neue Mitte, alte Rechnung</span>!}
+
+**1998/99**: Gerhard Schröder gewinnt mit 40,9 Prozent. Der Streit um den Kurs ist schnell entschieden: Finanzminister Oskar Lafontaine tritt im März 1999 zurück. Rot-Grün beteiligt sich am Kosovokrieg und senkt danach Spitzensteuersatz und Unternehmenssteuern.
+
+{!<span class="chronik_bruch">Bruchpunkt 4: Die Agenda 2010</span>!} **2003–2007**: Eine SPD-Regierung baut den Sozialstaat um: Hartz IV, Druck auf Arbeitslose, ein wachsender Niedriglohnsektor. Hunderttausende gehen dagegen auf die Straße. Gewerkschafter\*innen und enttäuschte Mitglieder gründen die WASG, die 2007 mit der PDS zur Linken wird. Die SPD hat ihre eigene Konkurrenz geschaffen.
+
+**2005–2021**: In drei Großen Koalitionen unter Angela Merkel setzt die SPD 2015 den Mindestlohn durch, trägt aber auch Rente mit 67 und Schuldenbremse. 2005 und 2013 hätten SPD, Linke und Grüne zusammen eine Mehrheit im Bundestag; die SPD schließt das Bündnis aus. 2017 fällt sie auf 20,5 Prozent.
+
+**2021–2024**: Olaf Scholz gewinnt mit 25,7 Prozent und dem Versprechen von „Respekt“. Die Ampel erhöht den Mindestlohn auf 12 Euro und führt das Bürgergeld ein. Nach Russlands Überfall auf die Ukraine gibt es 100 Milliarden Euro für die Bundeswehr, während Preise steigen und Löhne an Kaufkraft verlieren. Für alles andere gilt die Schuldenbremse. Im September 2024 wird die AfD in Thüringen stärkste Kraft.
+
+**6. November 2024**: Scholz entlässt Finanzminister Christian Lindner, die Ampel zerbricht. Wofür und für wen die SPD regieren will, ist offen. Hier beginnt das Spiel.
 
 - @root.intro_main: Weiter
 
 @linke
 # party: linke
-# Quellen: Bundeswahlleiterin (Ergebnisse), Wikipedia „Die Linke“, „Partei des Demokratischen Sozialismus“.
 new-page: true
 
-= Chronik der Linken und der Bundesrepublik (bis November 2024)
+= Chronik der Linken
 
-**1949**: Das Grundgesetz tritt in Kraft. In der DDR herrscht die SED, die 1946 aus der Zwangsvereinigung von KPD und SPD in der sowjetischen Besatzungszone hervorgegangen ist.
+Die Linke gibt es seit 2007, ihre Geschichte ist älter. Sie kommt aus der Opposition gegen den Krieg, aus einer Staatspartei, die im Namen des Sozialismus Arbeiter\*innen unterdrückte, und aus dem Protest gegen Hartz IV. Vier Bruchpunkte, an denen sich Sozialdemokratie und Linke getrennt haben, sind hervorgehoben.
 
-**1989/90**: Friedliche Revolution in der DDR. Die SED benennt sich in PDS um, entschuldigt sich beim Volk der DDR für das begangene Unrecht und wird zur Partei des Demokratischen Sozialismus. Am 3. Oktober 1990 wird die deutsche Einheit vollendet.
+{!<span class="chronik_kapitel" role="heading" aria-level="2">Opposition gegen den Krieg</span>!}
 
-**1998**: Die PDS zieht mit 5,1 Prozent erstmals in Fraktionsstärke in den Bundestag ein. In Mecklenburg-Vorpommern regiert sie erstmals in einem Land mit.
+**Bis 1914**: Die gemeinsame Wurzel ist die alte SPD. Auf ihrem linken Flügel streiten Rosa Luxemburg, Clara Zetkin und Karl Liebknecht gegen Militarismus und für den Massenstreik. Reformen sind für sie Mittel des Klassenkampfs, kein Ersatz dafür.
 
-**2002**: Die PDS scheitert an der Fünf-Prozent-Hürde; nur Petra Pau und Gesine Lötzsch gewinnen ihre Wahlkreise in Berlin.
+{!<span class="chronik_bruch">Bruchpunkt 1: Der Krieg</span>!} **1914–1917**: Die SPD-Fraktion bewilligt die Kriegskredite. Im Dezember 1914 stimmt Karl Liebknecht als einziger Abgeordneter im Reichstag dagegen. Um ihn und Luxemburg entsteht die Spartakusgruppe. 1917 sammelt die USPD die Kriegsgegner\*innen, vom Gemäßigten Hugo Haase bis zu den Spartakist\*innen.
 
-**2005/2007**: Gegen die Agenda 2010 gründen Gewerkschafter\*innen und enttäuschte Sozialdemokrat\*innen die WASG. Gemeinsam mit der PDS holt sie 2005 8,7 Prozent; 2007 vereinigen sich beide zur Partei Die Linke.
+{!<span class="chronik_bruch">Bruchpunkt 2: Die Revolution</span>!} **1918/19**: Zum Jahreswechsel gründet sich die KPD. Zwei Wochen später sind Luxemburg und Liebknecht tot, ermordet von Offizieren der Freikorps, die eine sozialdemokratisch geführte Regierung gegen den Januaraufstand geholt hat. Dieser Mord trennt die beiden Flügel der Arbeiterbewegung dauerhaft.
 
-**2009**: Mit 11,9 Prozent erzielt die Linke ihr bestes Bundestagsergebnis.
+**1920–1922**: Die USPD kommt 1920 fast an die SPD heran und zerbricht dann an der Frage, ob sie sich Moskau unterordnet. Die Mehrheit geht zur KPD und macht sie zur Massenpartei, der größte Teil der Übrigen kehrt 1922 zur SPD zurück. Eine starke sozialistische Partei zwischen beiden fehlt fortan.
 
-**2014–2024**: Bodo Ramelow wird in Thüringen der erste Ministerpräsident der Linken; 2019 wird die Linke dort mit 31,0 Prozent stärkste Kraft. In Berlin, Brandenburg, Bremen und Mecklenburg-Vorpommern regiert sie zeitweise mit.
+**1925–1945**: Unter Ernst Thälmann folgt die KPD immer enger der Linie Stalins. Sie erklärt die SPD zu „Sozialfaschisten“ und verspielt damit, wie die SPD-Führung auf ihre Weise, die Einheit gegen Hitler. Kommunist\*innen gehören zu den ersten Opfern der Nazis und leisten einen großen Teil des Widerstands. Viele, die in die Sowjetunion fliehen, kommen dort im stalinistischen Terror um.
 
-**2021**: Mit 4,9 Prozent scheitert die Linke an der Fünf-Prozent-Hürde, zieht aber dank drei Direktmandaten in Fraktionsstärke ein (Grundmandatsklausel).
+{!<span class="chronik_kapitel" role="heading" aria-level="2">Sozialismus ohne Demokratie</span>!}
 
-**2022–2024**: Russlands Überfall auf die Ukraine verschärft den Streit in der Partei. Im Oktober 2023 treten Sahra Wagenknecht und neun weitere Abgeordnete aus und gründen im Januar 2024 das BSW; die Bundestagsfraktion löst sich auf, übrig bleibt eine Gruppe. Bei der Europawahl im Juni 2024 kommt die Linke auf 2,7 Prozent.
+{!<span class="chronik_bruch">Bruchpunkt 3: Die Zwangsvereinigung</span>!} **1946**: Nach dem Faschismus wünschen sich viele eine einige Arbeiterpartei. Die SED wird das nicht: Die sowjetische Besatzungsmacht drängt SPD und KPD zusammen, Widerspruch wird verfolgt, bald ordnet sich die Partei ganz dem sowjetischen Vorbild unter. Das Wort Einheit ist für Jahrzehnte vergiftet.
 
-**September 2024**: Bei den Landtagswahlen im Osten bricht die Linke ein: In Thüringen stürzt sie von 31,0 auf 13,1 Prozent, Bodo Ramelow regiert nur noch geschäftsführend; in Sachsen bleibt sie mit 4,5 Prozent nur dank zweier Direktmandate im Landtag, in Brandenburg fliegt sie mit 3,0 Prozent hinaus.
+**1953–1989**: Am 17. Juni 1953 streiken Arbeiter\*innen gegen höhere Normen und für freie Wahlen; sowjetische Panzer schlagen den Aufstand nieder. Die DDR verstaatlicht die Betriebe, aber den Beschäftigten gehören sie nicht wirklich. Sie bietet soziale Sicherheit und verweigert Freiheit, mit Mauer und Stasi. Im Westen wird die KPD 1956 verboten, der Radikalenerlass drängt Linke ab 1972 aus dem öffentlichen Dienst.
 
-**Oktober 2024**: Der Parteitag in Halle wählt Ines Schwerdtner und Jan van Aken zu Vorsitzenden. Kurz darauf treten mehrere bekannte Berliner Linke, darunter der frühere Kultursenator Klaus Lederer, aus der Partei aus; sie werfen ihr einen zu laxen Umgang mit Antisemitismus vor.
+{!<span class="chronik_kapitel" role="heading" aria-level="2">Die Partei des Ostens</span>!}
 
-**6. November 2024**: Scholz entlässt Finanzminister Christian Lindner, die Ampel zerbricht. In den Umfragen liegt die Linke bei drei bis vier Prozent. Hier beginnt das Spiel.
+**1989/90**: Die Menschen in der DDR stürzen die SED-Herrschaft. Auf einem Sonderparteitag bricht die Partei „unwiderruflich mit dem Stalinismus als System“, macht Gregor Gysi zum Vorsitzenden und heißt bald PDS. Statt sich aufzulösen, behält sie Apparat und Vermögen, und damit eine Schuld, an der sie sich lange abarbeitet.
+
+**1990–1998**: Die Treuhand wickelt die Wirtschaft des Ostens ab, Millionen verlieren ihre Arbeit. Die PDS wird zur Stimme derer, die sich vom Westen übernommen fühlen. 1994 rettet sie sich mit vier Direktmandaten in Ost-Berlin in den Bundestag, 1998 schafft sie mit 5,1 Prozent die Hürde. Im Westen bleibt sie eine Splitterpartei.
+
+**1998–2004**: 1999 stellt sich die PDS als einzige Fraktion gegen den Kosovokrieg. In Mecklenburg-Vorpommern und Berlin regiert sie mit der SPD und lernt die Zwänge leerer Kassen kennen: 2004 verkauft der rot-rote Senat die Wohnungsgesellschaft GSW mit rund 65.000 Wohnungen an Finanzinvestoren. Im Bundestag sitzen seit 2002 nur noch Petra Pau und Gesine Lötzsch.
+
+{!<span class="chronik_kapitel" role="heading" aria-level="2">Eine Partei links der SPD</span>!}
+
+{!<span class="chronik_bruch">Bruchpunkt 4: Die Agenda 2010</span>!} **2003–2007**: Gegen Hartz IV gehen im Osten wie im Westen Hunderttausende auf die Straße. Gewerkschafter\*innen und enttäuschte Sozialdemokrat\*innen gründen die WASG, auch Oskar Lafontaine verlässt die SPD. Gemeinsam mit der PDS holt sie 2005 8,7 Prozent. 2007 entsteht Die Linke: erstmals seit Jahrzehnten eine gesamtdeutsche Kraft links der SPD.
+
+**2009–2019**: Mitten in der Finanzkrise erreicht die Linke 11,9 Prozent, ihr bestes Ergebnis im Bund. Sie macht den Mindestlohn mehrheitsfähig, den später andere beschließen. Bodo Ramelow wird 2014 in Thüringen ihr erster Ministerpräsident, 2019 wird sie dort mit 31,0 Prozent stärkste Kraft. Im Osten verliert sie zugleich viele Protestwähler\*innen an die AfD.
+
+**2021**: Die Linke fällt auf 4,9 Prozent und bleibt nur dank dreier Direktmandate in Fraktionsstärke im Bundestag. Am selben Tag stimmen in Berlin 57,6 Prozent für die Vergesellschaftung großer Wohnungskonzerne. Linke Politik kann Mehrheiten gewinnen, die Partei gerade nicht.
+
+**2022–2024**: Im Streit um Migration, Klima und den Krieg in der Ukraine verlassen Sahra Wagenknecht und neun weitere Abgeordnete die Partei und gründen das BSW, das Sozialpolitik mit Härte gegen Geflüchtete verbindet. Die Fraktion löst sich auf. Bei der Europawahl bleiben 2,7 Prozent, in Thüringen fällt die Linke von 31,0 auf 13,1 Prozent, in Brandenburg fliegt sie aus dem Landtag.
+
+**Oktober 2024**: In Halle wählt die Partei Ines Schwerdtner und Jan van Aken zu Vorsitzenden. Sie wollen zurück zum Kern: Mieten, Preise, Löhne, Haustürgespräche. Kurz darauf treten mehrere bekannte Berliner Mitglieder um Klaus Lederer aus; sie werfen der Partei einen zu laxen Umgang mit Antisemitismus vor.
+
+**6. November 2024**: Olaf Scholz entlässt Finanzminister Christian Lindner, die Ampel zerbricht. In den Umfragen liegt die Linke bei drei bis vier Prozent. Hier beginnt das Spiel.
 
 - @root.intro_linke: Weiter
