@@ -75,7 +75,7 @@ Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : mon
 # Ring und Legende: out/html/spiel/haushalt.js, drawHaushalt (reale Sollwerte HH_REAL)
 {!<div id="hh_view"></div>!}
 
-[? if spd_in_government = 0 : Über den Haushalt entscheidet die Regierung. Erst wenn wir regieren, können wir mit der Karte „Bundeshaushalt“ kürzen, Steuern erhöhen und Geld verteilen. ?]
+[? if spd_in_government = 0 : Ändern können wir den Haushalt nur in der Regierung. ?]
 
 @government
 on-display: {!

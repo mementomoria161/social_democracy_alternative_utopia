@@ -1,7 +1,8 @@
-/* Gemeinsames Liniendiagramm für die Seitenleiste (Farben und Aussehen: game.css, „Diagramme“).
+/* Gemeinsame Diagramme für die Seitenleiste: Linien (VIZ.line), Kreise (VIZ.kreis), Säulen je Jahr (VIZ.saeulen) (Farben und Aussehen: game.css, „Diagramme“).
  *
  * VIZ.line(container, {
- *     series: [{key, name, short, color, points: [[x, y], ...], dash, bold, dot, digits, range, estTo}],
+ *     series: [{key, name, short, color, points: [[x, y], ...], dash, bold, dot, area, digits, range, estTo}],
+ *                              area: Fläche unter der Reihe;
  *                              estTo: Werte bis einschließlich x sind geschätzt („≈“ im Tooltip)
  *     time: true,              x sind Zeitstempel in ms (sonst Zahlen, z. B. Jahre)
  *     height, yDomain, xDomain, xTicks: [..], xFormat(x), yFormat(v),
@@ -10,7 +11,6 @@
  *     snap(x),                 Zeitpunkt für den Tooltip (Standard: nächster Datenpunkt)
  *     legend: true | 'values' | false,
  *     focus: key, onFocus(key) hervorgehobene Reihe (Klick in der Legende),
- *     area: true,              Fläche unter der einzigen bzw. hervorgehobenen Reihe
  *     dots: true,              Punkt je Wert (wenige Werte, z. B. Wahlen)
  *     now: x,                  senkrechter Strich „heute“, nur wenn die x-Achse darüber hinausreicht (Prognosen)
  *     marks: [{x, y, color, text}], unit, label (aria)
@@ -129,22 +129,24 @@ window.VIZ = (function() {
         if (y.domain()[0] >= 0) {
             xg.append('line').attr('class', 'viz_base').attr('x1', m.left).attr('x2', width - m.right).attr('y1', height - m.bottom).attr('y2', height - m.bottom);
         }
-        xt.forEach(function(t) {
-            var tx = x(t), anchor = tx > width - 22 ? 'end' : tx < m.left + 14 ? 'start' : 'middle';
-            xg.append('text').attr('x', tx).attr('y', height - 7).attr('text-anchor', anchor).text(xFormat(t));
+        // von rechts nach links setzen und weglassen, was in die nächste Beschriftung liefe; ein Jahr geht vor einem Monat
+        var gesetzt = [];
+        xt.map(function(t) { return {t: t, text: xFormat(t)}; }).sort(function(a, b) {
+            return /^\d{4}$/.test(b.text) - /^\d{4}$/.test(a.text) || b.t - a.t;
+        }).forEach(function(l) {
+            var tx = x(l.t), breit = 6.5 * l.text.length, anchor = tx > width - 22 ? 'end' : tx < m.left + 14 ? 'start' : 'middle';
+            var von = anchor == 'end' ? tx - breit : anchor == 'start' ? tx : tx - breit / 2;
+            if (gesetzt.some(function(s) { return von < s[1] + 8 && von + breit > s[0] - 8; })) return;
+            gesetzt.push([von, von + breit]);
+            xg.append('text').attr('x', tx).attr('y', height - 7).attr('text-anchor', anchor).text(l.text);
         });
 
         var path = d3.line().x(function(d) { return x(d[0]); }).y(function(d) { return y(d[1]); });
         var g = svg.append('g').attr('clip-path', 'url(#' + clip + ')');
-        var filled = o.area ? (series.length === 1 ? series[0] : series.filter(function(s) { return s.key === focus; })[0]) : null;
-        if (filled) {
-            var gid = clip + '_fill';
-            var grad = svg.select('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-            grad.append('stop').attr('offset', '0%').style('stop-color', filled.color).style('stop-opacity', 0.22);
-            grad.append('stop').attr('offset', '100%').style('stop-color', filled.color).style('stop-opacity', 0);
-            g.append('path').attr('fill', 'url(#' + gid + ')')
-                .attr('d', d3.area().x(function(d) { return x(d[0]); }).y0(y(Math.max(0, y.domain()[0]))).y1(function(d) { return y(d[1]); })(filled.points));
-        }
+        series.filter(function(s) { return s.area; }).forEach(function(s) {
+            g.append('path').attr('class', 'viz_area').style('fill', s.color)
+                .attr('d', d3.area().x(function(d) { return x(d[0]); }).y0(y(Math.max(0, y.domain()[0]))).y1(function(d) { return y(d[1]); })(s.points));
+        });
         // die hervorgehobene Reihe zuletzt zeichnen, damit sie oben liegt
         series.slice().sort(function(a, b) { return (a.key === focus) - (b.key === focus); }).forEach(function(s) {
             var dim = focus !== null && s.key !== focus;
@@ -224,5 +226,62 @@ window.VIZ = (function() {
 
     }
 
-    return {line: line, num: num};
+    /* Kreisdiagramm, eine Form für alle Reiter (Aussehen: game.css, „Kreisdiagramme“). Zwei Fassungen:
+     * mit mitte: Ring mit Gesamtzahl [groß, klein] in der Mitte (Haushalt, Klima); ohne: voller Kreis, nur Anteile (Wirtschaft).
+     * Gezeichnet in einem festen Raster von 200, die Größe kommt aus dem CSS: allein groß, zu zweit nebeneinander (.kreis_paar) kleiner;
+     * Ringbreite und Zahl wachsen mit. teile: [{v, color (CSS-Farbe), tip}], onPick(i) macht die Stücke klickbar. */
+    function kreis(node, o) {
+        var svg = d3.select(node).attr('class', 'kreis').attr('viewBox', '0 0 200 200').attr('role', 'img').attr('aria-label', o.label || '');
+        svg.selectAll('*').remove();
+        var g = svg.append('g').attr('transform', 'translate(100,100)');
+        var werte = o.teile.map(function(t) { return Math.max(0, t.v); });
+        var stueck = g.selectAll(null).data(d3.pie().sort(null)(werte)).enter().append('path')
+            .attr('class', 'kreis_teil' + (o.onPick ? ' klick' : '')).attr('data-i', function(d, i) { return i; })
+            .style('fill', function(d, i) { return o.teile[i].color; })
+            .attr('d', d3.arc().innerRadius(o.mitte ? 62 : 0).outerRadius(99));
+        stueck.append('title').text(function(d, i) { return o.teile[i].tip; });
+        if (o.onPick) stueck.on('click', function(ev, d) { o.onPick(d.index); });
+        if (!o.mitte) return;
+        g.append('text').attr('class', 'kreis_zahl').attr('y', 8).text(o.mitte[0]);
+        g.append('text').attr('class', 'kreis_einheit').attr('y', 29).text(o.mitte[1]);
+    }
+    // Legende dazu: Kästchen, Name, ein Wert oder mehrere. zeilen: [{color, name (HTML), werte: [Text], tip}], kopf: Spaltentitel
+    function kreisLegende(zeilen, kopf) {
+        return '<table class="kreis_legende">' + (kopf ? '<thead><tr><th></th><th></th>' + kopf.map(function(k) { return '<th>' + k + '</th>'; }).join('') + '</tr></thead>' : '') +
+            '<tbody>' + zeilen.map(function(z, i) {
+                return '<tr data-i="' + i + '"' + (z.tip ? ' title="' + z.tip + '"' : '') + '><td><span class="econ_swatch" style="background:' + z.color + '"></span></td><td>' + z.name + '</td>' +
+                    z.werte.map(function(w) { return '<td class="kreis_wert">' + w + '</td>'; }).join('') + '</tr>';
+            }).join('') + '</tbody></table>';
+    }
+    // Zeiger auf einer Zeile oder einem Stück hebt beide hervor (alle Kreise in box mit derselben Reihenfolge)
+    function kreisZeigen(box) {
+        var zeige = function(i) {
+            box.querySelectorAll('[data-i]').forEach(function(e) { e.classList.toggle('blass', i !== null && e.getAttribute('data-i') !== i); });
+        };
+        box.querySelectorAll('[data-i]').forEach(function(e) {
+            e.addEventListener('pointerenter', function() { zeige(e.getAttribute('data-i')); });
+            e.addEventListener('pointerleave', function() { zeige(null); });
+        });
+    }
+
+    /* Säulen je Jahr mit dem Wert direkt an der Säule, ohne Achse und Gitter (Stil der Sonntagsfrage, .poll_cols). Die letzte Säule ist der
+     * aktuelle Stand in voller Farbe. werte: [[Beschriftung, v]], proPunkt: Höhe eines Prozentpunkts, unten: Beschriftung anzeigen */
+    function saeulen(node, o) {
+        d3.select(node).selectAll('*').remove();
+        var W = Math.max(200, node.clientWidth), n = o.werte.length, b = W / n, breit = Math.min(38, b * 0.72);
+        var hoch = Math.max(0, d3.max(o.werte, function(d) { return d[1]; })) * o.proPunkt;
+        var tief = Math.max(0, -d3.min(o.werte, function(d) { return d[1]; })) * o.proPunkt;
+        var null0 = 16 + hoch, H = null0 + tief + (tief ? 16 : 1), klein = b < 32;
+        var svg = d3.select(node).append('svg').attr('width', W).attr('height', H + (o.unten ? 18 : 0)).attr('role', 'img').attr('aria-label', o.label);
+        o.werte.forEach(function(d, i) {
+            var x = (i + 0.5) * b, h = Math.max(1, Math.abs(d[1]) * o.proPunkt), jetzt = i == n - 1;
+            var g = svg.append('g').attr('class', 'saeule' + (jetzt ? ' jetzt' : ''));
+            g.append('rect').attr('x', x - breit / 2).attr('width', breit).attr('y', d[1] < 0 ? null0 : null0 - h).attr('height', h).style('fill', o.color);
+            g.append('text').attr('x', x).attr('y', d[1] < 0 ? null0 + h + 12 : null0 - h - 4).text(num(d[1], 1));
+            if (o.unten) g.append('text').attr('class', 'saeule_jahr').attr('x', x).attr('y', H + 14).text(klein ? '’' + String(d[0]).slice(-2) : d[0]);
+        });
+        svg.append('line').attr('class', 'saeule_null').attr('x1', 0).attr('x2', W).attr('y1', null0).attr('y2', null0);
+    }
+
+    return {line: line, num: num, kreis: kreis, kreisLegende: kreisLegende, kreisZeigen: kreisZeigen, saeulen: saeulen};
 }());

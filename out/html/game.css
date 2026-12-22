@@ -1,3 +1,14 @@
+/* Archivo (SIL Open Font License, fonts/OFL-Archivo.txt): Beschriftungen in beiden Designs */
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url(fonts/archivo-latin-standard-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url(fonts/archivo-latin-ext-standard-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
 body {
   --bg-color: #f3f3e3;
   --border-color: #000;
@@ -595,29 +606,6 @@ body.player-linke .seat.linke {
   padding: 0.2em 0.5em;
   margin-left: 0.3em;
 }
-.poll_row {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  margin: 0.15em 0;
-}
-.poll_name {
-  width: 7.5em;
-  flex-shrink: 0;
-}
-.poll_bar {
-  flex-grow: 1;
-  height: 7px;
-}
-.poll_bar span {
-  display: block;
-  height: 100%;
-}
-.poll_val {
-  width: 3em;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 .poll_group {
   border-top: 1px solid var(--unavailable-bg-color);
   padding: 0.3em 0;
@@ -639,11 +627,8 @@ body.player-linke .seat.linke {
 .poll_group .poll_bars {
   margin: 0.5em 0 0.5em 1.1em;
 }
-.poll_show {
-  margin-left: 1.1em;
-}
 /* the Union's black is invisible on the dark background */
-body.dark-mode .poll_bar .union, body.dark-mode .poll_stack .union {
+body.dark-mode .poll_stack .union {
   background: #888 !important;
 }
 /* Regierungs-Reiter */
@@ -655,13 +640,6 @@ body.dark-mode .poll_bar .union, body.dark-mode .poll_stack .union {
 }
 #bundestag_sidebar .seat {
     stroke: none;
-}
-.poll_real {
-  width: 3em;
-  text-align: right;
-  font-size: 0.85em;
-  opacity: 0.6;
-  font-variant-numeric: tabular-nums;
 }
 .poll_note {
   font-size: 0.8em;
@@ -796,7 +774,7 @@ body {
 /* Sonntagsfrage (drawPolls): Liste wie .gov_table, rechts daneben Säulen; Klick hebt eine Partei im Verlauf hervor */
 .poll_sonntag { display: flex; align-items: stretch; gap: 1.5em; margin: 0 0 0.6em; }
 .poll_list { flex: none; }
-#poll_view [data-pick], .econ_list tr { cursor: pointer; }  /* klickbar nur im Umfragen-Reiter (pollPickBind), nicht in „Aktuell“ */
+#poll_view [data-pick] { cursor: pointer; }  /* klickbar nur im Umfragen-Reiter (pollPickBind), nicht in „Aktuell“ */
 .poll_list tr.dim, .poll_cols span.dim { opacity: 0.35; }
 .poll_list tr:focus-visible { outline: 2px solid var(--link-color); }
 .poll_cols {
@@ -805,8 +783,9 @@ body {
 }
 .poll_cols span { flex: 1; max-width: 2.2em; min-height: 1px; }
 .viz_event_label { fill: var(--viz-ink); font-size: 10px; font-weight: 600; }
-.viz_line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.viz_line.bold { stroke-width: 3; }
+.viz_area { opacity: 0.14; }
+.viz_line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.viz_line.bold { stroke-width: 3.5; }
 .viz_line.proj { stroke-dasharray: 6 4; }
 .viz_line.ksg { stroke-dasharray: 1 4; stroke-width: 2.5; }
 .viz_line.paris { stroke-dasharray: 9 4 1 4; }
@@ -836,54 +815,54 @@ body {
 .viz_key b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .viz_key:hover, .viz_key.sel { font-weight: 600; }
 .viz_key.dim { opacity: 0.4; }
-/* Kennzahlen im Wirtschafts-Reiter: Liste wie .gov_table (Klickverhalten wie die Sonntagsfrage, .poll_list), Veränderung blass */
-.econ_list { margin: 0.2em 0 0; }
-.gov_table.econ_list td:last-child { font-weight: normal; padding-left: 0.6em; font-size: var(--side-small); color: var(--viz-muted); white-space: nowrap; }
-.econ_list td:nth-child(3) { font-weight: 600; font-variant-numeric: tabular-nums; }
-.econ_list td.econ_delta.good { color: var(--viz-good); }
-.econ_list td.econ_delta.bad { color: var(--viz-bad); }
-.econ_list + .viz_note { text-align: left; }
-.viz_note { font-size: 0.8em; color: var(--viz-muted); text-align: right; text-indent: 0; margin: 0.25em 0 0.7em; }
-/* Rangliste: Name und Wert, darunter ein schmaler Balken mit geraden Enden */
-.viz_row { display: grid; grid-template-columns: 1fr auto; gap: 0.05em 0.8em; margin: 0 0 0.55em; font-size: 0.85em; }
-.viz_row_val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.viz_track { grid-column: 1 / -1; position: relative; height: 5px; }
-.viz_track span { position: absolute; top: 0; bottom: 0; left: 0; background: var(--viz-s1); }
-.viz_track.diverging span.pos { left: 50%; background: var(--viz-pos); }
-.viz_track.diverging span.neg { left: auto; right: 50%; background: var(--viz-neg); }
-.viz_track.diverging::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -2px; border-left: 1px solid var(--viz-zero); }
+/* Konjunktur (spiel/wirtschaft.js): je Kennzahl Name, Wert und Veränderung, rechts Säulen je Jahr (VIZ.saeulen) */
+.konj { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); align-items: end; gap: 0 1em; margin: 0 0 1.1em; }
+.konj_text { padding-bottom: 0.2em; }
+#qualities .konj h2 { margin: 0; }
+.konj_wert { font-size: 1.75em; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.konj_delta { font-size: var(--side-small); color: var(--viz-muted); white-space: nowrap; }
+.konj_delta.good { color: var(--viz-good); }
+.konj_delta.bad { color: var(--viz-bad); }
+.konj_bild svg { display: block; overflow: visible; }
+.saeule rect { opacity: 0.45; }
+.saeule.jetzt rect { opacity: 1; }
+.saeule text { font: 500 11.5px var(--viz-font); fill: var(--viz-muted); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.saeule.jetzt text { fill: var(--viz-ink); font-weight: 700; }
+.saeule_null { stroke: var(--viz-ink); stroke-width: 1; shape-rendering: crispEdges; }
+/* Branchenwachstum: Name, Balken an gemeinsamer Nulllinie (--null), Wert */
+.branche { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr) 3.9em; align-items: center; gap: 0 0.9em; min-height: 2.35em; line-height: 1.2; }
+.branche b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.branche_bild { position: relative; align-self: stretch; }
+.branche_bild::after { content: ""; position: absolute; left: var(--null); top: 0; bottom: 0; border-left: 1px solid var(--viz-ink); }
+.branche_bild i { position: absolute; top: 50%; height: 1.15em; transform: translateY(-50%); }
+.branche_bild i.pos { background: var(--viz-pos); }
+.branche_bild i.neg { background: var(--viz-neg); }
+/* Kreisdiagramme (VIZ.kreis, VIZ.kreisLegende): allein (Haushalt) oder zu zweit nebeneinander (Klima, Wirtschaft), sonst überall gleich.
+   Mit Zahl in der Mitte ein Ring, ohne ein voller Kreis. Maße im Raster 200, deshalb wachsen Zahl und Ring mit der Größe. */
+.kreis { display: block; width: 100%; max-width: 204px; margin: 0 auto 1em; }
+.kreis_paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6em; }
+.kreis_paar .kreis { max-width: 168px; }
+#hh_view .kreis_feld { padding-top: 1.1em; }
+#qualities .kreis_feld h2 { margin: 0 0 0.5em; text-align: center; }
+.kreis_teil { stroke: var(--viz-surface); stroke-width: 2; vector-effect: non-scaling-stroke; transition: opacity 0.15s; }
+.kreis_teil.klick, .kreis_legende tr.klick { cursor: pointer; }
+.kreis_teil.blass { opacity: 0.3; }
+.kreis_zahl { font: 700 40px var(--viz-font); fill: var(--viz-ink); text-anchor: middle; }
+.kreis_einheit { font: 500 15px var(--viz-font); fill: var(--viz-muted); text-anchor: middle; }
+.kreis_legende { width: 100%; border-spacing: 0; line-height: 1.3; }
+.kreis_legende td { padding: 0.17em 0; vertical-align: baseline; }
+.kreis_legende td:first-child { width: 1.25em; }
+.kreis_legende th { font-size: var(--side-small); font-weight: 500; color: var(--viz-muted); text-align: right; padding: 0 0 0.2em 1em; }
+.kreis_legende .kreis_wert { font-weight: 600; text-align: right; white-space: nowrap; padding-left: 0.8em; font-variant-numeric: tabular-nums; }
+.kreis_legende tr.blass { opacity: 0.45; }
+@media screen and (max-width: 700px) {
+  .kreis_legende { font-size: 0.92em; }
+  .kreis_legende td { hyphens: auto; -webkit-hyphens: auto; }
+  .kreis_legende th, .kreis_legende .kreis_wert { padding-left: 0.5em; }
+}
+.hh_delta { color: var(--viz-muted); font-variant-numeric: tabular-nums; }
 
-/* Kennzahlen oben in Wirtschaft und Klima: schlichte Textzeilen wie im Status-Reiter */
-.econ_tiles { margin: 0.5em 0; }
-.econ_tiles .econ_tile { margin: 0 0 0.6em; line-height: 1.4; }
-.econ_tiles .econ_label, .econ_tiles .econ_value, .econ_tiles .econ_trend { display: inline; font-size: inherit; font-weight: normal; opacity: 1; }
-.econ_tiles .econ_label::after { content: ": "; }
-.econ_tiles .econ_trend::before { content: " – "; }
-.econ_tiles .econ_trend { opacity: 0.85; }
-.econ_label, .econ_trend {
-  font-size: 0.8em;
-  opacity: 0.85;
-}
-.econ_value {
-  font-size: 1.5em;
-  font-weight: bold;
-  font-variant-numeric: tabular-nums;
-}
-.econ_trend.good { color: var(--viz-good); opacity: 1; }
-.econ_trend.bad { color: var(--viz-bad); opacity: 1; }
-.econ_legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2em 0.9em;
-  font-size: 0.8em;
-  margin: 0.3em 0;
-}
-.econ_swatch {
-  display: inline-block;
-  width: 0.75em;
-  height: 0.75em;
-  margin-right: 0.3em;
-}
+.econ_legend { display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; margin: 0.3em 0; }
 
 /* Gruppen-Reiter (Durchgang 4.5): Lagerfarben aus der Kategorienpalette des Wirtschafts-Reiters, rechts braun */
 #grp_graph {
@@ -927,8 +906,6 @@ body.dark-mode .grp_party.union { fill: #888; }
 }
 .grp_line.neg { border-top-color: var(--viz-neg); }
 .grp_line { border-top-width: 3px; }
-.econ_trend.up { color: var(--viz-good); opacity: 1; }
-.econ_trend.down { color: var(--viz-bad); opacity: 1; }
 .grp_scale { white-space: nowrap; }
 .grp_scale i { display: inline-block; width: 0.8em; height: 0.6em; vertical-align: middle; }
 .grp_word { font-weight: bold; }
@@ -953,25 +930,6 @@ body.dark-mode {
   --kl-red: #f0849a; --kl-green: #4cc79f;
 }
 #klima_view .poll_select { display: block; margin: 0 0 0.6em; }
-.kl_now_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 1.2em; margin: 0 0 0.5em; text-indent: 0; line-height: 1.4; }
-.kl_panel { min-width: 0; padding: 0.4em 0 0.6em; }
-.kl_panel_title { font-variant: small-caps; font-weight: bold; margin: 0 0 0.3em; }
-.kl_ring { display: block; margin: 0 auto 0.4em; }
-.kl_ringlegend { font-size: 0.8em; }
-.kl_leg { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4em; padding: 0.05em 0; cursor: pointer; }
-.kl_leg:hover, .kl_leg.sel { background: var(--viz-soft); }
-.kl_leg .econ_swatch { flex-shrink: 0; margin-right: 0; border-radius: 0; }
-.kl_leg_name { flex-grow: 1; }
-.kl_leg_val { margin-left: auto; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
-.kl_arc { cursor: pointer; stroke: var(--viz-surface); stroke-width: 1.5; }
-.kl_arc.dim { opacity: 0.3; }
-.kl_ring_big { fill: currentColor; font-size: 1.3em; }
-/* Haushalt-Reiter (drawHaushalt in spiel/haushalt.js): Ring mit Legende, Änderungen in Klammern */
-.hh_panel { text-indent: 0; line-height: 1.4; }
-.hh_panel .kl_ringlegend { font-size: 0.85em; }
-.hh_delta { color: var(--viz-muted); font-variant-numeric: tabular-nums; }
-#hh_ring .kl_arc { cursor: default; }
-.kl_ring_small { fill: var(--viz-muted); font-size: 0.66em; font-family: var(--viz-font); }
 /* Energiepreise im Status (drawEnergie): Wort in Ampelfarbe, Zahlen im Tooltip */
 .kl_word { cursor: help; }
 .kl_word.l0, .kl_word.l1 { color: var(--kl-green); }
@@ -1040,13 +998,14 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
 .lage_pfeil { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
 .lage_monat:hover .lage_pfeil, .lage_monat:focus-within .lage_pfeil, .lage_monat.offen .lage_pfeil { transform: rotate(180deg); }
 /* Zeitleiste: Fach der Kopfleiste (Abschnitt „Fächer der Kopfleiste“); der Monat ist nicht positioniert, damit sie an der ganzen
-   Kopfleiste hängt. Die Brücke über dem Fach hält den Hover auf dem Weg vom Monat nach unten. */
+   Kopfleiste hängt. Die Brücke unter dem Monat (.lage_datum::after) hält den Hover auf dem geraden Weg nach unten, die Verzögerung auf dem schrägen. */
 .lage_monat { position: static; }
-.lage_pop { display: none; }
+.lage_pop { visibility: hidden; transition: visibility 0s 0.3s; } /* schließt mit Verzögerung: Zeit für den Weg nach unten */
 .lage_pop > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
-.lage_pop::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26px; }
-.lage_monat:hover .lage_pop, .lage_monat:focus-within .lage_pop, .lage_monat.offen .lage_pop { display: block; }
-.lage_pop_note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; opacity: 0.85; white-space: normal; }
+.lage_datum { position: relative; }
+.lage_monat:hover .lage_datum::after { content: ""; position: absolute; left: -14px; right: -40px; top: 0; height: 60px; }
+.lage_monat:hover .lage_pop, .lage_monat:focus-within .lage_pop, .lage_monat.offen .lage_pop { visibility: visible; transition-delay: 0s; }
+.lage_pop_note { margin: 10px auto 0; font-size: 12.5px; line-height: 1.45; opacity: 0.85; white-space: normal; }
 .zl_legende { display: inline-block; width: 9px; height: 9px; margin: 0 3px 0 6px; vertical-align: -1px; }
 .zl_legende:first-child { margin-left: 0; }
 .zl_legende.btw { background: var(--viz-s2); transform: rotate(45deg); }
@@ -1182,7 +1141,6 @@ body.hand-view #stage { overflow: hidden; }
 }
 @media screen and (max-width: 700px) {
   body { --cw: 108px; --ch: 162px; --fan-step: 5deg; --fan-r: 650px; }
-  .card-title { font-size: 0.66em; }
   header h1 { font-size: 16px; }
   #header-links { margin-left: 0; font-size: 13px; }
   #header-links a { padding: 0 14px 0 0; }
@@ -1208,12 +1166,19 @@ a.card .card-img, .card.played .card-img {
   padding: 4px 2px 0; font-size: 0.85em; line-height: 1.2; font-weight: bold;
   hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
 }
+@media screen and (max-width: 700px) { .card-title { font-size: 0.66em; padding: 3px 0 0; } }
 .card-caption, div.blank-card, .card-in-hand:has(.blank-card) { display: none; }
 li.unavailable-card { background: none !important; }
 li.unavailable-card a.card { filter: grayscale(0.85); opacity: 0.6; cursor: default; }
 .card-tooltip {
   left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 10px; width: 210px; max-width: none;
   border-radius: 6px; padding: 0.4em 0.6em; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); font-weight: normal;
+}
+/* Kartenart (--kat, --kat-name: je Design): farbiger Rahmen, Marke auf der Oberkante */
+[data-kat] > a.card { border: 3px solid var(--kat); }
+body.hand-view [data-kat]::before {
+  content: var(--kat-name); position: absolute; top: -0.7em; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
+  background: var(--kat); color: #fff; font-size: 0.72em; font-weight: bold; border-radius: 999px; padding: 0.05em 0.6em; white-space: nowrap;
 }
 .card.played { --cw: 230px; --ch: 330px; font-size: 1.2em; }
 
@@ -1359,17 +1324,13 @@ header > .overlay, .lage_pop {
 }
 body.vorspiel header:not(:has(> .overlay[style*="block"])) { display: none; }
 body.vorspiel header { grid-row: 1; grid-column: 1 / -1; align-self: start; }
-.lage_pop_titel {
-  margin: 0 0 10px; padding: 0; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;
-  text-align: left; color: var(--de-gold); opacity: 1; background: none;
-}
 @media screen and (max-width: 1023px) {
   header > .overlay, .lage_pop { padding: 12px 16px 18px; }
 }
 
 /* ======================================================================================
    Seitenleiste: einheitliche Schrift (Dez. 2026). Maßstab sind die Reiter Status und Regierung.
-   - Eine Schrift (--viz-font: Montserrat bzw. klassisch die Serifenschrift), auch in Diagrammen, Legenden und Auswahllisten.
+   - Eine Schrift (--viz-font: Archivo bzw. klassisch die Serifenschrift), auch in Diagrammen, Legenden und Auswahllisten.
    - Zwei Textgrößen: 1em für Text und für Listen mit Werten (Bundestag, Umfrage, Haushalt, Strommix, Wirtschaftsbereiche),
      --side-small für Legenden über Diagrammen, Hinweise, Rollen und Veränderungen. Größer nur die Kennzahlen.
    - Überschriften: h1 = Abschnitt (fett, links), h2 = Unterabschnitt (fett, links; ebenso
@@ -1380,22 +1341,19 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
 .viz, .poll_select select { font-stretch: normal; }
 #qualities h1 { margin: 1.6em 0 0.7em; }
 #qualities > h1:first-child { margin-top: 0.4em; }
-#qualities h2, .kl_panel_title { font-size: 1em; font-variant: small-caps; font-weight: bold; letter-spacing: 0.02em; }
+#qualities h2 { font-size: 1em; font-variant: small-caps; font-weight: bold; letter-spacing: 0.02em; }
 #qualities h2 { margin: 1.3em 0 0.45em; text-align: left; }
 .poll_select, #klima_view .poll_select { display: block; margin: 0 0 0.8em; }
 .poll_select select { font-family: inherit; font-size: 0.9em; padding: 0.15em 0.4em; margin-left: 0.3em; }
-.viz_key, .viz_note, .viz_unit, .viz_tip, .poll_note, .poll_why, .poll_real, .econ_legend, .econ_label, .econ_trend,
+.viz_key, .viz_unit, .viz_tip, .poll_note, .poll_why, .econ_legend,
 .gov_role, .gov_party, .grp_trend { font-size: var(--side-small); }
 .poll_why .poll_note { font-size: 1em; }
-.poll_row, .poll_top, .kl_ringlegend, .hh_panel .kl_ringlegend, .viz_row, .gov_table, .gov_card, .poll_val, .kl_leg_val, .viz_row_val, .gov_table td:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.poll_top, .gov_table, .gov_card, .gov_table td:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
 .box, .econ_swatch {
-  width: 0.8em; height: 0.8em; margin-right: 0.35em; vertical-align: -0.05em; outline: 1px solid var(--border-color);
+  display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.35em; vertical-align: -0.05em; outline: 1px solid var(--border-color);
 }
-.poll_bar, .poll_stack, .viz_track { height: 7px; }
+.poll_stack { height: 16px; }
 .poll_overview { margin: 0 0 0.6em; }
-/* Klima „Aktueller Stand“: Ringe nur nebeneinander, wenn die Legende in voller Größe daneben passt */
-.kl_now_grid { grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); }
-
 /* ======================================================================================
    Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px). Die Spielfläche reicht über die ganze Breite, oben links liegt je
    Reiter ein Ordner. Ein Klick öffnet darunter links ein scrollbares Fenster (#qualities, 40 % breit, mindestens 420 px),
@@ -1404,7 +1362,8 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
 .ordner_icon { display: none; }
 @media screen and (min-width: 1024px) {
   body {
-    --ordner-b: max(420px, 40vw); --ordner-steg: 14px; /* --ordner-w (Breite), --ordner-reihe (Höhe): je Design */
+    --ordner-steg: 14px; /* --ordner-w (Breite), --ordner-reihe (Höhe), --ordner-luecke (Abstand): je Design */
+    --ordner-b: max(420px, 40vw, calc(7 * var(--ordner-w) + 6 * var(--ordner-luecke))); /* nie schmaler als die sieben Ordner */
   }
   #mid_panel { grid-template-columns: minmax(0, 1fr); }
   #mid_panel > .background, #stage { grid-column: 1; }
@@ -1418,7 +1377,7 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
     padding: 0; background: none; border: 0; box-shadow: none;
   }
   .tab_container {
-    position: static; display: flex; flex: none; margin: 0; padding: 0; background: none; pointer-events: auto;
+    position: static; display: flex; flex: none; gap: var(--ordner-luecke); margin: 0; padding: 0; background: none; pointer-events: auto;
   }
   .tab_button:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
   #qualities {
@@ -1501,52 +1460,45 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 #header-links a:hover, #header-links a:focus-visible { background: rgba(255, 255, 255, 0.1); color: var(--de-gold); text-decoration: none; }
 .kopf_icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- Einstellungen und Spielstände (menue.js): Doppelseite im schwarzen Fach der Kopfleiste ---------- */
-.fach_seite { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px 44px; max-width: 1240px; margin: 0 auto; padding: 14px 0 6px; }
-.fach_links h3 { margin: 0 0 14px; font: 800 34px/1 var(--sans); letter-spacing: -0.04em; color: var(--de-gold); }
-.fach_links p { margin: 0 0 18px; text-indent: 0; font-size: 13px; line-height: 1.5; }
-.overlay button { font: 700 12px/1.2 var(--sans); cursor: pointer; border-radius: 0; }
+/* ---------- Einstellungen und Spielstände (menue.js): Überschrift und Liste im schwarzen Fach der Kopfleiste ---------- */
+.fach_seite { max-width: 860px; margin: 0 auto; padding: 14px 0 6px; }
+.fach_kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 14px; }
+.fach_kopf h3 { margin: 0; font: 700 28px/1.1 var(--titel, var(--sans)); letter-spacing: -0.01em; color: var(--de-gold); }
+.overlay button { font: 600 13px/1.2 var(--sans); cursor: pointer; border-radius: 0; }
 .overlay button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.fach_knopf { padding: 9px 14px; border: 0; background: var(--de-gold); color: var(--de-schwarz); }
-.fach_knopf:hover { background: #fff; }
+.fach_knopf { padding: 9px 14px; border: 1.5px solid var(--de-gold); background: var(--de-gold); color: var(--de-schwarz); }
+.fach_knopf.neben { margin-left: auto; background: none; border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+.fach_knopf:hover { background: #fff; border-color: #fff; color: var(--de-schwarz); }
 .fach_zu { position: absolute; top: 14px; right: 20px; padding: 6px 8px; border: 0; background: none; color: #fff; }
 .fach_zu:hover { background: var(--de-gold); color: var(--de-schwarz); }
-#options .fach_seite { max-width: 940px; }
 
-.wahl { border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.28); margin: 0; padding: 13px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 24px; }
-.wahl:last-child { border-bottom: 0; }
-.wahl legend { float: left; padding: 0; font: 700 16px/1.25 var(--sans); }
-.wahl p { grid-column: 1; margin: 0; text-indent: 0; font-size: 12px; opacity: 0.8; }
-.wahl_reihe { grid-column: 2; grid-row: 1 / 3; display: flex; flex-wrap: wrap; gap: 4px; }
-.wahl label { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 36px; box-sizing: border-box; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+.wahl { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 0; padding: 9px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+.wahl legend { float: left; padding: 0; font: 600 15px/1.25 var(--sans); }
+.wahl_reihe { display: flex; flex-wrap: wrap; gap: 4px; }
+.wahl label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 34px; box-sizing: border-box; padding: 5px 13px; cursor: pointer; font-size: 14px; }
 .wahl label:hover { background: rgba(255, 255, 255, 0.14); }
-.wahl label:has(:checked) { background: var(--de-gold); color: var(--de-schwarz); font-weight: 700; }
+.wahl label:has(:checked) { background: var(--de-gold); color: var(--de-schwarz); font-weight: 600; }
 .wahl label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
 .wahl input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.wahl_schrift label { flex-direction: column; gap: 3px; justify-content: flex-end; font-size: 11px; }
-.wahl_schrift b { font-size: 1em; line-height: 1; }
-.probe { width: 16px; height: 22px; box-sizing: border-box; border: 1.5px solid #8a8a8a; background: #fff; }
-.probe.dunkel { background: #151515; }
-.probe.auto { background: linear-gradient(90deg, #fff 50%, #151515 50%); }
 
-/* Spielstand = Titelseite in der Farbe der Partei */
-.staende { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-right: 0; margin-top: 22px; }
-.stand { --stand: #3a3a3a; box-sizing: border-box; min-height: 186px; display: flex; flex-direction: column; padding: 12px 13px 11px; background: var(--stand); color: #fff; text-align: left; }
-.stand p { margin: 0; text-indent: 0; }
-.stand_ort { font: 700 10px/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; }
-.stand h4 { margin: 8px 0 8px; font: 800 23px/1 var(--sans); letter-spacing: -0.035em; }
-.stand_info { font-size: 12px; line-height: 1.4; }
-.stand .stand_zeit { margin-top: auto; padding-top: 10px; font-size: 11px; }
-.stand_knoepfe { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
-.stand_knoepfe button { padding: 6px 7px; font-size: 11px; border: 0; background: rgba(0, 0, 0, 0.28); color: #fff; }
-.stand_knoepfe button.haupt { flex: 1 0 100%; padding: 8px; font-size: 12.5px; background: #fff; color: var(--de-schwarz); }
-.stand_knoepfe button:not(.haupt) { flex: 1 1 auto; }
+/* Spielstände: eine Zeile je Stand, links ein Streifen in der Farbe der Partei; automatische mit Marke und gestrichelter Kante */
+.stand_zahl { font-size: 14px; opacity: 0.75; }
+.stand_hinweis { margin: 0 0 14px; text-indent: 0; font-size: 14px; }
+.staende { list-style: none; margin: 0; padding: 0; }
+.stand {
+  --stand: #777; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 22px;
+  padding: 9px 0 9px 18px; border-top: 1px solid rgba(255, 255, 255, 0.2); position: relative; color: #fff;
+}
+.stand::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 6px; background: var(--stand); }
+.stand.auto::before { background: repeating-linear-gradient(var(--stand) 0 5px, transparent 5px 9px); }
+.stand h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 0; font: 600 17px/1.3 var(--titel, var(--sans)); }
+.stand_auto { font: 600 11px/1 var(--sans); padding: 4px 7px; border: 1px solid rgba(255, 255, 255, 0.5); }
+.stand p { margin: 1px 0 0; text-indent: 0; font-size: 13px; opacity: 0.8; }
+.stand time { font-size: 13px; opacity: 0.8; white-space: nowrap; }
+.stand_knoepfe { display: flex; gap: 4px; justify-content: flex-end; min-width: 318px; }
+.stand_knoepfe button { padding: 8px 10px; border: 0; background: none; color: #fff; }
+.stand_knoepfe button.haupt { background: #fff; color: var(--de-schwarz); padding: 8px 14px; order: 1; }
 .stand_knoepfe button:hover, .stand_knoepfe button.sicher { background: var(--de-gold); color: var(--de-schwarz); }
-.stand.leer { background: none; border: 1.5px dashed #777; color: #fff; justify-content: space-between; }
-.stand_plus { font: 500 14px/1.2 var(--sans); color: #b5b5b5; }
-button.stand.leer .stand_plus { font-weight: 700; color: var(--de-gold); }
-button.stand.leer:hover { border: 1.5px solid var(--de-gold); background: var(--de-gold); color: var(--de-schwarz); }
-button.stand.leer:hover .stand_plus { color: var(--de-schwarz); }
 
 #meldung {
   position: fixed; left: 50%; bottom: 28px; z-index: 1100; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
@@ -1558,19 +1510,16 @@ button.stand.leer:hover .stand_plus { color: var(--de-schwarz); }
 body.ohne-bild:not(.titelbild) #mid_panel::before { background: var(--buehne-licht), var(--de-gold); }
 body.ohne-bewegung, body.ohne-bewegung * { transition: none !important; }
 
-@media screen and (max-width: 1100px) { .staende { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media screen and (max-width: 1023px) {
-  .fach_seite { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 4px; }
-  .fach_links h3 { font-size: 28px; margin-bottom: 8px; }
-  .fach_links p { margin-bottom: 10px; }
+  .fach_seite { padding-top: 4px; }
+  .fach_kopf { padding-right: 90px; }
   .fach_zu { top: 10px; right: 10px; }
-  .staende { margin-top: 8px; }
   #meldung { bottom: 84px; }
 }
 @media screen and (max-width: 700px) {
-  .staende { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .stand { padding: 10px; }
-  .stand h4 { font-size: 19px; }
-  .wahl { grid-template-columns: minmax(0, 1fr); }
-  .wahl_reihe { grid-column: 1; grid-row: auto; margin: 6px 0 0 -12px; }
+  .fach_kopf { padding-right: 0; }
+  .fach_kopf h3 { font-size: 24px; flex: 1 0 100%; }
+  .stand { grid-template-columns: minmax(0, 1fr) auto; }
+  .stand_knoepfe { grid-column: 1 / -1; min-width: 0; justify-content: flex-start; margin-left: -10px; }
+  .stand_knoepfe button.haupt { order: 0; margin-left: 10px; }
 }

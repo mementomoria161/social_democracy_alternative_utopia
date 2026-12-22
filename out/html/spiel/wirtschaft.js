@@ -1,7 +1,7 @@
 // Wirtschafts-Reiter: Konjunktur und Wirtschaftsbereiche
 (function() {
   var SPIEL = window.SPIEL;
-  var econNum = SPIEL.econNum, grpEsc = SPIEL.grpEsc, econDate = SPIEL.econDate; // gemeinsam.js
+  var econNum = SPIEL.econNum, grpEsc = SPIEL.grpEsc; // gemeinsam.js
 
   // Wirtschafts-Reiter (Durchgang 4.4)
   // Reale Jahreswerte vor dem Spielstart: Arbeitslosenquote der Bundesagentur für Arbeit (Jahresdurchschnitt, bezogen auf alle
@@ -46,8 +46,7 @@
                      'Grundstücks- und Wohnungswesen', 'Unternehmensdienstleister', 'Information und Kommunikation',
                      'Übrige (Energie, Finanzen, Landwirtschaft, Sonstige)'];
   // [Feld, Name, Farbe, steigend ist gut]
-  var ECON_LINES = [['growth', 'Wachstum', '--viz-s1', true], ['unemployment', 'Arbeitslose', '--viz-s2', false], ['inflation', 'Inflation', '--viz-s3', false]];
-  window.econFocus = null; // hervorgehobene Reihe im Verlauf (Klick auf eine Kachel)
+  var ECON_LINES = [['growth', 'Wachstum', '--viz-s1', true], ['unemployment', 'Arbeitslosigkeit', '--viz-s2', false], ['inflation', 'Inflation', '--viz-s3', false]];
   window.drawEconomy = function() {
       var box = document.getElementById('econ_view');
       var Q = dendryUI.dendryEngine.state.qualities;
@@ -60,23 +59,31 @@
       var game = records.concat([now]);
 
       var data = REAL_ECON.concat(game);
-      // Kennzahlen als Liste wie die Bundestagsliste im Reiter Regierung: Kästchen (Farbe der Linie), Name, Wert, Veränderung zum
-      // Wert vor etwa einem Jahr; Klick hebt die Reihe im Verlauf hervor
+      // Je Kennzahl eine Zeile: links Name, aktueller Wert und Veränderung zum Wert vor etwa einem Jahr, rechts Säulen je Jahr (VIZ.saeulen).
+      // Vergangene Jahre: reale Jahreswerte, ab 2025 Mittel der Monate im Spiel; das laufende Jahr zeigt den aktuellen Monat wie die Zahl links.
       var yearAgo = new Date(now.date.getFullYear() - 1, now.date.getMonth());
       var before = data.reduce(function(a, d) { return Math.abs(new Date(d.date) - yearAgo) < Math.abs(new Date(a.date) - yearAgo) ? d : a; });
-      var html = '<table class="gov_table poll_list econ_list">' + ECON_LINES.map(function(l) {
+      var jahre = function(feld) {
+          var out = [];
+          for (var y = 2019; y < Q.year; y++) {
+              var real = REAL_ECON.filter(function(r) { return r.date.getFullYear() == y; });
+              var werte = (real.length ? real : records.filter(function(r) { return new Date(r.date).getFullYear() == y; })).map(function(r) { return r[feld]; });
+              if (werte.length) out.push([y, d3.mean(werte)]);
+          }
+          return out.concat([[Q.year, now[feld]]]);
+      };
+      var reihen = ECON_LINES.map(function(l) { return jahre(l[0]); });
+      // gleicher Maßstab für alle drei; in schweren Krisen kleiner, damit alles auf eine Seite passt
+      var punkte = d3.sum(reihen, function(r) { return Math.max(0, d3.max(r, function(d) { return d[1]; })) - Math.min(0, d3.min(r, function(d) { return d[1]; })); });
+      var proPunkt = Math.min(13, 300 / punkte);
+      var html = ECON_LINES.map(function(l, i) {
           var v = now[l[0]], delta = v - before[l[0]], flat = Math.abs(delta) < 0.05;
           var mood = flat ? '' : (delta > 0) == l[3] ? ' good' : ' bad';
-          var sel = window.econFocus == l[0];
-          return '<tr tabindex="0"' + (window.econFocus && !sel ? ' class="dim"' : '') + ' aria-pressed="' + sel + '"' +
-              ' onclick="window.econFocus = ' + (sel ? 'null' : '\'' + l[0] + '\'') + '; window.drawEconomy();"' +
-              ' onkeydown="if (event.key == \'Enter\') this.click();">' +
-              '<td><span class="box" style="background-color:var(' + l[2] + ')"></span></td><td>' + l[1] + '</td>' +
-              '<td style="text-align:right">' + econNum(v) + ' %</td>' +
-              '<td class="econ_delta' + mood + '">' + (flat ? '±' : delta > 0 ? '▲ ' : '▼ ') + econNum(Math.abs(delta)) + ' Pkt.</td></tr>';
-      }).join('') + '</table><p class="viz_note">Veränderung zum Vorjahr</p><div id="econ_graph" class="viz_card"></div>';
+          return '<div class="konj"><div class="konj_text"><h2>' + l[1] + '</h2><div class="konj_wert">' + econNum(v) + ' %</div>' +
+              '<div class="konj_delta' + mood + '" title="Veränderung zum Vorjahr in Prozentpunkten">' + (flat ? '±' : delta > 0 ? '▲ ' : '▼ ') + econNum(Math.abs(delta)) + ' zum Vorjahr</div></div>' +
+              '<div class="konj_bild" id="konj_' + l[0] + '"></div></div>';
+      }).join('');
 
-      // Sektoren: schlichte Listen wie die Parteien im Reiter Regierung
       var started = Q.sector_value && Q.sector_value.length == ECON_SECTORS.length;
       var values = started ? Q.sector_value : ECON_SECTORS.map(function(s) { return s.share * 39.796; });
       var rates = started ? Q.sector_growth : ECON_SECTORS.map(function() { return null; });
@@ -87,65 +94,51 @@
       });
       var jTotal = rows.reduce(function(a, r) { return a + r.jobs; }, 0);
       rows.forEach(function(r) { r.jobShare = 100 * r.jobs / jTotal; });
-      var VIEWS = [['rate', 'Wachstum', true], ['share', 'Wertschöpfung', false], ['jobShare', 'Beschäftigte', false]];
-      var view = VIEWS.filter(function(v) { return v[0] == window.econView; })[0] || VIEWS[0];
-      var key = view[0], diverging = view[2];
-      var fmt = function(v) { return v === null || v === undefined ? '–' : (diverging && v > 0 ? '+' : '') + econNum(v) + ' %'; };
-      var maxV = Math.max(diverging ? 3 : 1, d3.max(rows, function(r) { return Math.abs(r[key] || 0); }));
       // eigener Abschnitt „Wirtschaftsbereiche“ (Pille, status.scene.dry); ältere Szenenstände: unter dem Verlauf
       var secBox = document.getElementById('econ_sectors_view');
-      // Ansicht (Wachstum, Wertschöpfung, Beschäftigte) wählen die Pillen des Ordners (SEC_SUB)
-      var sec = '';
-      var pie = null;
-      if (diverging) {
-          // Wachstum: Balken nach beiden Seiten
-          sec += rows.slice().sort(function(a, b) { return (b[key] || 0) - (a[key] || 0); }).map(function(r) {
-              var v = r[key] || 0, w = 100 * Math.abs(v) / maxV / 2;
-              return '<div class="viz_row"><span class="viz_row_name">' + r.s.name + '</span><span class="viz_row_val">' + fmt(r[key]) + '</span>' +
-                  '<span class="viz_track diverging"><span class="' + (v < 0 ? 'neg' : 'pos') + '" style="width:' + w + '%"></span></span></div>';
-          }).join('');
+      // Ansicht (Branchenwachstum oder Branchenanteile) wählen die Pillen des Ordners (SEC_SUB)
+      var sec = '', pie = null;
+      if (window.econView != 'share') {
+          // Wachstum: Balken an einer durchgehenden Nulllinie, die so weit links liegt, wie das stärkste Minus Platz braucht
+          var min = Math.min(0, d3.min(rows, function(r) { return r.rate || 0; })), max = Math.max(1, d3.max(rows, function(r) { return r.rate || 0; }));
+          var prozent = function(v) { return (100 * v / (max - min)).toFixed(2) + '%'; };
+          sec = '<div class="branchen" style="--null:' + prozent(-min) + '">' + rows.slice().sort(function(a, b) { return (b.rate || 0) - (a.rate || 0); }).map(function(r) {
+              var v = r.rate || 0;
+              return '<div class="branche"><span>' + r.s.name + '</span><span class="branche_bild"><i class="' + (v < 0 ? 'neg' : 'pos') + '" style="left:' +
+                  prozent(Math.min(v, 0) - min) + ';width:' + prozent(Math.abs(v)) + '"></i></span><b>' +
+                  (r.rate === null || r.rate === undefined ? '–' : (v > 0 ? '+' : '') + econNum(v) + ' %') + '</b></div>';
+          }).join('') + '</div>';
       } else {
-          // Anteile (Wertschöpfung, Beschäftigte) ergeben zusammen 100 %: Kreisdiagramm nach den acht Farbgruppen (ECON_GROUPS),
-          // die kleinen Bereiche zusammen als „Übrige“; die einzelnen Bereiche im Tooltip
+          // Anteile an Wertschöpfung und Beschäftigten: zwei Kreise nebeneinander nach den acht Farbgruppen (ECON_GROUPS) in derselben
+          // Reihenfolge, darunter eine gemeinsame Legende; die kleinen Bereiche zusammen als „Übrige“, einzeln im Tooltip
           var GC = ['--viz-s1', '--viz-s2', '--viz-s3', '--viz-s4', '--viz-s5', '--viz-s6', '--viz-s7', '--viz-other'];
           pie = ECON_GROUPS.map(function(name, g) {
-              var members = rows.filter(function(r) { return r.s.group == g; });
-              return {name: g == 7 ? 'Übrige' : name, full: name, color: GC[g], v: members.reduce(function(a, r) { return a + r[key]; }, 0),
-                      tip: members.map(function(r) { return r.s.name + ' ' + econNum(r[key]) + ' %'; }).join(', ')};
+              var members = rows.filter(function(r) { return r.s.group == g; }), summe = function(k) { return d3.sum(members, function(r) { return r[k]; }); };
+              return {name: g == 7 ? 'Übrige' : name, color: 'var(' + GC[g] + ')', share: summe('share'), jobShare: summe('jobShare'),
+                      tip: g == 7 ? members.map(function(r) { return r.s.name; }).join('; ') : ''};
           });
           var other = pie.pop();
-          pie.sort(function(a, b) { return b.v - a.v; }).push(other);
-          sec += '<div class="hh_panel econ_pie"><svg id="econ_pie" class="kl_ring" width="200" height="200" role="img" aria-label="' +
-              view[1] + ' nach Wirtschaftsbereichen"></svg><div class="kl_ringlegend">' + pie.map(function(d) {
-                  return '<div class="kl_leg" title="' + grpEsc(d.tip) + '"><span class="econ_swatch" style="background:var(' + d.color + ')"></span>' +
-                      '<span class="kl_leg_name">' + d.name + '</span><span class="kl_leg_val">' + econNum(d.v) + ' %</span></div>';
-              }).join('') + '</div></div>' +
-              '<p class="poll_note">' + (key == 'share' ? 'Anteile an der Bruttowertschöpfung' : 'Anteile an den Erwerbstätigen (' +
-              econNum(jTotal / 1000) + ' Mio.)') + '; Übrige: ' + other.tip + '.</p>';
+          pie.sort(function(a, b) { return b.share - a.share; }).push(other);
+          sec = '<div class="kreis_paar"><div class="kreis_feld"><h2>Wertschöpfung</h2><svg id="econ_pie_share"></svg></div>' +
+              '<div class="kreis_feld"><h2>Beschäftigte</h2><svg id="econ_pie_jobShare"></svg></div></div>' +
+              VIZ.kreisLegende(pie.map(function(d) {
+                  return {color: d.color, name: d.name, tip: grpEsc(d.tip), werte: [econNum(d.share) + ' %', econNum(d.jobShare) + ' %']};
+              }), ['Wertschöpfung', 'Beschäftigte']);
       }
       if (secBox) secBox.innerHTML = sec; else html += '<div class="viz_card"><h1>Wirtschaftsbereiche</h1>' + sec + '</div>';
       box.innerHTML = html;
       if (pie) {
-          var R = 96, g0 = d3.select('#econ_pie').append('g').attr('transform', 'translate(100,100)');
-          g0.selectAll(null).data(d3.pie().sort(null)(pie.map(function(d) { return Math.max(0, d.v); }))).enter().append('path')
-              .attr('class', 'kl_arc').style('fill', function(d, k) { return 'var(' + pie[k].color + ')'; })
-              .attr('d', d3.arc().innerRadius(0).outerRadius(R))
-              .append('title').text(function(d, k) { return pie[k].full + ': ' + econNum(pie[k].v) + ' % (' + pie[k].tip + ')'; });
+          [['share', 'Wertschöpfung'], ['jobShare', 'Beschäftigte']].forEach(function(k) {
+              VIZ.kreis(document.getElementById('econ_pie_' + k[0]), {
+                  label: k[1] + ' nach Wirtschaftsbereichen',
+                  teile: pie.map(function(d) { return {v: d[k[0]], color: d.color, tip: d.name + ': ' + econNum(d[k[0]]) + ' %' + (d.tip ? ' (' + d.tip + ')' : '')}; })
+              });
+          });
+          VIZ.kreisZeigen(secBox || box);
       }
-
-      // Liniendiagramm
-      var time = function(d) { return new Date(d.date).getTime(); };
-      var realTimes = {};
-      REAL_ECON.forEach(function(d) { realTimes[time(d)] = true; });
-      VIZ.line(document.getElementById('econ_graph'), {
-          time: true, area: true, legend: false, focus: window.econFocus, label: 'Wachstum, Arbeitslosenquote und Inflation seit 2019',
-          xDomain: [new Date(2019, 0, 1).getTime(), d3.max(data, time)],
-          xFormat: function(t) { return d3.timeFormat('%Y')(new Date(t)); },
-          title: function(t) { return realTimes[t] ? 'Jahr ' + new Date(t).getFullYear() : econDate(t); },
-          value: function(v) { return econNum(v) + ' %'; },
-          series: ECON_LINES.map(function(l) {
-              return {key: l[0], name: l[1], color: 'var(' + l[2] + ')', points: data.map(function(d) { return [time(d), d[l[0]]]; })};
-          })
+      ECON_LINES.forEach(function(l, i) {
+          VIZ.saeulen(document.getElementById('konj_' + l[0]), {werte: reihen[i], color: 'var(' + l[2] + ')', proPunkt: proPunkt,
+              unten: i == ECON_LINES.length - 1, label: l[1] + ' in Prozent seit 2019'});
       });
   };
 }());

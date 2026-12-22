@@ -1,20 +1,10 @@
 /* ======================================================================================
    Design „Klassisch“: Stand vor dem Magazin-Stil (Commit 5d3dd12, Dez. 2026). Archivo für die Oberfläche, Serifenschrift in
    Szenen und Reitern, warmes Papier, Ordner aus Karton mit gezeichneten Symbolen, Abschnitte als runde Pillen.
-   Schrift: Archivo (SIL Open Font License, fonts/OFL-Archivo.txt; Fontsource 5.3).
+   Schrift: Archivo (@font-face in game.css).
    Lädt nach game.css und enthält nur, was sich vom anderen Design unterscheidet (siehe AGENTS.md, „Zwei Designs“).
    Umschalten: Einstellungen → Design (menue.js), window.setzeDesign im Kopf von index.html.
    ====================================================================================== */
-@font-face {
-  font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
-  src: url(fonts/archivo-latin-standard-normal.woff2) format("woff2-variations");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
-  src: url(fonts/archivo-latin-ext-standard-normal.woff2) format("woff2-variations");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
 body { --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; }
 
 /* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie, Farben aus der Diagrammpalette
@@ -23,11 +13,6 @@ body { --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; }
 [data-kat="partei"] { --kat: var(--viz-s6); --kat-name: "Partei"; }
 [data-kat="regierung"] { --kat: var(--viz-s1); --kat-name: "Regierung"; }
 [data-kat="berater"] { --kat: var(--viz-s3); --kat-name: "Berater"; }
-[data-kat] > a.card { border: 3px solid var(--kat); }
-body.hand-view [data-kat]::before {
-  content: var(--kat-name); position: absolute; top: -0.7em; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
-  background: var(--kat); color: #fff; font-size: 0.72em; font-weight: bold; border-radius: 999px; padding: 0.05em 0.6em; white-space: nowrap;
-}
 
 /* wie der Untertitel der Kopfleiste (header h2): Serifenschrift kursiv, gedämpft */
 .titel .titel-nach { font: italic 15px/1.3 "Minion Pro", Georgia, serif; opacity: 0.75; margin-top: 0.9em; }
@@ -45,8 +30,7 @@ body.dark-mode {
   --schatten: rgba(0, 0, 0, 0.55);
 }
 @media screen and (min-width: 1024px) {
-  body { --ordner-w: clamp(54px, 4.8vw, 82px); --ordner-reihe: calc(var(--ordner-w) * 0.8 + 8px); --ordner-deck: 82%; }
-  .tab_container { gap: 10px; }
+  body { --ordner-w: clamp(54px, 4.8vw, 82px); --ordner-reihe: calc(var(--ordner-w) * 0.8 + 8px); --ordner-deck: 82%; --ordner-luecke: 10px; }
   .tab_button {
     position: relative; flex: none; width: var(--ordner-w); height: calc(var(--ordner-w) * 0.8); margin-top: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; padding: 0 2px 5px;
@@ -121,5 +105,5 @@ header { box-shadow: 0 3px 0 var(--de-rot), 0 8px 18px rgba(0, 0, 0, 0.35); }
 #content .rubrik + h1 { margin-top: 0.5em; }
 
 /* Einstellungen und Spielstände (menue.js): Knöpfe rund wie die Pillen */
-.wahl label, .overlay .fach_knopf, .overlay .fach_zu, .overlay .stand_knoepfe button { border-radius: 999px; }
-.stand, #meldung { border-radius: 3px; }
+.wahl label, .overlay .fach_knopf, .overlay .fach_zu, .overlay .stand_knoepfe button, .stand_auto { border-radius: 999px; }
+#meldung { border-radius: 3px; }

@@ -35,21 +35,16 @@
       rows.push({name: 'Freier Haushaltsspielraum', color: '--viz-hatch', d: 0, v: free});
       var total = rows.reduce(function(a, r) { return a + r.v; }, 0);
       var pct = function(v) { return econNum(100 * v / total, 0) + ' %'; };
-      box.innerHTML = '<div class="hh_panel"><svg id="hh_ring" class="kl_ring" width="220" height="220" role="img" aria-label="Bundeshaushalt nach Bereichen"></svg>' +
-          '<div class="kl_ringlegend">' + rows.map(function(r) {
-              return '<div class="kl_leg" title="' + pct(r.v) + ' des Haushalts"><span class="econ_swatch" style="background:var(' + r.color + ')"></span>' +
-                  '<span class="kl_leg_name">' + r.name + (r.d ? ' <span class="hh_delta">(' + (r.d > 0 ? '+' : '−') + Math.abs(r.d) + ')</span>' : '') + '</span>' +
-                  '<span class="kl_leg_val">' + r.v + ' Mrd.</span></div>';
-          }).join('') + '</div></div>' +
-          '<p class="poll_note">Ausgaben in Mrd. Euro, gerundet. Grundlage: Bundeshaushalt ' + year + ' (Soll, bundeshaushalt.de)' +
-          (Q.year > 2026 ? ', fortgeschrieben' : '') + ', ohne Sondervermögen; in Klammern die Änderungen durch unsere Beschlüsse. ' +
-          'Freien Haushaltsspielraum schaffen Kürzungen und Steuererhöhungen (Karten „Bundeshaushalt“ und „Finanzpolitik“).</p>';
-      var R = 104, g0 = d3.select('#hh_ring').append('g').attr('transform', 'translate(110,110)');
-      g0.selectAll(null).data(d3.pie().sort(null)(rows.map(function(r) { return r.v; }))).enter().append('path')
-          .attr('class', 'kl_arc').style('fill', function(d, k) { return 'var(' + rows[k].color + ')'; })
-          .attr('d', d3.arc().innerRadius(R * 0.62).outerRadius(R))
-          .append('title').text(function(d, k) { return rows[k].name + ': ' + rows[k].v + ' Mrd. Euro (' + pct(rows[k].v) + ')'; });
-      g0.append('text').attr('class', 'kl_ring_big').attr('text-anchor', 'middle').attr('y', 4).text(total);
-      g0.append('text').attr('class', 'kl_ring_small').attr('text-anchor', 'middle').attr('y', 20).text('Mrd. Euro');
+      box.innerHTML = '<div class="kreis_feld"><svg id="hh_ring"></svg>' + VIZ.kreisLegende(rows.map(function(r) {
+              return {color: 'var(' + r.color + ')', tip: pct(r.v) + ' des Haushalts', werte: [r.v + ' Mrd.'],
+                      name: r.name + (r.d ? ' <span class="hh_delta">(' + (r.d > 0 ? '+' : '−') + Math.abs(r.d) + ')</span>' : '')};
+          })) + '</div>' +
+          '<p class="poll_note">Bundeshaushalt ' + year + (Q.year > 2026 ? ', fortgeschrieben' : '') + ', ohne Sondervermögen.' +
+          (rows.some(function(r) { return r.d; }) ? ' In Klammern unsere Änderungen.' : '') + '</p>';
+      VIZ.kreis(document.getElementById('hh_ring'), {
+          label: 'Bundeshaushalt nach Bereichen', mitte: [total, 'Mrd. Euro'],
+          teile: rows.map(function(r) { return {v: r.v, color: 'var(' + r.color + ')', tip: r.name + ': ' + r.v + ' Mrd. Euro (' + pct(r.v) + ')'}; })
+      });
+      VIZ.kreisZeigen(box);
   };
 }());

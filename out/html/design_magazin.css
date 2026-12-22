@@ -1,19 +1,19 @@
 /* ======================================================================================
    Design „Magazin“ (Standard; Dez. 2026), angelehnt an „Das Grundgesetz als Magazin“ (dasgrundgesetz.de), verbunden mit dem Schwarz-Rot-Gold
    und der Reichstagszeichnung von vorher. Übernommen ist nur die Art der Gestaltung, keine Bilder oder Texte:
-   - Montserrat (SIL Open Font License, fonts/OFL-Montserrat.txt; Version 9.000, Schnitte 300, 500, 700, 800) für alles Gesetzte: Überschriften, Karten, Auswahl, Reiter. Der Fließtext der Szenen bleibt in der Serifenschrift.
+   - Zwei Schriften: Noto Serif (SIL Open Font License, fonts/OFL-NotoSerif.txt; verkleinert mit tools/font_subset.py) für alles, was man
+     liest: Karten, Überschriften, Szenentext, Auswahl. Archivo (game.css) für alles Bediente und Gemessene: Knöpfe, Ordner, Pillen, Zahlen, Diagramme.
    - Überschriften groß, eng und in normaler Schreibung, darüber eine gesperrte rote Rubrik (.rubrik aus spiel/karten.js) auf Textmarker.
    - Volle Farbflächen ohne Verlauf, Rundung oder Schlagschatten; das Szenenfenster ist eine weiße Seite im schwarzen Rahmen.
+   - Ausnahme sind die Karten: Sie sehen in beiden Designs aus wie Sammelkarten (weiß, abgerundet, eingebettetes Bild; game.css „Spielkarten“).
    - Auswahlmöglichkeiten gezählt wie die Absätze eines Artikels: (1), (2), (3). Gelb (Textmarker) heißt überall: gewählt.
    - Jeder Reiter hat eine eigene Farbe (--kachel), die sein Fenster als Kopf übernimmt. Weiße Schrift hat darauf mindestens 4,5 : 1.
    Lädt nach game.css und enthält nur, was sich vom anderen Design unterscheidet (siehe AGENTS.md, „Zwei Designs“).
    Umschalten: Einstellungen → Design (menue.js), window.setzeDesign im Kopf von index.html.
    ====================================================================================== */
-@font-face { font-family: "Montserrat"; font-style: normal; font-display: swap; font-weight: 300; src: url(fonts/montserrat-light.woff) format("woff"); }
-@font-face { font-family: "Montserrat"; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/montserrat-medium.woff) format("woff"); }
-@font-face { font-family: "Montserrat"; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/montserrat-bold.woff) format("woff"); }
-@font-face { font-family: "Montserrat"; font-style: normal; font-display: swap; font-weight: 800; src: url(fonts/montserrat-extrabold.woff) format("woff"); }
-body { --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; }
+@font-face { font-family: "Noto Serif"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(fonts/notoserif.woff) format("woff"); }
+@font-face { font-family: "Noto Serif"; font-style: italic; font-display: swap; font-weight: 100 900; src: url(fonts/notoserif-italic.woff) format("woff"); }
+body { --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --serif: "Noto Serif", Georgia, serif; --titel: var(--serif); }
 @media screen and (max-width: 700px) { body.hand-view ul.decks { gap: 0.7em; } }
 
 /* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie, Farben wie
@@ -22,58 +22,47 @@ body { --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; }
 [data-kat="partei"] { --kat: #151515; --kat-name: "Partei"; }
 [data-kat="regierung"] { --kat: #1270ab; --kat-name: "Regierung"; }
 [data-kat="berater"] { --kat: #2f7d32; --kat-name: "Beratung"; }
-/* Karte als farbige Magazinseite: Foto oben, Titel weiß auf der Farbe der Kartenart, deren Name klein oben links */
-[data-kat] > a.card, .card.played[data-kat] { border: 0 solid var(--kat); background-color: var(--kat); color: #fff; }
-body.hand-view [data-kat]::before {
-  content: var(--kat-name); position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none;
-  background: var(--kat); color: #fff; font: 700 9.5px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 8px 6px;
-}
 body { --viz-font: var(--sans); }
 
 /* ======================================================================================
    Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px). Die Spielfläche reicht über die ganze Breite. Oben links liegt
    je Reiter ein farbiger Ordner: dunklere Rückwand mit schräger Lasche, ein Blatt Papier, davor der Deckel mit Symbol und Name.
    Ein Klick öffnet darunter links ein scrollbares Fenster (#qualities, 40 % breit, mindestens 420 px) mit einem Kopf in der
-   Farbe des Ordners. Eine Bewegung in zwei Teilen: Der Deckel wächst nach unten (.tab_button::after, --ordner-steg), dann
+   Farbe des Ordners. Eine Bewegung in zwei Teilen: Der Deckel wächst nach unten (.tab_button::before, --ordner-steg), dann
    geht aus genau dieser Breite das Fenster auf (ordnerFenster in spiel/reiter.js); Szenentext und Karten rücken so lange nach rechts.
    Noch einmal auf den Ordner schließt rückwärts (body.ordner-zu, Startzustand).
    ====================================================================================== */
 @media screen and (min-width: 1024px) {
-  body { --ordner-w: clamp(56px, 5.3vw, 88px); --ordner-reihe: calc(var(--ordner-w) * 0.96); --lasche: calc(var(--ordner-w) * 0.12); }
-  .tab_container { gap: clamp(4px, 0.5vw, 8px); }
+  body { --ordner-w: clamp(56px, 5.3vw, 88px); --ordner-reihe: calc(var(--ordner-w) * 0.96); --lasche: calc(var(--ordner-w) * 0.12); --ordner-luecke: clamp(4px, 0.5vw, 8px); }
   .tab_button {
     position: relative; isolation: isolate; flex: none; width: var(--ordner-w); height: var(--ordner-reihe); margin: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: clamp(3px, 0.35vw, 6px); padding: 0 1px clamp(5px, 0.5vw, 8px);
-    font: 700 clamp(9px, 0.74vw, 12.5px)/1 var(--sans); color: #fff;
+    font: 600 clamp(10px, 0.82vw, 13.5px)/1 var(--sans); color: #fff;
     background: none; border: 0; border-radius: 0; cursor: pointer; transition: transform 0.18s ease-out;
     --ruecken: color-mix(in srgb, var(--kachel) 62%, #000); --blatt: calc(var(--lasche) * 0.55);
   }
   /* Umriss mit Lasche; von vorn nach hinten: Deckel, Blatt, Rückwand. Beim Zeigen schaut das Blatt weiter heraus,
-     im offenen Ordner ist es weg (es liegt als Fenster darunter) */
+     im offenen Ordner ist es weg (es liegt als Fenster darunter). Der Steg zum Fenster ist kein eigenes Teil: Der offene Ordner
+     wächst nach unten (--unten), so sind beide in jeder Zoomstufe gleich breit. 5 px Überstand, damit beim Zurücksinken aus dem
+     Zeigezustand keine Fuge aufgeht */
   .tab_button::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
+    content: ""; position: absolute; inset: 0 0 calc(-1 * var(--unten, 0px)); z-index: -1;
     clip-path: polygon(0 0, 40% 0, calc(40% + var(--lasche)) var(--lasche), 100% var(--lasche), 100% 100%, 0 100%);
     background:
-      linear-gradient(var(--kachel), var(--kachel)) 0 100% / 100% calc(100% - var(--lasche) * 2.1) no-repeat,
-      linear-gradient(#fff, #fff) 50% 100% / 88% calc(100% - var(--lasche) * 2.1 + var(--blatt)) no-repeat,
+      linear-gradient(var(--kachel), var(--kachel)) 0 calc(var(--lasche) * 2.1) / 100% 100% no-repeat,
+      linear-gradient(#fff, #fff) 50% calc(var(--lasche) * 2.1 - var(--blatt)) / 88% var(--ordner-w) no-repeat,
       var(--ruecken);
-    transition: background-size 0.18s ease-out;
+    transition: background-position 0.18s ease-out, bottom 0.12s ease-out;
   }
   .tab_button:hover { background: none; transform: translateY(-4px); --blatt: calc(var(--lasche) * 0.85); }
-  /* Steg vom Deckel zum Fenster; 5 px Überstand, damit beim Zurücksinken aus dem Zeigezustand keine Fuge aufgeht */
-  .tab_button::after {
-    content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: calc(var(--ordner-steg) + 6px); z-index: -1;
-    background: var(--kachel); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.12s ease-out;
-  }
-  .tab_button.active { background: none; --blatt: 0px; }
-  .tab_button.active::after { transform: none; transition-timing-function: ease-in; }
+  .tab_button.active { background: none; --blatt: 0px; --unten: calc(var(--ordner-steg) + 5px); }
   .tab_button.active:hover { transform: none; }
   /* Symbole als gefüllte Zeichen in index.html (24er-Raster), weiß auf dem Deckel; .aus = in der Deckelfarbe ausgespart */
   .ordner_icon.voll { display: block; width: calc(var(--ordner-w) * 0.34); height: calc(var(--ordner-w) * 0.34); fill: currentColor; stroke: none; }
   .ordner_icon .aus { fill: none; stroke: var(--kachel); stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: miter; }
   .ordner_icon .dick { stroke-width: 2.1; stroke-linecap: butt; }
   .ordner_icon .vorn { stroke: var(--kachel); stroke-width: 1.6; paint-order: stroke; }
-  #qualities { padding: 0 1.4em 2em; }
+  #qualities { padding: 0 1.4em 1.2em; }
 }
 
 /* Farben */
@@ -98,17 +87,16 @@ body.dark-mode {
   --tab-bg-color: #2a2a2a;
 }
 
-/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js): Text, der gewählte wie mit
-   dem Textmarker angestrichen */
-.sec_pills button {
-  font: 500 0.86em/1.2 var(--sans); padding: 0.35em 0.5em; border: 0; border-radius: 0; cursor: pointer; background: none; color: var(--text-color);
-}
+/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js): gehört zum Kopf des
+   Fensters und hat dessen Farbe, die gewählte Pille ist wie mit dem Textmarker angestrichen */
+.sec_pills button { font: 500 0.92em/1.2 var(--sans); padding: 0.4em 0.6em; border: 0; border-radius: 0; cursor: pointer; background: none; color: #fff; }
 .sec_pills button:hover { box-shadow: inset 0 -2px 0 var(--de-gold); }
 .sec_pills button.active { background: var(--de-gold); color: var(--de-schwarz); font-weight: 700; }
+.sec_pills button.hinweis::after { border-color: var(--kopf); }
+.sec_pills button:focus-visible { outline-color: #fff; }
 .sec_pills {
-  display: flex; flex-wrap: wrap; gap: 2px 6px; position: sticky; top: 0; z-index: 3;
-  margin: 0 -1.4em 0.9em; padding: 0.55em 0.9em;
-  background: var(--content-bg-color); border-bottom: 1px solid var(--card-border-color);
+  display: flex; flex-wrap: wrap; gap: 2px 4px; position: sticky; top: 0; z-index: 3;
+  margin: 0 -1.4em 1.2em; padding: 0 0.8em 0.75em; background: var(--kopf);
 }
 
 #main_tab { --kachel: #151515; --ruecken: #4a4a4a; } #government_tab { --kachel: #d0021b; } #haushalt_tab { --kachel: #b84a00; } #poll_tab { --kachel: #1270ab; }
@@ -124,25 +112,23 @@ body.dark-mode {
 body.dark-mode { color-scheme: dark; }
 body.dark-mode:not(.hand-view):not(.titelbild) #content { outline: 1px solid var(--card-border-color); }
 #content p { text-indent: 0; }
-#content h1, #qualities h1 { font-family: var(--sans); text-transform: none; letter-spacing: -0.02em; text-shadow: none; }
+#content h1, #qualities h1 { font-family: var(--titel); text-transform: none; letter-spacing: -0.01em; text-shadow: none; }
 #content h1 { font-size: 1.75em; font-weight: 700; line-height: 1.12; margin: 1.4em 0 0.7em; text-wrap: balance; hyphens: auto; -webkit-hyphens: auto; }
 #content h1:first-child, #content .rubrik + h1 { margin-top: 0.3em; }
 #content .rubrik { margin: 0.2em 0 0; text-align: center; line-height: 1; }
 #content .rubrik { font: 700 0.62em/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--de-rot-text); }
 body.dark-mode #content .rubrik { color: var(--de-gold); }
-/* Vorspann */
-#content .rubrik + h1 + p { font: 500 0.94em/1.5 var(--sans); }
 #content select, #content button, #content input { font-family: var(--sans); }
 
 /* Auswahl */
-#content ul.choices { counter-reset: absatz; margin: 1.3em 0 0; border: 0; border-top: 3px solid var(--text-color); border-radius: 0; font-family: var(--sans); }
+#content ul.choices { counter-reset: absatz; margin: 1.3em 0 0; border: 0; border-top: 3px solid var(--text-color); border-radius: 0; }
 #content ul.choices li {
   counter-increment: absatz; position: relative; padding: 0.7em 0.6em 0.7em 2.5em; border-bottom: 1px solid var(--text-color);
   font-size: 0.88em; line-height: 1.4;
 }
-#content ul.choices li::before { content: "(" counter(absatz) ")"; position: absolute; left: 0.6em; top: 0.95em; font-size: 0.78em; font-weight: 500; }
+#content ul.choices li::before { content: "(" counter(absatz) ")"; position: absolute; left: 0.6em; top: 0.95em; font: 500 0.82em/1.4 var(--sans); }
 #content ul.choices a { color: inherit; font-weight: 700; }
-#content ul.choices li div.subtitle { margin: 0.2em 0 0; font-style: normal; font-weight: 500; font-size: 0.92em; }
+#content ul.choices li div.subtitle { margin: 0.2em 0 0; font: 400 0.95em/1.4 var(--sans); }
 #content ul.choices li.unavailable { color: var(--viz-muted); background: none !important; }
 #content ul.choices li:not(.unavailable):hover, #content ul.choices li:not(.unavailable):focus-within { background-color: var(--de-gold); color: var(--de-schwarz); }
 #content ul.choices li:not(.unavailable):hover .gl, #content ul.choices li:not(.unavailable):focus-within .gl { color: inherit; text-decoration-color: currentColor; }
@@ -150,24 +136,12 @@ body.dark-mode #content .rubrik { color: var(--de-gold); }
 .zurueck-hand a { font: 700 0.85em var(--sans); color: var(--text-color); border-bottom: 2px solid var(--de-gold); }
 .zurueck-hand a:hover { background: var(--de-gold); color: var(--de-schwarz); }
 
-/* Karten */
-a.card, .card.played { padding: 0; border-radius: 0; border: 0 solid var(--content-bg-color); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
-a.card:hover { box-shadow: 0 0 0 3px var(--de-schwarz); }
-a.card .card-img, .card.played .card-img { border-radius: 0; flex-basis: 62%; }
-.card-title { font: 700 0.76em/1.2 var(--sans); letter-spacing: -0.01em; padding: 4px 6px; }
-.card-tooltip { font: 500 12px/1.4 var(--sans); color: var(--text-color); border: 2px solid var(--de-schwarz); border-radius: 0; box-shadow: none; }
-.cc_teil { border-radius: 0; background: var(--de-gold); color: var(--de-schwarz); border-color: var(--de-gold); box-shadow: none; }
-.cc_teil.knapp { background: #fff; color: #a8243c; border-color: #fff; }
-.card-cost { right: 0; top: 0; gap: 1px; }
-/* Stapel: weiße Seiten mit schwarzer Kante */
-body { --kante: var(--de-schwarz); }
-body.dark-mode { --kante: #7a7a7a; }
-body.hand-view .deck a.card {
-  border: 2px solid var(--kante);
-  box-shadow: 3px 3px 0 -1px var(--content-bg-color), 4px 4px 0 0 var(--kante), 7px 7px 0 -1px var(--content-bg-color), 8px 8px 0 0 var(--kante);
-}
+/* Karten: Aussehen in game.css („Spielkarten“), hier nur Schrift und Marken */
+.card-title { font-weight: 600; }
+body.hand-view [data-kat]::before { font: 600 12px/1 var(--sans); padding: 5px 10px; }
+.card-tooltip { font: 400 13px/1.45 var(--serif); }
 body.hand-view .pinned-text-description, body.hand-view .deck-info {
-  border-radius: 0; box-shadow: none; background: var(--de-schwarz); color: #fff; font: 700 11.5px/1 var(--sans); padding: 7px 10px;
+  background: var(--de-schwarz); color: #fff; font: 600 12px/1 var(--sans); padding: 7px 12px;
 }
 
 /* Fenster der Reiter: Kopf in der Farbe der Kachel */
@@ -175,12 +149,12 @@ body.hand-view .pinned-text-description, body.hand-view .deck-info {
 #qualities h1 { font-size: 1.25em; font-weight: 700; text-align: left; }
 #qualities > h1.ordner_titel { margin: 0 -0.7em 0; padding: 0.55em 0.7em 0.5em; font-size: 2em; line-height: 1; background: var(--kopf); color: #fff; }
 #qualities > h1.ordner_titel .gl { color: inherit; text-decoration: none; }
-#qualities h2, .kl_panel_title { font-variant: normal; font-weight: 700; letter-spacing: 0; }
+#qualities h2 { font-variant: normal; font-weight: 700; letter-spacing: 0; }
 .grp_label { font-size: 9.4px; letter-spacing: -0.02em; }
 .gl-pop { font-family: var(--sans); font-size: 0.82rem; border-width: 2px; }
 
 /* Kopfleiste */
-header h1 { font-weight: 800; letter-spacing: -0.03em; }
+header h1 { font-family: var(--titel); font-weight: 700; letter-spacing: -0.01em; }
 @media screen and (min-width: 1024px) { header h1 { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 header h2 { font: 500 11.5px/1.4 var(--sans); }
 .lage_res { gap: 0; }
@@ -190,8 +164,6 @@ header h2 { font: 500 11.5px/1.4 var(--sans); }
 .lage_r + .lage_r { border-left: 1px solid rgba(255, 255, 255, 0.28); }
 .lage_monat { border: 0; border-radius: 0; background: var(--de-gold); color: var(--de-schwarz); padding: 7px 10px 7px 13px; }
 .lage_monat:hover, .lage_monat:focus-visible, .lage_monat.offen { background: #fff; }
-.lage_pop > .lage_pop_titel, .lage_pop > .lage_pop_note { margin-left: auto; margin-right: auto; }
-.lage_pop_titel { font-size: 1.2em; letter-spacing: -0.01em; text-transform: none; }
 #header-links a { border-radius: 0; }
 #header-links a.offen { background: var(--de-gold); color: var(--de-schwarz); }
 #view_toggle button[aria-pressed="true"] { border-top-color: var(--de-gold); }
@@ -199,9 +171,9 @@ header h2 { font: 500 11.5px/1.4 var(--sans); }
 /* Hauptmenü: Titelseite in Gold; eine rote Linie führt vom Untertitel um das Menü herum */
 body.titelbild #content { background: var(--de-gold); color: var(--de-schwarz); border: 14px solid #fff; outline: 0; width: 460px; flex: none; max-width: 100%; box-sizing: border-box; padding: 2.2em 2.2em 2.4em; }
 .titel { margin: 0; }
-#content .titel h1 { font: 800 clamp(1.45rem, 7.4vw, 2.5rem)/1 var(--sans); letter-spacing: -0.045em; white-space: nowrap; hyphens: none; -webkit-hyphens: none; }
+#content .titel h1 { font: 800 clamp(1.35rem, 6.8vw, 2.35rem)/1.1 var(--titel); letter-spacing: -0.03em; white-space: nowrap; hyphens: none; -webkit-hyphens: none; }
 .titel .titel-nach { font: 500 0.66em/1.45 var(--sans); opacity: 1; margin: 0.8em auto 0; max-width: 24em; }
-.titel .titel-zusatz { font: 300 clamp(1.1rem, 5.4vw, 1.75rem)/1.1 var(--sans); letter-spacing: -0.03em; color: #c00012; margin-top: 0.3em; }
+.titel .titel-zusatz { font: italic 400 clamp(1.05rem, 5vw, 1.6rem)/1.2 var(--titel); letter-spacing: -0.01em; color: #c00012; margin-top: 0.3em; }
 body.titelbild #content ul.choices { position: relative; margin: 3.2em 0 0; padding: 1.1em 1.3em 1.1em 0; border: 1.5px solid #c00012; border-left: 0; }
 body.titelbild #content ul.choices::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 2.2em; border-left: 1.5px solid #c00012; }
 body.titelbild #content ul.choices li { border: 0; padding: 0.22em 0.4em; font-size: 1.3em; letter-spacing: -0.02em; }
@@ -214,9 +186,11 @@ body.titelbild #content ul.choices li:hover, body.titelbild #content ul.choices 
   .lage_r { padding: 2px 10px; }
   .lage_r:first-child { padding-left: 0; }
   #content { padding: 1.2em 1.1em 1.3em; }
+  .sec_pills { margin-left: -16px; margin-right: -16px; padding-left: 8px; padding-right: 8px; }
+  #qualities > h1.ordner_titel { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
 }
 @media screen and (max-width: 700px) {
-  .card-title { font-size: 0.66em; padding: 3px 4px; }
+  .card-title { font-size: 0.6em; }
   .card-cost .cc_teil { font-size: 11px; }
   body.titelbild #content { padding: 1.8em 1.4em; border-width: 10px; }
 }

@@ -168,7 +168,7 @@
       var html = '<svg id="grp_graph" class="grp" role="img" aria-label="Parteien, Strömungen und Interessengruppen"></svg>' +
           '<div class="econ_legend grp_legend">' + legend + '<span>Größe = Stärke</span></div>';
 
-      // Übersicht im Stil der übrigen Abschnitte des Reiters (Überschrift, je Eintrag eine Zeile); Klick wählt in der Grafik aus
+      // Übersicht im Stil der übrigen Abschnitte des Reiters (je Eintrag eine Zeile; die Überschrift ist die Pille); Klick wählt in der Grafik aus
       var arrow = function(m) { return m > 0 ? ' <span class="grp_trend up">▲</span>' : m < 0 ? ' <span class="grp_trend down">▼</span>' : ''; };
       var line = function(key, v, name, txt) {
           return '<p class="grp_item' + (window.grpSel == key ? ' sel' : '') + '" onclick="window.grpView=\'' + v + '\'; window.grpSel=\'' + key + '\'; window.drawGroups(); window.syncSecPills();">' + name + ': ' + txt + '</p>';
@@ -176,18 +176,15 @@
       var colTxt = function(txt, col) { return '<span style="color:' + col + '">' + txt + '</span>'; };
       var relTxt = function(r) { var s = grpRel(r); return 'Verhältnis ' + colTxt(s[1], s[2]); };
       // unter der Grafik nur der Abschnitt der gewählten Ansicht
-      if (view == 'parties') html += '<h1>Parteien</h1>';
       if (view == 'parties') PL.forEach(function(p) {
           html += line('p:' + p, 'parties', partyName[p], econNum(votes(p), 0) + ' %' + (Q[p + '_relation'] !== undefined ? ', ' + relTxt(Q[p + '_relation']) : ''));
       });
-      if (view == 'facs') html += '<h1>Strömungen</h1>';
       if (view == 'facs') facs.forEach(function(f) {
           // Konjunktur: Veränderung der Stärke über die letzten Monate (groups_data, fac_hist), ab einem Prozentpunkt
           var dis = grpDis(Q[f[0] + '_dissent'] || 0), h = (Q.fac_hist || {})[f[0]] || [];
           var ft = h.length >= 2 && Math.abs(h[h.length - 1] - h[0]) >= 1 ? h[h.length - 1] - h[0] : 0;
           html += line('f:' + f[0], 'facs', grpEsc(facName[f[0]]), grpStep(GRP_FSTR, Q[f[0] + '_strength'] || 0)[1] + arrow(ft) + ', Unmut ' + colTxt(dis[1], dis[2]));
       });
-      if (view == 'groups') html += '<h1>Interessengruppen</h1>';
       if (view == 'groups') G.forEach(function(d) {
           html += line(d.id, 'groups', grpEsc(d.g.short), grpStep(GRP_STR, d.s)[1] + arrow(d.m > 0.4 ? 1 : d.m < -0.4 ? -1 : 0) + ', ' + relTxt(d.r) + (d.a ? '' : ' (kaum aktiv)'));
       });

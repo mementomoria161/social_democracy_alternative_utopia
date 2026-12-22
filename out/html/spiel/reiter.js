@@ -43,7 +43,7 @@
   var SEC_PILL = {'Staatliche Institutionen': 'Institutionen'};
   var SEC_GL = {'Sonntagsfrage': 'sonntagsfrage', 'Parteien, Strömungen und Interessengruppen': 'politik_reiter'};
   var SEC_SUB = {
-      'Wirtschaftsbereiche': {key: 'econView', views: [['rate', 'Branchenwachstum'], ['share', 'Wertschöpfung'], ['jobShare', 'Beschäftigte']]},
+      'Wirtschaftsbereiche': {key: 'econView', views: [['rate', 'Branchenwachstum'], ['share', 'Branchenanteile']]},
       'Verlauf': {key: 'klView', reset: ['klFocus'], views: [['emis', 'Emissionen'], ['sek', 'Sektoren'], ['mix', 'Strommix']]},
       'Parteien, Strömungen und Interessengruppen': {key: 'grpView', reset: ['grpSel'],
           views: [['parties', 'Parteien'], ['facs', 'Strömungen'], ['groups', 'Interessengruppen']]}

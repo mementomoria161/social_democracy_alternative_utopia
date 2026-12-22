@@ -152,6 +152,7 @@
               if (decks) {
                   var info = decks.querySelector('.deck-info') || decks.appendChild(document.createElement('li'));
                   info.className = 'deck-info';
+                  info.setAttribute('data-tip', '<p>Jede Aktionskarte kostet einen Monat. Eventkarten kosten keinen, müssen aber vor dem Monatswechsel gespielt werden.</p>');
                   info.textContent = ((cur.currentHands[cur.sceneId] || []).length) + ' von ' + scene.maxCards + ' Aktionskarten';
               }
           }

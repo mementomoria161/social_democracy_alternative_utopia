@@ -102,18 +102,15 @@
           // links die Ressourcen, rechts daneben der Monat; die Zeitleiste klappt beim Überfahren (oder Antippen) des Monats auf
           box.innerHTML = '<div class="lage_res"></div>' +
               '<div class="lage_monat" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false"' +
-              ' onclick="this.classList.toggle(\'offen\'); this.setAttribute(\'aria-expanded\', this.classList.contains(\'offen\'));"' +
+              ' onclick="if (event.target.closest(\'.lage_pop\')) return; this.classList.toggle(\'offen\'); this.setAttribute(\'aria-expanded\', this.classList.contains(\'offen\'));"' +
               ' onmouseleave="this.classList.remove(\'offen\'); this.setAttribute(\'aria-expanded\', \'false\');">' +
               '<span class="lage_datum"></span><svg class="lage_pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>' +
-              '<div class="lage_pop"><div class="lage_pop_titel">Spielzeit November 2024 bis Dezember 2030</div>' +
-              '<div class="lage_zeit" role="img"><div class="zl_linie"><div class="zl_fill"></div></div>' + years +
+              '<div class="lage_pop"><div class="lage_zeit" role="img"><div class="zl_linie"><div class="zl_fill"></div></div>' + years +
               marks.map(function(k) {
                   return '<span class="zl_mark ' + k.k + '" style="left:' + lagePos(k.y, k.m) + '%" tabindex="0" data-tip="' + grpEsc(k.t) + '"></span>';
               }).join('') +
               '<span class="zl_jetzt"></span></div>' +
-              '<p class="lage_pop_note"><span class="zl_legende btw"></span> Bundestagswahl <span class="zl_legende ltw"></span> Landtagswahl. ' +
-              'Jede Aktionskarte (Partei- oder Regierungsangelegenheiten) kostet einen Monat; Eventkarten kosten keinen, ' +
-              'offene Eventkarten müssen vor dem Monatswechsel gespielt werden.</p></div></div>';
+              '<p class="lage_pop_note"><span class="zl_legende btw"></span> Bundestagswahl <span class="zl_legende ltw"></span> Landtagswahl</p></div></div>';
       }
       var now = lagePos(Q.year, Q.month || 1);
       var datum = box.querySelector('.lage_datum');

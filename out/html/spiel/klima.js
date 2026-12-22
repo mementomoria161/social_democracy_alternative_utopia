@@ -72,7 +72,7 @@
               proj = Qc.cl_proj;
           }
           var past = C.REAL.filter(function(r) { return r[0] >= 2018 && r[0] < 2024; });
-          series.push({pts: hist(past, 650, function(r) { return r.e; }), color: '--kl-game', cls: 'main', label: 'Emissionen'});
+          series.push({pts: hist(past, 650, function(r) { return r.e; }), color: '--kl-game', cls: 'main', label: 'Emissionen', area: true});
           series.push({pts: proj, color: '--kl-game', cls: 'proj', label: 'Prognose', end: 'Prognose'});
           series.push({pts: [[KL_START, 650]].concat(C.KSG.map(function(k) { return [k[0] + 0.5, k[1]]; })), color: '--kl-ksg', cls: 'ksg',
                        label: 'Klimaschutzgesetz', end: 'Gesetz'});
@@ -96,25 +96,17 @@
       // Aktueller Stand auf einen Blick: Ring der Emissionen nach Sektoren, Ring des Strommixes (Energiepreise: drawEnergie im Status).
       // Ein Klick auf einen Ring wählt die Ansicht für den Verlauf darüber.
       // aus „Aktueller Stand“ zur Pille „Verlauf“ (erster Abschnitt) mit der passenden Ansicht
-      var goVerlauf = function(v) { return 'window.klView = \'' + v + '\'; window.klFocus = null; window.sidebarSec[window.statusTab] = 0; window.updateSidebar();'; };
+      var goVerlauf = function(v) { window.klView = v; window.klFocus = null; window.sidebarSec[window.statusTab] = 0; window.updateSidebar(); };
       var secNow = nowRec.s, secSum = secNow.reduce(function(a, b) { return a + b; }, 0);
       var rings = [
-          {title: 'Emissionen', vals: secNow, colors: KL_SEC_COLORS, names: C.SECTORS.map(function(s) { return s.name; }),
-           fmt: function(v) { return econNum(v, 0) + ' Mt'; }, big: econNum(secSum, 0), small: 'Mio. t',
-           pick: function() { return goVerlauf('sek'); }, sel: null},
-          {title: 'Strommix', vals: KL_MIX_NOW.map(function(g) { return sum(nowRec.m, g[1]); }), colors: KL_MIX_NOW.map(function(g) { return g[2]; }),
-           names: KL_MIX_NOW.map(function(g) { return g[0]; }), fmt: function(v) { return econNum(v, 0) + ' %'; },
-           big: econNum(sum(nowRec.m, [0, 1, 2, 3, 4]), 0) + ' %', small: 'erneuerbar',
-           pick: function() { return goVerlauf('mix'); }, sel: null}
+          {title: 'Emissionen', view: 'sek', mitte: [econNum(secSum, 0), 'Mio. t'], fmt: function(v) { return econNum(v, 0) + ' Mt'; },
+           teile: C.SECTORS.map(function(s, i) { return {name: s.name, v: secNow[i], color: 'var(' + KL_SEC_COLORS[i] + ')'}; })},
+          {title: 'Strommix', view: 'mix', mitte: [econNum(sum(nowRec.m, [0, 1, 2, 3, 4]), 0) + ' %', 'erneuerbar'], fmt: function(v) { return econNum(v, 0) + ' %'; },
+           teile: KL_MIX_NOW.map(function(g) { return {name: g[0], v: sum(nowRec.m, g[1]), color: 'var(' + g[2] + ')'}; })}
       ];
-      var top = '<div class="kl_now_grid">' + rings.map(function(r, j) {
-          return '<div class="kl_panel' + ((j == 0 && view != 'mix') || (j == 1 && view == 'mix') ? ' sel' : '') + '"><div class="kl_panel_title">' + r.title + '</div>' +
-              '<svg id="kl_ring' + j + '" class="kl_ring" width="120" height="120" role="img" aria-label="' + r.title + '"></svg><div class="kl_ringlegend">' +
-              r.vals.map(function(v, k) {
-                  return '<div class="kl_leg' + (r.sel === String(k) ? ' sel' : '') + '" onclick="' + r.pick(k) + '">' +
-                      '<span class="econ_swatch" style="background:var(' + r.colors[k] + ')"></span>' +
-                      '<span class="kl_leg_name">' + r.names[k] + '</span><span class="kl_leg_val">' + r.fmt(v) + '</span></div>';
-              }).join('') + '</div></div>';
+      var top = '<div class="kreis_paar">' + rings.map(function(r, j) {
+          return '<div class="kreis_feld" id="kl_ring' + j + '"><h2>' + r.title + '</h2><svg></svg>' +
+              VIZ.kreisLegende(r.teile.map(function(t) { return {color: t.color, name: t.name, werte: [r.fmt(t.v)]}; })) + '</div>';
       }).join('') + '</div>';
       // zwei Abschnitte (Pillen, status.scene.dry): Verlauf (#klima_view) und Aktueller Stand (#klima_now_view)
       var nowBox = document.getElementById('klima_now_view');
@@ -123,15 +115,13 @@
           (nowBox ? '' : '<h1>Aktueller Stand</h1>' + top);
       if (nowBox) nowBox.innerHTML = top;
       rings.forEach(function(r, j) {
-          var R = 56, g0 = d3.select('#kl_ring' + j).append('g').attr('transform', 'translate(60,60)');
-          g0.selectAll(null).data(d3.pie().sort(null)(r.vals.map(function(v) { return Math.max(0, v); }))).enter().append('path')
-              .attr('class', function(d, k) { return 'kl_arc' + (r.sel !== null && r.sel != String(k) ? ' dim' : ''); })
-              .style('fill', function(d, k) { return 'var(' + r.colors[k] + ')'; })
-              .on('click', function(ev, d) { (new Function(r.pick(d.index)))(); })
-              .attr('d', d3.arc().innerRadius(R * 0.7).outerRadius(R))
-              .append('title').text(function(d, k) { return r.names[k] + ': ' + r.fmt(r.vals[k]); });
-          g0.append('text').attr('class', 'kl_ring_big').attr('text-anchor', 'middle').attr('y', 4).text(r.big);
-          g0.append('text').attr('class', 'kl_ring_small').attr('text-anchor', 'middle').attr('y', 18).text(r.small);
+          var feld = document.getElementById('kl_ring' + j), pick = function() { goVerlauf(r.view); };
+          VIZ.kreis(feld.querySelector('svg'), {
+              label: r.title, mitte: r.mitte, onPick: pick,
+              teile: r.teile.map(function(t) { return {v: t.v, color: t.color, tip: t.name + ': ' + r.fmt(t.v)}; })
+          });
+          VIZ.kreisZeigen(feld);
+          feld.querySelectorAll('tbody tr').forEach(function(z) { z.classList.add('klick'); z.onclick = function(ev) { if (!ev.target.closest('.gl')) pick(); }; });
       });
 
       // Diagramm. Die Achse beginnt bei der frühesten Reihe der Ansicht (mindestens 2020); ohne reale Werte beim Spielstart,
@@ -143,7 +133,7 @@
       var hiV = d3.max(series, function(s) { return d3.max(s.pts.filter(function(d) { return d[0] >= x0 - 1; }), function(d) { return d[1]; }); }) || 1;
       marks.forEach(function(mk) { hiV = Math.max(hiV, mk.v); });
       VIZ.line(document.getElementById('kl_graph'), {
-          label: unit, unit: unit, legend: true, area: true,
+          label: unit, unit: unit, legend: true,
           focus: window.klFocus, onFocus: function(k) { window.klFocus = k; },
           xDomain: [x0, KL_X1], yDomain: [0, hiV * 1.08],
           xTicks: [2020, 2025, 2030, 2035, 2040, 2045],
@@ -153,7 +143,7 @@
           value: function(v) { return econNum(Math.max(0, v), 0) + shortUnit; },
           marks: marks.map(function(mk) { return {x: mk.t, y: mk.v, color: col(mk.color), text: mk.text}; }),
           series: series.map(function(s, i) {
-              return {key: String(i), name: s.label, color: col(s.color), points: s.pts, range: 0.5, estTo: s.estTo,
+              return {key: String(i), name: s.label, color: col(s.color), points: s.pts, range: 0.5, estTo: s.estTo, area: s.area,
                       dash: s.cls == 'main' || s.cls == 'main bold' ? '' : s.cls, bold: s.cls == 'main bold',
                       dot: false};
           }).map(function(s, i) {

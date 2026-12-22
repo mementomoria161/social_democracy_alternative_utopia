@@ -55,18 +55,16 @@
   window.showOptions = function() { oeffne('options'); };
   window.hideOptions = function() { window.kopfFach(null); };
 
-  // Aufbau wie eine Doppelseite: links die große Überschrift, rechts der Inhalt
-  var doppelseite = function(id, titel, text) {
+  // Aufbau: Überschrift, darunter der Inhalt
+  var seite = function(id, titel) {
       var fach = document.getElementById(id);
       fach.innerHTML = '';
-      var seite = el('div', 'fach_seite'), links = el('div', 'fach_links'), rechts = el('div', 'fach_rechts');
-      links.appendChild(el('h3', '', titel));
-      links.appendChild(el('p', '', text));
-      seite.appendChild(links);
-      seite.appendChild(rechts);
-      fach.appendChild(seite);
+      var s = el('div', 'fach_seite'), kopf = el('div', 'fach_kopf');
+      kopf.appendChild(el('h3', '', titel));
+      s.appendChild(kopf);
+      fach.appendChild(s);
       fach.appendChild(knopf('Schließen', 'fach_zu', function() { window.kopfFach(null); }));
-      return {links: links, rechts: rechts};
+      return {kopf: kopf, seite: s};
   };
 
   // ---------- Einstellungen ----------
@@ -108,19 +106,18 @@
 
   var AN_AUS = [[true, 'An'], [false, 'Aus']];
   var EINSTELLUNGEN = [
-      {name: 'design', titel: 'Design', text: 'Farbige Flächen und große Überschriften oder das frühere Aussehen', wahl: [['magazin', 'Magazin'], ['klassisch', 'Klassisch']]},
-      {name: 'farbe', titel: 'Farbschema', wahl: [['hell', 'Hell'], ['dunkel', 'Dunkel'], ['auto', 'Wie das Gerät']]},
+      {name: 'design', titel: 'Design', wahl: [['magazin', 'Magazin'], ['klassisch', 'Klassisch']]},
+      {name: 'farbe', titel: 'Farbschema', wahl: [['hell', 'Hell'], ['dunkel', 'Dunkel'], ['auto', 'Automatisch']]},
       {name: 'schrift', titel: 'Schriftgröße', wahl: [[1, 'Klein'], [1.1, 'Normal'], [1.25, 'Groß'], [1.4, 'Sehr groß']]},
-      {name: 'bild', titel: 'Hintergrundbild', text: 'Der gezeichnete Reichstag hinter der Spielfläche', wahl: AN_AUS},
-      {name: 'bewegung', titel: 'Bewegung', text: 'Fliegende Karten und aufklappende Fenster', wahl: AN_AUS},
-      {name: 'fotos', titel: 'Fotos im Text', text: 'Porträts und Bilder neben dem Szenentext, ab der nächsten Szene', wahl: AN_AUS}
+      {name: 'bild', titel: 'Hintergrundbild', wahl: AN_AUS},
+      {name: 'bewegung', titel: 'Animationen', wahl: AN_AUS},
+      {name: 'fotos', titel: 'Fotos im Text', wahl: AN_AUS}
   ];
   var baueEinstellungen = function() {
-      var s = doppelseite('options', 'Einstellungen', 'Gelten sofort und bleiben auf diesem Gerät gespeichert.');
+      var s = seite('options', 'Einstellungen');
       EINSTELLUNGEN.forEach(function(e) {
-          var zeile = el('fieldset', 'wahl wahl_' + e.name);
+          var zeile = el('fieldset', 'wahl');
           zeile.appendChild(el('legend', '', e.titel));
-          if (e.text) zeile.appendChild(el('p', '', e.text));
           var reihe = el('div', 'wahl_reihe');
           e.wahl.forEach(function(w) {
               var label = el('label'), input = el('input');
@@ -129,35 +126,31 @@
               input.checked = ansicht[e.name] === w[0];
               input.onchange = function() { setze(e.name, w[0]); };
               label.appendChild(input);
-              if (e.name == 'farbe') label.appendChild(el('i', 'probe ' + w[0]));
-              if (e.name == 'schrift') {
-                  var aa = el('b', '', 'Aa');
-                  aa.style.fontSize = (w[0] * 1.15) + 'em';
-                  aa.setAttribute('aria-hidden', 'true');
-                  label.appendChild(aa);
-              }
               label.appendChild(el('span', '', w[1]));
               reihe.appendChild(label);
           });
           zeile.appendChild(reihe);
-          s.rechts.appendChild(zeile);
+          s.seite.appendChild(zeile);
       });
   };
 
   // ---------- Spielstände ----------
-  // Plätze der Engine: a0/a1 automatisch (neu/davor), 0 bis 7 von Hand. Gezeigt werden sechs, die beiden letzten nur, wenn belegt.
-  // Was auf der Kachel steht, kommt aus dem Spielstand selbst (Monat, Partei, Rolle, Umfrage), nicht mehr aus der Szenen-ID.
+  // Eine Liste (Dez. 2026, vorher Kacheln mit festen Plätzen): „Neuer Spielstand“ belegt den nächsten freien von PLAETZE Plätzen,
+  // der neueste steht oben. Darüber die beiden automatischen Stände a0/a1 (neu/davor), mit eigener Marke und ohne Überschreiben.
+  // Was in der Zeile steht, kommt aus dem Spielstand selbst (Monat, Partei, Rolle, Umfrage), nicht mehr aus der Szenen-ID.
+  var PLAETZE = 10;
   var platz = function(id) { return ui.save_prefix + '_' + id; };
   var zeitKey = function(id) { return ui.save_prefix + '_zeit_' + id; };
 
-  var gespeichertAm = function(id) {
+  var zeitVon = function(id) {
       var zeit = Number(localStorage[zeitKey(id)]);
-      if (!zeit) { // Stände von früher: Datum in Klammern hinter der Szenen-ID
-          var m = /\(([^)]*)\)\s*$/.exec(localStorage[ui.save_prefix + '_timestamp_' + id] || '');
-          zeit = m ? Date.parse(m[1]) : NaN;
-          if (!zeit) return m ? m[1] : '';
-      }
-      return new Date(zeit).toLocaleString('de-DE', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+      if (zeit) return zeit;
+      var m = /\(([^)]*)\)\s*$/.exec(localStorage[ui.save_prefix + '_timestamp_' + id] || ''); // Stände von früher: Datum hinter der Szenen-ID
+      return (m && Date.parse(m[1])) || 0;
+  };
+  var gespeichertAm = function(id) {
+      var zeit = zeitVon(id);
+      return zeit ? new Date(zeit).toLocaleString('de-DE', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'}) : '';
   };
   var liesStand = function(text) {
       try {
@@ -206,40 +199,42 @@
       return b;
   };
 
-  var kachel = function(id, name) {
-      var text = localStorage[platz(id)], auto = id.charAt(0) == 'a';
-      if (!text) {
-          var leer = !auto && imSpiel() ? knopf('', 'stand leer', function() { speichere(id); }) : el('div', 'stand leer');
-          leer.appendChild(el('span', 'stand_ort', name));
-          leer.appendChild(el('span', 'stand_plus', leer.tagName == 'BUTTON' ? 'Hier speichern' : 'Leer'));
-          return leer;
-      }
-      var k = el('article', 'stand'), stand = liesStand(text), Q = stand ? stand.qualities : {};
-      k.appendChild(el('p', 'stand_ort', name));
-      k.appendChild(el('h4', '', !stand ? 'Unlesbar' : Q.year && Q.started ? MONATE[(Q.month || 1) - 1] + ' ' + Q.year : 'Vor dem Start'));
+  var zeile = function(id) {
+      var text = localStorage[platz(id)], auto = id.charAt(0) == 'a', stand = liesStand(text), Q = stand ? stand.qualities : {};
+      var z = el('li', 'stand' + (auto ? ' auto' : ''));
+      if (Q.started) z.style.setProperty('--stand', Q.pp_color || '#E3000F');
+      var name = el('div', 'stand_name'), titel = el('h4', '', !stand ? 'Unlesbar' : Q.year && Q.started ? MONATE[(Q.month || 1) - 1] + ' ' + Q.year : 'Vor dem Start');
+      if (auto) titel.appendChild(el('span', 'stand_auto', 'Automatisch'));
+      name.appendChild(titel);
       if (Q.started) {
-          k.style.setProperty('--stand', Q.pp_color || '#E3000F');
           var umfrage = Q.classes && Q.parties && window.pollNow ? window.pollNow(Q).spd : 0;
-          k.appendChild(el('p', 'stand_info', Q.pp_name + (Q.spd_in_government ? ' in der Regierung' : ' in der Opposition') +
+          name.appendChild(el('p', '', Q.pp_name + (Q.spd_in_government ? ' in der Regierung' : ' in der Opposition') +
               (umfrage ? ', ' + umfrage.toFixed(1).replace('.', ',') + ' %' : '')));
-          if (Q.chancellor) k.appendChild(el('p', 'stand_info', (Q.chancellor_title || 'Kanzleramt:') + ' ' + Q.chancellor));
       }
-      k.appendChild(el('p', 'stand_zeit', gespeichertAm(id)));
+      z.appendChild(name);
+      z.appendChild(el('time', '', gespeichertAm(id)));
       var reihe = el('div', 'stand_knoepfe');
       if (stand) reihe.appendChild(knopf('Laden', 'haupt', function() { lade(text); }));
-      if (!auto && imSpiel()) reihe.appendChild(zweimal('Ersetzen', 'Ersetzen?', function() { speichere(id); }));
+      if (!auto && imSpiel()) reihe.appendChild(zweimal('Überschreiben', 'Wirklich?', function() { speichere(id); }));
       reihe.appendChild(knopf('Export', '', function() { exportiere(text); }));
-      reihe.appendChild(zweimal('Löschen', 'Löschen?', function() { loesche(id); }));
-      k.appendChild(reihe);
-      return k;
+      if (!auto) reihe.appendChild(zweimal('Löschen', 'Wirklich?', function() { loesche(id); }));
+      z.appendChild(reihe);
+      return z;
   };
 
   var baueSpielstaende = function() {
-      var gesperrt = !!ui.dendryEngine.state.disableSaves;
-      var s = doppelseite('save', 'Spielstände', gesperrt ?
-          'In diesem Schwierigkeitsgrad sind Speichern und Laden abgeschaltet.' :
-          'Das Spiel sichert sich nach jeder Seite selbst. Alles liegt nur in diesem Browser; zum Aufheben oder Weitergeben als Datei exportieren.');
-      if (gesperrt) return;
+      var s = seite('save', 'Spielstände');
+      if (ui.dendryEngine.state.disableSaves) {
+          s.seite.appendChild(el('p', 'stand_hinweis', 'In diesem Schwierigkeitsgrad sind Speichern und Laden abgeschaltet.'));
+          return;
+      }
+      var belegt = [], frei = null;
+      for (var i = 0; i < PLAETZE; i++) {
+          if (localStorage[platz(i)]) belegt.push(String(i));
+          else if (frei === null) frei = String(i);
+      }
+      belegt.sort(function(a, b) { return zeitVon(b) - zeitVon(a); });
+
       var datei = el('input');
       datei.type = 'file';
       datei.accept = '.json,.txt,application/json,text/plain';
@@ -251,14 +246,15 @@
           leser.readAsText(datei.files[0]);
           datei.value = '';
       };
-      s.links.appendChild(datei);
-      s.links.appendChild(knopf('Datei laden', 'fach_knopf', function() { datei.click(); }));
-      s.rechts.classList.add('staende');
-      s.rechts.appendChild(kachel('a0', 'Automatisch'));
-      s.rechts.appendChild(kachel('a1', 'Automatisch, davor'));
-      for (var i = 0; i < ui.max_slots; i++) {
-          if (i < 6 || localStorage[platz(i)]) s.rechts.appendChild(kachel(String(i), 'Platz ' + (i + 1)));
-      }
+      s.kopf.appendChild(el('span', 'stand_zahl', belegt.length + ' von ' + PLAETZE));
+      s.kopf.appendChild(datei);
+      s.kopf.appendChild(knopf('Aus Datei laden', 'fach_knopf neben', function() { datei.click(); }));
+      if (frei !== null && imSpiel()) s.kopf.appendChild(knopf('+ Neuer Spielstand', 'fach_knopf', function() { speichere(frei); }));
+      if (frei === null) s.seite.appendChild(el('p', 'stand_hinweis', 'Keine weiteren Spielstände verfügbar. Lösche oder überschreibe einen, um Platz zu schaffen.'));
+
+      var liste = el('ul', 'staende');
+      ['a0', 'a1'].filter(function(id) { return localStorage[platz(id)]; }).concat(belegt).forEach(function(id) { liste.appendChild(zeile(id)); });
+      s.seite.appendChild(liste.children.length ? liste : el('p', 'stand_hinweis', 'Noch keine Spielstände.'));
   };
 
   window.MENUE = {
