@@ -653,44 +653,48 @@ body.dark-mode .poll_stack .union {
   margin: 0.3em 0;
   padding-left: 1.2em;
 }
+/* Bundesregierung (Szene status.government): passt auf eine Seite. Spitzen von Staat und Regierung im Zweierraster, Foto links
+   und Text rechts, darunter das Kabinett; die Fotos schrumpfen mit der Fensterhöhe */
 .gov_chart {
+    --foto: clamp(40px, 6.8vh, 66px);
+    --foto-gross: clamp(50px, 8.4vh, 80px);
     text-align: center;
     text-indent: 0;
 }
 .gov_row {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.6em 1.5em;
-}
-.gov_line {
-    width: 2px;
-    height: 1em;
-    margin: 0.4em auto;
-    background-color: var(--card-border-color);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6em 1em;
+    margin-bottom: 0.7em;
 }
 .gov_cabinet {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.8em 0.3em;
+    gap: 0.6em 0.3em;
     padding-top: 0.8em;
     border-top: 2px solid var(--card-border-color);
 }
 .gov_card {
-    min-width: 6em;
+    min-width: 0;
     line-height: 1.25;
     font-size: 0.95em;
 }
-.gov_cabinet .gov_card {
-    min-width: 0;
+.gov_row .gov_card {
+    display: grid;
+    grid-template-columns: var(--foto-gross) minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 0.7em;
+    text-align: left;
 }
 .gov_photo {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 4.2em;
-    height: 4.2em;
+    box-sizing: border-box;
+    width: var(--foto);
+    height: var(--foto);
     margin: 0 auto 0.3em auto;
     border: 3px solid;
     border-radius: 50%;
@@ -700,8 +704,8 @@ body.dark-mode .poll_stack .union {
     box-shadow: 0 0 0 1px var(--border-color);
 }
 .gov_card.big .gov_photo {
-    width: 5.6em;
-    height: 5.6em;
+    width: var(--foto-gross);
+    height: var(--foto-gross);
 }
 .gov_photo img {
     position: absolute;
@@ -719,10 +723,15 @@ body.dark-mode .poll_stack .union {
 .gov_name {
     font-weight: bold;
 }
+.gov_row .gov_photo { grid-row: 1 / 4; margin: 0 auto; }
+.gov_row .gov_role { align-self: end; }
+.gov_row .gov_party { align-self: start; }
 @media screen and (max-width: 560px) {
-  .gov_cabinet .gov_card {
+  .gov_card {
       font-size: 0.8em;
   }
+  .gov_row { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 0.6em 0.5em; }
+  .gov_row .gov_card { column-gap: 0.5em; }
 }
 
 /* ---------- Diagramme: gemeinsame Farben und Bausteine (Zeichencode: charts.js und spiel/*.js) ----------
@@ -1112,8 +1121,13 @@ body.hand-view #stage { overflow: hidden; }
   header { padding: 8px 16px; gap: 2px 14px; }
   header h1 { font-size: 18px; }
   #header-links a { padding-left: 14px; }
-  .tools, .tools.left, body.dark-mode .tools { padding: 0.6em 16px 1.5em; }
-  .tab_container { margin: -0.6em -16px 0.6em; padding: 0; display: flex; overflow-x: auto; }
+  /* Reiter und Pillen stehen fest, nur der Inhalt scrollt */
+  #tools_wrapper { overflow: hidden; }
+  .tools, .tools.left, body.dark-mode .tools { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 0; }
+  .tab_container { position: static; flex: none; margin: 0; padding: 0; display: flex; overflow-x: auto; }
+  #ordner_fenster { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #ordner_pillen { flex: none; padding-left: 8px; padding-right: 8px; }
+  #qualities { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1em 16px 1.5em; }
   .tab_button { white-space: nowrap; }
   #stage { flex-direction: column; justify-content: flex-start; align-items: center; padding: 1em 16px; gap: 1em; }
   #content { flex: none; width: 100%; box-sizing: border-box; }
@@ -1350,7 +1364,8 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
 .poll_overview { margin: 0 0 0.6em; }
 /* ======================================================================================
    Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px). Die Spielfläche reicht über die ganze Breite, oben links liegt je
-   Reiter ein Ordner. Ein Klick öffnet darunter links ein scrollbares Fenster (#qualities, 40 % breit, mindestens 420 px),
+   Reiter ein Ordner. Ein Klick öffnet darunter links ein Fenster (#ordner_fenster, 40 % breit, mindestens 420 px, so hoch wie sein Inhalt):
+   oben fest die Pillen (#ordner_pillen), darunter der Inhalt (#qualities), der allein scrollt, wenn der Platz nicht reicht;
    noch einmal schließt es (body.ordner-zu, Startzustand). Aussehen der Ordner und des Fensters: je Design.
    ====================================================================================== */
 .ordner_icon { display: none; }
@@ -1374,12 +1389,14 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
     position: static; display: flex; flex: none; gap: var(--ordner-luecke); margin: 0; padding: 0; background: none; pointer-events: auto;
   }
   .tab_button:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
-  #qualities {
-    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
+  #ordner_fenster {
+    flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; pointer-events: auto;
     box-sizing: border-box; background-color: var(--content-bg-color);
   }
-  body.ordner-zu #qualities:not(.geht-zu) { display: none; }
-  #qualities.geht-zu { pointer-events: none; }
+  #ordner_pillen { flex: none; }
+  #qualities { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; }
+  body.ordner-zu #ordner_fenster:not(.geht-zu) { display: none; }
+  #ordner_fenster.geht-zu { pointer-events: none; }
   /* Spielfläche: Szenen beginnen unter der Ordnerreihe (die Stapel der Handansicht stehen mit ihr in einer Zeile),
      bei offenem Fenster rechts daneben */
   /* Magazin: der Platz springt sofort um (sonst bricht der Text in jedem Bild neu um), die Inhalte gleiten nach: ordnerRuecken in spiel/reiter.js */
@@ -1416,6 +1433,8 @@ ul.choices li:hover, ul.choices li:focus-within { background-color: var(--link-h
 body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } /* weißer Schein der alten Überschriften */
 
 /* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js), Aussehen je Design */
+.sec_pills { display: flex; flex-wrap: wrap; }
+.sec_pills:empty { display: none; } /* nur ein Abschnitt (Haushalt) */
 .sec_pills button { position: relative; }
 .sec_pills button.hinweis::after { /* etwas los im Abschnitt (Aktuell) */
   content: ""; position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%;
@@ -1423,7 +1442,7 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 }
 .sec_pills button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
 #qualities .sec_aus { display: none !important; }
-/* Ordnertitel (sidebarPills) statt der Abschnittsüberschriften der Szene */
+/* Abschnittsüberschriften der Szene: stehen auf den Pillen */
 #qualities h1.sec_kopf { display: none; }
 
 /* Kopfleiste ab 1024 px als Raster: links der Titel, rechts Lageleiste und die Symbole für Speichern/Laden

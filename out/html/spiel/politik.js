@@ -166,7 +166,8 @@
           : '<span>Verhältnis ' + relScale + '</span>';
       // Ansichten (Parteien, Strömungen, Interessengruppen) wählen die Pillen des Ordners (SEC_SUB)
       var html = '<svg id="grp_graph" class="grp" role="img" aria-label="Parteien, Strömungen und Interessengruppen"></svg>' +
-          '<div class="econ_legend grp_legend">' + legend + '<span>Größe = Stärke</span></div>';
+          '<div class="econ_legend grp_legend">' + legend + '<span>Größe = Stärke</span>' +
+          '<span class="gl" data-gl="politik_reiter" tabindex="0">So liest man die Grafik</span></div>';
 
       // Übersicht im Stil der übrigen Abschnitte des Reiters (je Eintrag eine Zeile; die Überschrift ist die Pille); Klick wählt in der Grafik aus
       var arrow = function(m) { return m > 0 ? ' <span class="grp_trend up">▲</span>' : m < 0 ? ' <span class="grp_trend down">▼</span>' : ''; };

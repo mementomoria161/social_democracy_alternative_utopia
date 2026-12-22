@@ -5,7 +5,7 @@
 
   window.updateSidebar = function() {
       window.drawLage();
-      $('#qualities').empty();
+      $('#qualities, #ordner_pillen').empty();
       // Startmenü: Vor Spielbeginn sind alle Werte 0 („Rolle 0“, „regulär 0 0“); dann nur einen Hinweis zeigen.
       if (!dendryUI.dendryEngine.state.qualities.year) {
           $('#qualities').append('<h1>Übersicht</h1><p>Hier stehen während des Spiels die Lage deiner Partei, Umfragen, Regierung, Wirtschaft und Klima. Die Reiter füllen sich, sobald das Spiel beginnt.</p>');
@@ -29,19 +29,19 @@
       sidebarPills();
   };
 
-  // Kopf eines Ordners (Dez. 2026): oben genau eine Überschrift mit dem Namen des Ordners (Text des Ordnerknopfs), darunter die
-  // Pillen. Jede Überschrift „= …“ der Szene in status.scene.dry (h1 direkt in #qualities) beginnt einen Abschnitt; sie wird
+  // Kopf eines Ordners (Dez. 2026): nur die Pillen (#ordner_pillen), fest über dem scrollenden Inhalt (#qualities); eine
+  // Überschrift gibt es nicht, der Name steht auf dem Ordner selbst. Jede Überschrift „= …“ der Szene in status.scene.dry (h1 direkt in #qualities) beginnt einen Abschnitt; sie wird
   // ausgeblendet, ihr Text ist die Beschriftung der Pille (kürzer: SEC_PILL). Gezeigt wird nur der gewählte Abschnitt, damit
   // jeder Ordner auf eine Seite passt; mit nur einem Abschnitt gibt es keine Pillen. Gezeichnet wird vorher alles (Diagramme
   // brauchen die Breite), danach werden die anderen ausgeblendet. Die Wahl merkt sich window.sidebarSec je Ordner; ein
   // Abschnitt mit [data-hinweis] (Aktuell) bekommt einen roten Punkt. Erklärungen aus dem Glossar, die an den früheren
-  // Überschriften hingen, hängen jetzt an der Pille bzw. am Ordnertitel (SEC_GL, data-gl, glossar_daten.js).
+  // Überschriften hingen, hängen jetzt an der Pille (SEC_GL, data-gl, glossar_daten.js), beim Reiter Politik an der Legende (spiel/politik.js).
   // Höchstens eine Pillenebene (Dez. 2026): Hat ein Abschnitt selbst Ansichten (SEC_SUB), stehen sie als eigene Pillen in derselben
   // Leiste statt als zweite Pillenreihe im Abschnitt. Eine solche Pille wählt den Abschnitt und setzt window[key] auf ihre Ansicht;
   // reset nennt Auswahlen, die beim Wechsel verfallen. Auch ein einzelner Abschnitt mit Ansichten bekommt so seine Pillen (Politik).
   window.sidebarSec = {};
   var SEC_PILL = {'Staatliche Institutionen': 'Institutionen'};
-  var SEC_GL = {'Sonntagsfrage': 'sonntagsfrage', 'Parteien, Strömungen und Interessengruppen': 'politik_reiter'};
+  var SEC_GL = {'Sonntagsfrage': 'sonntagsfrage'};
   var SEC_SUB = {
       'Wirtschaftsbereiche': {key: 'econView', views: [['rate', 'Branchenwachstum'], ['share', 'Branchenanteile']]},
       'Verlauf': {key: 'klView', reset: ['klFocus'], views: [['emis', 'Emissionen'], ['sek', 'Sektoren'], ['mix', 'Strommix']]},
@@ -55,7 +55,7 @@
   // aktive Pille nachziehen, wenn ein Diagramm die Ansicht selbst wechselt (Klick in eine Liste), ohne den Ordner neu zu bauen
   window.syncSecPills = function() {
       var k = window.sidebarSec[window.statusTab] || 0;
-      document.querySelectorAll('#qualities .sec_pills button').forEach(function(b) {
+      document.querySelectorAll('#ordner_pillen button').forEach(function(b) {
           var sub = b.dataset.sub && SEC_SUB[b.dataset.sub];
           var on = b.dataset.sec == k && (!sub || subView(sub) == b.dataset.view);
           b.classList.toggle('active', on);
@@ -69,13 +69,7 @@
           if (el.tagName == 'H1') secs.push({head: el, name: el.textContent.trim(), els: []});
           if (secs.length) secs[secs.length - 1].els.push(el);
       });
-      var knopf = document.querySelector('.tab_button.active');
-      var titel = document.createElement('h1');
-      titel.className = 'ordner_titel';
-      titel.textContent = knopf ? knopf.textContent.trim() : (secs[0] ? secs[0].name : '');
       secs.forEach(function(sec) { sec.head.classList.add('sec_kopf'); });
-      if (secs.length == 1 && SEC_GL[secs[0].name]) titel.setAttribute('data-gl', SEC_GL[secs[0].name]);
-      q.insertBefore(titel, q.firstChild);
       var tab = window.statusTab, k = Math.min(window.sidebarSec[tab] || 0, Math.max(secs.length - 1, 0));
       secs.forEach(function(sec, i) { sec.els.forEach(function(el) { el.classList.toggle('sec_aus', i != k); }); });
       var pills = [];
@@ -88,9 +82,7 @@
           });
       });
       if (pills.length < 2) return;
-      var bar = document.createElement('div');
-      bar.className = 'sec_pills';
-      bar.setAttribute('role', 'tablist');
+      var bar = document.getElementById('ordner_pillen');
       pills.forEach(function(p) {
           var b = document.createElement('button');
           b.type = 'button';
@@ -115,7 +107,6 @@
           };
           bar.appendChild(b);
       });
-      q.insertBefore(bar, titel.nextSibling);
       window.syncSecPills();
   }
 
@@ -145,9 +136,10 @@
       if (klassisch()) {
           umschalten();
           if (zu) { // Fenster springt aus dem Ordner auf
-              var b = tabButton.getBoundingClientRect(), r = q.getBoundingClientRect();
-              q.style.transformOrigin = (b.left + b.width / 2 - r.left) + 'px ' + (b.bottom - r.top) + 'px';
-              q.animate([{transform: 'scale(0.1)', opacity: 0}, {transform: 'none', opacity: 1}],
+              var f = document.getElementById('ordner_fenster');
+              var b = tabButton.getBoundingClientRect(), r = f.getBoundingClientRect();
+              f.style.transformOrigin = (b.left + b.width / 2 - r.left) + 'px ' + (b.bottom - r.top) + 'px';
+              f.animate([{transform: 'scale(0.1)', opacity: 0}, {transform: 'none', opacity: 1}],
                         {duration: 380, easing: 'cubic-bezier(.2,.7,.3,1)'});
           }
           return;
@@ -158,9 +150,12 @@
           return;
       }
       umschalten();
-      // Wechsel bei offenem Fenster: Kopf blendet von der alten in die neue Farbe
-      var kopf = q.querySelector('.ordner_titel');
-      if (kopf && altFarbe) kopf.animate([{backgroundColor: altFarbe}, {}], {duration: 200, easing: 'ease-out'});
+      // Wechsel bei offenem Fenster: Rahmen und Pillenleiste blenden von der alten in die neue Farbe
+      if (altFarbe) {
+          var blende = {duration: 200, easing: 'ease-out'};
+          document.getElementById('ordner_fenster').animate([{borderColor: altFarbe}, {}], blende);
+          document.getElementById('ordner_pillen').animate([{backgroundColor: altFarbe}, {}], blende);
+      }
   };
 
   window.closeOrdner = function() {
@@ -171,18 +166,18 @@
           if (b) b.classList.remove('active');
           return;
       }
-      document.getElementById('qualities').classList.add('geht-zu');
+      document.getElementById('ordner_fenster').classList.add('geht-zu');
       ordnerRuecken(zuklappen);
       ordnerFenster(b, false);
   };
 
   // Öffnen und Schließen eines Ordners (game.css „Seitenleiste als Ordnerreihe“). Das Fenster wird nicht skaliert, sondern aus
-  // der Breite des Ordners heraus freigelegt (clip-path); so bleiben Steg und Kopf in jedem Bild bündig. Ein Klick mitten in
+  // der Breite des Ordners heraus freigelegt (clip-path); so bleiben Steg und Rahmen in jedem Bild bündig. Ein Klick mitten in
   // der Bewegung kehrt sie an der erreichten Stelle um.
   var ORDNER_STEG = 90, ORDNER_AUF = 380, ORDNER_ZU = 260, ORDNER_KURVE = 'cubic-bezier(.22,.8,.3,1)';
   var ordnerLauf = null;
   function ordnerFenster(knopf, auf) {
-      var q = document.getElementById('qualities');
+      var q = document.getElementById('ordner_fenster');
       var stand = ordnerLauf ? getComputedStyle(q).clipPath : null;
       if (ordnerLauf) { ordnerLauf.onfinish = null; ordnerLauf.cancel(); ordnerLauf = null; }
       if (auf) q.classList.remove('geht-zu');

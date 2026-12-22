@@ -51,7 +51,8 @@ body.dark-mode {
   .tab_button:hover { background: color-mix(in srgb, var(--mappe) var(--ordner-deck), transparent); transform: translateY(-4px); }
   .tab_button.active, .tab_button.active::before { background: color-mix(in srgb, var(--mappe-hell) 92%, transparent); }
   .tab_button.active { font-weight: 800; transform: translateY(-6px); }
-  #qualities { padding: 0.6em 1.4em 2em; box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2); }
+  #qualities { padding: 1em 1.4em 1.4em; }
+  #ordner_fenster { box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2); }
   #stage { transition: padding-left 0.3s ease; }
 }
 
@@ -78,7 +79,7 @@ body.dark-mode {
   --tab-bg-color: #2b2825;
   --pille-aktiv-bg: var(--de-gold); --pille-aktiv-fg: var(--de-schwarz);
 }
-body.dark-mode #content, body.dark-mode #qualities { border: 1px solid var(--card-border-color); }
+body.dark-mode #content, body.dark-mode #ordner_fenster { border: 1px solid var(--card-border-color); }
 header { box-shadow: 0 3px 0 var(--de-rot), 0 8px 18px rgba(0, 0, 0, 0.35); }
 
 /* Pillen: Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js) */
@@ -94,11 +95,9 @@ header { box-shadow: 0 3px 0 var(--de-rot), 0 8px 18px rgba(0, 0, 0, 0.35); }
   background: var(--pille-aktiv-bg); color: var(--pille-aktiv-fg); border-color: var(--pille-aktiv-bg); font-weight: 700;
 }
 .sec_pills {
-  display: flex; flex-wrap: wrap; gap: 6px; position: sticky; top: -0.6em; z-index: 3;
-  margin: 0 -1.4em 0.9em; padding: 0.5em 1.4em 0.7em;
+  gap: 6px; padding: 0.8em 1.4em 0.7em;
   background: var(--content-bg-color); border-bottom: 1px solid var(--card-border-color);
 }
-#qualities > h1.ordner_titel { margin: 0.5em 0 0.5em; }
 
 #content h1:first-child { margin-top: 0.5em; }
 

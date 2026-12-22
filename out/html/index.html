@@ -82,7 +82,11 @@
                         <button class="tab_button" id="econ_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status.economy', 'econ_tab');"><svg class="ordner_icon voll" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V10.5l5.2 3.6v-3.6l5.2 3.6v-3.6l3.6 2.5V2.5h4.6V22z"/><path class="aus" d="M5.6 18h2.2M10.6 18h2.2M15.6 18h2.2"/></svg><svg class="ordner_icon strich" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V11l5 3v-3l5 3v-3l4 2.4V4h3.5v16.5zM2 20.5h20M6.5 17.5h2M11.5 17.5h2"/></svg>Wirtschaft</button>
                         <button class="tab_button" id="klima_tab" title="Öffnen; noch einmal klicken zum Schließen" onclick="window.changeTab('status.klima', 'klima_tab');"><svg class="ordner_icon voll" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5C2.5 9.5 9 3 21.5 2.5 22 14.5 15.5 21.5 3.5 20.5z"/><path class="aus" d="M2.5 21.5L15.5 8.5M8.6 15.4h5.6M12 12V7.6"/></svg><svg class="ordner_icon strich" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5C5 10.5 11 5 20 4c0 9-5.5 15.5-15 15.5zM5 19.5l8.5-8.5M9.5 15h4M12 12.5V9"/></svg>Klima</button>
                     </div>
-                    <div id="qualities">
+                    <!-- Fenster des offenen Ordners: feste Pillenleiste, darunter der scrollende Inhalt (spiel/reiter.js) -->
+                    <div id="ordner_fenster">
+                        <div id="ordner_pillen" class="sec_pills" role="tablist"></div>
+                        <div id="qualities">
+                        </div>
                     </div>
                 </div>
             </div>

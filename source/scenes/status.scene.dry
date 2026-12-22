@@ -135,9 +135,7 @@ var vice = '';
 var btp = Q.bundestag_president || 'Klöckner';
 document.getElementById('regierung_view').innerHTML = (gf ? '<p class="poll_note">Bis zur Kanzlerwahl bleibt die Regierung ' + G.chancellor + ' geschäftsführend im Amt.' + (Q.coalition_name && Q.coalition_name != 'keine' && Q.coalition_name != 'geschäftsführende Regierung' ? ' Nach der Wahl verhandelt: ' + Q.coalition_name + '.' : '') + '</p>' : '') + '<div class="gov_chart">' +
     '<div class="gov_row">' + card('Bundespräsident\*in', Q.president, slot(PERSON[Q.president])) + card('Bundestagspräsident\*in', btp, slot(PERSON[btp])) + '</div>' +
-    '<div class="gov_line"></div>' +
     '<div class="gov_row">' + card('Bundeskanzler\*in', G.chancellor, G.chancellor_party, true) + vice + '</div>' +
-    '<div class="gov_line"></div>' +
     '<div class="gov_cabinet">' + cabinet + '</div></div>';
 
 // Bundestag: 733 Sitze bis zur Wahl 2025 (20. Wahlperiode), danach 630; Verteilung nach größtem Rest

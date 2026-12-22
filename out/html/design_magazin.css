@@ -8,7 +8,7 @@
    - Volle Farbflächen ohne Verlauf, Rundung oder Schlagschatten; das Szenenfenster ist eine weiße Seite im schwarzen Rahmen.
    - Ausnahme sind die Karten: Sie sehen in beiden Designs aus wie Sammelkarten (weiß, abgerundet, eingebettetes Bild; game.css „Spielkarten“).
    - Auswahlmöglichkeiten wie im klassischen Design im umrahmten Kasten. Gelb (Textmarker) heißt bei Pillen und Kopfleiste: gewählt.
-   - Jeder Reiter hat eine eigene Farbe (--kachel), die sein Fenster als Kopf übernimmt. Weiße Schrift hat darauf mindestens 4,5 : 1.
+   - Jeder Reiter hat eine eigene Farbe (--kachel), die sein Fenster als Rahmen und Pillenleiste übernimmt. Weiße Schrift hat darauf mindestens 4,5 : 1.
    Lädt nach game.css und enthält nur, was sich vom anderen Design unterscheidet (siehe AGENTS.md, „Zwei Designs“).
    Umschalten: Einstellungen → Design (menue.js), window.setzeDesign im Kopf von index.html.
    ====================================================================================== */
@@ -35,8 +35,8 @@ body { --viz-font: var(--sans); }
 /* ======================================================================================
    Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px). Die Spielfläche reicht über die ganze Breite. Oben links liegt
    je Reiter ein farbiger Ordner: dunklere Rückwand mit schräger Lasche, ein Blatt Papier, davor der Deckel mit Symbol und Name.
-   Ein Klick öffnet darunter links ein scrollbares Fenster (#qualities, 40 % breit, mindestens 420 px) mit einem Kopf in der
-   Farbe des Ordners. Eine Bewegung in zwei Teilen: Der Deckel wächst nach unten (.tab_button::before, --ordner-steg), dann
+   Ein Klick öffnet darunter links ein Fenster (#ordner_fenster, 40 % breit, mindestens 420 px) mit Pillenleiste und Rahmen in der
+   Farbe des Ordners, der Rahmen so dick wie der des Szenenfensters (--rahmen). Eine Bewegung in zwei Teilen: Der Deckel wächst nach unten (.tab_button::before, --ordner-steg), dann
    geht aus genau dieser Breite das Fenster auf (ordnerFenster in spiel/reiter.js); Szenentext und Karten rücken so lange nach rechts.
    Noch einmal auf den Ordner schließt rückwärts (body.ordner-zu, Startzustand).
    ====================================================================================== */
@@ -70,7 +70,9 @@ body { --viz-font: var(--sans); }
   .ordner_icon .aus { fill: none; stroke: var(--kachel); stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: miter; }
   .ordner_icon .dick { stroke-width: 2.1; stroke-linecap: butt; }
   .ordner_icon .vorn { stroke: var(--kachel); stroke-width: 1.6; paint-order: stroke; }
-  #qualities { padding: 0 1.4em 1.2em; }
+  #qualities { padding: 1.1em 1.4em 1.2em; }
+  #ordner_fenster { border: var(--rahmen) solid var(--kopf); }
+  body.dark-mode #ordner_fenster { outline: 1px solid var(--card-border-color); }
 }
 
 /* Farben */
@@ -95,7 +97,7 @@ body.dark-mode {
   --tab-bg-color: #2a2a2a;
 }
 
-/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js): gehört zum Kopf des
+/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js): bildet den Kopf des
    Fensters und hat dessen Farbe, die gewählte Pille ist wie mit dem Textmarker angestrichen */
 .sec_pills button { font: 500 0.92em/1.2 var(--sans); padding: 0.4em 0.6em; border: 0; border-radius: 0; cursor: pointer; background: none; color: #fff; }
 .sec_pills button:hover { box-shadow: inset 0 -2px 0 var(--de-gold); }
@@ -103,8 +105,7 @@ body.dark-mode {
 .sec_pills button.hinweis::after { border-color: var(--kopf); }
 .sec_pills button:focus-visible { outline-color: #fff; }
 .sec_pills {
-  display: flex; flex-wrap: wrap; gap: 2px 4px; position: sticky; top: 0; z-index: 3;
-  margin: 0 -1.4em 1.2em; padding: 0 0.8em 0.75em; background: var(--kopf);
+  gap: 2px 4px; padding: 0.3em 0.8em 0.6em; background: var(--kopf);
 }
 
 #main_tab { --kachel: #151515; --ruecken: #4a4a4a; } #government_tab { --kachel: #d0021b; } #haushalt_tab { --kachel: #b84a00; } #poll_tab { --kachel: #1270ab; }
@@ -116,11 +117,12 @@ body.dark-mode {
 .tab_button { font-family: var(--sans); }
 
 /* Seite */
-#content { border: 6px solid var(--de-schwarz); box-shadow: none; padding: 1.5em 1.7em 1.6em; font-family: var(--serif); }
+body { --rahmen: 6px; } /* Szenenfenster und Ordnerfenster */
+#content { border: var(--rahmen) solid var(--de-schwarz); box-shadow: none; padding: 1.5em 1.7em 1.6em; font-family: var(--serif); }
 body.dark-mode { color-scheme: dark; }
 body.dark-mode:not(.hand-view) #content { outline: 1px solid var(--card-border-color); }
 #content p { text-indent: 0; }
-#content h1, #qualities > h1.ordner_titel, header h1, .fach_kopf h3 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; word-spacing: 0.06em; text-shadow: none; }
+#content h1, header h1, .fach_kopf h3 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; word-spacing: 0.06em; text-shadow: none; }
 #qualities h1 { font-family: var(--sans); text-transform: none; letter-spacing: 0; text-shadow: none; }
 #content h1 { font-size: 2.1em; font-weight: 400; line-height: 1.12; margin: 1.4em 0 0.7em; text-wrap: balance; hyphens: auto; -webkit-hyphens: auto; }
 #content h1:first-child { margin-top: 0.3em; }
@@ -138,11 +140,9 @@ body.hand-view .pinned-text-description, body.hand-view .deck-info {
   background: var(--de-schwarz); color: #fff; font: 600 12px/1 var(--sans); padding: 7px 12px;
 }
 
-/* Fenster der Reiter: Kopf in der Farbe der Kachel */
-#qualities { font-family: var(--sans); font-size: 0.92em; line-height: 1.4; }
+/* Fenster der Reiter */
+#ordner_fenster { font-family: var(--sans); font-size: 0.92em; line-height: 1.4; }
 #qualities h1 { font-size: 1.25em; font-weight: 700; text-align: left; }
-#qualities > h1.ordner_titel { margin: 0 -0.667em 0; padding: 0.42em 0.667em 0.38em; font-size: 2.1em; font-weight: 400; line-height: 1.1; background: var(--kopf); color: #fff; }
-#qualities > h1.ordner_titel .gl { color: inherit; text-decoration: none; }
 #qualities h2 { font-variant: normal; font-weight: 700; letter-spacing: 0; }
 .grp_label { font-size: 9.4px; letter-spacing: -0.02em; }
 .gl-pop { font-family: var(--sans); font-size: 0.82rem; border-width: 2px; }
@@ -174,8 +174,6 @@ body.dark-mode .titel .titel-zusatz { color: var(--de-gold); }
   .lage_r { padding: 2px 10px; }
   .lage_r:first-child { padding-left: 0; }
   #content { padding: 1.2em 1.1em 1.3em; }
-  .sec_pills { margin-left: -16px; margin-right: -16px; padding-left: 8px; padding-right: 8px; }
-  #qualities > h1.ordner_titel { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
 }
 @media screen and (max-width: 700px) {
   header h1 { font-size: min(4.4vw, 19px); } /* eine Zeile mit den Symbolen */

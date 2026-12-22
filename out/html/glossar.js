@@ -176,7 +176,7 @@
 
   // Reiter links: neu gezeichnete Inhalte verlinken (Szenentext: decorateContent in spiel/karten.js)
   window.addEventListener('load', function() {
-      var side = document.getElementById('qualities'), t = null;
+      var side = document.getElementById('ordner_fenster'), t = null; // Pillen und Inhalt
       if (!side) return;
       new MutationObserver(function() {
           if (t) return;
