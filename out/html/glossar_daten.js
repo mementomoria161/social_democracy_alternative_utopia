@@ -162,9 +162,9 @@
   });
   // ---- Erklärungen zu den Reitern (früher eigene Seiten der Bibliothek): Tooltip auf der Überschrift ----
   G.add({id: 'politik_reiter', title: 'So liest man den Reiter „Politik“', wide: true, terms: ['Parteien, Strömungen und Interessengruppen'], text: p(
-      '<b>Parteien</b>: Der Balken zeigt das Verhältnis zu uns, von der neutralen Mitte aus nach links (schlechter) oder rechts (besser). Oben steht, wer uns am nächsten ist; die Zahl links ist der Umfragewert.',
-      '<b>Strömungen</b>: Oben die Anteile der Strömungen in der Partei. Darunter ihr Unmut (je mehr Kästchen, desto größer) und welche Interessengruppen sie stärken (+) oder schwächen (−). Fett gedruckte Gruppen sind stärker als gewöhnlich und wirken deshalb gerade spürbar.',
-      '<b>Interessengruppen</b>: Die Linien zeigen Bündnisse (grün) und Konflikte (rot) der Gruppen untereinander, die Farbe eines Kreises ihr Verhältnis zu uns, seine Größe ihre Stärke. Darunter steht die Länge des Balkens für die Stärke; ▲ und ▼ zeigen, ob eine Gruppe gerade wächst oder schrumpft.',
+      '<b>Parteien</b>: Der Balken zeigt das Verhältnis zu uns, von der neutralen Mitte aus nach links (schlechter) oder rechts (besser). Oben steht, wer uns am nächsten ist.',
+      '<b>Strömungen</b>: Je breiter ein Abschnitt des Balkens, desto stärker ist die Strömung in der Partei. Seine Farbe zeigt ihren Unmut, von Grün (gering) bis Rot (hoch). Die Wege führen zu den Interessengruppen, die sie stärken (grün) oder schwächen (rot); je dicker, desto mehr.',
+      '<b>Interessengruppen</b>: Die Linien zeigen Bündnisse (grün) und Konflikte (rot) der Gruppen untereinander, die Größe eines Kreises die Stärke der Gruppe. Darunter steht die Länge des Balkens für die Stärke, das Kästchen für das Verhältnis zu uns; ▲ und ▼ zeigen, ob eine Gruppe gerade wächst oder schrumpft.',
       'Die Stärke einer Interessengruppe folgt Wirtschaftslage, Ereignissen und Politik. Starke Gruppen verschieben die Strömungen in der Partei und machen manche Vorhaben leichter oder schwerer. Mit der Karte „Bündnisarbeit“ lässt sich das Verhältnis zu einer Gruppe gezielt verbessern oder auf Abstand gehen.')});
   // Umfragemodell (post_event: GRAVITY bis November 2026, danach Umfragetrend), Text wörtlich aus der früheren Bibliotheksseite
   G.add({id: 'sonntagsfrage', title: 'Wie sich Umfragen bewegen', wide: true, terms: ['Sonntagsfrage'], text: function(Q) {

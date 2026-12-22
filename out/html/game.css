@@ -829,37 +829,24 @@ body {
 .pol_name { font-weight: 700; line-height: 1.15; }
 .pol_gruppe .pol_name { font-size: 0.96em; }
 .pol_wort { text-align: right; line-height: 1.15; }
-/* Parteien */
-.pol_kopf, .pol_partei { display: grid; grid-template-columns: 4.3em 5.4em minmax(0, 1fr) 6.6em; align-items: center; gap: 0 0.9em; }
-.pol_kopf { font-size: var(--side-small); margin-bottom: 0.4em; grid-template-columns: calc(4.3em / 0.85) calc(5.4em / 0.85) minmax(0, 1fr) calc(6.6em / 0.85); }
-.pol_skala { display: flex; justify-content: space-between; }
-.pol_skala i { font-style: normal; }
-.pol_partei { margin-bottom: 5px; }
-.pol_partei:hover, .pol_partei.sel, .pol_fac:hover, .pol_fac.sel, .pol_gruppe:hover, .pol_gruppe.sel { background: var(--viz-soft); }
-.pol_wert { font-size: 1.55em; line-height: 1; padding: 0.42em 0; text-align: center; font-variant-numeric: tabular-nums; width: calc(4.3em / 1.55); }
-.pol_wert small { font-size: 0.6em; }
-.pol_partei .pol_name { font-size: 1.1em; }
-.pol_achse { position: relative; align-self: stretch; background: linear-gradient(currentColor, currentColor) 50% 0 / 2px 100% no-repeat, var(--viz-soft); }
-.pol_achse i { position: absolute; top: 22%; bottom: 22%; min-width: 4px; }
-/* Strömungen */
-#qualities h2.pol_titel { margin-top: 0; }
-.pol_kraefte { display: flex; gap: 2px; height: 3.6em; margin-bottom: 0.7em; }
-.pol_kraefte > div { flex: 0 1 0; min-width: 0; display: flex; align-items: flex-end; padding: 0.4em; box-sizing: border-box; overflow: hidden; font-weight: 700; line-height: 1.1; }
-.pol_kraefte span { min-width: 0; font-size: 0.92em; }
-.pol_kraefte > .sel { box-shadow: inset 0 -5px 0 var(--de-gold); }
-.pol_fac { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15em 1em; padding: 0.55em 0.4em 0.55em 1.3em; border-top: 1px solid var(--card-border-color); }
-.pol_farbe { position: absolute; left: 0; top: 0.55em; bottom: 0.55em; width: 0.6em; }
-.pol_fac_kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7em; }
-.pol_fac_kopf b { font-size: 1.15em; }
-.pol_unmut { display: flex; align-items: center; gap: 0.6em; }
-.pol_stufen { display: flex; gap: 2px; }
-.pol_stufen i { width: 0.75em; height: 0.75em; background: color-mix(in srgb, var(--text-color) 14%, var(--content-bg-color)); }
-.pol_einfluss { grid-column: 1 / -1; line-height: 1.3; }
-#qualities .pol_einfluss p { margin: 0; padding-left: 1.1em; text-indent: -1.1em; }
-.pol_einfluss .gl:not(:hover) { text-decoration: none; } /* Erklärung beim Zeigen, aber keine Zeile voller Striche */
-.plus, .minus { display: inline-block; width: 1.1em; text-indent: 0; font-style: normal; font-weight: 700; }
-.plus { color: var(--viz-good); }
-.minus { color: var(--viz-bad); }
+/* Parteien: Liste wie .gov_table, Balken in Parteifarbe wie die Säulen der Sonntagsfrage, neutrale Mitte als Linie */
+.pol_parteien { width: 100%; border-collapse: collapse; }
+.pol_parteien td { padding: 0.3em 0.9em 0.3em 0; white-space: nowrap; vertical-align: middle; }
+.pol_parteien td:first-child { padding-right: 0.2em; }
+.pol_parteien .pol_achse { position: relative; width: 100%; padding: 0; background: linear-gradient(var(--text-color), var(--text-color)) 50% 0 / 1px 100% no-repeat; }
+.pol_achse i { position: absolute; top: 2px; bottom: 2px; min-width: 2px; }
+.pol_parteien tr:hover, .pol_parteien tr.sel, .pol_gruppe:hover, .pol_gruppe.sel { background-color: var(--viz-soft); }
+/* Strömungen: Abschnitte des Balkens, darunter die Wege */
+.pol_kraefte { display: flex; gap: 3px; }
+.pol_kraefte > div { box-sizing: border-box; min-height: 5em; padding: 0.45em 0.4em; overflow: hidden; line-height: 1.12; transition: opacity 0.15s; }
+.pol_kraefte b, .pol_kraefte span { display: block; }
+.pol_kraefte b { font-size: 0.96em; }
+.pol_kraefte span { margin-top: 0.2em; font-size: 0.92em; }
+.pol_kraefte > .dim { opacity: 0.3; }
+.grp_edge.pos { stroke: var(--viz-pos); }
+.grp_edge.neg { stroke: var(--viz-neg); }
+.grp_line { display: inline-block; width: 1.4em; height: 4px; margin-right: 0.35em; vertical-align: middle; background: var(--viz-pos); }
+.grp_line.neg { background: var(--viz-neg); }
 /* Interessengruppen: Netz und Übersicht */
 #grp_graph { display: block; overflow: visible; max-width: 100%; }
 .grp_edge { fill: none; stroke-linecap: round; transition: stroke-opacity 0.15s; }
@@ -871,8 +858,10 @@ body {
 .grp_node.inaktiv .grp_dot { fill: var(--content-bg-color); stroke-dasharray: 3 3; }
 .grp_node.sel .grp_dot, .grp_node:focus-visible .grp_dot { stroke: var(--text-color); stroke-width: 3; }
 .grp_label { fill: currentColor; font-size: 12.5px; paint-order: stroke; stroke: var(--content-bg-color); stroke-width: 4px; stroke-linejoin: round; }
+.wege .grp_label { font-size: 11.5px; }
 .pol_gruppen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45em 1.6em; }
 .pol_gruppe { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2em 0.6em; align-items: end; }
+.pol_wort i { display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.35em; vertical-align: -0.05em; }
 .pol_gruppe.inaktiv .pol_name { font-weight: 400; }
 .pol_staerke { grid-column: 1 / -1; height: 6px; background: var(--viz-soft); }
 .pol_staerke i { display: block; height: 100%; }
@@ -884,18 +873,12 @@ body {
 .grp_trend.up { color: var(--viz-good); }
 .grp_trend.down { color: var(--viz-bad); }
 @media screen and (max-width: 560px) {
-  .pol_kopf, .pol_partei { grid-template-columns: 3.6em 4.6em minmax(0, 1fr) 5.4em; gap: 0 0.5em; }
-  .pol_wert { width: calc(3.6em / 1.55); }
-  .pol_skala i:nth-child(2) { display: none; }
-  .grp_label { font-size: 11px; }
+  .grp_label, .wege .grp_label { font-size: 11px; }
+  .pol_kraefte > div { padding: 0.4em 0.25em; }
   .pol_gruppen { grid-template-columns: minmax(0, 1fr); }
 }
 @media screen and (max-height: 780px) { /* niedrige Fenster: enger, damit die Ansicht möglichst auf eine Seite passt */
-  .pol_kraefte { height: 2.4em; margin-bottom: 0.4em; }
-  .pol_fac { padding-top: 0.3em; padding-bottom: 0.3em; line-height: 1.25; }
-  .pol_farbe { top: 0.3em; bottom: 0.3em; }
-  .pol_einfluss { font-size: 0.94em; line-height: 1.2; }
-  .pol_gruppen { row-gap: 0.25em; }
+  .pol_gruppen { row-gap: 0.25em; font-size: 0.92em; }
   .grp_legend { margin: 0.4em 0; }
 }
 
