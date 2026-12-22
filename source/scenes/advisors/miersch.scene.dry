@@ -21,7 +21,7 @@ title: Die Fraktion zusammenhalten
 subtitle: Miersch vermittelt zwischen den Flügeln und stärkt die Mitte.
 unavailable-subtitle: [? if advisor_action_timer > 0 : Noch [+ advisor_action_timer +] Monate bis zur nächsten Beratungsaktion. ?]
 choose-if: advisor_action_timer = 0
-on-arrival: advisor_action_timer = 5; advisor_action_time = time; center_strength += 10; left_strength -= 5; labor_strength -= 5; neorevisionist_strength -= 5; center_dissent -= 10
+on-arrival: advisor_action_timer = 5; center_strength += 10; left_strength -= 5; labor_strength -= 5; neorevisionist_strength -= 5; center_dissent -= 10
 
 Die Flügel der Fraktion sind eingehegt, die Parteimitte ist gestärkt.
 

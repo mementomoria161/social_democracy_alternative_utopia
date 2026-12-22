@@ -34,7 +34,7 @@ subtitle: -1 politisches Kapital
 max-visits: 1
 choose-if: budget >= 1
 unavailable-subtitle: Dafür fehlt das politische Kapital.
-on-arrival: fachkraefte_choice = 1; budget -= 1; gr_bda += 4; gr_dgb += 1; mig_dev -= 2; old_middle_spd += 0.5*(1-dissent); neorevisionist_dissent += 2; union_relation += 1; impuls_bip += 0.1
+on-arrival: budget -= 1; gr_bda += 4; gr_dgb += 1; mig_dev -= 2; old_middle_spd += 0.5*(1-dissent); neorevisionist_dissent += 2; union_relation += 1; impuls_bip += 0.1
 
 Wer im Ausland Pflegekraft oder Elektriker\*in geworden ist, bekommt künftig binnen drei Monaten eine Entscheidung. Arbeitgeber und Gewerkschaften loben das Paket, und für ein paar Wochen redet das Land über Arbeit statt über Abschiebungen.
 
@@ -42,7 +42,7 @@ Wer im Ausland Pflegekraft oder Elektriker\*in geworden ist, bekommt künftig bi
 title: Die Westbalkanregelung ausweiten, mit Tarifbindung als Bedingung.
 subtitle: Kostenlos
 max-visits: 1
-on-arrival: fachkraefte_choice = 2; gr_bda += 3; gr_dgb += 1; mig_dev -= 1; labor_dissent -= 1; impuls_bip += 0.1
+on-arrival: gr_bda += 3; gr_dgb += 1; mig_dev -= 1; labor_dissent -= 1; impuls_bip += 0.1
 
 Mehr Menschen aus dem Westbalkan dürfen kommen, aber nur in Betriebe mit Tarifvertrag. Die Bauwirtschaft ist zufrieden, die Gewerkschaften auch.
 
@@ -71,6 +71,6 @@ title: Erst Begrenzung, dann Fachkräfte: den Dänischen Kurs fahren.
 subtitle: Kostenlos. Die Parteilinke wird protestieren.
 view-if: player = "spd"
 max-visits: 1
-on-arrival: fachkraefte_choice = 3; mig_dev += 1; neorevisionist_dissent -= 4; left_dissent += 4; gr_bda -= 3; union_relation += 2; rural_spd += 0.5*(1-dissent)
+on-arrival: mig_dev += 1; neorevisionist_dissent -= 4; left_dissent += 4; gr_bda -= 3; union_relation += 2; rural_spd += 0.5*(1-dissent)
 
 Wir stellen die Begrenzung in den Vordergrund und verschieben das Fachkräftepaket. Die Arbeitgeber sind enttäuscht, und das Thema Migration bleibt ganz oben auf der Tagesordnung.

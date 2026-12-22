@@ -4,7 +4,7 @@ go-to: post_event if started = 1; start_menu if started = 0
 
 @start_menu
 # party-ok: Sozialdemokratie (Spieltitel)
-# Hauptmenü im Vollbild (game.js decorateContent setzt body.titelbild, game.css „Hauptmenü“)
+# Hauptmenü im Vollbild (spiel/karten.js decorateContent setzt body.titelbild, game.css „Hauptmenü“)
 new-page: true
 set-bg: img/reichstag_flagge.jpg
 go-to: start_menu_2
@@ -29,10 +29,11 @@ go-to: start_menu
 
 
 @debug_start
+view-if: debug_menu = 1
 # party-ok: SPD (der Debug-Schnellstart spielt immer die SPD)
 subtitle: Überspringt Einleitung und Prolog (normale Schwierigkeit, SPD, Neuwahl im Februar 2025) und spielt zufällig bis Januar 2025.
 # Debug: runs the on-arrival actions of the first choices (root.start, choose_spd, ampel_aus.frueh) and jumps to main.
-# debug_autoplay: game.js (debugStep) picks random choices until time reaches this value (3 = Januar 2025).
+# debug_autoplay: spiel/karten.js (debugStep) picks random choices until time reaches this value (3 = Januar 2025).
 on-arrival: {!
 var g = this.game.scenes;
 this._runActions(g['root.start'].onArrival);
@@ -46,6 +47,8 @@ go-to: main
 @start
 on-arrival: {!
 Q.started = 1;
+// „Beginnen (Debug)“ nur beim lokalen Entwickeln oder mit ?debug in der Adresse
+Q.debug_menu = typeof window != 'undefined' && window.location && (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname) || /[?&]debug\b/.test(window.location.search)) ? 1 : 0;
 // Spielerpartei (Durchgang 4.2, Konvention in PORT_2026.md): 'spd' or 'linke'. The engine slot "spd" is always the
 // player party; root.choose_linke swaps the slots spd <-> linke. Names and colours are read from these qualities:
 // pp_* = player party, op_* = the other left party (slot "linke"), f_* = display names of the five factions.
@@ -78,14 +81,13 @@ Q.annual_income = 0;
 Q.saves_disabled = 0;
 Q.discard_disabled = 0;
 Q.hand_size = 3;
-Q.debug_autoplay = 0; // Debug-Modus: zufällig weiterspielen bis zu diesem Monat (game.js debugStep)
+Q.debug_autoplay = 0; // Debug-Modus: zufällig weiterspielen bis zu diesem Monat (spiel/karten.js debugStep)
 Q.starting_dissent = 1; // default dissent = normal
 Q.starting_relations = 1;
 Q.shuffle_leadership_enabled = 0;
 Q.cabinet_enabled = 0;
 
 // legacy from the Weimar version (president dismissing the government). The Bundespräsident cannot do this.
-Q.hindenburg_enabled = 0;
 
 // party resources
 Q.starting_resources = 2;
@@ -120,7 +122,6 @@ Q.neorevisionist_dissent = 10;
 Q.unions_independent = 0;
 Q.centrists_resign = 0;
 Q.left_split = 0;
-Q.reformists_resigned = 0;
 
 // have we discovered the "Dänischer Kurs" faction?
 Q.neorevisionism = 0;
@@ -131,8 +132,6 @@ Q.crisis_urgency = 1;
 Q.black_thursday_seen = 1;
 // nazi_urgency: how seriously the SPD takes the threat from the AfD - scale from 0 to 10.
 Q.nazi_urgency = 2;
-// radicalization indicates how radical the SPD's rhetoric is - scale from 0 to 10.
-Q.radicalization = 0;
 // Support for an investment offensive (Investitionsoffensive) - successor of the WTB plan
 Q.wtb_support = 0;
 // Support for a peace-oriented foreign policy within the SPD relative to the start
@@ -176,18 +175,14 @@ Q.union_leader = "Merz";
 Q.union_party_leader = "Merz";
 Q.afd_leader = "Weidel";
 // Kanzlerkandidat der Grünen 2025 (Robert Habeck); the Union candidate is union_leader
-Q.gruene_leader = "Habeck";
 // SPD-Spitzenkandidat*in for the early election (set in events/k_frage, SPD-specific)
 Q.spd_candidate = "Scholz";
 
 // relationship with the Bundespräsident
-Q.hindenburg_relation = 60;
-Q.hindenburg_dissent = 0;
 
 // Does the SPD lead strong state governments (Länder / Bundesrat)?
 // legacy name from the Weimar version (Prussia).
 Q.spd_prussia = 1;
-Q.prussian_government = "SPD";
 
 // Protest movements (replacing the Weimar paramilitaries)
 // strength = mobilization potential (thousands of people), radicalism = radicalization (0-1+)
@@ -195,28 +190,22 @@ Q.prussian_government = "SPD";
 Q.starting_demo_strength = 1500;
 Q.demo_strength = 1500;
 Q.demo_radicalism = 0.01;
-Q.women_in_demo = 0;
 Q.demo_banned = 0;
 // bauern = Bauern- und Mittelstandsproteste - close to Union/BSW/AfD
 Q.bauern_strength = 100;
 Q.bauern_radicalism = 0.4;
 Q.bauern_banned = 0;
-Q.bauern_banned_prussia = 0;
 // rechts = rechte Straßenmobilisierung - close to the AfD
 Q.rechts_strength = 60;
 Q.rechts_radicalism = 0.6;
 Q.rechts_banned = 0;
-Q.rechts_banned_prussia = 0;
 // klima = Klimabewegung (Fridays for Future, Letzte Generation) - close to Grüne/Linke
 Q.klima_strength = 300;
 Q.klima_radicalism = 0.3;
 Q.klima_banned = 0;
-Q.klima_banned_prussia = 0;
 
 // state institutions: Bundespolizei/Verfassungsschutz (interior), Landespolizeien (prussian), Bundeswehr
 // loyalty = Verfassungstreue
-Q.interior_police_strength = 55;
-Q.interior_police_radicalism = 1;
 Q.interior_police_loyalty = 0.75;
 
 Q.prussian_police_strength = 270;
@@ -224,7 +213,6 @@ Q.prussian_police_radicalism = 1;
 Q.prussian_police_loyalty = 0.8;
 
 Q.bundeswehr_strength = 182;
-Q.bundeswehr_radicalism = 1;
 Q.bundeswehr_loyalty = 0.8;
 
 // The state of the country
@@ -237,7 +225,6 @@ Q.socialism = 45;
 // pro_republic: Vertrauen in die Demokratie (support for the democratic parties)
 Q.pro_republic = 62;
 
-Q.emergency_rule = 0;
 
 // constitutional reform level
 Q.constitutional_reform = 0;
@@ -247,9 +234,7 @@ Q.voting_age_16 = 0;
 Q.kinderrechte_gg = 0;
 Q.volksentscheide = 0;
 // reduction in presidential powers - the Bundespräsident is largely ceremonial
-Q.presidential_powers = 3;
 // allows banning of anti-constitutional parties (Art. 21 GG)
-Q.constitutional_protection = 1;
 Q.linke_banned = 0;
 Q.afd_banned = 0;
 
@@ -264,7 +249,7 @@ Q.starting_budget = 2;
 Q.budget = 2;
 
 // Bundeshaushalt in Mrd. Euro (Haushalt-Reiter, government_affairs/bundeshaushalt): reale Sollwerte stehen in
-// HH_REAL (out/html/game.js), hier nur die Änderungen durch das Spiel je Posten und der freie Haushaltsspielraum.
+// HH_REAL (out/html/spiel/haushalt.js), hier nur die Änderungen durch das Spiel je Posten und der freie Haushaltsspielraum.
 // (budget oben ist seit Dezember 2026 das „politische Kapital“, die Ressource für Regierungsaktionen.)
 Q.hh_spielraum = 0;
 Q.hh_soziales = 0; Q.hh_verteidigung = 0; Q.hh_zinsen = 0; Q.hh_verkehr = 0; Q.hh_bildung = 0;
@@ -284,7 +269,6 @@ Q.impuls_alq = 0; Q.impuls_infl = 0; Q.impuls_bip = 0; Q.poll_shock = {}; Q.poll
 Q.rentner = 32; // Rentner*innen
 
 // average gross income in euros/month (Destatis 2025, Vollzeit)
-Q.income = 4600;
 
 // inflation (Destatis, Verbraucherpreisindex November 2024: 2,2 %)
 Q.inflation = 2.2;
@@ -292,7 +276,6 @@ Q.inflation = 2.2;
 // economic growth (Destatis, BIP 2024: -0,2 % in der ersten Schätzung vom Januar 2025, später auf -0,5 % revidiert)
 Q.economic_growth = -0.2;
 // Trendwachstum, zu dem die Konjunktur ab Dezember 2026 zurückkehrt (post_event, erklärt im Tooltip zur Sonntagsfrage)
-Q.growth_trend = 0.4;
 
 // economic expansion timer
 Q.economic_expansion = 0;
@@ -469,7 +452,6 @@ Q.linke_coalition_dissent = 0;
 Q.spd_toleration = 0;
 
 // is the current government a minority government?
-Q.minority_government = 1;
 
 // ministries - which parties control the ministries? (cabinet Scholz, November 2024;
 // after the election post_event replaces these names by the default ministers of the new parties)
@@ -493,22 +475,16 @@ Q.agriculture_minister_party = 'Grüne';
 // Events: what has occurred?
 Q.panzerkreuzer_seen = 0;
 Q.panzerkreuzer_funded = 0;
-Q.panzerkreuzer_failed = 0;
-Q.unemployment_insurance_seen = 0;
 // unemployment insurance event is seen if the unemployment level is at least 4 more than the threshold...
 Q.unemployment_insurance_threshold = 6;
 Q.blutmai = 0;
 
 // have we reformed these institutions to be more democratic?
 Q.judicial_reform = 0;
-Q.bureaucratic_reform = 0;
-Q.military_reform = 0;
 Q.womens_rights = 0;
 // level of welfare relative to 1928 (can go negative)
 Q.welfare = 0;
 // level of support for farmers
-Q.agricultural_policy = 0;
-Q.land_reform = 0;
 // works-creation programs (i.e. WTB-plan) - how much have they implemented?
 Q.works_program = 0;
 Q.wtb_implemented = 0;
@@ -549,9 +525,7 @@ Q.electoral_threshold = 5;
 
 // our conduct in the government, and the conduct of our coalition opponents.
 // did the SPD vote against the previous government in a vote of no confidence?
-Q.spd_no_confidence = 0;
 // was the last SPD government taken down in a vote of no confidence by right-wing coalition partners?
-Q.no_confidence_against_spd = 0;
 
 // Advisors/Leaders
 Q.n_advisors = 3;
@@ -561,26 +535,24 @@ Q.n_advisors = 3;
 Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             'fundraising', 'ideology',
             'inter_party_relationships', 'international_relations',
-            'iron_front', 'media', 'enemies',
-            'party_organizations', 'rally', 'reichsbanner',
+            'demokratiebuendnis', 'media', 'enemies',
+            'party_organizations', 'rally', 'demokratiebewegung',
             'shuffle_leadership', 'streetfighting', 'peoples_party',
             'party_disunity', 'buendnis',
             // govt
             'agricultural_policy', 'domestic_enemies', 'fiscal_policy', 'bundeshaushalt',
             'foreign_policy', 'judiciary', 'labor_affairs', 'military_policy',
-            'police', 'prussian_affairs', 'shuffle_cabinet', 'social_welfare',
+            'police', 'laenderpolitik', 'shuffle_cabinet', 'social_welfare',
             'homosexual_rights', 'economic_policy', 'coalition_affairs',
-            'war_guilt', 'womens_rights', 'economic_democracy',
+            'rechte_netzwerke', 'womens_rights', 'economic_democracy',
             'dealing_with_toleration',
             'constitutional_reform', 'labor_rights',
             'education_science', 'curriculum',
             // events
             'emergency_cuts', 'unemployment_insurance',
-            'rechts_ban', 'bauern_ban', 'papen_chancellor',
-            'linke_policy', 'linke_ultimatum', 'popular_front_dispute',
+            'linke_ultimatum',
             'high_inflation', 'banking_crisis', 'march_on_berlin',
-            'understanding_enemy', 'schleichers_schemes',
-            'hindenburg_dismissal'];
+            'understanding_enemy'];
 Q.advisor_action_timer = 0;
 // party affairs timers
 Q.confronting_nazis_timer = 0;
@@ -589,19 +561,18 @@ Q.fundraising_timer = 0;
 Q.ideology_timer = 0;
 Q.inter_party_relationships_timer = 0;
 Q.international_relations_timer = 0;
-Q.iron_front_timer = 0;
+Q.demokratiebuendnis_timer = 0;
 Q.media_timer = 0;
 Q.enemies_timer = 0;
 Q.party_organizations_timer =  0;
 Q.rally_timer = 0;
-Q.reichsbanner_timer = 0;
+Q.demokratiebewegung_timer = 0;
 Q.shuffle_leadership_timer = 0;
 Q.streetfighting_timer = 0;
 Q.peoples_party_timer = 0;
 // n_elections is the number of elections that have happened since the start of the game.
 Q.n_elections = 0;
 // number of elections without a clear majority.
-Q.no_majority_elections = 0;
 // elections are not on a timer, but rather there is an indicator for whether you're in an electoral cycle.
 // government affairs timers
 Q.agricultural_policy_timer = 0;
@@ -614,10 +585,10 @@ Q.judiciary_timer = 0;
 Q.labor_affairs_timer = 0;
 Q.military_policy_timer = 0;
 Q.police_timer = 0;
-Q.prussian_affairs_timer = 0;
+Q.laenderpolitik_timer = 0;
 Q.shuffle_cabinet_timer = 0;
 Q.social_welfare_timer = 0;
-Q.war_guilt_timer = 0;
+Q.rechte_netzwerke_timer = 0;
 Q.womens_rights_timer = 0;
 Q.homosexual_rights_timer = 0;
 Q.economic_democracy_timer = 0;
@@ -625,17 +596,13 @@ Q.coalition_affairs_timer = 0;
 // event timers
 Q.emergency_cuts_timer = 0;
 Q.unemployment_insurance_timer = 0;
-Q.rechts_ban_timer = 0;
-Q.bauern_ban_timer = 0;
 Q.linke_ultimatum_timer = 0;
 Q.march_on_berlin_timer = 0;
-Q.hindenburg_dismissal_timer = 0;
 
 
 // the next Bundestag election is not scheduled yet: regularly it would be due in September 2025;
 // events/ampel_aus sets the early election (historically 23 February 2025).
 // After each election bundestagswahl sets the next one four years later (early 2029).
-Q.in_election = 0;
 Q.election_scheduled = 0;
 Q.election_date_text = "";
 Q.next_election_year = 2025;
@@ -652,7 +619,6 @@ Q.vf_month = 0;
 Q.prolog_laws = 0;
 Q.bundestag_dissolved = 0;
 // main campaign theme 2025 (wahlprogramm_2025)
-Q.wahlkampf_thema = "";
 // Grundgesetzänderung März 2025: 0 = abgelehnt/nicht erfolgt, 1 = nur Verteidigung, 2 = Sondervermögen 500 Mrd.
 Q.sondervermoegen = 0;
 // result of the SPD-Mitgliedervotum on the coalition agreement (yes share in %)
@@ -667,7 +633,7 @@ Q.ampel_aus_seen = 0;
 Q.young_plan_seen = 0; Q.austrian_parliament_seen = 0; Q.austrian_civil_war_seen = 0;
 // Sitzanteil Union + SPD + Grüne nach einer Bundestagswahl (events/bundestagswahl, Koalitionswahl der Union)
 Q.mitte_coalition = 0;
-// Bundespräsidentenwahl 30.01.2027 (events/presidential_election_1932, events/bundesversammlung_linke_2027): AfD-Kandidat
+// Bundespräsidentenwahl 30.01.2027 (events/bundespraesidentenwahl_2027, events/bundesversammlung_linke_2027): AfD-Kandidat
 // Thomas Berthold (real nominiert am 14.11.2026); afd_president = 1, wenn er gewählt wird (Spielende); Unterstützung und
 // Stimmen der Kandidaturen (Aigner = hindenburg_*, Trabert = thalmann_*, Schwesig, AfD = hitler_*), Wahlgang, Linke-Entscheidung
 Q.afd_candidate = "Berthold"; Q.afd_president = 0;
@@ -680,12 +646,12 @@ Q.union_alt = 0; Q.minderheit_seen = 0; Q.minderheit_frist = 0;
 // Realitätscheck Etappe 2 (Nov. 2026): reale Ereignisse 2026–2028 (events/golfkrieg_2026, tankrabatt_2026, tankrabatt_herbst_2026,
 // rentenkommission, sachsen_anhalt_mp_2026, spd_parteitag_2027, berlin_r2g_2027, saarland_2027, niedersachsen_2027,
 // bayern_hessen_2028, haushaltswoche). oil_shock/tankrabatt: Kraftstoffanteil im Energiepreisindex (climate_data);
-// rente_reform 0–4; sa_mp 0 offen/1 Siegmund/2 demokratisch/3 Neuwahl; spd_vorsitz_2027 0/1 Klingbeil-Schwesig/2 Heil-Duo;
-// berlin_r2g 1 = Rot-Grün-Rot unter Eralp; saar_lost, nds_lost; csu_stark (K-Frage); invest_bonus (Wachstumstrend).
-Q.golfkrieg_seen = 0; Q.oil_shock = 0; Q.tankrabatt = 0; Q.tankrabatt_seen = 0; Q.tankrabatt2_seen = 0; Q.kp_klimageld_debatte = 0;
-Q.rente_reform = 0; Q.sa_mp_seen = 0; Q.sa_mp = 0; Q.afd_land = 0; Q.spd_parteitag_2027_seen = 0; Q.spd_vorsitz_2027 = 0;
-Q.berlin_r2g_seen = 0; Q.berlin_r2g = 0; Q.saarland_2027_seen = 0; Q.saar_lost = 0; Q.nds_2027_seen = 0; Q.nds_lost = 0;
-Q.rentenkommission_seen = Q.rentenkommission_seen || 0; Q.union_kfrage_seen = 0; Q.union_kandidat = 0; Q.mv_lost = Q.mv_lost || 0; Q.rp_lost = Q.rp_lost || 0; Q.spd_kandidatur_seen = 0; Q.spd_rueckenwind = 0; Q.lk_r2g_projekt_seen = 0; Q.ziele_n = ''; for (var zi = 1; zi <= 8; zi++) Q['ziel_' + zi] = ''; Q.left_split_warn = 0; Q.halbzeit_alq = 0; Q.ende_afd = 0; Q.ende_pp = 0; Q.president_full = '';
+// sa_mp 0 offen/1 Siegmund/2 demokratisch/3 Neuwahl; spd_vorsitz_2027 0/1 Klingbeil-Schwesig/2 Heil-Duo;
+// saar_lost, nds_lost; csu_stark (K-Frage); invest_bonus (Wachstumstrend).
+Q.golfkrieg_seen = 0; Q.oil_shock = 0; Q.tankrabatt = 0; Q.tankrabatt_seen = 0;
+Q.sa_mp_seen = 0; Q.sa_mp = 0; Q.spd_parteitag_2027_seen = 0; Q.spd_vorsitz_2027 = 0;
+Q.saar_lost = 0; Q.nds_2027_seen = 0; Q.nds_lost = 0;
+Q.rentenkommission_seen = Q.rentenkommission_seen || 0; Q.union_kfrage_seen = 0; Q.union_kandidat = 0; Q.mv_lost = Q.mv_lost || 0; Q.rp_lost = Q.rp_lost || 0; Q.spd_kandidatur_seen = 0; Q.spd_rueckenwind = 0; for (var zi = 1; zi <= 8; zi++) Q['ziel_' + zi] = ''; Q.left_split_warn = 0; Q.ende_afd = 0; Q.ende_pp = 0; Q.president_full = '';
 Q.by_he_2028_seen = 0; Q.csu_stark = 0; Q.afd_land_stark = 0; Q.haushaltswoche_last = 0; Q.invest_bonus = 0;
 Q.schwesig_campaign = 0; Q.gruene_support_schwesig = 0; Q.linke_support_schwesig = 0; Q.spd_support_thalmann = 0;
 Q.hitler_support_hindenburg = 0; Q.election_round = 0; Q.bv_mode = 0; Q.bv_round = 0;
@@ -698,10 +664,9 @@ Q.mig_sal = 33; Q.mig_dev = 0; Q.mig_asyl = 191; Q.mig_crisis_seen = 0;
 Q.profil = 0; Q.kampagne = 0; Q.kampagne_applied = 0; Q.kampagne_card = 0; Q.pp_snap = 0;
 // Linke-Spiel: Duldung einer Regierung der Mitte gegen die AfD nach einer Bundestagswahl (events/bundestagswahl.lk_duldung)
 Q.lk_duldung = 0;
-// Zollkrieg 2027 (events/black_thursday) nur in rund einem Drittel der Spiele; zollkrieg_2027 = er hat stattgefunden
+// Zollkrieg 2027 (events/zollkrieg) nur in rund einem Drittel der Spiele; zollkrieg_2027 = er hat stattgefunden
 Q.zollkrieg_roll = Math.random(); Q.zollkrieg_2027 = 0;
 Q.mig_crisis_year = Math.random() < 0.45 ? 2027 + Math.floor(Math.random() * 3) : 0;
-Q.k_frage_seen = 0;
 Q.restgesetze_seen = 0;
 Q.vertrauensfrage_seen = 0;
 Q.wahlprogramm_seen = 0;
@@ -713,7 +678,6 @@ Q.mitgliedervotum_seen = 0;
 Q.kanzlerwahl_seen = 0;
 Q.gf_gov = 0;
 Q.poll_real = 0;
-Q.hamburg_2025_seen = 0;
 Q.zollstreit_2025_seen = 0;
 Q.spd_parteitag_2025_seen = 0;
 Q.verfassungsrichterwahl_seen = 0;
@@ -726,14 +690,11 @@ Q.rentenpaket_2025_seen = 0;
 // centrist: party leadership
 Q.bas_advisor = 0; // Bärbel Bas, Bundestagspräsidentin, ab Juni 2025 Parteivorsitzende
 Q.klingbeil_advisor = 1; // Lars Klingbeil, Parteivorsitzender
-Q.klingbeil_dead = 0; // legacy flag (Weimar version: death of Hermann Müller); never set
-Q.crispien_advisor = 0; // unused
 Q.miersch_advisor = 0; // Matthias Miersch, Generalsekretär, ab Mai 2025 Fraktionsvorsitzender
 
 // left advisors
 Q.esken_advisor = 1; // Saskia Esken, Parteivorsitzende bis Juni 2025
 Q.stegner_advisor = 0; // Ralf Stegner
-Q.stegner_dead = 0; // legacy flag; never set
 Q.tuermer_advisor = 0; // Philipp Türmer, Juso-Vorsitzender
 Q.kuehnert_advisor = 0; // Kevin Kühnert
 
@@ -782,14 +743,11 @@ Q.silberlocke_seen = 0;
 Q.spitzenduo_seen = 0;
 Q.linke_parteitag_2025_seen = 0;
 Q.grundmandat = 0;
-Q.bv_left = 0;
-Q.bv_right = 0;
 // Durchgang 4.3 (Linke-Inhalte): Haustürwahlkampf, Mitgliederboom 2025 (0/1/2) und Integration der Neumitglieder,
 // Mieten-Kampagne (Stärke), Gehaltsdeckel der Abgeordneten, Nahost-Debatte in der Partei (for a later groups tab:
-// palestine_debate = intensity of the internal conflict, palestine_stance = -1 Israel-solidarity line / 0 balance / 1 close
-// to the Palestine movement), Berlin-Wahl 2026 (berlin_2026: 0 = not yet, 1 = Linke strongest, 2 = Linke in a coalition, 3 = opposition)
+// palestine_debate = intensity of the internal conflict), Berlin-Wahl 2026 (berlin_2026: 0 = not yet, 1 = Linke strongest, 2 = Linke in a coalition, 3 = opposition)
 Q.haustuer_seen = 0; Q.mitgliederboom = 0; Q.neumitglieder_integriert = 0; Q.mietenkampagne = 0; Q.gehaltsdeckel = 0;
-Q.palestine_debate = 0; Q.palestine_stance = 0; Q.palestine_debate_seen = 0; Q.berlin_2026 = 0; Q.lk_sw_in = 0;
+Q.palestine_debate = 0; Q.palestine_debate_seen = 0; Q.berlin_2026 = 0; Q.lk_sw_in = 0;
 Q.lk_prev_support = null; // Linke game: player support per group at the last month change (post_event, LK_GAIN)
 Q.lk_orga = 0; // Linke game: organizing actions (Haustür, Sozialsprechstunden, Mietwucher-Rechner) raise LK_GAIN (Durchgang 4.7)
 // Durchgang 4.5: Interessengruppen und Bewegungen (Reiter „Politik“). Tabelle und Modell: groups_data.scene.dry.
@@ -804,31 +762,26 @@ Q.grp_target = ''; Q.grp_rel_now = 0; Q.grp_name = ''; Q.grp_info = ''; Q.grp_ms
 if (!this.game.CLIM) this._runActions(this.game.scenes.climate_data.onArrival);
 this.game.CLIM.init(Q);
 Q.duerre_year = 0; Q.klima_heizungsgesetz_seen = 0; Q.klima_extremwetter_seen = 0; Q.klima_expertenrat_seen = 0;
-Q.klima_klage_seen = 0; Q.klima_ets2_seen = 0; Q.klima_kohle_ost_choice = 0; Q.extremwetter_last_year = 0; Q.expertenrat_last_year = 0; Q.klima_kohle_ost_seen = 0; Q.klima_gaspreis_seen = 0; Q.cl_court = 0;
+Q.klima_kohle_ost_choice = 0; Q.extremwetter_last_year = 0; Q.expertenrat_last_year = 0; Q.klima_kohle_ost_seen = 0; Q.klima_gaspreis_seen = 0; Q.cl_court = 0;
 Q.buendnis_timer = 0;
 // events of 4.5 (events/vw_warnstreiks, resolution_antisemitismus, verdi_tarifrunde, palaestina_proteste, ruestungsexporte_israel,
 // gaza_waffenruhe, arbeitgeber_kampagne, sozialverbaende_protest, mietenstopp_kampagne, gruppen_wandel)
-Q.vw_warnstreiks_seen = 0; Q.resolution_antisemitismus_seen = 0; Q.verdi_tarifrunde_seen = 0; Q.palaestina_proteste_seen = 0;
-Q.ruestungsexporte_israel_seen = 0; Q.gaza_waffenruhe_seen = 0; Q.arbeitgeber_kampagne_seen = 0; Q.sozialverbaende_protest_seen = 0;
 Q.mietenstopp_kampagne_seen = 0;
-// Weltlage im Ortsverein (Nov. 2026, PORT_2026.md): Klima, Standort und Weltlage als Akzente.
-// konditionalitaet/kond_time (S3), wehrdienst_choice (1 Bedarfswehrpflicht, 2 Freiwilligkeit, 3 Gesellschaftsjahr), bedarfswp,
-// verteidigung_pfad (1 NATO-Pfad, 2 gestreckt, 3 zulasten des Sozialetats), co2_weg (1 Klimageld, 2 Deckel, 3 Stromsteuer, 4 ohne),
-// us_antwort, br_wahl_score/br_wahl_result, ukraine_ceasefire_time.
+// Weltlage im Ortsverein (Nov. 2026, PORT_2026_ARCHIV.md): Klima, Standort und Weltlage als Akzente.
+// konditionalitaet/kond_time (S3), wehrdienst_choice (1 Bedarfswehrpflicht, 2 Freiwilligkeit, 3 Gesellschaftsjahr),
+// br_wahl_score/br_wahl_result, ukraine_ceasefire_time.
 Q.konditionalitaet = 0; Q.kond_time = 0; Q.verlagerung_seen = 0; Q.transformationspakt_seen = 0;
-Q.wehrdienst_choice = 0; Q.musterung_seen = 0; Q.bedarfswp_seen = 0; Q.bedarfswp = 0; Q.verteidigung_pfad = 0;
-Q.co2_abrechnung_seen = 0; Q.co2_weg = 0; Q.ukraine_ceasefire_time = 0; Q.ukraine_nachkrieg_seen = 0; Q.us_antwort = 0;
+Q.wehrdienst_choice = 0; Q.musterung_seen = 0; Q.bedarfswp_seen = 0;
+Q.ukraine_ceasefire_time = 0; Q.ukraine_nachkrieg_seen = 0;
 Q.hybrid_seen = 0; Q.br_wahl_2030_seen = 0; Q.br_wahl_score = 0; Q.br_wahl_result = 0;
-// Paket 3: waermeplan (K3), extremwetter_vorsorge (K7), revier_choice (K5), fachkraefte_choice (S5),
-// china_choice (S7), eu_kredite (G6).
-Q.waermeplan_seen = 0; Q.waermeplan = 0; Q.extremwetter_vorsorge = 0; Q.revier_seen = 0; Q.revier_choice = 0;
-Q.fachkraefte_seen = 0; Q.fachkraefte_choice = 0;
-Q.planung_seen = 0; Q.china_seen = 0; Q.china_choice = 0; Q.eu_kredite_seen = 0; Q.eu_kredite = 0;
+// Paket 3: extremwetter_vorsorge (K7), eu_kredite (G6).
+Q.waermeplan_seen = 0; Q.extremwetter_vorsorge = 0; Q.revier_seen = 0;
+Q.eu_kredite_seen = 0; Q.eu_kredite = 0;
 // Dez. 2026 (Artefakt „Ereignisse im Spielverlauf“): frühere Eventkarten als Karten. einwanderung/mietenkampagne: neue Karten,
 // mietwucher_n: Wiederholungen des Mietwucher-Rechners, lk_kampfjets_seen: Option der Kundgebung,
-// bsw_unter5: Monate in Folge mit dem BSW unter 5 % (post_event, löst events/linke_bsw_rueckkehrer aus), bsw_rueckkehr: 1 offen, 2 einzeln, 3 nein.
+// bsw_unter5: Monate in Folge mit dem BSW unter 5 % (post_event, löst events/linke_bsw_rueckkehrer aus).
 Q.timers.push('einwanderung', 'mietenkampagne'); Q.einwanderung_timer = 0; Q.mietenkampagne_timer = 0; Q.mietwucher_n = 0;
-Q.lk_kampfjets_seen = 0; Q.bsw_unter5 = 0; Q.bsw_rueckkehr = 0; Q.mietenstopp_ja = 0; Q.mk_spd = 0;
+Q.lk_kampfjets_seen = 0; Q.bsw_unter5 = 0; Q.mietenstopp_ja = 0; Q.mk_spd = 0;
 // Eventkarten (post_event): 1, wenn am Monatsende noch eine Eventkarte offen ist
 Q.event_card_due = 0;
 !}
@@ -882,7 +835,6 @@ Q.gruene_relation = 50;
 Q.linke_relation = 16;
 Q.fdp_relation = 10;
 Q.budget = 1;
-Q.fundraising_disabled = 1;
 Q.saves_disabled = 1;
 this.state.disableSaves = true;
 !}
@@ -949,7 +901,6 @@ for (var post of ['foreign', 'interior', 'justice', 'labor', 'bundeswehr', 'econ
 Q.in_weimar_coalition = 0;
 Q.in_minority_government = 0;
 Q.spd_prussia = 0; // no Linke-led Land after the Thuringia election of September 2024
-Q.prussian_government = 'Linke';
 Q.spd_candidate = 'Reichinnek';
 // slot "linke" now describes the SPD
 Q.linke_leader = 'Scholz';
@@ -969,7 +920,6 @@ Q.union_relation = [10, 5, 0][r];
 Q.fdp_relation = [5, 0, 0][r];
 Q.bsw_relation = 5; // the BSW split off in January 2024
 Q.afd_relation = 0;
-Q.hindenburg_relation = 45;
 // a small, indebted party (but the membership boom of 2025 is coming)
 Q.resources = Math.max(0, Q.resources - 1);
 Q.starting_resources = Math.max(0, Q.starting_resources - 1);

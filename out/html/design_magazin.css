@@ -2,7 +2,7 @@
    Design „Magazin“ (Standard; Dez. 2026), angelehnt an „Das Grundgesetz als Magazin“ (dasgrundgesetz.de), verbunden mit dem Schwarz-Rot-Gold
    und der Reichstagszeichnung von vorher. Übernommen ist nur die Art der Gestaltung, keine Bilder oder Texte:
    - Montserrat (SIL Open Font License, fonts/OFL-Montserrat.txt; Version 9.000, Schnitte 300, 500, 700, 800) für alles Gesetzte: Überschriften, Karten, Auswahl, Reiter. Der Fließtext der Szenen bleibt in der Serifenschrift.
-   - Überschriften groß, eng und in normaler Schreibung, darüber eine gesperrte rote Rubrik (.rubrik aus game.js) auf Textmarker.
+   - Überschriften groß, eng und in normaler Schreibung, darüber eine gesperrte rote Rubrik (.rubrik aus spiel/karten.js) auf Textmarker.
    - Volle Farbflächen ohne Verlauf, Rundung oder Schlagschatten; das Szenenfenster ist eine weiße Seite im schwarzen Rahmen.
    - Auswahlmöglichkeiten gezählt wie die Absätze eines Artikels: (1), (2), (3). Gelb (Textmarker) heißt überall: gewählt.
    - Jeder Reiter hat eine eigene Farbe (--kachel), die sein Fenster als Kopf übernimmt. Weiße Schrift hat darauf mindestens 4,5 : 1.
@@ -35,7 +35,7 @@ body { --viz-font: var(--sans); }
    je Reiter ein farbiger Ordner: dunklere Rückwand mit schräger Lasche, ein Blatt Papier, davor der Deckel mit Symbol und Name.
    Ein Klick öffnet darunter links ein scrollbares Fenster (#qualities, 40 % breit, mindestens 420 px) mit einem Kopf in der
    Farbe des Ordners. Eine Bewegung in zwei Teilen: Der Deckel wächst nach unten (.tab_button::after, --ordner-steg), dann
-   geht aus genau dieser Breite das Fenster auf (ordnerFenster in game.js); Szenentext und Karten rücken so lange nach rechts.
+   geht aus genau dieser Breite das Fenster auf (ordnerFenster in spiel/reiter.js); Szenentext und Karten rücken so lange nach rechts.
    Noch einmal auf den Ordner schließt rückwärts (body.ordner-zu, Startzustand).
    ====================================================================================== */
 @media screen and (min-width: 1024px) {
@@ -98,7 +98,7 @@ body.dark-mode {
   --tab-bg-color: #2a2a2a;
 }
 
-/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in game.js): Text, der gewählte wie mit
+/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js): Text, der gewählte wie mit
    dem Textmarker angestrichen */
 .sec_pills button {
   font: 500 0.86em/1.2 var(--sans); padding: 0.35em 0.5em; border: 0; border-radius: 0; cursor: pointer; background: none; color: var(--text-color);

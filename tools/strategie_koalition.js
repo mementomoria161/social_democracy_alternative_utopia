@@ -6,7 +6,7 @@ const engine=require(path.join(repo,'node_modules/dendrynexus/lib/engine.js'));
 const json=require('fs').readFileSync(process.argv[3],'utf8'); const N=+process.argv[4], name=process.argv[5];
 global.window={}; global.document={getElementById:()=>null}; const _log=console.log; console.log=()=>{};
 function UI(){} engine.UserInterface.makeParentOf(UI);
-const SKIP=/debug_start|easy_discard|cancel_advisor_action|library|backSpecialScene|credits|election_simulation|custom|mod_loader/;
+const SKIP=/debug_start|easy_discard|cancel_advisor_action|library|backSpecialScene|credits|custom/;
 const BAD0='bundestagswahl\\.no_majority$|bundestagswahl\\.lk_keine_duldung$|bundestagswahl\\.new_elections$|reduce_spending|promise_cuts|bring_down|destroy|austerity|cut_benefits|sozial_kuerzen|vote_yes|give_up|\\.accept$|regressive|cut_rich|raise_poor|support_employers|markt|let_it_happen|resign|nothing_to_do|ban_klima|persecute_klima|\\.alter$|kaas|trad_major|buendnisarbeit\\.distanz';
 const UNION='^inter_party_relationships$|inter_party_relationships\\.(center|center_op|center_coalition|center_bruning)$|coalition_affairs\\.resources$|vote_of_no_confidence\\.(try_assuage|resources)$|dealing_with_toleration\\.improve_relations$|enemies\\.anti_dem$|emergency_cuts\\.vote_yes$';
 const UNION_ELECT='bundestagswahl\\.(grand_coalition|weimar_coalition|new_grand_coalition)$';
@@ -18,7 +18,7 @@ const P={
  schwarzrot:  {pref:UNION+'|'+UNION_ELECT, allow:'vote_yes'},
  mischweg:    {pref:LEFT+'|enemies\\.far_right$|'+R2G_ELECT, allow:''},
  dein_weg:    {pref:LEFT+'|enemies\\.far_right$|'+R2G_ELECT, allow:'', late:{year:2028, pref:LEFT+'|'+R2G_ELECT+'|'+BREAK, allow:'bring_down|let_it_happen'}},
- forschung:   {pref:UNION_ELECT+'|vote_of_no_confidence\\.(try_assuage|resources)$|coalition_affairs\\.no_change$|black_thursday\\.do_something$|^crisis_program$|crisis_program\\.support_labor$|^economic_policy$|economic_policy\\.(implement_wtb|wtb_)|^social_welfare$|social_welfare\\.increase_spending|^labor_rights$|labor_rights\\.(labor_rights_menu|working_hours|shorten_hours|safety)$|enemies\\.nsdap$', allow:''},
+ forschung:   {pref:UNION_ELECT+'|vote_of_no_confidence\\.(try_assuage|resources)$|coalition_affairs\\.no_change$|zollkrieg\\.do_something$|^crisis_program$|crisis_program\\.support_labor$|^economic_policy$|economic_policy\\.(implement_wtb|wtb_)|^social_welfare$|social_welfare\\.increase_spending|^labor_rights$|labor_rights\\.(labor_rights_menu|working_hours|shorten_hours|safety)$|enemies\\.nsdap$', allow:''},
  r2g_bruch:   {pref:LEFT+'|enemies\\.bourgeois$|'+R2G_ELECT, allow:'', late:{year:2027, pref:LEFT+'|'+R2G_ELECT+'|'+BREAK, allow:'bring_down|let_it_happen'}},
 }[name];
 const mk=(allow)=>{ let b=BAD0; for(const a of allow.split('|').filter(Boolean)) b=b.split('|').filter(x=>x!==a).join('|'); return new RegExp(b); };

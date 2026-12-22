@@ -1,4 +1,4 @@
-// Historische Werte vor dem Spielstart (November 2024) für die Diagramme im Reiter „Klima“ (game.js, drawClimate).
+// Historische Werte vor dem Spielstart (November 2024) für die Diagramme im Reiter „Klima“ (spiel/klima.js, drawClimate).
 //
 // Regeln:
 // - Werte mit nachprüfbarer Quelle. Wo keine frei zugängliche Quelle gefunden wurde, steht eine SCHÄTZUNG mit Begründung;
@@ -9,8 +9,8 @@
 //
 // Weitere reale Reihen, die an anderer Stelle liegen (alle mit Quelle dort):
 // - Treibhausgase gesamt 1990-2023: source/scenes/climate_data.scene.dry (CLIM.REAL, UBA)
-// - Wirtschaft (Arbeitslosenquote, Inflation, Wachstum 2019-2024): out/html/game.js (REAL_ECON)
-// - Umfragen: out/html/game.js (REAL_POLLS)
+// - Wirtschaft (Arbeitslosenquote, Inflation, Wachstum 2019-2024): out/html/spiel/wirtschaft.js (REAL_ECON)
+// - Umfragen: out/html/spiel/umfragen.js (REAL_POLLS)
 window.HISTORY = {
     klima: {
         // Haushaltsstrom in ct/kWh, Jahresmittel für 3 500 kWh im Jahr: BDEW-Strompreisanalyse Dezember 2024
@@ -56,10 +56,10 @@ window.HISTORY = {
     // Reihen ohne belegte Werte (Stand der Arbeit: November 2026). Anzeige beginnt beim Spielstart.
     // Quellen zum Nachtragen: Gas und Industriestrom: BDEW-Gaspreisanalyse bzw. Strompreisanalyse (Jahresmittel, gleiche Abnahmefälle wie im Spiel).
     // Umfragen nach Wählergruppen: monatlich nicht öffentlich (Politbarometer/GLES nur über GESIS, Veröffentlichung genehmigungspflichtig).
-    // Die Wahltagsbefragungen 2021 und 2024 (game.js, EXIT_POLLS) gehen als Verhältnis Gruppe/alle in die Schätzung ein und
+    // Die Wahltagsbefragungen 2021 und 2024 (spiel/umfragen.js, EXIT_POLLS) gehen als Verhältnis Gruppe/alle in die Schätzung ein und
     // werden nicht als eigene Punkte gezeichnet; für den ländlichen Raum gibt es keine.
     // Geschätzt statt belegt (siehe oben): Strommix 2020 nach Energieträgern, Gaspreis für Haushalte, Industriestrompreis,
-    // Umfragen nach Wählergruppen September 2021 bis Oktober 2024 (game.js, estimateGroup).
+    // Umfragen nach Wählergruppen September 2021 bis Oktober 2024 (spiel/umfragen.js, estimateGroup).
     missing: [
         'Strommix 2020 nach Energieträgern (geschätzt)',
         'Gaspreis für Haushalte 2020-2023 (geschätzt)',

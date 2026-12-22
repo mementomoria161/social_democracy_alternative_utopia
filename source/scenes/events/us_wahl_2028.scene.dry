@@ -6,7 +6,7 @@ is-pinned-card: true
 card-image: img/international.jpg
 view-if: year = 2028 and month = 11
 max-visits: 1
-on-arrival: us_wahl_2028_seen = 1; us_democrat_wins = 1 if west_relation + economic_growth >= 4; impuls_bip += 0.5 if us_democrat_wins; tariffs -= 1 if us_democrat_wins and tariffs > 0; west_relation += 1 if not us_democrat_wins; nationalism += 2 if not us_democrat_wins
+on-arrival: us_democrat_wins = 1 if west_relation + economic_growth >= 4; impuls_bip += 0.5 if us_democrat_wins; tariffs -= 1 if us_democrat_wins and tariffs > 0; west_relation += 1 if not us_democrat_wins; nationalism += 2 if not us_democrat_wins
 
 # Fiktives Szenario: Ausgang an Beziehungen und Konjunktur gekoppelt, keine Namen.
 
@@ -24,22 +24,22 @@ Die ganze Welt blickt auf die Präsidentschaftswahl in den Vereinigten Staaten. 
 # G4 (Weltlage im Ortsverein, Nov. 2026): statt „Weiter“ eine Entscheidung, die das Thema des Bundestagswahlkampfs setzt.
 @souveraen
 view-if: not us_democrat_wins
-on-arrival: us_antwort = 1; eu_progress += 1; new_middle_spd += 1*(1-dissent); reformist_dissent -= 2; left_dissent += 1
+on-arrival: eu_progress += 1; new_middle_spd += 1*(1-dissent); reformist_dissent -= 2; left_dissent += 1
 
 Wir machen Europa zum Thema: gemeinsame Beschaffung, ein europäischer Pfeiler in der NATO, eine eigene Industriepolitik. In den Städten kommt das an, die Exportindustrie bleibt unter Druck.
 
 @partner
 view-if: us_democrat_wins
-on-arrival: us_antwort = 2; new_middle_spd += 1*(1-dissent); reformist_dissent -= 2; gr_klima += 2
+on-arrival: new_middle_spd += 1*(1-dissent); reformist_dissent -= 2; gr_klima += 2
 
 Wir werben für eine neue transatlantische Partnerschaft für Klima und Industrie. Die Exportindustrie hofft auf bessere Zeiten, die Union hält das für ihr Thema.
 
 @arbeit
-on-arrival: us_antwort = 3; workers_spd += 1*(1-dissent); gr_dgb += 3; labor_dissent -= 2; shock_industrie += 0.2
+on-arrival: workers_spd += 1*(1-dissent); gr_dgb += 3; labor_dissent -= 2; shock_industrie += 0.2
 
 Wir stellen die Arbeitsplätze in der Exportindustrie in den Mittelpunkt. Die IG Metall zieht mit, in den Industrieregionen hört man uns zu.
 
 @frieden
-on-arrival: us_antwort = 4; left_dissent -= 3; reformist_dissent += 3; rentner_spd += 0.5*(1-dissent); pacifism += 1
+on-arrival: left_dissent -= 3; reformist_dissent += 3; rentner_spd += 0.5*(1-dissent); pacifism += 1
 
 Wir warnen davor, dass die Welt in eine neue Aufrüstungsspirale gerät. Die Friedensbewegung ist dankbar, die Union nennt uns naiv.

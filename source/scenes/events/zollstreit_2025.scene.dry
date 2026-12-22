@@ -10,7 +10,7 @@ on-arrival: zollstreit_2025_seen = 1
 face-image: img/boerse.jpg
 
 # Ereignis 2025. Historisch: 02.04.2025 Zollankündigung („Liberation Day“, 20 Prozent auf EU-Waren, 25 Prozent auf Autos),
-# 90-tägige Aussetzung auf 10 Prozent; Juli 2025 Einigung EU-USA auf 15 Prozent. Der spätere Zollkrieg 2027 ist black_thursday.
+# 90-tägige Aussetzung auf 10 Prozent; Juli 2025 Einigung EU-USA auf 15 Prozent. Der spätere Zollkrieg 2027: events/zollkrieg.
 
 # Nov. 2026: Die pauschale Wachstumsdelle (−0,2) entfällt; der reale Verlauf 2025 (+0,2 %) enthält die Zölle schon
 # (post_event, REAL_ECON_M). Die Optionen verschieben nur die Abweichung.

@@ -79,7 +79,7 @@ go-to: ergebnis
 Wir verlangen eine Neuwahl, die nur mit den Stimmen der AfD zustande kommt.
 
 @ergebnis
-on-arrival: pro_republic -= 4 if sa_mp = 1; rechts_strength += 15 if sa_mp = 1; nazi_urgency += 1 if sa_mp = 1 and nazi_urgency < 3; pro_republic += 2 if sa_mp = 2; gm_rechts += 2 if sa_mp = 1; gm_demo += 2 if sa_mp = 1; afd_land = 1 if sa_mp = 1
+on-arrival: pro_republic -= 4 if sa_mp = 1; rechts_strength += 15 if sa_mp = 1; nazi_urgency += 1 if sa_mp = 1 and nazi_urgency < 3; pro_republic += 2 if sa_mp = 2; gm_rechts += 2 if sa_mp = 1; gm_demo += 2 if sa_mp = 1
 
 [? if sa_mp = 2 : Im dritten Wahlgang wird Sven Schulze mit den Stimmen von CDU, SPD, Grünen und Linken gewählt, gegen Siegmund. Die CDU spricht von einem „Sonderfall“, die AfD von einem „Kartell der Verlierer“. Doch die erste Landesregierung der AfD ist verhindert, vorerst. ?][? if sa_mp = 1 : Im dritten Wahlgang wird Ulrich Siegmund mit den 39 Stimmen der AfD gewählt, weil die anderen sich nicht auf einen Gegenkandidaten einigen können. Zum ersten Mal führt die AfD eine Landesregierung. Bundesweit gehen Zehntausende auf die Straße, und in der Union beginnt eine heftige Debatte darüber, wer daran schuld ist. ?][? if sa_mp = 3 : Der Landtag löst sich auf, im Frühjahr wird neu gewählt. Bis dahin bleibt die Regierung Schulze geschäftsführend im Amt. Viele fürchten, dass die AfD dann die absolute Mehrheit holt. ?]
 

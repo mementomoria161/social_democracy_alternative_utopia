@@ -31,8 +31,8 @@ title: Die Demokratiebewegung unterstützen
 subtitle: Fiedler will die Bündnisse gegen Rechtsextremismus stärken.
 choose-if: advisor_action_timer = 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : Noch [+ advisor_action_timer +] Monate bis zur nächsten Beratungsaktion. ?]
-on-arrival: advisor_action_timer = 6; reichsbanner_timer -= 6; last_advisor_action = 1
-go-to: reichsbanner
+on-arrival: advisor_action_timer = 6; demokratiebewegung_timer -= 6; last_advisor_action = 1
+go-to: demokratiebewegung
 
 @police_affairs
 title: Innere Sicherheit

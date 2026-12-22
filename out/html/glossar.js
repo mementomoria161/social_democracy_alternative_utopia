@@ -174,7 +174,7 @@
   });
   document.addEventListener('keydown', function(ev) { if (ev.key == 'Escape') closeFrom(0); });
 
-  // Reiter links: neu gezeichnete Inhalte verlinken (Szenentext: decorateContent in game.js)
+  // Reiter links: neu gezeichnete Inhalte verlinken (Szenentext: decorateContent in spiel/karten.js)
   window.addEventListener('load', function() {
       var side = document.getElementById('qualities'), t = null;
       if (!side) return;

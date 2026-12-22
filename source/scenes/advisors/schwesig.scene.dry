@@ -29,8 +29,8 @@ title: Die Länder als Bollwerk
 subtitle: Als Ministerpräsidentin verfügt Schwesig über Verwaltung, Polizei und Schulen ihres Landes.
 choose-if: advisor_action_timer <= 0 and spd_prussia = 1
 unavailable-subtitle: [? if advisor_action_timer > 0 : Noch [+ advisor_action_timer +] Monate bis zur nächsten Beratungsaktion. ?][? if spd_prussia == 0 : Die SPD hat ihre starke Stellung in den Ländern verloren. ?]
-on-arrival: advisor_action_timer = 6; prussian_affairs_timer -= 6; last_advisor_action = 1
-go-to: prussian_affairs
+on-arrival: advisor_action_timer = 6; laenderpolitik_timer -= 6; last_advisor_action = 1
+go-to: laenderpolitik
 
 @snap_election
 title: Die Vertrauensfrage stellen

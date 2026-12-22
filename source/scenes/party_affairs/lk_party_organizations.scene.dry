@@ -35,7 +35,7 @@ go-to: media
 choose-if: resources > 0
 unavailable-subtitle: Nicht genug Ressourcen.
 subtitle: -1 Ressourcen
-on-arrival: resources -= 1; workers_aid += 1; unemployed_spd += 4*(1 - dissent); workers_spd += 1*(1 - dissent); rentner_spd += 1*(1 - dissent); mietenkampagne += 1; lk_orga += 1
+on-arrival: resources -= 1; unemployed_spd += 4*(1 - dissent); workers_spd += 1*(1 - dissent); rentner_spd += 1*(1 - dissent); mietenkampagne += 1; lk_orga += 1
 
 In unseren Büros prüfen Ehrenamtliche Nebenkostenabrechnungen, helfen bei Anträgen auf Wohngeld und Bürgergeld und rechnen nach, ob die Miete zu hoch ist. Wer einmal Hilfe bekommen hat, erzählt es weiter. [? if unemployed > 7 : In Zeiten steigender Arbeitslosigkeit sind die Sprechstunden überlaufen. ?]
 
@@ -52,7 +52,7 @@ An Wochenenden lernen Neumitglieder, wie man Gespräche an der Haustür führt, 
 choose-if: resources > 0
 unavailable-subtitle: Nicht genug Ressourcen.
 subtitle: -1 Ressourcen
-on-arrival: resources -= 1; cultural_organizations += 1; left_dissent -= 6; center_dissent -= 6; labor_dissent -= 6; reformist_dissent -= 6; neorevisionist_dissent -= 6
+on-arrival: resources -= 1; left_dissent -= 6; center_dissent -= 6; labor_dissent -= 6; reformist_dissent -= 6; neorevisionist_dissent -= 6
 
 Nachbarschaftscafés, Lesekreise zu Marx und Rosa Luxemburg, Filmabende und Sommerfeste: Wer sich in seinem Kreisverband zu Hause fühlt, bleibt auch dann, wenn ihm ein Beschluss des Parteivorstands nicht gefällt.
 
@@ -62,7 +62,7 @@ Nachbarschaftscafés, Lesekreise zu Marx und Rosa Luxemburg, Filmabende und Somm
 choose-if: resources > 0
 unavailable-subtitle: Nicht genug Ressourcen.
 subtitle: -1 Ressourcen
-on-arrival: resources -= 1; demo_strength  += 100; demo_radicalism += 0.02; reichsbanner_timer = 0; funded_reichsbanner += 1
+on-arrival: resources -= 1; demo_strength  += 100; demo_radicalism += 0.02; demokratiebewegung_timer = 0; funded_reichsbanner += 1
 
 Wir unterstützen lokale Bündnisse gegen Rechts mit Geld, Räumen und Organisation. Die Demokratiebewegung wächst.
 
@@ -70,7 +70,7 @@ Wir unterstützen lokale Bündnisse gegen Rechts mit Geld, Räumen und Organisat
 choose-if: resources > 0
 unavailable-subtitle: Nicht genug Ressourcen.
 subtitle: -1 Ressourcen
-on-arrival: resources -= 1; demo_strength += 50; demo_radicalism += 0.02; klima_strength += 30; young_socialists += 1; left_strength += 5; center_strength += 2; radicalization += 1;
+on-arrival: resources -= 1; demo_strength += 50; demo_radicalism += 0.02; klima_strength += 30; left_strength += 5; center_strength += 2
 
 Junge Mitglieder strömen in Linksjugend und SDS, die meisten zur Sozialistischen Linken oder zur Bewegungslinken. Sie bringen frischen Wind in Klimabewegung und Demos gegen Rechts, und manche Debatte im Jugendverband sorgt in der Partei für Schlagzeilen.
 

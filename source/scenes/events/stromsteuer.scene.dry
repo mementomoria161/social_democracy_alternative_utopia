@@ -7,7 +7,6 @@ card-image: img/boerse.jpg
 view-if: year = 2025 and month >= 7 and month <= 9 and ((player = "spd" and spd_in_government and union_in_government) or (player = "linke" and not spd_in_government and linke_in_government and union_in_government))
 go-to: linke if player = "linke" and not spd_in_government
 max-visits: 1
-on-arrival: stromsteuer_seen = 1
 # Durchgang 4.6: @alle setzt stromsteuer_alle (Haushaltsstrom rund 2,3 ct/kWh billiger im Klimamodell), @sozial kp_klimageld.
 
 = Stromsteuer-Streit

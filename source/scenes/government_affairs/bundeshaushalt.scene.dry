@@ -8,7 +8,7 @@ card-image: img/kabinett.jpg
 go-to: haushalt_menu
 #subtitle: Kürzen, Steuern erhöhen, Geld verteilen.
 
-# Haushalt in Mrd. Euro: reale Sollwerte im Haushalt-Reiter (HH_REAL in out/html/game.js), hier nur die Änderungen
+# Haushalt in Mrd. Euro: reale Sollwerte im Haushalt-Reiter (HH_REAL in out/html/spiel/haushalt.js), hier nur die Änderungen
 # hh_<posten> und der freie Haushaltsspielraum hh_spielraum. Alle Beträge sind gerundete Spielannahmen je Jahr;
 # Größenordnungen: Vermögensteuer 1 % ab 2 Mio. Euro rund 15-20 Mrd. (DIW 2021), ein Mehrwertsteuerpunkt rund 16 Mrd.
 # (davon gut die Hälfte für den Bund), Dieselprivileg rund 8 Mrd. (Umweltbundesamt, Umweltschädliche Subventionen 2021).

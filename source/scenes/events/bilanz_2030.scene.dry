@@ -2,7 +2,7 @@ title: Bilanz am Ende des Jahrzehnts
 subtitle: Wie steht die Demokratie da?
 tags: event
 priority: 3
-view-if: (hindenburg_dead = 1 or (year >= 2030 and month >= 12)) and chancellor_party != "AfD"
+view-if: (year >= 2030 and month >= 12) and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: {!
 // Realitätscheck Nov. 2026: vorher stand hier immer „der Höhenflug der extremen Rechten ist gebrochen“ (Weimar-Vorlage),
@@ -13,7 +13,7 @@ Q.ende_alq_disp = (Math.round((Q.unemployed || 0) * 10) / 10).toFixed(1).replace
 Q.president_full = ({Aigner: 'Bundespräsidentin Ilse Aigner', Schwesig: 'Bundespräsidentin Manuela Schwesig', Trabert: 'Bundespräsident Gerhard Trabert', Berthold: 'Bundespräsident Thomas Berthold', Lammert: 'Bundespräsident Norbert Lammert', Chrupalla: 'Bundespräsident Tino Chrupalla'})[Q.president] || Q.president;
 !}
 new-page: true
-go-to: game_over_1934
+go-to: spielende_2030
 
 = Bilanz am Ende des Jahrzehnts
 

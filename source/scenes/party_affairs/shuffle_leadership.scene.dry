@@ -3,7 +3,7 @@ new-page: true
 is-card: true
 tags: party_affairs
 view-if: shuffle_leadership_timer = 0 and difficulty >= 0
-on-arrival: month_activities += 1; shuffle_leadership_timer = 8;
+on-arrival: shuffle_leadership_timer = 8
 card-image: img/parteitag.jpg
 go-to: rm_main
 
@@ -377,7 +377,7 @@ subtitle: Lars Klingbeil – Parteivorsitzender, Vizekanzler und Finanzminister.
 is-card: true
 card-image: img/portraits/Klingbeil.jpg
 tags: center_advisor
-view-if: player = "spd" and klingbeil_advisor = 0 and klingbeil_dead = 0 and n_advisors < 3 and centrists_resign = 0
+view-if: player = "spd" and klingbeil_advisor = 0 and n_advisors < 3 and centrists_resign = 0
 on-arrival: klingbeil_advisor = 1; n_advisors += 1
 go-to: advisor_menu
 
@@ -455,7 +455,7 @@ title: Ralf Stegner
 subtitle: Ralf Stegner – Bekanntes Gesicht der Parteilinken. {!<br><br>!}Aktionen: SPD-Linke stärken, Gespräche mit der Linken
 is-card: true
 card-image: img/portraits/Stegner.jpg
-view-if: player = "spd" and stegner_advisor = 0 and stegner_dead = 0 and n_advisors < 3 and left_split = 0
+view-if: player = "spd" and stegner_advisor = 0 and n_advisors < 3 and left_split = 0
 on-arrival: stegner_advisor = 1; n_advisors += 1; left_strength += 5
 go-to: advisor_menu
 tags: left_advisor

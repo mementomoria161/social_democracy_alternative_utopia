@@ -2,7 +2,7 @@ title: Gruppen (Daten)
 is-special: true
 on-arrival: {!
 // Interessengruppen und Bewegungen (Durchgang 4.5): einzige Quelle für Modell (post_event), Startwerte (root.start,
-// root.choose_linke), Bündnisarbeit (party_affairs/buendnisarbeit) und den Reiter „Politik“ (out/html/game.js, drawGroups).
+// root.choose_linke), Bündnisarbeit (party_affairs/buendnisarbeit) und den Reiter „Politik“ (out/html/spiel/politik.js, drawGroups).
 // Geladen mit: if (!this.game.GRP) this._runActions(this.game.scenes.groups_data.onArrival);  (legt this.game.GRP an)
 //
 // Qualities je Gruppe <id> (flach, damit Szenen einfach g_verdi += 5 schreiben können):

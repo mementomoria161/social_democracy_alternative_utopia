@@ -6,7 +6,7 @@ is-pinned-card: true
 card-image: img/sozialstaat.jpg
 view-if: year >= 2026 and g_vdk >= 55 and ga_vdk = 1 and (haushaltsluecke_seen = 1 or welfare <= -1)
 max-visits: 1
-on-arrival: sozialverbaende_protest_seen = 1; gm_vdk += 2
+on-arrival: gm_vdk += 2
 face-image: img/sozialstaat.jpg
 
 # Durchgang 4.5 (Gruppen), fiktiv (nach dem Spielstart). Wird ausgelöst, wenn die Sozialverbände stark sind (g_vdk) und

@@ -76,16 +76,16 @@ Bleibt der Verteidigungsetat. Der Pfad zum NATO-Ziel verlangt jedes Jahr Milliar
 - @v_sozial: Die Rüstung vorziehen und dafür im Sozialetat sparen.
 
 @v_pfad
-on-arrival: verteidigung_pfad = 1; bundeswehr_strength += 3; shock_industrie += 0.3; union_relation += 2; left_dissent += 3; reformist_dissent -= 2; workers_spd += 0.3*(1-dissent)
+on-arrival: bundeswehr_strength += 3; shock_industrie += 0.3; union_relation += 2; left_dissent += 3; reformist_dissent -= 2; workers_spd += 0.3*(1-dissent)
 
 Die Verteidigungsausgaben steigen weiter. In Görlitz, wo im früheren Waggonbauwerk jetzt Komponenten für Panzer entstehen, und in Unterlüß werden neue Stellen ausgeschrieben. Die Parteilinke fragt, ob die Prioritäten noch stimmen.
 
 @v_strecken
-on-arrival: verteidigung_pfad = 2; union_relation -= 3; coalition_dissent += 1 if union_in_government; left_dissent -= 3; reformist_dissent += 3; invest_bonus += 0.5; west_relation -= 1
+on-arrival: union_relation -= 3; coalition_dissent += 1 if union_in_government; left_dissent -= 3; reformist_dissent += 3; invest_bonus += 0.5; west_relation -= 1
 
 Wir strecken den Aufwuchs um zwei Jahre und investieren das Geld in Infrastruktur, die auch der Bundeswehr nützt. Die NATO-Partner sind irritiert, die Union spricht von einem gebrochenen Versprechen.
 
 @v_sozial
-on-arrival: verteidigung_pfad = 3; budget += 1; bundeswehr_strength += 5; union_relation += 4; left_dissent += 6; labor_dissent += 4; gr_vdk -= 5; rentner_spd -= 1; unemployed_spd -= 1; workers_afd += 0.5
+on-arrival: budget += 1; bundeswehr_strength += 5; union_relation += 4; left_dissent += 6; labor_dissent += 4; gr_vdk -= 5; rentner_spd -= 1; unemployed_spd -= 1; workers_afd += 0.5
 
 Die Rüstung wird vorgezogen, bei Grundsicherung und Wohngeld wird gekürzt. Die Union ist zufrieden, die Sozialverbände sind entsetzt, und BSW und AfD plakatieren: „Kanonen statt Butter“.

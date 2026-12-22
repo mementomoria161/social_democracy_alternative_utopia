@@ -9,7 +9,7 @@ max-visits: 1
 on-arrival: presidential_election_seen = 1; afd_candidate = "Berthold"
 face-image: img/bundesversammlung.jpg
 
-# Linke-Fassung von presidential_election_1932. Realer Stand Nov. 2026: Bundesversammlung am 30.01.2027 (1260 Mitglieder,
+# Linke-Fassung von bundespraesidentenwahl_2027. Realer Stand Nov. 2026: Bundesversammlung am 30.01.2027 (1260 Mitglieder,
 # absolute Mehrheit 631); Ilse Aigner (CSU) als gemeinsame Kandidatin von Union, SPD und Grünen (9.11.2026), AfD: Thomas
 # Berthold (14.11.2026). Die Linke hatte bis Ende November niemanden nominiert (Reichinnek nannte die Petition für Hape
 # Kerkeling „einen gut geeigneten Vorschlag“); im Spiel stellt sie wie 2022 Gerhard Trabert auf (Fiktion).
@@ -45,7 +45,7 @@ Wir geben die Wahl frei. Die meisten unserer Wahlleute enthalten sich, einige st
 
 @count
 on-arrival: {!
-// Bundesversammlung 2027 (siehe presidential_election_1932): Länderteil fest, im Linke-Spiel Slots SPD/Linke getauscht.
+// Bundesversammlung 2027 (siehe bundespraesidentenwahl_2027): Länderteil fest, im Linke-Spiel Slots SPD/Linke getauscht.
 var land = {union: 223, spd: 14, linke: 134, gruene: 109, afd: 107, fw: 18, fdp: 13};
 var bt = function(p) { return Math.round(630 * (Q[p + '_r'] || 0) / 100); };
 var seats = function(p) { return bt(p) + (land[p] || 0); };
@@ -73,10 +73,9 @@ Ilse Aigner wird die erste Bundespräsidentin. Am 19. März tritt sie ihr Amt an
 
 
 @trabert_wins
-on-arrival: hindenburg_relation = 80
 
 Sensation in der Bundesversammlung: Gerhard Trabert wird im dritten Wahlgang mit relativer Mehrheit zum Bundespräsidenten gewählt. Ein Armenarzt im Schloss Bellevue! Die Rechte tobt, und Reichsbürger-Netzwerke erklären die Wahl für „illegitim“.
 
 
 @afd_wins
-go-to: presidential_election_1932.hitler_wins
+go-to: bundespraesidentenwahl_2027.hitler_wins

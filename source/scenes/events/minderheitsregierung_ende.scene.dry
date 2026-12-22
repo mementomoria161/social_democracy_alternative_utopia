@@ -20,7 +20,7 @@ Das Jahr des Tolerierungsvertrags ist um. [+ chancellor +] kündigt an, die Vert
 @koalition
 on-arrival: {!
 var kenia = (Q.union_r || 0) + (Q.spd_r || 0) < 50;
-Q.spd_in_government = 1; Q.spd_toleration = 0; Q.minority_government = 0; Q.union_in_government = 1;
+Q.spd_in_government = 1; Q.spd_toleration = 0; Q.union_in_government = 1;
 Q.partner_party = 'Union'; Q.chancellor_party = 'Union';
 Q.coalition_dissent = 2;
 if (kenia) { Q.in_weimar_coalition = 1; Q.gruene_in_government = 1; Q.coalition_name = 'Kenia'; }

@@ -37,8 +37,6 @@ kundgebung.jpg: Magnussen, Friedrich (1914-1987). „Maikundgebung des Deutschen
 
 landwirtschaft.jpg: Michael Gäbler. „The combine Claas Lexion 584 in the wheat harvest.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:The_combine_Claas_Lexion_584_in_the_wheat_harvest.jpg. Lizenz: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
 
-map_2.jpg: Botaurus-stellaris. „Deutschland topo.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Deutschland_topo.jpg. Lizenz: CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/
-
 medien.jpg: Ansgar Koreng. „141101 Haus der Bundespressekonferenz.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:141101_Haus_der_Bundespressekonferenz.jpg. Lizenz: CC BY-SA 3.0 de https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
 
 ortsverein.jpg: Nicor. „Eschelbronn Bank SPD-Ortsverein 01.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Eschelbronn_Bank_SPD-Ortsverein_01.jpg. Lizenz: CC BY 3.0 https://creativecommons.org/licenses/by/3.0
@@ -263,8 +261,6 @@ portraits/Soeder.jpg: Sandro Halank, Wikimedia Commons. „2023-10-08 Wahlabend 
 
 brandmauer_demo.jpg: Stephan Sprinz. „Aufstand der Anständigen 02. Februar 2025 Berlin 11.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aufstand_der_Anst%C3%A4ndigen_02._Februar_2025_Berlin_11.jpg. Lizenz: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
 
-
-hauptmenue.jpg: Stephan Sprinz. „Aufstand der Anständigen 02. Februar 2025 Berlin 15.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aufstand_der_Anst%C3%A4ndigen_02._Februar_2025_Berlin_15.jpg. Lizenz: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
 
 reichstag_flagge.jpg: Ввласенко. „Flag of the Federal Republic of Germany before of the Reichstag. Berlin, Germany.jpg“. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Flag_of_the_Federal_Republic_of_Germany_before_of_the_Reichstag._Berlin,_Germany.jpg. Lizenz: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
 

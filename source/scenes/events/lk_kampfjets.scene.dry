@@ -6,7 +6,7 @@ view-if: player = "linke" and not spd_in_government and lk_kampfjets_seen = 0 an
 max-visits: 1
 on-arrival: lk_kampfjets_seen = 1
 
-# Linke-Gegenstück zu panzerkreuzer/panzerkreuzer_ministry in der Opposition (Durchgang 4.3). Die Jets werden bestellt.
+# Linke-Gegenstück zu kampfjets/kampfjets_ministerium in der Opposition (Durchgang 4.3). Die Jets werden bestellt.
 # Dez. 2026: Option der Karte „Kundgebung“; die Bestellung selbst (panzerkreuzer_seen/_funded) setzt post_event im August 2026.
 
 = Kampfjets

@@ -32,7 +32,7 @@ Gemeinsam mit Labour und den französischen Sozialisten arbeiten wir an einer eu
 subtitle: -1 Ressourcen
 choose-if: resources >= 1
 unavailable-subtitle: Nicht genug Ressourcen.
-on-arrival: left_strength += 5; radicalization += 1; demo_radicalism += 0.03; resources -= 1; austria_relation += 1
+on-arrival: left_strength += 5; demo_radicalism += 0.03; resources -= 1
 
 Die spanischen Sozialisten regieren seit Jahren gegen eine starke Rechte – mit Mindestlohnerhöhungen, einer Mietpreisbremse und einer klaren Sprache gegen Vox. Unsere Parteilinke ist begeistert, und die Demokratiebewegung wird kämpferischer.
 
@@ -60,7 +60,3 @@ unavailable-subtitle: Nicht genug Ressourcen.
 on-arrival: resources -= 1; left_strength += 2
 
 In den USA haben die Progressiven mit Themen wie bezahlbaren Mieten und kostenlosem Nahverkehr Erfolge in den Großstädten gefeiert. Ihre Kampagnen sind inspirierend, aber nur begrenzt auf Deutschland übertragbar.
-
-@reduce
-
-Wir brauchen gerade keine internationalen Kontakte.

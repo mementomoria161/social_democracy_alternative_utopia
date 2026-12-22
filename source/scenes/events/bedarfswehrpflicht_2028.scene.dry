@@ -21,12 +21,12 @@ Ein Jahr nach Beginn der Musterung meldet das Verteidigungsministerium, dass die
 - @nein: Ablehnen: Erst müssen die Möglichkeiten der Freiwilligkeit ausgeschöpft sein.
 
 @ja
-on-arrival: bedarfswp = 1; bundeswehr_strength += 20; union_relation += 4; left_dissent += 10; new_middle_spd -= 2; coalition_dissent -= 1 if coalition_dissent > 0
+on-arrival: bundeswehr_strength += 20; union_relation += 4; left_dissent += 10; new_middle_spd -= 2; coalition_dissent -= 1 if coalition_dissent > 0
 
 Das Gesetz passiert den Bundestag mit den Stimmen der Koalition. Die Bundeswehr kann planen, die Union lobt unsere Verlässlichkeit. Bei jungen Wähler\*innen verlieren wir deutlich, und die Jusos kündigen Widerstand auf dem nächsten Parteitag an.
 
 @frei
-on-arrival: bedarfswp = 1; bundeswehr_strength += 20; union_relation += 1; left_dissent += 3; reformist_dissent -= 1; new_middle_spd -= 1
+on-arrival: bundeswehr_strength += 20; union_relation += 1; left_dissent += 3; reformist_dissent -= 1; new_middle_spd -= 1
 
 Mit den Stimmen der Union und eines Teils unserer Fraktion wird das Gesetz beschlossen. Fast die Hälfte unserer Abgeordneten stimmt dagegen. Kommentator\*innen sprechen von einer gespaltenen Partei, aber niemand musste gegen sein Gewissen stimmen.
 
@@ -46,11 +46,11 @@ Wir lehnen ab und setzen stattdessen höheren Sold und kürzere Verpflichtungsze
 subtitle: -1 Ressourcen
 choose-if: resources >= 1
 unavailable-subtitle: Nicht genug Ressourcen.
-on-arrival: bedarfswp = 1; resources -= 1; new_middle_spd += 2*(1-dissent); pacifism += 1; left_dissent -= 4; reformist_dissent += 2
+on-arrival: resources -= 1; new_middle_spd += 2*(1-dissent); pacifism += 1; left_dissent -= 4; reformist_dissent += 2
 
 Das Gesetz kommt, doch unsere Kampagne erreicht Zehntausende junge Menschen. In vielen Städten sind die Demonstrationen die größten seit Jahren.
 
 @lk_spd
-on-arrival: bedarfswp = 1; linke_relation += 3; left_dissent -= 1; reformist_dissent -= 2
+on-arrival: linke_relation += 3; left_dissent -= 1; reformist_dissent -= 2
 
 Mehrere Dutzend SPD-Abgeordnete stimmen mit uns gegen das Gesetz. Es wird trotzdem beschlossen, aber die Gespräche über die Fraktionsgrenzen hinweg bleiben.

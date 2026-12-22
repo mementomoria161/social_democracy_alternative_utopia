@@ -6,7 +6,7 @@ is-pinned-card: true
 card-image: img/wahlkampf.jpg
 view-if: year = 2026 and month = 9
 max-visits: 1
-on-arrival: ltw_sept_2026_seen = 1; nazi_urgency += 1; pro_republic -= 2; mv_lost = 1 if not historical_mode and ((player = "spd" and spd_r < 14) or (player = "linke" and linke_r < 14)); spd_prussia = 0 if mv_lost and rp_lost and player = "spd"; prussian_government = "Union" if mv_lost and rp_lost and player = "spd"; strife += 1
+on-arrival: nazi_urgency += 1; pro_republic -= 2; mv_lost = 1 if not historical_mode and ((player = "spd" and spd_r < 14) or (player = "linke" and linke_r < 14)); spd_prussia = 0 if mv_lost and rp_lost and player = "spd"; strife += 1
 go-to: linke if player = "linke"
 face-image: img/wahlkampf.jpg
 
@@ -58,7 +58,7 @@ on-arrival: berlin_2026 = 1 if historical_mode or spd_votes + mietenkampagne >= 
 view-if: berlin_2026 = 1
 choose-if: linke_relation >= 25 or gruene_relation >= 40
 unavailable-subtitle: SPD und Grüne trauen uns noch nicht genug.
-on-arrival: spd_prussia = 1; prussian_government = "SPD"; berlin_2026 = 2; reformist_dissent -= 6; reformist_strength += 3; left_dissent += 4; linke_relation += 3; gruene_relation += 2; pro_republic += 1
+on-arrival: spd_prussia = 1; berlin_2026 = 2; reformist_dissent -= 6; reformist_strength += 3; left_dissent += 4; linke_relation += 3; gruene_relation += 2; pro_republic += 1
 
 Nach wochenlangen Verhandlungen steht der Koalitionsvertrag: Mietendeckel für landeseigene Wohnungen, ein Gesetz zur Vergesellschaftung großer Wohnungskonzerne, ein 29-Euro-Ticket. Elif Eralp wird zur Regierenden Bürgermeisterin gewählt. Zum ersten Mal führt die Linke die Hauptstadt, und über den Bundesrat reden wir nun bei vielen Gesetzen mit. (Die Regierungsbildung ist im Spiel fiktiv.)
 

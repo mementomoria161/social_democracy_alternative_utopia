@@ -2,8 +2,8 @@ title: Rechte Netzwerke aufklären
 new-page: true
 is-card: true
 tags: govt_affairs
-on-arrival: war_guilt_timer = 6; month_actions += 1
-view-if: spd_in_government = 1 and war_guilt_timer = 0
+on-arrival: rechte_netzwerke_timer = 6; month_actions += 1
+view-if: spd_in_government = 1 and rechte_netzwerke_timer = 0
 card-image: img/untersuchungsausschuss.jpg
 max-visits: 1
 
@@ -17,7 +17,6 @@ NSU 2.0, das Hannibal-Netzwerk, Chatgruppen von Polizisten, Munitionsdiebstähle
 - @cancel_advisor_action
 
 @restart
-on-arrival: war_guilt += 1
 
 Welches Ziel soll die Kommission verfolgen?
 

@@ -29,7 +29,7 @@ function flat(p) {
 function UI() {} engine.UserInterface.makeParentOf(UI);
 UI.prototype.displayContent = function (paragraphs) { const t = flat(paragraphs).replace(/\n{3,}/g, '\n\n').trim(); if (t) out.push(t); };
 UI.prototype.newPage = function () { out.push('\n---'); };
-const SKIP = /debug_start|easy_discard|cancel_advisor_action|library|backSpecialScene|credits|election_simulation|custom|mod_loader/;
+const SKIP = /debug_start|easy_discard|cancel_advisor_action|library|backSpecialScene|credits|custom/;
 const BAD = /bundestagswahl\.no_majority$|bundestagswahl\.lk_keine_duldung$|bundestagswahl\.new_elections$|reduce_spending|promise_cuts|bring_down|destroy|austerity|cut_benefits|sozial_kuerzen|vote_yes|give_up|\.accept$|regressive|cut_rich|raise_poor|support_employers|markt|let_it_happen|resign|nothing_to_do|ban_klima|persecute_klima|\.alter$|kaas|trad_major|buendnisarbeit\.distanz/;
 engine.convertJSONToGame(json, function (err, game) {
   const ui = new UI(); const e = new engine.DendryEngine(ui, game); ui.dendryEngine = e; e.beginGame();

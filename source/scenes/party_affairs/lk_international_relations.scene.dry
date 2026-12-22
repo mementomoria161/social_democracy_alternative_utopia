@@ -35,7 +35,7 @@ Mit unseren Partnerparteien in Frankreich und Belgien entwickeln wir gemeinsame 
 subtitle: -1 Ressourcen
 choose-if: resources >= 1
 unavailable-subtitle: Nicht genug Ressourcen.
-on-arrival: resources -= 1; center_strength += 5; unemployed_spd += 2*(1-dissent); workers_spd += 1*(1-dissent); austria_relation += 1
+on-arrival: resources -= 1; center_strength += 5; unemployed_spd += 2*(1-dissent); workers_spd += 1*(1-dissent)
 
 In Graz stellt die KPÖ die Bürgermeisterin, in der Stadt Salzburg holte sie 2024 über 20 Prozent. Ihr Rezept: Die Abgeordneten behalten nur ein Facharbeitergehalt, der Rest fließt in einen Sozialfonds, und jede Woche gibt es Sprechstunden zu Mieten und Schulden. Unser Parteivorstand fühlt sich bestätigt.
 

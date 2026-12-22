@@ -86,11 +86,9 @@ Allen Erwartungen zum Trotz haben wir alle Forderungen der Linken erfüllt! Offe
 
 
 @popular_front_achievement
-on-arrival: popular_front_success += 1
 achievement: volksfront_2
 
 @united_front_achievement
-on-arrival: united_front_success += 1
 achievement: einheitsfront_2
 
 @no_vonc

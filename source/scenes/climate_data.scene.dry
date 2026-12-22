@@ -2,7 +2,7 @@ title: Klima (Daten)
 is-special: true
 on-arrival: {!
 // Klima und Energie (Durchgang 4.6): einzige Quelle für Modell (post_event), Startwerte (root.start), Prognose und den
-// Reiter „Klima“ (out/html/game.js, drawClimate). Geladen mit:
+// Reiter „Klima“ (out/html/spiel/klima.js, drawClimate). Geladen mit:
 //   if (!this.game.CLIM) this._runActions(this.game.scenes.climate_data.onArrival);  (legt this.game.CLIM an)
 //
 // Quellen der Startwerte (Stand November 2026):

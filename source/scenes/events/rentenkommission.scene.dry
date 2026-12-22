@@ -15,7 +15,7 @@ face-image: img/sozialstaat.jpg
 # Lebenserwartung koppeln, abschlagsfreie Rente nach 45 Beitragsjahren abschaffen, Haltelinie 48 % bis 2031 (Rentenpaket 2025),
 # danach wieder Nachhaltigkeitsfaktor, teilweise Kapitaldeckung. Koalitionsausschuss 02.07.2026: vollständige Umsetzung,
 # Gesetz bis Ende 2026, Bundestag/Bundesrat im ersten Quartal 2027. Vorher lag das Ereignis im Spiel 2027 und war nur in der
-# Regierung erreichbar. rente_reform: 1 vollständig umgesetzt, 2 mit Härtefallregel, 3 Rente mit 63 verteidigt, 4 Opposition.
+# Regierung erreichbar.
 
 = Die Rentenkommission
 
@@ -33,17 +33,17 @@ Anfang Juli verständigt sich der Koalitionsausschuss darauf, die Empfehlungen v
 - @verteidigen: Die abschlagsfreie Rente nach 45 Jahren verteidigen und die Haltelinie über 2031 hinaus verlangen.
 
 @voll
-on-arrival: rente_reform = 1; budget += 1; union_relation += 4; coalition_dissent -= 1 if coalition_dissent > 0; labor_dissent += 8; left_dissent += 6; workers_spd -= 2*(1-dissent); rentner_spd -= 1.5*(1-dissent); workers_linke += 1; rentner_afd += 1; gr_dgb -= 6; gr_vdk -= 6
+on-arrival: budget += 1; union_relation += 4; coalition_dissent -= 1 if coalition_dissent > 0; labor_dissent += 8; left_dissent += 6; workers_spd -= 2*(1-dissent); rentner_spd -= 1.5*(1-dissent); workers_linke += 1; rentner_afd += 1; gr_dgb -= 6; gr_vdk -= 6
 
 Wir halten Wort. Ökonom\*innen und Union loben die Verlässlichkeit, der Haushalt atmet etwas auf. In den Betrieben aber heißt es, die SPD habe die Rente mit 63 abgeschafft, und die Gewerkschaften kündigen Widerstand an.
 
 @haerte
-on-arrival: rente_reform = 2; union_relation -= 2; coalition_dissent += 1; labor_dissent -= 2; left_dissent += 2; profil += 1; rentner_spd += 0.5*(1-dissent); gr_dgb += 3
+on-arrival: union_relation -= 2; coalition_dissent += 1; labor_dissent -= 2; left_dissent += 2; profil += 1; rentner_spd += 0.5*(1-dissent); gr_dgb += 3
 
 Nach zähen Verhandlungen steht ein Kompromiss: Wer 45 Jahre gearbeitet hat und körperlich schwer arbeitet, kann weiter ohne Abschläge früher gehen. Die Union murrt über die Kosten, die Gewerkschaften nennen es einen Teilerfolg.
 
 @verteidigen
-on-arrival: rente_reform = 3; union_relation -= 7; coalition_dissent += 2; labor_dissent -= 8; left_dissent -= 5; reformist_dissent += 5; profil += 1.5; workers_spd += 1.5*(1-dissent); rentner_spd += 1.5*(1-dissent); gr_dgb += 6; gr_vdk += 5; gr_bda -= 6
+on-arrival: union_relation -= 7; coalition_dissent += 2; labor_dissent -= 8; left_dissent -= 5; reformist_dissent += 5; profil += 1.5; workers_spd += 1.5*(1-dissent); rentner_spd += 1.5*(1-dissent); gr_dgb += 6; gr_vdk += 5; gr_bda -= 6
 
 Wir stellen uns quer: Ohne die Rente nach 45 Jahren und ohne eine Haltelinie über 2031 hinaus gibt es kein Gesetz. Die Union spricht von Wortbruch, der Koalitionsausschuss tagt bis in die Nacht. In den Betrieben und bei den Sozialverbänden gewinnen wir Vertrauen zurück.
 
@@ -59,12 +59,12 @@ Wir sitzen nicht am Kabinettstisch, aber ohne die Länder und ohne Mehrheiten im
 subtitle: -1 Ressourcen
 choose-if: resources >= 1
 unavailable-subtitle: Nicht genug Ressourcen.
-on-arrival: rente_reform = 4; resources -= 1; workers_spd += 2*(1-dissent); rentner_spd += 2*(1-dissent); labor_dissent -= 5; gr_dgb += 5; gr_vdk += 4
+on-arrival: resources -= 1; workers_spd += 2*(1-dissent); rentner_spd += 2*(1-dissent); labor_dissent -= 5; gr_dgb += 5; gr_vdk += 4
 
 Mit DGB, ver.di und dem VdK gehen wir auf die Straße. Die Kampagne „45 Jahre sind genug“ trifft einen Nerv.
 
 @opp_mitarbeit
-on-arrival: rente_reform = 4; new_middle_spd += 1*(1-dissent); rentner_spd += 1*(1-dissent); labor_dissent -= 2; reformist_dissent -= 1
+on-arrival: new_middle_spd += 1*(1-dissent); rentner_spd += 1*(1-dissent); labor_dissent -= 2; reformist_dissent -= 1
 
 Unser Gegenentwurf rechnet vor, wie eine Erwerbstätigenversicherung das Rentenniveau stabilisieren könnte. Die Fachpresse nimmt ihn ernst, die Regierung lehnt ab.
 

@@ -6,7 +6,7 @@ is-pinned-card: true
 card-image: img/kabinett.jpg
 view-if: year = 2025 and month >= 8 and month <= 9 and chancellor = "Merz"
 max-visits: 1
-on-arrival: ruestungsexporte_israel_seen = 1; palestine_debate += 0.5
+on-arrival: palestine_debate += 0.5
 face-image: img/kabinett.jpg
 
 # Durchgang 4.5 (Gruppen). Historisch: Am 8. August 2025 kündigte Bundeskanzler Merz an, bis auf Weiteres keine Ausfuhren von

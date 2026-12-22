@@ -35,7 +35,7 @@ header > .overlay, .lage_pop { box-shadow: 0 3px 0 var(--de-rot), 0 16px 32px rg
 body { --viz-font: var(--serif); }
 
 /* Ordner aus Karton mit klarer Kante und hartem Schatten, leicht durchscheinend (--ordner-deck); das Fenster springt daraus auf
-   (changeTab in game.js) */
+   (changeTab in spiel/reiter.js) */
 body {
   --mappe: #e2c98f; --mappe-hell: #f4e6c0; --mappe-kante: #b8995a; --mappe-ruecken: #cfb173; --tinte: #3b2f1c;
   --schatten: rgba(40, 30, 10, 0.35);
@@ -97,7 +97,7 @@ body.dark-mode {
 body.dark-mode #content, body.dark-mode #qualities { border: 1px solid var(--card-border-color); }
 header { box-shadow: 0 3px 0 var(--de-rot), 0 8px 18px rgba(0, 0, 0, 0.35); }
 
-/* Pillen: Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in game.js) */
+/* Pillen: Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js) */
 .sec_pills button {
   font: 600 0.88em/1.2 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.01em;
   padding: 0.38em 0.95em; border-radius: 999px; cursor: pointer;
@@ -116,7 +116,7 @@ header { box-shadow: 0 3px 0 var(--de-rot), 0 8px 18px rgba(0, 0, 0, 0.35); }
 }
 #qualities > h1.ordner_titel { margin: 0.5em 0 0.5em; }
 
-/* Rubrik über der Überschrift (setRubrik in game.js) gibt es nur im Magazin; die Überschrift bleibt oben bündig wie ohne sie */
+/* Rubrik über der Überschrift (setRubrik in spiel/karten.js) gibt es nur im Magazin; die Überschrift bleibt oben bündig wie ohne sie */
 #content .rubrik { display: none; }
 #content .rubrik + h1 { margin-top: 0.5em; }
 

@@ -26,14 +26,14 @@ Unsere Basis ist fassungslos! Viele Gliederungen der Partei machen gegen die Kab
 Doch der Aufstand scheitert: Nur einige unserer Abgeordneten und [+ op_full +] stimmen dagegen. Die Jets werden bestellt.
 
 @vote_no
-on-arrival: fdp_relation -= 8; union_relation -= 5; pacifism += 1; nationalism -= 5*(1-dissent); coalition_dissent += 1; hindenburg_dissent += 1; hiindenburg_relation -= 4
+on-arrival: fdp_relation -= 8; union_relation -= 5; pacifism += 1; nationalism -= 5*(1-dissent); coalition_dissent += 1
 go-to: vote_no_chancellor if chancellor_party = "SPD"; vote_no_pass if chancellor_party != "SPD"
 
 @vote_no_chancellor
 go-to: braun if chancellor = "Schwesig"; muller if chancellor != "Schwesig"
 
 @braun
-on-arrival: panzerkreuzer_funded = 0; nationalism -= 3*(1-dissent); panzerkreuzer_failed = 1; workers_spd += 5*(1-dissent);
+on-arrival: panzerkreuzer_funded = 0; nationalism -= 3*(1-dissent); workers_spd += 5*(1-dissent)
 
 Unsere Koalitionspartner sind entsetzt! Doch Bundeskanzlerin [+ chancellor +] stellt sich hinter die Fraktion und lässt die Vorlage zurückziehen. Die Jets werden nicht bestellt!
 

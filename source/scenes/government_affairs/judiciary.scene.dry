@@ -24,7 +24,7 @@ Die Justiz ist die letzte Verteidigungslinie der Demokratie. Ende 2024 wurde das
 subtitle: -1 politisches Kapital
 unavailable-subtitle: Nicht genug politisches Kapital.
 choose-if: budget >= 1
-on-arrival: budget -= 1; democratization += 2; coalition_dissent += 1 if in_grand_coalition == 1; workers_spd += 5*(1-dissent) if democratization >= 3; judicial_reform += 2; pro_republic += 5*(1-dissent); coup_progress += 1; coalition_dissent += 1 if historical_mode; hindenburg_dissent += 1; hindenburg_relation -= 5
+on-arrival: budget -= 1; democratization += 2; coalition_dissent += 1 if in_grand_coalition == 1; workers_spd += 5*(1-dissent) if democratization >= 3; judicial_reform += 2; pro_republic += 5*(1-dissent); coup_progress += 1; coalition_dissent += 1 if historical_mode
 
 Gemeinsam mit den Ländern schaffen wir einen Mustervertrag, mit dem die Landesverfassungsgerichte nach dem Vorbild Karlsruhes abgesichert werden: Blockiert eine Sperrminorität die Richterwahl, geht das Wahlrecht an ein anderes Gremium über. Dazu kommen Disziplinarverfahren gegen Richter\*innen, die sich offen extremistisch betätigen, und tausende neue Stellen in Justiz und Staatsanwaltschaften. Die AfD tobt, und auch in der Union murren manche, wir hätten das Thema zu weit getrieben.
 

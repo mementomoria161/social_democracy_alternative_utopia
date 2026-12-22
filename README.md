@@ -7,7 +7,7 @@ Browser-Textspiel über die Bundesrepublik der Gegenwart: ein Port von *Social D
 - **Reiter** für Status, Regierung (Kabinett, Bundestag), Politik, Wirtschaft (Kennzahlen, Wirtschaftsbereiche), Gruppen (Verbände und Bewegungen als Netzwerk), Klima (Emissionen, Strommix, Paris-Budget) und Umfragen.
 - Was bis zum Spielstart geschah, ist belegt; alles danach ist Fiktion. Alle Bilder sind frei lizenziert (Nachweise in `credits_images.txt` und in den Credits).
 
-Regeln für die Arbeit am Spiel: `AGENTS.md`. Plan, Entscheidungen und Stand: `PORT_2026.md`.
+Regeln für die Arbeit am Spiel: `AGENTS.md`. Stand und Konventionen: `PORT_2026.md`, Arbeitsprotokolle: `PORT_2026_ARCHIV.md`.
 
 ## Bauen und testen
 
@@ -17,14 +17,14 @@ npx dendrynexus make-html           # baut out/game.json
 cp out/game.json out/html/
 python -I tools/check_links.py      # 0 kaputte Verweise
 node tools/sim.js . 20              # Zufallsläufe headless (Parameter: spd, linke, smart)
-python -m http.server 8765 -d out/html
+python -I tools/serve.py 8765 out/html   # dann http://localhost:8765, dort auch „Beginnen (Debug)“
 ```
 
 ## Included Libraries
 
 [jquery v1.11.1](https://releases.jquery.com/)
 
-[d3.js v7](https://d3js.org)
+[d3.js v7.9.0](https://d3js.org) (ISC, liegt als `out/html/d3.min.js` bei, Lizenz in `out/html/d3-LICENSE.txt`)
 
 [d3-parliament](https://github.com/geoffreybr/d3-parliament)
 

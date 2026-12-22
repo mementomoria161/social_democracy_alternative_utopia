@@ -19,13 +19,6 @@ Wir müssen unsere Leute schützen.
 - @truce_klima: Gegenproteste gemeinsam mit [? if player = "spd" : Linken ?][? if player = "linke" : SPD, Grünen ?] und Klimabewegung organisieren.
 - @easy_discard
 
-@battle
-view-if: demo_radicalism > 0.1 and demo_radicalism < 0.5
-on-arrival: demo_radicalism += 0.1; rechts_strength += 40; demo_strength -= 100;
-max-visits: 1
-
-Viele Aktive sind der Konfrontation nicht gewachsen und ziehen sich zurück. Die übrigen werden entschlossener. Die Rechten nutzen die Bilder für ihre Propaganda.
-
 @arm_demo
 subtitle: -[+ demo_militarization_cost +] Ressourcen
 choose-if: resources >= demo_militarization_cost

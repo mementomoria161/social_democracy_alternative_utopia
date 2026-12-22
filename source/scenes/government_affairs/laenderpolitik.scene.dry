@@ -1,8 +1,8 @@
 title: Bollwerk Länder
 new-page: true
 is-card: true
-view-if: spd_prussia = 1 and prussian_affairs_timer <= 0
-on-arrival: prussian_affairs_timer += 6; month_actions += 1
+view-if: spd_prussia = 1 and laenderpolitik_timer <= 0
+on-arrival: laenderpolitik_timer += 6; month_actions += 1
 tags: govt_affairs
 card-image: img/bundesrat.jpg
 #subtitle: Die SPD-geführten Länder sind ein Bollwerk der Demokratie …
@@ -49,7 +49,7 @@ Wer in den öffentlichen Dienst will, wird künftig beim Verfassungsschutz über
 
 @ban_rechts
 view-if: nazi_urgency >= 3 and rechts_banned == 0
-on-arrival: rechts_strength *= 0.9; rechts_strength *= 0.75 if prussian_police_loyalty >= 0.75; rechts_banned = 1; fdp_relation -= 3; prussian_police_loyalty -= 0.05; rechts_radicalism -= 0.05; rechts_ban_timer = 6;
+on-arrival: rechts_strength *= 0.9; rechts_strength *= 0.75 if prussian_police_loyalty >= 0.75; rechts_banned = 1; fdp_relation -= 3; prussian_police_loyalty -= 0.05; rechts_radicalism -= 0.05
 
 Die Innenministerien unserer Länder verbieten mehrere rechtsextreme Kameradschaften, Kampfsportgruppen und Vereine. Doch die Szene ist gut vernetzt, auch in Behörden hinein, und organisiert sich unter neuen Namen weiter. [? if prussian_police_loyalty >= 0.7 : Trotzdem schwächt das Verbot die rechte Straßenmobilisierung spürbar. ?]
 
@@ -60,7 +60,7 @@ on-arrival: rechts_banned = 0; rechts_strength += 100; rechts_radicalism += 0.05
 Die Vereinsverbote werden aufgehoben. Die rechte Szene mobilisiert sofort neue Anhänger.
 
 @ban_bauern
-on-arrival: bauern_strength *= 0.85; bauern_strength *= 0.7 if prussian_police_loyalty >= 0.75; bauern_banned = 1; fdp_relation -= 5; prussian_police_loyalty -= 0.1; coalition_dissent += 1 if spd_in_government = 1 and in_grand_coalition = 1 and president = "Hindenburg"; bauern_ban_timer = 6;
+on-arrival: bauern_strength *= 0.85; bauern_strength *= 0.7 if prussian_police_loyalty >= 0.75; bauern_banned = 1; fdp_relation -= 5; prussian_police_loyalty -= 0.1; coalition_dissent += 1 if spd_in_government = 1 and in_grand_coalition = 1 and president = "Hindenburg"
 view-if: bauern_banned == 0
 
 Wir untersagen Autobahn- und Zufahrtsblockaden und gehen gegen Gruppen vor, in denen Reichsbürger und Rechtsextreme die Bauernproteste unterwandern. Das belastet unser Verhältnis zur Union, zu den Bauernverbänden und zur Polizei, die mit vielen Protestierenden sympathisiert. Ganz verschwinden die Proteste ohnehin nicht.

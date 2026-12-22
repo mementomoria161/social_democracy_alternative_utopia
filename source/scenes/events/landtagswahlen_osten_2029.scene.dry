@@ -7,7 +7,6 @@ card-image: img/wahlkampf.jpg
 view-if: year = 2029 and month = 9
 max-visits: 1
 on-arrival: {!
-Q.ltw_osten_2029_seen = 1;
 // K5 (Weltlage im Ortsverein, Nov. 2026): Strukturhilfen für die Lausitz (events/klima_kohle_ost) wirken auf Brandenburg.
 // Strukturpaket oder Lausitz-Pakt: die SPD hält die Staatskanzlei auch bei etwas stärkerer AfD; keine Hilfen: schon bei 27 Prozent verloren.
 var kc = Q.klima_kohle_ost_choice || 0, afd_cut = (kc == 1 || kc == 3 ? 32 : kc == 2 ? 27 : 30), own_cut = kc == 1 || kc == 3 ? 13 : 15;

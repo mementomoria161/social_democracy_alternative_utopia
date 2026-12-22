@@ -4,17 +4,12 @@ is-special: true
 on-arrival: {!
 // German decimal comma; 0 must be shown too (it is falsy)
 var de1 = function(x) { return (+x || 0).toFixed(1).replace('.', ',').replace('-', '−'); };
-Q.unemployed_2 = de1(Q.unemployed);
-Q.inflation_2 = de1(Q.inflation);
-Q.cl_status_text = ['nicht auf Kurs', 'Ziel 2030 in Reichweite, Paris verfehlt', 'auf Paris-Kurs'][Q.cl_status || 0];
-Q.cl_ee_i = Math.round(Q.cl_ee || 0);
-Q.economic_growth_2 = de1(Q.economic_growth);
 // eigenes Profil als Juniorpartner (post_event: ab 3 entfällt der Zusatzverlust)
 var pf = Q.profil || 0;
 Q.profil_text = pf < 1 ? 'kaum erkennbar' : pf < 2 ? 'schwach' : pf < 3 ? 'erkennbar' : 'klar';
 !}
 
-# Abschnitte als Pillen (game.js, sidebarPills): Überblick und Aktuell. Wirtschaft und Klima stehen in ihren eigenen Ordnern.
+# Abschnitte als Pillen (spiel/reiter.js, sidebarPills): Überblick und Aktuell. Wirtschaft und Klima stehen in ihren eigenen Ordnern.
 = Überblick
 
 [+ month : month +] [+ year +]
@@ -43,12 +38,12 @@ Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : mon
 
 = Aktuell
 
-# die eine wichtigste Sache des Monats (out/html/game.js, drawAktuell); eigener Abschnitt (Pille) im Status
+# die eine wichtigste Sache des Monats (out/html/spiel/lage.js, drawAktuell); eigener Abschnitt (Pille) im Status
 {!<div id="aktuell_view"></div>!}
 
 @economy
 
-# zwei Abschnitte (Pillen): Kennzahlen mit Verlauf, Wirtschaftsbereiche (game.js, drawEconomy)
+# zwei Abschnitte (Pillen): Kennzahlen mit Verlauf, Wirtschaftsbereiche (spiel/wirtschaft.js, drawEconomy)
 = Konjunktur
 
 {!<div id="econ_view"></div>!}
@@ -68,7 +63,7 @@ Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : mon
 
 {!<div id="klima_now_view"></div>!}
 
-# Energiepreise in Worten: out/html/game.js, drawEnergie
+# Energiepreise in Worten: out/html/spiel/klima.js, drawEnergie
 {!<div id="energie_view"></div>!}
 
 [? if cl_gap2030 > 30 and year >= 2027 : Verfehlt Deutschland das EU-Ziel für Gebäude und Verkehr, drohen ab 2029 Zahlungen an andere EU-Staaten. ?]
@@ -77,7 +72,7 @@ Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : mon
 
 = Bundeshaushalt
 
-# Ring und Legende: out/html/game.js, drawHaushalt (reale Sollwerte HH_REAL)
+# Ring und Legende: out/html/spiel/haushalt.js, drawHaushalt (reale Sollwerte HH_REAL)
 {!<div id="hh_view"></div>!}
 
 [? if spd_in_government = 0 : Über den Haushalt entscheidet die Regierung. Erst wenn wir regieren, können wir mit der Karte „Bundeshaushalt“ kürzen, Steuern erhöhen und Geld verteilen. ?]
@@ -211,12 +206,9 @@ Verfassungstreue der Landespolizeien: [+ prussian_police_loyalty : loyalty +]
 
 @polls
 on-arrival: {!
-Q.pro_republic_disp = Math.round(Q.pro_republic);
-Q.nationalism_disp = Math.round(Q.nationalism);
-Q.socialism_disp = Math.round(Q.socialism);
 !}
 
-# drei Abschnitte (Pillen), gezeichnet von drawPolls in out/html/game.js
+# drei Abschnitte (Pillen), gezeichnet von drawPolls in out/html/spiel/umfragen.js
 = Sonntagsfrage
 
 {!<div id="poll_view"> </div>!}

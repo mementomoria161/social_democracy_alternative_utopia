@@ -30,7 +30,7 @@ title: Die Arbeiterwohlfahrt unterstützen
 subtitle: -1 Ressourcen
 choose-if: resources > 0 and advisor_action_timer = 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : Noch [+ advisor_action_timer +] Monate bis zur nächsten Beratungsaktion. ?][? if resources <= 0: Nicht genug Ressourcen. ?]
-on-arrival: resources -= 1; workers_aid += 1; unemployed_spd += 5*(1 - dissent); workers_spd += 3*(1-dissent); workers_spd += 2*(1-dissent) if unemployed > 7; advisor_action_timer = 6;
+on-arrival: resources -= 1; unemployed_spd += 5*(1 - dissent); workers_spd += 3*(1-dissent); workers_spd += 2*(1-dissent) if unemployed > 7; advisor_action_timer = 6
 
 Wir unterstützen Tafeln, Sozialberatung und Kitas der AWO vor Ort. [? if unemployed > 7 : In Zeiten steigender Arbeitslosigkeit hilft das, Vertrauen bei Menschen zurückzugewinnen, die sich von der Politik vergessen fühlen. ?]
 

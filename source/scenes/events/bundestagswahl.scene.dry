@@ -3,7 +3,7 @@ new-page: true
 tags: event
 priority: -1
 view-if: (year = next_election_year and month >= next_election_month) or (year > next_election_year)
-on-departure: month_actions += 1; in_election = 0; next_election_year = year + 4; next_election_month = month; n_elections += 1; next_election_time = time + 48; last_election_time = time; election_scheduled = 1; bundestag_dissolved = 0; bundestag_seats = 630;
+on-departure: month_actions += 1; next_election_year = year + 4; next_election_month = month; n_elections += 1; next_election_time = time + 48; last_election_time = time; election_scheduled = 1; bundestag_dissolved = 0; bundestag_seats = 630
 set-jump: post_election
 face-image: img/bundestagswahl.jpg
 
@@ -154,7 +154,6 @@ Q.in_popular_front = 0;
 Q.in_right_coalition = 0;
 Q.in_emergency_government = 0;
 Q.in_minority_government = 0;
-Q.in_unity_government = 0;
 Q.spd_toleration = 0;
 Q.spd_caretaker = 0;
 Q.coalition_name = "keine";
@@ -446,7 +445,7 @@ Wir verweigern uns einer Koalition unter Führung der Union. Viele in der Partei
 title: Eine Minderheitsregierung der Union tolerieren.
 choose-if: union_r + gruene_r + fdp_r + spd_r >= 50
 unavailable-subtitle: Selbst mit unserer Tolerierung hätte eine Unionsregierung keine stabile Mehrheit.
-on-arrival: spd_in_government = 0; spd_toleration = 1; minority_government = 1; union_in_government = 1; chancellor = union_leader; chancellor_party = "Union"; coalition_name = "Unions-Minderheitsregierung"; foreign_minister_party = "Union"; interior_minister_party = "Union"; justice_minister_party = "Union"; labor_minister_party = "Union"; bundeswehr_minister_party = "Union"; economic_minister_party = "Union"; finance_minister_party = "Union"; agriculture_minister_party = "Union"; pro_republic -= 3; new_middle_spd -= 2; workers_spd -= 2;
+on-arrival: spd_in_government = 0; spd_toleration = 1; union_in_government = 1; chancellor = union_leader; chancellor_party = "Union"; coalition_name = "Unions-Minderheitsregierung"; foreign_minister_party = "Union"; interior_minister_party = "Union"; justice_minister_party = "Union"; labor_minister_party = "Union"; bundeswehr_minister_party = "Union"; economic_minister_party = "Union"; finance_minister_party = "Union"; agriculture_minister_party = "Union"; pro_republic -= 3; new_middle_spd -= 2; workers_spd -= 2
 
 Wir tolerieren eine Minderheitsregierung der Union. Wir stellen keine Ministerinnen und Minister, verhindern aber, dass die Regierung von der AfD abhängig wird. Jedes Gesetz müssen wir einzeln aushandeln.
 
@@ -605,7 +604,7 @@ title: Mit Ressourcen und Zugeständnissen eine „Deutschland-Koalition“ schm
 subtitle: -2 Ressourcen
 unavailable-subtitle: Nicht genug Ressourcen (2 benötigt).
 choose-if: resources >= 2
-on-arrival: resources -= 2; spd_in_government = 1; union_in_government = 1; gruene_in_government = 1; fdp_in_government = 1; in_grand_coalition = 1; in_unity_government = 1; coalition_name = "Koalition der Mitte"; coalition_dissent = 2; left_dissent += 4; leverage = 15 if leverage > 15; foreign_minister_party = "Union"; foreign_minister = "Wadephul"; interior_minister_party = "Union"; interior_minister = "Dobrindt"; justice_minister_party = "FDP"; justice_minister = "Kubicki"; labor_minister_party = "Union"; labor_minister = "Linnemann"; bundeswehr_minister_party = "Union"; bundeswehr_minister = "Kiesewetter"; economic_minister_party = "Grüne"; economic_minister = "Dröge"; finance_minister_party = "FDP"; finance_minister = "Dürr"; agriculture_minister_party = "Union"; agriculture_minister = "Rainer";
+on-arrival: resources -= 2; spd_in_government = 1; union_in_government = 1; gruene_in_government = 1; fdp_in_government = 1; in_grand_coalition = 1; coalition_name = "Koalition der Mitte"; coalition_dissent = 2; left_dissent += 4; leverage = 15 if leverage > 15; foreign_minister_party = "Union"; foreign_minister = "Wadephul"; interior_minister_party = "Union"; interior_minister = "Dobrindt"; justice_minister_party = "FDP"; justice_minister = "Kubicki"; labor_minister_party = "Union"; labor_minister = "Linnemann"; bundeswehr_minister_party = "Union"; bundeswehr_minister = "Kiesewetter"; economic_minister_party = "Grüne"; economic_minister = "Dröge"; finance_minister_party = "FDP"; finance_minister = "Dürr"; agriculture_minister_party = "Union"; agriculture_minister = "Rainer"
 achievement: constitutional_coalition
 go-to: spd_chancellor_choice if spd_r > union_r; join_union if spd_r <= union_r
 
@@ -668,7 +667,6 @@ Eine Regierung ohne die SPD wird gebildet. [+ union_leader +] wird Bundeskanzler
 @no_majority
 title: Keine dieser Mehrheiten kommt zustande.
 view-if: spd_r < 50
-on-arrival: no_majority_elections += 1
 
 Keine der möglichen Koalitionen kommt zustande. Das Grundgesetz kennt für diesen Fall einen Ausweg: Im dritten Wahlgang genügt die einfache Mehrheit, und der Bundespräsident kann eine Minderheitsregierung ernennen – oder den Bundestag auflösen.
 
@@ -700,7 +698,6 @@ if (Q.next_election_month > 12) {
 } else {
     Q.next_election_year = Q.year;
 }
-Q.in_election = 1;
 // the previous government stays in office until the new election
 Q.spd_caretaker = (Q.spd_in_government || Q.chancellor_party == 'SPD') ? 1 : 0;
 Q.coalition_name = 'geschäftsführende Regierung';
@@ -1036,7 +1033,7 @@ subtitle: Wir stellen keine Minister, sichern aber die Mehrheit gegen Union und 
 view-if: popular_front_coalition >= 50 and spd_r > 0 and spd_r < linke_r
 choose-if: linke_relation >= 30 and gruene_relation >= 25
 unavailable-subtitle: SPD und Grüne wollen sich nicht von uns abhängig machen.
-on-arrival: spd_in_government = 0; spd_toleration = 1; linke_in_government = 1; gruene_in_government = 1; minority_government = 1; chancellor = "Scholz" if n_elections = 1; chancellor = "Klingbeil" if n_elections > 1; chancellor_party = "Linke"; coalition_name = "Rot-Grüne Minderheitsregierung"; foreign_minister_party = "Grüne"; interior_minister_party = "Linke"; justice_minister_party = "Grüne"; labor_minister_party = "Linke"; bundeswehr_minister_party = "Linke"; economic_minister_party = "Grüne"; finance_minister_party = "Linke"; agriculture_minister_party = "Grüne"; left_dissent -= 5; reformist_dissent += 5
+on-arrival: spd_in_government = 0; spd_toleration = 1; linke_in_government = 1; gruene_in_government = 1; chancellor = "Scholz" if n_elections = 1; chancellor = "Klingbeil" if n_elections > 1; chancellor_party = "Linke"; coalition_name = "Rot-Grüne Minderheitsregierung"; foreign_minister_party = "Grüne"; interior_minister_party = "Linke"; justice_minister_party = "Grüne"; labor_minister_party = "Linke"; bundeswehr_minister_party = "Linke"; economic_minister_party = "Grüne"; finance_minister_party = "Linke"; agriculture_minister_party = "Grüne"; left_dissent -= 5; reformist_dissent += 5
 
 [+ chancellor +] wird mit unseren Stimmen zum Bundeskanzler gewählt und führt eine Minderheitsregierung aus SPD und Grünen. Wir bleiben in der Opposition, aber ohne uns geht im Bundestag nichts.
 
@@ -1130,7 +1127,6 @@ var options = spd > uni ? [
     ['Jamaika', ['union', 'gruene', 'fdp'], fdp > 0 ? uni + gr + fdp : 0]
 ];
 var gov = options.filter(function(o) { return o[2] >= 50; })[0];
-Q.minority_government = gov ? 0 : 1;
 if (!gov) gov = [(spd > uni ? 'SPD' : 'Unions') + '-Minderheitsregierung', [spd > uni ? 'linke' : 'union'], 0];
 var STR = {linke: 'Linke', union: 'Union', gruene: 'Grüne', fdp: 'FDP'};
 var parties = gov[1];

@@ -6,8 +6,7 @@ max-visits: 1
 on-arrival: waermeplan_seen = 1; gm_vdk += 1
 
 # K3 (Weltlage im Ortsverein, Nov. 2026). Real: Wärmeplanungsgesetz (in Kraft seit 1.1.2024): Kommunen über 100.000 Einwohner
-# legen ihre Wärmepläne bis 30.06.2026 vor, alle übrigen bis 30.06.2028. Debatten und Entscheidungen Fiktion. waermeplan:
-# 1 Preisaufsicht Fernwärme, 2 Gasnetze länger, 3 Bundesprogramm Quartiere.
+# legen ihre Wärmepläne bis 30.06.2026 vor, alle übrigen bis 30.06.2028. Debatten und Entscheidungen Fiktion.
 
 = Der Wärmeplan in deiner Stadt
 
@@ -21,13 +20,13 @@ In Tausenden Städten und Gemeinden liegen jetzt Wärmepläne aus: Wo kommt Fern
 
 @preisaufsicht
 view-if: spd_in_government
-on-arrival: waermeplan = 1; gr_vdk += 5; gr_bda -= 2; workers_spd += 0.5*(1-dissent); rentner_spd += 0.5*(1-dissent); union_relation -= 2 if union_in_government; coalition_dissent += 1 if union_in_government
+on-arrival: gr_vdk += 5; gr_bda -= 2; workers_spd += 0.5*(1-dissent); rentner_spd += 0.5*(1-dissent); union_relation -= 2 if union_in_government; coalition_dissent += 1 if union_in_government
 
 Fernwärmepreise müssen künftig offengelegt und von einer Preisaufsicht genehmigt werden. Der Mieterbund jubelt, die Versorger warnen, dann werde weniger investiert.
 
 @gasnetz
 view-if: spd_in_government
-on-arrival: waermeplan = 2; gr_klima -= 5; old_middle_spd += 0.5*(1-dissent); rural_spd += 0.5*(1-dissent); union_relation += 2; left_dissent += 2
+on-arrival: gr_klima -= 5; old_middle_spd += 0.5*(1-dissent); rural_spd += 0.5*(1-dissent); union_relation += 2; left_dissent += 2
 
 Die Gasnetze dürfen länger betrieben werden, die Fristen werden gestreckt. Hausbesitzer\*innen und Handwerk sind erleichtert, die Klimabewegung spricht von einer verlorenen Dekade.
 
@@ -36,7 +35,7 @@ view-if: spd_in_government
 subtitle: -1 politisches Kapital.
 choose-if: budget >= 1
 unavailable-subtitle: Dafür fehlt das politische Kapital.
-on-arrival: waermeplan = 3; budget -= 1; gr_klima += 4; gr_vdk += 2; shock_bau += 0.3; new_middle_spd += 0.5*(1-dissent); workers_spd += 0.3*(1-dissent)
+on-arrival: budget -= 1; gr_klima += 4; gr_vdk += 2; shock_bau += 0.3; new_middle_spd += 0.5*(1-dissent); workers_spd += 0.3*(1-dissent)
 
 Der Bund übernimmt einen Teil der Kosten für neue Wärmenetze und ganze Straßenzüge, die gemeinsam auf Wärmepumpen umsteigen. In vielen Städten beginnen die Bauarbeiten noch im Herbst.
 

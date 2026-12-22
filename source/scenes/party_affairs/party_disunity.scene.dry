@@ -75,19 +75,3 @@ title: Die Strömungen streiten lassen.
 on-arrival: labor_dissent += 1; left_dissent += 1; center_dissent += 1; reformist_dissent += 1
 
 Sollen sie streiten. Vielleicht ist ein bisschen Streit ja gesund für die Partei.
-
-@expel_reformists
-title: Die Abweichler\*innen der Strömung [+ f_reformist +] ausschließen.
-view-if: reformist_dissent > 30
-
-@expel_left
-title: Die Abweichler\*innen der Strömung [+ f_left +] ausschließen.
-view-if: left_dissent > 30
-
-@expel_center
-title: Die Abweichler\*innen der Strömung [+ f_center +] ausschließen.
-view-if: center_dissent > 30
-
-@expel_labor
-title: Die Abweichler\*innen der Strömung [+ f_labor +] ausschließen.
-view-if: labor_dissent > 30

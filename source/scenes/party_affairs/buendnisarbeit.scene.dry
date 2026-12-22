@@ -47,7 +47,7 @@ on-arrival: {!
 if (!this.game.GRP) this._runActions(this.game.scenes.groups_data.onArrival);
 var GRP = this.game.GRP, g = GRP.byId(Q.grp_target), id = g.id;
 var s = Q['g_' + id] || 0, m = Q['gm_' + id] || 0, r = Q['gr_' + id] || 0;
-// Wörter wie qdisplays/relationships und der Politik-Reiter (game.js, GRP_STR)
+// Wörter wie qdisplays/relationships und der Politik-Reiter (spiel/politik.js, GRP_STR)
 var word = function(x) { return x < 5 ? 'feindselig' : x < 14.9 ? 'eisig' : x < 29.9 ? 'kalt' : x < 39.9 ? 'kühl' : x < 54.9 ? 'neutral' : x < 64.9 ? 'warm' : x < 74.9 ? 'freundlich' : 'sehr freundlich'; };
 var sword = function(x) { return x < 10 ? 'kaum vorhanden' : x < 25 ? 'schwach' : x < 45 ? 'mittel' : x < 65 ? 'stark' : 'sehr stark'; };
 var trend = m > 0.4 ? 'wachsend' : m < -0.4 ? 'schwindend' : 'stabil';

@@ -11,7 +11,7 @@ view-if: spd_in_government = 1 and interior_minister_party = "SPD"
 
 Mit dem Innenministerium können wir Bundeskriminalamt und Verfassungsschutz gegen Feinde der Verfassung einsetzen und Vereine verbieten, die bundesweit aktiv sind.
 
-- @deport_hitler
+- @afd_verbotsverfahren
 - @ban_rechts: Rechtsextreme Vereine verbieten.
 - @unban_rechts: Das Verbot rechtsextremer Vereine aufheben.
 - @persecute_rechts
@@ -25,7 +25,7 @@ Mit dem Innenministerium können wir Bundeskriminalamt und Verfassungsschutz geg
 
 @ban_rechts
 view-if: nazi_urgency >= 3 and rechts_banned == 0
-on-arrival: rechts_strength *= 0.85; rechts_strength *= 0.7 if interior_police_loyalty >= 0.7; rechts_banned = 1; fdp_relation -= 3; prussian_police_loyalty -= 0.05; interior_police_loyalty -= 0.05; rechts_radicalism -= 0.05; rechts_ban_timer = 6;
+on-arrival: rechts_strength *= 0.85; rechts_strength *= 0.7 if interior_police_loyalty >= 0.7; rechts_banned = 1; fdp_relation -= 3; prussian_police_loyalty -= 0.05; interior_police_loyalty -= 0.05; rechts_radicalism -= 0.05
 
 Wir verbieten bundesweit aktive rechtsextreme Vereine, Kampfsportnetzwerke und Verlage. Doch die Szene hat Verbündete in den Behörden, unser Verhältnis zu Teilen der Polizei leidet, und viele Gruppen organisieren sich unter neuem Namen weiter. [? if interior_police_loyalty >= 0.7 : Trotzdem ist die rechte Straßenmobilisierung deutlich geschwächt. ?]
 
@@ -45,7 +45,7 @@ on-arrival: rechts_strength *= 0.7; rechts_radicalism -= 0.05
 Wir vollstrecken offene Haftbefehle gegen Rechtsextreme, entziehen Waffenscheine und heben Waffenlager aus.
 
 @ban_bauern
-on-arrival: bauern_strength *= 0.85; bauern_strength *= 0.7 if interior_police_loyalty >= 0.7; bauern_banned = 1; fdp_relation -= 5; prussian_police_loyalty -= 0.1; interior_police_loyalty -= 0.05; coalition_dissent += 1 if spd_in_government = 1 and in_grand_coalition = 1 and president = "Hindenburg"; bauern_ban_timer = 6; hindenburg_dissent += 1; hindenburg_relation -= 5
+on-arrival: bauern_strength *= 0.85; bauern_strength *= 0.7 if interior_police_loyalty >= 0.7; bauern_banned = 1; fdp_relation -= 5; prussian_police_loyalty -= 0.1; interior_police_loyalty -= 0.05; coalition_dissent += 1 if spd_in_government = 1 and in_grand_coalition = 1 and president = "Hindenburg"
 view-if: bauern_banned == 0
 
 Wir untersagen Autobahnblockaden und gehen gegen Gruppen vor, über die Reichsbürger und Rechtsextreme die Bauern- und Mittelstandsproteste unterwandern. Das belastet unser Verhältnis zur Union, zu den Verbänden und zur Polizei. Ganz verschwinden die Proteste ohnehin nicht.

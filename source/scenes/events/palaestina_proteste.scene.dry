@@ -6,7 +6,7 @@ is-pinned-card: true
 card-image: img/palaestina_demo.jpg
 view-if: year = 2025 and month >= 4 and month <= 9 and ga_palaestina = 1 and g_palaestina >= 40
 max-visits: 1
-on-arrival: palaestina_proteste_seen = 1; palestine_debate += 0.5
+on-arrival: palestine_debate += 0.5
 face-image: img/palaestina_demo.jpg
 
 # Durchgang 4.5 (Gruppen). Historisch: Nach dem Ende der Waffenruhe am 18. März 2025 nahm Israel die Angriffe im Gazastreifen

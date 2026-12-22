@@ -751,7 +751,7 @@ body.dark-mode .poll_bar .union, body.dark-mode .poll_stack .union {
   }
 }
 
-/* ---------- Diagramme: gemeinsame Farben und Bausteine (Zeichencode: charts.js und game.js) ----------
+/* ---------- Diagramme: gemeinsame Farben und Bausteine (Zeichencode: charts.js und spiel/*.js) ----------
    Stil wie eine gedruckte Statistik: keine Karten, Schatten oder Rundungen. Grafiken stehen auf dem Papier der Seitenleiste,
    oben eine kräftige Linie, unten eine feine. Alle Schrift in der Serifenschrift der Seite (Abschnitt „Seitenleiste“ am Ende).
    Reihenfarben s1–s6 wie Druckfarben (Preußischblau, Zinnober, Grün, Ocker, Violett, Karmin) in fester Reihenfolge,
@@ -966,7 +966,7 @@ body.dark-mode {
 .kl_arc { cursor: pointer; stroke: var(--viz-surface); stroke-width: 1.5; }
 .kl_arc.dim { opacity: 0.3; }
 .kl_ring_big { fill: currentColor; font-size: 1.3em; }
-/* Haushalt-Reiter (drawHaushalt in game.js): Ring mit Legende, Änderungen in Klammern */
+/* Haushalt-Reiter (drawHaushalt in spiel/haushalt.js): Ring mit Legende, Änderungen in Klammern */
 .hh_panel { text-indent: 0; line-height: 1.4; }
 .hh_panel .kl_ringlegend { font-size: 0.85em; }
 .hh_delta { color: var(--viz-muted); font-variant-numeric: tabular-nums; }
@@ -988,7 +988,7 @@ select option, select optgroup {
    Layout (Nov. 2026): Kopfleiste über die ganze Breite, links feste Seitenleiste, rechts die Spielfläche
    vor dem Reichstag (Hintergrund img/reichstag_flagge.jpg aus set-bg). Stapel oben rechts, Hand und Berater als Kartenfächer unten,
    gespielte Karte groß neben dem Szenenfenster. Farben und Inhalte wie im klassischen Design.
-   Zugehöriges JS: decorateContent in game.js (Kartentitel, Fächerwinkel, body.hand-view, #played_card).
+   Zugehöriges JS: decorateContent in spiel/karten.js (Kartentitel, Fächerwinkel, body.hand-view, #played_card).
    Schrift der Oberfläche (--sans) und alles, was sich zwischen den Designs unterscheidet: design_magazin.css, design_klassisch.css.
    ====================================================================================== */
 body { --serif: "Minion Pro", Georgia, serif; } /* --sans: je Design */
@@ -1020,7 +1020,7 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
 #header-links a { color: var(--text-color); padding: 0 0 0 18px; }
 #header-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Lageleiste (Dez. 2026, drawLage und markCardCosts in game.js): in der Kopfleiste rechts vor „Speichern/Laden“ die
+/* Lageleiste (Dez. 2026, drawLage und markCardCosts in spiel/karten.js): in der Kopfleiste rechts vor „Speichern/Laden“ die
    Ressourcen als Pillen, daneben der Monat. Überfahren, Fokus oder Antippen des Monats klappt darunter die Zeitleiste auf
    (Nov. 2024 bis Dez. 2030, Bundestagswahlen als Raute, Landtagswahlen als Punkt, „heute“ als Marke in Linkfarbe, die beim
    Monatswechsel weiterrückt). Dieselben Symbole stehen als Kostenmarke oben rechts auf den Handkarten. */
@@ -1323,7 +1323,7 @@ body.hand-view.has-resting .pinned-text-description {
 @keyframes gl-fill { to { stroke-dashoffset: 0; } }
 
 /* ======================================================================================
-   Hauptmenü und Vorspiel (Dez. 2026). JS: decorateContent in game.js setzt
+   Hauptmenü und Vorspiel (Dez. 2026). JS: decorateContent in spiel/karten.js setzt
    body.vorspiel (vor dem Spielstart und bis zum Ende von ampel_aus: ohne Kopf- und Seitenleiste, Szene über die ganze Breite;
    Laden und Einstellungen stehen dann im Hauptmenü) und body.titelbild (root.start_menu: Kasten mittig über img/reichstag_flagge.jpg).
    Kasten und Auswahl sind die normalen (#content, ul.choices); im Magazin-Design als Titelseite gestaltet.
@@ -1429,7 +1429,7 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
   #qualities.geht-zu { pointer-events: none; }
   /* Spielfläche: Szenen beginnen unter der Ordnerreihe (die Stapel der Handansicht stehen mit ihr in einer Zeile),
      bei offenem Fenster rechts daneben */
-  /* Magazin: der Platz springt sofort um (sonst bricht der Text in jedem Bild neu um), die Inhalte gleiten nach: ordnerRuecken in game.js */
+  /* Magazin: der Platz springt sofort um (sonst bricht der Text in jedem Bild neu um), die Inhalte gleiten nach: ordnerRuecken in spiel/reiter.js */
   body:not(.hand-view):not(.vorspiel) #stage { padding-top: calc(2em + var(--ordner-reihe) + 14px); }
   body:not(.ordner-zu):not(.vorspiel) #stage { padding-left: calc(1.5em + var(--ordner-b) + 1.5em); }
   /* bei offenem Fenster ist die gespielte Karte kleiner, unter 1280 px fehlt sie ganz, damit der Szenentext lesbar bleibt */
@@ -1463,7 +1463,7 @@ header h2 { opacity: 0.65; }
 ul.choices li:hover, ul.choices li:focus-within { background-color: var(--link-hover-color); }
 body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } /* weißer Schein der alten Überschriften */
 
-/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in game.js), Aussehen je Design */
+/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js), Aussehen je Design */
 .sec_pills button { position: relative; }
 .sec_pills button.hinweis::after { /* etwas los im Abschnitt (Aktuell) */
   content: ""; position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%;

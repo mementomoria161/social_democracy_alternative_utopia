@@ -1,5 +1,5 @@
 // Strategie-Abgleich (Karten): plausibles Grundspiel wie sim.js smart, dazu eine bevorzugte Strategie als regulärer Ausdruck auf
-// die Auswahl-IDs. Zweck: Was im Spiel am meisten bringt, soll zur Forschung passen (PORT_2026.md, Nachtrag Balance nach der Forschung).
+// die Auswahl-IDs. Zweck: Was im Spiel am meisten bringt, soll zur Forschung passen (PORT_2026_ARCHIV.md, Nachtrag Balance nach der Forschung).
 // Aufruf: node tools/strategie_karten.js . out/game.json 60 <name> '<regex>|-' [spd|linke]
 // Beispiel: node tools/strategie_karten.js . out/game.json 60 medien '^media$|media\.(campaign|radio)|^main\.party$'
 const path=require('path'); const repo=path.resolve(process.argv[2]);
@@ -8,7 +8,7 @@ const json=require('fs').readFileSync(process.argv[3],'utf8');
 const N=+process.argv[4], name=process.argv[5], PREF=process.argv[6]==='-'?null:new RegExp(process.argv[6]), party=process.argv[7]||'spd';
 global.window={}; global.document={getElementById:()=>null}; const _log=console.log; console.log=()=>{};
 function UI(){} engine.UserInterface.makeParentOf(UI);
-const SKIP=/debug_start|easy_discard|cancel_advisor_action|library|backSpecialScene|credits|election_simulation|custom|mod_loader/;
+const SKIP=/debug_start|easy_discard|cancel_advisor_action|library|backSpecialScene|credits|custom/;
 const BAD=/bundestagswahl\.no_majority$|bundestagswahl\.lk_keine_duldung$|bundestagswahl\.new_elections$|reduce_spending|promise_cuts|bring_down|destroy|austerity|cut_benefits|sozial_kuerzen|vote_yes|give_up|\.accept$|regressive|cut_rich|raise_poor|support_employers|markt|let_it_happen|resign|nothing_to_do|ban_klima|persecute_klima|\.alter$|kaas|trad_major|buendnisarbeit\.distanz/;
 const out=[]; let errs=0, hits=0;
 for(let run=0;run<N;run++){

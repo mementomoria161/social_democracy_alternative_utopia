@@ -59,7 +59,7 @@ Die Union und unsere Verbündeten im Osten fürchten, das könnte als Schwäche 
 @soviet_economic_aid_yes_mil
 choose-if: budget >= 1
 subtitle: -1 politisches Kapital
-on-arrival: budget -= 1; soviet_relation += 1; bundeswehr_radicalism += 0.2; bundeswehr_loyalty += 0.05; foreign_goal_completed += 1
+on-arrival: budget -= 1; soviet_relation += 1; bundeswehr_loyalty += 0.05; foreign_goal_completed += 1
 
 Die Ukraine begrüßt den Wiederaufbaufonds, und die Bundeswehr soll sich im Fall eines Waffenstillstands an dessen Absicherung beteiligen. In der Truppe kommt das Vertrauen der Regierung gut an.
 
@@ -120,7 +120,7 @@ Paris, Warschau und die EU-Kommission protestieren scharf. Wie die Märkte reagi
 title: Über die EU-Schuldenregeln verhandeln.
 subtitle: [? if young_plan_seen == 1 : Die Ausnahme für Verteidigungsausgaben ist beschlossen. Jetzt geht es darum, ob auch Investitionen in Klima und Infrastruktur ausgenommen werden. ?]
 view-if: reparations > -2 and reparations_negotiation < 3
-on-arrival: west_relation += 1; reparations_negotiation += 1; reparations_negotiation += 1 if pacifism >= 3; reparations_negotiations += 1 if nationalism <= 50; reparations_negotiation += 1 if west_relation >= 3
+on-arrival: west_relation += 1; reparations_negotiation += 1; reparations_negotiation += 1 if pacifism >= 3; reparations_negotiation += 1 if west_relation >= 3
 
 Die Verhandlungen in Brüssel laufen überwiegend gut. Unsere Partner nehmen uns ab, dass Deutschland nicht mehr nur auf Sparsamkeit pocht, sondern gemeinsame Investitionen will. [? if nationalism <= 50 or pacifism >= 3 : Dass wir nicht nur über Rüstung reden, kommt besonders gut an. ?]
 
@@ -139,7 +139,7 @@ Das entspannt die Haushaltslage, und unsere Partei bekommt Anerkennung für den 
 @expose
 title: Die Rüstungsexporte der Vorgängerregierungen offenlegen!
 view-if: rearmament_exposed == 0
-on-arrival: west_relation += 2; east_relation += 1; nationalism -= 5*(1-dissent); pro_republic += 5*(1-dissent); coalition_dissent += 1; rearmament_exposed += 1; reparations_negotiation += 3; coup_progress += 2; hindenburg_relation -= 15; hindenburg_dissent += 2
+on-arrival: west_relation += 2; east_relation += 1; nationalism -= 5*(1-dissent); pro_republic += 5*(1-dissent); coalition_dissent += 1; rearmament_exposed += 1; reparations_negotiation += 3; coup_progress += 2
 
 Wir veröffentlichen, welche Rüstungsexporte frühere Regierungen trotz Menschenrechtsbedenken genehmigt haben, und bringen ein Rüstungsexportkontrollgesetz mit Verbandsklagerecht ein.
 
@@ -166,7 +166,7 @@ Der Vertrag ist unterzeichnet: Die Staatsleistungen werden gegen eine einmalige 
 @support_austria
 title: Österreichs Demokratie diplomatisch gegen die Regierung Kickl unterstützen.
 view-if: austrian_parliament_seen = 1 and austrian_civil_war_seen = 0
-on-arrival: sdapo_strength += 1; left_dissent -= 3; center_dissent -= 3
+on-arrival: left_dissent -= 3; center_dissent -= 3
 
 Wir stellen uns öffentlich hinter die österreichische Zivilgesellschaft und die freie Presse, drängen in Brüssel auf ein Rechtsstaatsverfahren und unterstützen die Opposition politisch. Ob das reicht, wird sich zeigen.
 
@@ -175,7 +175,7 @@ title: Die demokratischen Kräfte in Österreich auch materiell unterstützen.
 subtitle: -1 politisches Kapital
 choose-if: budget >= 1
 view-if: austrian_parliament_seen = 1 and austrian_civil_war_seen = 0
-on-arrival: budget -= 1; sdapo_strength += 3; left_dissent -= 6; center_dissent -= 6
+on-arrival: budget -= 1; left_dissent -= 6; center_dissent -= 6
 
 Öffentlich stellen wir uns hinter die österreichische Demokratie und drängen auf ein Rechtsstaatsverfahren. Über parteinahe Stiftungen fördern wir zusätzlich unabhängige Medien, Gewerkschaften und [? if player = "spd" : unsere Genossinnen und Genossen von der SPÖ ?][? if player = "linke" : die Opposition im Nationalrat?].
 

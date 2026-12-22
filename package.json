@@ -1,24 +1,23 @@
 {
-  "name": " social_democracy_alternate_history",
+  "name": "social_democracy_alternative_utopia",
   "version": "0.11.1",
-  "description": "Building the game:",
+  "description": "Sozialdemokratie: Eine alternative Utopie – Browser-Textspiel, Port von „Social Democracy: An Alternate History“ (Autumn Chen, MIT) in die Bundesrepublik der Gegenwart.",
   "main": "out/html/index.html",
   "scripts": {
     "dendrynexus": "dendrynexus"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://aucchen@github.com/aucchen/social_democracy_alternate_history.git"
+    "url": "git+https://github.com/mementomoria161/social_democracy_alternative_utopia.git"
   },
   "keywords": [],
-  "author": "Autumn Chen",
+  "author": "Autumn Chen (Original)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/aucchen/social_democracy_alternate_history/issues"
+    "url": "https://github.com/mementomoria161/social_democracy_alternative_utopia/issues"
   },
-  "homepage": "https://github.com/aucchen/social_democracy_alternate_history",
+  "homepage": "https://github.com/mementomoria161/social_democracy_alternative_utopia",
   "dependencies": {
-    "dendrynexus": "github:aucchen/dendrynexus",
-    "parliament-svg": "^3.0.0"
+    "dendrynexus": "github:aucchen/dendrynexus"
   }
 }

@@ -31,7 +31,7 @@ on-arrival: resources += 1; commercialized_media += 1; new_middle_spd += 4*(1 - 
 @campaign
 title: Unsere Medien sollen Wahlen gewinnen.
 subtitle: Die Parteikommunikation konzentriert sich ganz auf den Wahlkampf.
-on-arrival: campaign_media += 1; workers_spd += 4*(1 - dissent); unemployed_spd += 2*(1-dissent);
+on-arrival: workers_spd += 4*(1 - dissent); unemployed_spd += 2*(1-dissent)
 
 Unsere Kampagnen erreichen vor allem Menschen, die uns ohnehin schon wählen. Aber sie bewirken *etwas* – hoffen wir zumindest.
 

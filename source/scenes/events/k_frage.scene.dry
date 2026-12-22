@@ -7,7 +7,6 @@ card-image: img/portraits/Pistorius.jpg
 view-if: player = "spd" and (year = 2024 and month = 11 and ampel_aus_seen = 1)
 max-visits: 1
 priority: 2
-on-arrival: k_frage_seen = 1
 face-image: img/portraits/Pistorius.jpg
 
 # SPD-spezifisch (Kanzlerkandidatur). Setzt spd_candidate ("Scholz" oder "Pistorius"), das in Wahlkampftexten erscheint.
