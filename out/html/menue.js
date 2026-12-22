@@ -85,8 +85,10 @@
       k.toggle('ohne-bild', !ansicht.bild);
       k.toggle('ohne-bewegung', !ansicht.bewegung);
       ui.font_size = ansicht.schrift;
-      document.getElementById('content').style.fontSize = ansicht.schrift + 'em';
-      document.getElementById('stats_sidebar').style.fontSize = (ansicht.schrift - 0.1).toFixed(2) + 'em';
+      // Größe „Normal“: nach game.css (auf dem Handy etwas kleiner), sonst die gewählte Größe
+      var normal = ansicht.schrift == 1.1;
+      document.getElementById('content').style.fontSize = normal ? '' : ansicht.schrift + 'em';
+      document.getElementById('stats_sidebar').style.fontSize = normal ? '' : (ansicht.schrift - 0.1).toFixed(2) + 'em';
       ui.show_portraits = ansicht.fotos;
       ui.disable_bg = false; // sonst unterdrückt die Engine auch die Fotos im Text; das Hintergrundbild regelt body.ohne-bild
   };

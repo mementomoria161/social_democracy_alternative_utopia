@@ -1047,7 +1047,7 @@ header {
 
 /* Spielfläche: scrollt selbst, wenn ein Szenentext länger ist */
 #stage {
-  display: flex; justify-content: center; align-items: flex-start; gap: 2em; padding: 2em 1.5em; box-sizing: border-box;
+  display: flex; justify-content: center; align-items: flex-start; gap: 2em; padding: 1.5em; box-sizing: border-box;
   min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
 }
 #content { flex: 0 1 600px; max-width: 600px; margin: 0; position: relative; }
@@ -1340,10 +1340,10 @@ body { --side-small: 0.85em; } /* --viz-font: design.css */
   /* Ebene über der Spielfläche; nur Ordner und Fenster nehmen Klicks an */
   #tools_wrapper {
     grid-row: 2; grid-column: 1; z-index: 2; pointer-events: none; overflow: visible;
-    padding: 2em 1.5em; box-sizing: border-box; background: none; border: 0; box-shadow: none;
+    padding: 1.5em; box-sizing: border-box; background: none; border: 0; box-shadow: none;
   }
   .tools, .tools.left, body.dark-mode .tools {
-    position: relative; display: flex; flex-direction: column; gap: var(--ordner-steg); width: var(--ordner-b); height: 100%;
+    position: relative; left: 0; display: flex; flex-direction: column; gap: var(--ordner-steg); width: var(--ordner-b); height: 100%;
     padding: 0; background: none; border: 0; box-shadow: none;
   }
   .tab_container {
@@ -1361,7 +1361,7 @@ body { --side-small: 0.85em; } /* --viz-font: design.css */
   /* Spielfläche: Szenen beginnen unter der Ordnerreihe (die Stapel der Handansicht stehen mit ihr in einer Zeile),
      bei offenem Fenster rechts daneben */
   /* Magazin: der Platz springt sofort um (sonst bricht der Text in jedem Bild neu um), die Inhalte gleiten nach: ordnerRuecken in spiel/reiter.js */
-  body:not(.hand-view):not(.vorspiel) #stage { padding-top: calc(2em + var(--ordner-reihe) + 14px); }
+  body:not(.hand-view):not(.vorspiel) #stage { padding-top: calc(1.5em + var(--ordner-reihe) + 14px); }
   body:not(.ordner-zu):not(.vorspiel) #stage { padding-left: calc(1.5em + var(--ordner-b) + 1.5em); }
   /* bei offenem Fenster ist die gespielte Karte kleiner, unter 1280 px fehlt sie ganz, damit der Szenentext lesbar bleibt */
   body:not(.ordner-zu) .card.played { --cw: 160px; --ch: 230px; font-size: 1em; }

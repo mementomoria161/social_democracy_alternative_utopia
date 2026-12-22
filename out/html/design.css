@@ -90,7 +90,7 @@ body.dark-mode {
 
 /* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in spiel/reiter.js): bildet den Kopf des
    Fensters und hat dessen Farbe, die gewählte Pille ist wie mit dem Textmarker angestrichen */
-.sec_pills button { font: 500 0.92em/1.2 var(--sans); padding: 0.4em 0.6em; border: 0; border-radius: 0; cursor: pointer; background: none; color: #fff; }
+.sec_pills button { font: 600 0.88em/1.2 var(--sans); padding: 0.4em 0.6em; border: 0; border-radius: 0; cursor: pointer; background: none; color: #fff; }
 .sec_pills button:hover { box-shadow: inset 0 -2px 0 var(--de-gold); }
 .sec_pills button.active { background: var(--de-gold); color: var(--de-schwarz); font-weight: 700; }
 .sec_pills button:focus-visible { outline-color: #fff; }
@@ -116,24 +116,22 @@ body.dark-mode:not(.hand-view) #content { outline: 1px solid var(--card-border-c
 ul.choices, ul.choices li { border-color: color-mix(in srgb, var(--text-color) 50%, transparent); }
 
 /* Karten: Aussehen in game.css („Spielkarten“), hier nur Schrift und Marken */
-.card-title { font-size: 1.08em; line-height: 1.05; }
-body.hand-view [data-kat]::before { font: 600 12px/1 var(--sans); padding: 5px 10px; }
-.card-tooltip { font: 400 13px/1.45 var(--serif); }
+body.hand-view [data-kat]::before { font-family: var(--sans); }
+.card-tooltip { font-family: var(--serif); }
 body.hand-view .pinned-text-description, body.hand-view .deck-info {
-  background: var(--de-schwarz); color: #fff; font: 600 12px/1 var(--sans); padding: 7px 12px;
+  background: var(--de-schwarz); color: #fff; font-family: var(--sans); font-weight: 600; padding: 0.3em 0.9em;
 }
 
 /* Fenster der Reiter */
-#ordner_fenster { font-family: var(--sans); font-size: 0.92em; line-height: 1.4; }
-#qualities h1 { font-size: 1.25em; font-weight: 700; text-align: left; }
+#ordner_fenster { font-family: var(--sans); }
+#qualities h1 { font-weight: 700; text-align: left; }
 #qualities h2 { font-variant: normal; font-weight: 700; letter-spacing: 0; }
-.gl-pop { font-family: var(--sans); font-size: 0.82rem; border-width: 2px; }
+.gl-pop { font-family: var(--sans); border-width: 2px; }
 
 /* Kopfleiste */
 .fach_kopf h3 { font-size: 32px; }
 .stand h4 { font-family: var(--serif); }
 .lage_res { gap: 0; }
-#lage { font-size: 12.5px; }
 .lage_r { background: none; border: 0; border-radius: 0; padding: 2px 13px; }
 .lage_r.leer b { color: #ff7a7a; } /* lesbar auf der schwarzen Kopfleiste */
 .lage_r + .lage_r { border-left: 1px solid rgba(255, 255, 255, 0.28); }
@@ -157,6 +155,4 @@ body.dark-mode .titel .titel-zusatz { color: var(--de-gold); }
 }
 @media screen and (max-width: 700px) {
   .lage_r:first-child { padding-left: 0; }
-  .card-title { font-size: 0.8em; }
-  .card-cost .cc_teil { font-size: 11px; }
 }
