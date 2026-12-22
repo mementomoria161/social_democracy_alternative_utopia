@@ -9,7 +9,8 @@
   //   (schlechtes Verhältnis zur eigenen Partei) oder rechts (gutes).
   // - Strömungen: oben ein Balken, dessen Abschnitte so breit sind wie die Strömungen stark (Fläche = Unmut); von dort Wege zu den
   //   Interessengruppen, die sie stärken (grün) oder schwächen (rot).
-  // - Interessengruppen: Netz der Bündnisse und Konflikte untereinander, darunter Stärke und Verhältnis zu uns.
+  // - Interessengruppen: in der Mitte die eigene Partei mit kräftigen Linien zu jeder Gruppe (Farbe = Verhältnis), dünn dahinter die
+  //   Bündnisse und Konflikte der Gruppen untereinander; darunter Stärke und Verhältnis zu uns.
   // Jede Interessengruppe hat überall ihre eigene Farbe (color in groups_data).
   // Daten und Modell: source/scenes/groups_data.scene.dry (dendryUI.game.GRP), Werte g_/gm_/gr_/ga_<id> und gl_<a>_<b> in den Qualities.
   window.grpSel = null;
@@ -121,11 +122,13 @@
               var a = byId[l[0]], b = byId[l[1]];
               if (!a || !b) return;
               var r = GRP.linkVal(Q, l[0], l[1]);
-              edges.push({a: a.id, b: b.id, von: a, nach: b, col: grpRel(r)[2], w: 1.5 + 3 * Math.min(a.s, b.s) / 100, aktiv: a.a && b.a});
+              edges.push({a: a.id, b: b.id, von: a, nach: b, col: grpRel(r)[2], w: 1.5, aktiv: a.a && b.a});
           });
-          html = '<svg id="grp_graph" class="grp" role="img" aria-label="Bündnisse und Konflikte der Interessengruppen"></svg>' +
+          // zuletzt, damit sie über den anderen Linien liegen
+          G.forEach(function(d) { edges.push({a: 'wir', b: d.id, nach: d, wir: true, col: grpRel(d.r)[2], w: 4 + 4 * d.s / 100, aktiv: d.a}); });
+          html = '<svg id="grp_graph" class="grp" role="img" aria-label="Verhältnis der Interessengruppen zu uns und untereinander"></svg>' +
               '<div class="econ_legend grp_legend"><span class="grp_scale">feindselig ' + GRP_REL.map(function(s) { return '<i style="background:' + s[2] + '" title="' + s[1] + '"></i>'; }).join('') + ' freundlich</span>' +
-              '<span>Linie: untereinander</span><span>Kästchen: ' + zur + '</span>' + hilfe + '</div><div class="pol_gruppen">' +
+              '<span><i class="grp_line wir"></i>' + zur + '</span><span><i class="grp_line duenn"></i>untereinander</span>' + hilfe + '</div><div class="pol_gruppen">' +
               G.slice().sort(function(a, b) { return b.s - a.s; }).map(function(d) {
                   var s = grpRel(d.r);
                   return zeile(d.id, 'pol_gruppe' + (d.a ? '' : ' inaktiv'),
@@ -156,8 +159,12 @@
                   d.x = cx + rx * Math.sin(d.ang); d.y = cy - ry * Math.cos(d.ang);
               });
               pfad = function(e) {
-                  var a = e.von, b = e.nach, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-                  return 'M' + a.x + ',' + a.y + 'Q' + (mx + 0.35 * (cx - mx)) + ',' + (my + 0.35 * (cy - my)) + ' ' + b.x + ',' + b.y;
+                  if (e.wir) return 'M' + cx + ',' + cy + 'L' + e.nach.x + ',' + e.nach.y;
+                  // zur Mitte gebogen, aber im Bogen um die eigene Partei herum
+                  var a = e.von, b = e.nach, dx = (a.x + b.x) / 2 - cx, dy = (a.y + b.y) / 2 - cy, dm = Math.sqrt(dx * dx + dy * dy), frei = Math.min(52, ry * 0.7);
+                  if (dm < 1) { dx = a.y - b.y; dy = b.x - a.x; }
+                  var l = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.max(0.65 * dm, 2 * frei - dm);
+                  return 'M' + a.x + ',' + a.y + 'Q' + (cx + dx / l * k) + ',' + (cy + dy / l * k) + ' ' + b.x + ',' + b.y;
               };
           } else {
               // Gruppen unten, nach dem Schwerpunkt ihrer Einflüsse sortiert (wenig Kreuzungen), auf zwei Höhen (Handy: drei),
@@ -200,6 +207,11 @@
                   if (schub) t.attr('transform', 'translate(' + schub + ',0)');
               }
           });
+          if (view == 'groups') {
+              var wir = svg.append('g').attr('class', 'grp_node grp_wir').attr('data-key', 'wir').attr('transform', 'translate(' + cx + ',' + cy + ')').attr('tabindex', 0);
+              wir.append('circle').attr('r', schmal ? 20 : 24).attr('class', 'grp_dot').attr('fill', partyColor.spd);
+              wir.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').attr('fill', tinte(partyColor.spd)).text(partyName.spd);
+          }
       }
 
       // Hervorhebung: ein Eintrag mit allem, was mit ihm verbunden ist
@@ -240,6 +252,13 @@
               t = '<span class="econ_swatch" style="background:' + g.color + '"></span> ' + grpEsc(g.name);
               h = facts(d.a ? '' : 'derzeit kaum aktiv', stat('Stärke:', '<b>' + grpStep(GRP_STR, d.s)[1] + '</b>, ' + trendWord(d.m)), relTo(d.r)) +
                   '<p>' + grpEsc(txt) + '</p>';
+          } else if (key == 'wir') {
+              // Gruppen nach ihrem Verhältnis zu uns, das beste zuerst
+              t = partyName.spd;
+              h = '<p>Verhältnis der Interessengruppen ' + zur + ':</p>' + facts.apply(null, GRP_REL.slice().reverse().map(function(s) {
+                  var liste = G.filter(function(d) { return grpRel(d.r)[1] == s[1]; }).map(function(d) { return grpEsc(d.g.short); });
+                  return liste.length ? grpWord(s[1], s[2]) + ': ' + liste.join(', ') : '';
+              }));
           } else if (key.slice(0, 2) == 'f:') {
               var fk = key.slice(2), up2 = [], down2 = [];
               G.forEach(function(d) {
