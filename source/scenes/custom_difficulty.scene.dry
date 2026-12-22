@@ -1,73 +1,20 @@
 title: Eigene Schwierigkeit
+on-display: {!
+var S = Q.custom_settings;
+if (S && typeof window != 'undefined') setTimeout(function() {
+    Object.keys(S).forEach(function(id) { var el = document.getElementById(id); if (el) el.value = S[id]; });
+}, 0);
+!}
 on-departure: {!
-Q.difficulty = 2;
-// TODO: use js to get all the things
-Q.starting_resources = Number.parseInt(document.getElementById("resources").value);
-Q.resources = Q.starting_resources;
-
-Q.starting_dues = Number.parseInt(document.getElementById("fundraising_income").value);
-Q.dues = Q.starting_dues;
-
-Q.annual_income = Number.parseInt(document.getElementById("annual_income").value);
-Q.starting_budget = Number.parseInt(document.getElementById("budget").value);
-Q.budget = Q.starting_budget;
-
-Q.starting_dissent = Number.parseInt(document.getElementById("starting_dissent").value); 
-if (Q.starting_dissent == 0) {
-    Q.left_dissent = 10;
-    Q.center_dissent = 0;
-    Q.labor_dissent = 5;
-    Q.reformist_dissent = 5;
-} else if (Q.starting_dissent == 1) {
-    Q.left_dissent = 20;
-    Q.center_dissent = 0;
-    Q.labor_dissent = 5;
-    Q.reformist_dissent = 5;
-} else {
-    Q.left_dissent = 30;
-    Q.center_dissent = 20;
-    Q.labor_dissent = 25;
-    Q.reformist_dissent = 25;
-}
-
-Q.starting_relations = Number.parseInt(document.getElementById("starting_relations").value); 
-if (Q.starting_relations == 0) {
-    Q.linke_relation = 29;
-    Q.union_relation = 40;
-    Q.fdp_relation = 20;
-} else if (Q.starting_relations == 1) {
-    Q.linke_relation = 25;
-    Q.union_relation = 35;
-    Q.fdp_relation = 15;
-} else {
-    Q.linke_relation = 16;
-    Q.union_relation = 30;
-    Q.fdp_relation = 10;
-}
-
-Q.starting_demo_strength = Number.parseInt(document.getElementById("starting_demo_strength").value);
-Q.demo_strength = Q.starting_demo_strength;
-
-Q.hand_size = Number.parseInt(document.getElementById("hand_size").value);
-
-Q.historical_mode = Number.parseInt(document.getElementById("historical_mode").value);
-
-Q.discard_disabled = Number.parseInt(document.getElementById("discard_disabled").value);
-
-Q.saves_disabled = Number.parseInt(document.getElementById("saves_disabled").value);
-
-Q.cabinet_enabled = Number.parseInt(document.getElementById("cabinet_enabled").value);
-
-Q.shuffle_leadership_enabled = Number.parseInt(document.getElementById("shuffle_leadership_enabled").value);
-
-if (Q.saves_disabled) {
-    this.state.disableSaves = true;
-}
-
-if (Q.historical_mode && Q.annual_income == 0) {
+// nur merken; angewandt wird in root.intro_custom, damit man die Schwierigkeit noch wechseln kann
+var S = {};
+document.querySelectorAll('#content input[type="number"], #content select').forEach(function(el) { S[el.id] = Number.parseInt(el.value); });
+if (S.historical_mode && S.annual_income == 0) {
     alert("Im historischen Modus muss das jährliche Einkommen größer als 0 sein – es wird auf 1 gesetzt.");
-    Q.annual_income = 1;
+    S.annual_income = 1;
 }
+Q.custom_settings = S;
+Q.start_mode = 'custom';
 !}
 
 = Schwierigkeitseinstellungen
@@ -160,4 +107,4 @@ Karten auf die Hand zurücklegen: {! <select name="discard_disabled" id="discard
 - @done: Fertig
 
 @done
-go-to: root.party_choice
+go-to: root.start_page

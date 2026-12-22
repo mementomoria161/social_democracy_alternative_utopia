@@ -17,7 +17,7 @@ npx dendrynexus make-html           # baut out/game.json
 cp out/game.json out/html/
 python -I tools/check_links.py      # 0 kaputte Verweise
 node tools/sim.js . 20              # Zufallsläufe headless (Parameter: spd, linke, smart)
-python -I tools/serve.py 8765 out/html   # dann http://localhost:8765, dort auch „Beginnen (Debug)“
+python -I tools/serve.py 8765 out/html   # dann http://localhost:8765, „Beginnen (Debug)“ steht im Hauptmenü
 ```
 
 ## Included Libraries

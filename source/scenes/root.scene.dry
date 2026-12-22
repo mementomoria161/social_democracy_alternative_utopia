@@ -17,6 +17,7 @@ go-to: start_menu_2
 - @menu_laden: Spiel laden
 - @menu_einstellungen: Einstellungen
 - @credits: Mitwirkende
+- @debug_start: Beginnen (Debug)
 
 # Laden und Einstellungen öffnen die Fenster aus index.html über dem Hauptmenü (headless in tools/sim.js gibt es kein window)
 @menu_laden
@@ -29,10 +30,10 @@ go-to: start_menu
 
 
 @debug_start
-view-if: debug_menu = 1
 # party-ok: SPD (der Debug-Schnellstart spielt immer die SPD)
-subtitle: Überspringt Einleitung und Prolog (normale Schwierigkeit, SPD, Neuwahl im Februar 2025) und spielt zufällig bis Januar 2025.
-# Debug: runs the on-arrival actions of the first choices (root.start, choose_spd, ampel_aus.frueh) and jumps to main.
+new-page: true
+# Debug (im Hauptmenü): überspringt Einleitung und Prolog (normale Schwierigkeit, SPD, Neuwahl im Februar 2025).
+# Runs the on-arrival actions of the first choices (root.start, choose_spd, ampel_aus.frueh) and jumps to main.
 # debug_autoplay: spiel/karten.js (debugStep) picks random choices until time reaches this value (3 = Januar 2025).
 on-arrival: {!
 var g = this.game.scenes;
@@ -47,8 +48,6 @@ go-to: main
 @start
 on-arrival: {!
 Q.started = 1;
-// „Beginnen (Debug)“ nur beim lokalen Entwickeln oder mit ?debug in der Adresse
-Q.debug_menu = typeof window != 'undefined' && window.location && (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname) || /[?&]debug\b/.test(window.location.search)) ? 1 : 0;
 // Spielerpartei (Durchgang 4.2, Konvention in PORT_2026.md): 'spd' or 'linke'. The engine slot "spd" is always the
 // player party; root.choose_linke swaps the slots spd <-> linke. Names and colours are read from these qualities:
 // pp_* = player party, op_* = the other left party (slot "linke"), f_* = display names of the five factions.
@@ -69,6 +68,9 @@ Q.month = 11;
 // how many actions have been taken this month?
 Q.month_actions = 0;
 
+// Auswahl auf der Startseite (root.difficulty_choice): easy, normal, hard, historical, custom; angewandt erst beim „Beginnen“
+Q.start_mode = 'normal';
+Q.custom_settings = null;
 // 0 = normal difficulty, 1 = hard mode, 2 = hard mode no saves
 Q.difficulty = 0;
 Q.historical_mode = 0;
@@ -785,6 +787,9 @@ Q.lk_kampfjets_seen = 0; Q.bsw_unter5 = 0; Q.mietenstopp_ja = 0; Q.mk_spd = 0;
 // Eventkarten (post_event): 1, wenn am Monatsende noch eine Eventkarte offen ist
 Q.event_card_due = 0;
 !}
+go-to: start_page
+
+@start_page
 set-bg: img/reichstag_flagge.jpg
 new-page: true
 
@@ -798,23 +803,64 @@ Dies ist ein Spiel über eine mögliche Zukunft. Es beginnt am 6. November 2024,
 
 Unterstrichene Begriffe erklären sich, wenn man mit der Maus darauf zeigt. Füllt sich der Kreis oben rechts im Tooltip, bleibt er stehen, und du kannst darin weitere Begriffe öffnen; ein Klick öffnet ihn sofort.
 
-- @intro_easy: Beginnen (leicht)
-- @party_choice: Beginnen (normal)
-- @intro_hard: Beginnen (schwer)
-- @intro_historical: Beginnen (historischer Modus)
-- @intro_custom: Schwierigkeit anpassen
-- @debug_start: Beginnen (Debug)
+- @intro_easy
+- @intro_normal
+- @intro_hard
+- @intro_historical
+- @intro_custom
+- @difficulty_choice: Schwierigkeit ändern
+
+@difficulty_choice
+new-page: true
+
+= Schwierigkeit
+
+- @mode_easy: Leicht
+- @mode_normal: Normal
+- @mode_hard: Schwer
+- @mode_historical: Historischer Modus
+- @mode_custom: Eigene Schwierigkeit
+
+@mode_easy
+on-arrival: start_mode = "easy"
+go-to: start_page
+
+@mode_normal
+on-arrival: start_mode = "normal"
+go-to: start_page
+
+@mode_hard
+on-arrival: start_mode = "hard"
+go-to: start_page
+
+@mode_historical
+subtitle: Die Landtagswahlen bis heute enden wie in der Wirklichkeit. Schwer: Speichern, Laden und Umfragen sind deaktiviert. [? if not achievement_game_completed: Nicht für das erste Spiel empfohlen. ?]
+on-arrival: start_mode = "historical"
+go-to: start_page
+
+@mode_custom
+go-to: custom_difficulty
+
+@intro_normal
+title: Beginnen (normal)
+view-if: start_mode = "normal"
+go-to: party_choice
 
 @intro_easy
+title: Beginnen (leicht)
+view-if: start_mode = "easy"
 on-arrival: difficulty = -1; resources = 4; dues = 3; starting_demo_strength = 2000; demo_strength = 2000; left_dissent = 10; linke_relation = 29; union_relation = 40; gruene_relation = 60; fdp_relation = 20; starting_budget = 3; budget = 3; hand_size = 4; starting_dissent = 0; starting_relations = 0;
 go-to: party_choice
 
 @intro_hard
+title: Beginnen (schwer)
+view-if: start_mode = "hard"
 on-arrival: difficulty = 1; resources = 0; starting_resources = 0; dues = 1; starting_demo_strength = 1000; demo_strength = 1000; reformist_dissent = 25; left_dissent = 30; labor_dissent = 25; center_dissent = 25; union_relation = 30; gruene_relation = 50; linke_relation = 16; fdp_relation = 10; starting_budget = 1; budget = 1; discard_disabled = 1; starting_dissent = 2; starting_relations = 2;
 go-to: party_choice
 
 @intro_historical
-subtitle: Die Landtagswahlen bis heute enden wie in der Wirklichkeit. Schwer: Speichern, Laden und Umfragen sind deaktiviert. [? if not achievement_game_completed: Nicht für das erste Spiel empfohlen. ?]
+title: Beginnen (historischer Modus)
+view-if: start_mode = "historical"
 on-arrival: {!
 Q.hand_size = 3;
 Q.difficulty = 2;
@@ -841,7 +887,74 @@ this.state.disableSaves = true;
 go-to: party_choice
 
 @intro_custom
-go-to: custom_difficulty
+title: Beginnen (eigene Schwierigkeit)
+view-if: start_mode = "custom"
+on-arrival: {!
+var S = Q.custom_settings;
+Q.difficulty = 2;
+Q.starting_resources = S.resources;
+Q.resources = Q.starting_resources;
+
+Q.starting_dues = S.fundraising_income;
+Q.dues = Q.starting_dues;
+
+Q.annual_income = S.annual_income;
+Q.starting_budget = S.budget;
+Q.budget = Q.starting_budget;
+
+Q.starting_dissent = S.starting_dissent; 
+if (Q.starting_dissent == 0) {
+    Q.left_dissent = 10;
+    Q.center_dissent = 0;
+    Q.labor_dissent = 5;
+    Q.reformist_dissent = 5;
+} else if (Q.starting_dissent == 1) {
+    Q.left_dissent = 20;
+    Q.center_dissent = 0;
+    Q.labor_dissent = 5;
+    Q.reformist_dissent = 5;
+} else {
+    Q.left_dissent = 30;
+    Q.center_dissent = 20;
+    Q.labor_dissent = 25;
+    Q.reformist_dissent = 25;
+}
+
+Q.starting_relations = S.starting_relations; 
+if (Q.starting_relations == 0) {
+    Q.linke_relation = 29;
+    Q.union_relation = 40;
+    Q.fdp_relation = 20;
+} else if (Q.starting_relations == 1) {
+    Q.linke_relation = 25;
+    Q.union_relation = 35;
+    Q.fdp_relation = 15;
+} else {
+    Q.linke_relation = 16;
+    Q.union_relation = 30;
+    Q.fdp_relation = 10;
+}
+
+Q.starting_demo_strength = S.starting_demo_strength;
+Q.demo_strength = Q.starting_demo_strength;
+
+Q.hand_size = S.hand_size;
+
+Q.historical_mode = S.historical_mode;
+
+Q.discard_disabled = S.discard_disabled;
+
+Q.saves_disabled = S.saves_disabled;
+
+Q.cabinet_enabled = S.cabinet_enabled;
+
+Q.shuffle_leadership_enabled = S.shuffle_leadership_enabled;
+
+if (Q.saves_disabled) {
+    this.state.disableSaves = true;
+}
+!}
+go-to: party_choice
 
 @intro_main
 # party: spd
