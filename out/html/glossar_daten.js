@@ -163,8 +163,8 @@
   // ---- Erklärungen zu den Reitern (früher eigene Seiten der Bibliothek): Tooltip auf der Überschrift ----
   // Kurz halten: Wie etwas berechnet wird, steht in der Hilfe des Debug-Modus (hilfe.js)
   G.add({id: 'politik_reiter', title: 'So liest man den Reiter „Politik“', wide: true, terms: ['Parteien, Strömungen und Interessengruppen'], text: p(
-      '<b>Parteien</b>: Balken nach rechts heißt gutes, nach links schlechtes Verhältnis zu uns.',
-      '<b>Strömungen</b>: Die Breite zeigt die Stärke, die Farbe den Unmut (Grün gering, Rot hoch). Die Wege führen zu den Gruppen, die sie stärken (grün) oder schwächen (rot).',
+      '<b>Parteien</b>: Balken nach rechts heißt gutes, nach links schlechtes Verhältnis zu uns; die Farbe zeigt dasselbe (Grün gut, Rot schlecht).',
+      '<b>Strömungen</b>: Der obere Balken ist die ganze Partei, darunter ist jede Strömung so breit wie ihr Anteil. Die Farbe zeigt den Unmut (Grün gering, Rot hoch). Die Wege führen zu den Gruppen, die sie stärken (grün) oder schwächen (rot).',
       '<b>Interessengruppen</b>: Je größer der Kreis, desto stärker die Gruppe. Dicke Linien zeigen ihr Verhältnis zu uns, dünne das untereinander.')});
   G.add({id: 'sonntagsfrage', title: 'Sonntagsfrage', terms: ['Sonntagsfrage'], text: function(Q) {
       return p('So würde der Bundestag heute gewählt. Der Wert ergibt sich aus der Stimmung in sechs Wählergruppen.',

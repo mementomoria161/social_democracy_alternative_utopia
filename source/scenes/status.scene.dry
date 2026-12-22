@@ -88,10 +88,8 @@ var posts = [['foreign', 'Auswärtiges'], ['interior', 'Inneres'], ['justice', '
     ['bundeswehr', 'Verteidigung'], ['economic', 'Wirtschaft'], ['finance', 'Finanzen'], ['agriculture', 'Landwirtschaft']];
 var gov = {}, partners = {};
 if (ID[G.chancellor_party]) gov[ID[G.chancellor_party]] = 1;
-var zahl = {}; // Ministerien je Partei
 for (var i = 0; i < posts.length; i++) {
     var party = G[posts[i][0] + '_minister_party'];
-    zahl[party || 'parteilos'] = (zahl[party || 'parteilos'] || 0) + 1;
     if (ID[party]) gov[ID[party]] = (gov[ID[party]] || 0) + 1;
     if (ID[party] && party != G.chancellor_party) partners[party] = (partners[party] || 0) + 1;
 }
@@ -100,27 +98,21 @@ var viceParty = Object.keys(partners).sort(function(a, b) { return partners[b] -
 var vice = ['finance', 'economic', 'foreign', 'interior', 'labor', 'justice', 'bundeswehr', 'agriculture'].filter(function(p) {
     return viceParty && G[p + '_minister_party'] == viceParty;
 })[0];
-var cabinet = posts.map(function(x) {
-    var name = G[x[0] + '_minister'], party = G[x[0] + '_minister_party'];
-    return '<div class="reg_minister" title="' + x[1] + ': ' + (name || '–') + ' (' + (label(party) || 'parteilos') + ')">' + (x[0] == vice ? '<span class="reg_vize">Vizekanzler\*in</span>' : '') + foto(name, party) +
-        '<div class="reg_name no-gl" style="' + flaeche(party) + '">' + (name || '–') + '</div><div class="reg_ressort">' + x[1] + '</div></div>';
-}).join('');
-var staat = function(amt, name) {
-    var party = slot(PERSON[name]);
-    return '<div>' + foto(name, party) + '<div><small>' + amt + '</small><b>' + (name || '–') + '</b>' + (party ? ', ' + label(party) : '') + '</div></div>';
+// Organigramm: Porträt im Ring der Parteifarbe, dazu Amt, Name und Partei
+var person = function(cls, amt, name, party) {
+    var partei = label(party);
+    return '<div class="reg_person ' + cls + '">' + foto(name, party) + '<div><small>' + amt + '</small><b class="no-gl">' + (name || '–') + '</b><small>' + (partei || '') + '</small></div></div>';
 };
+var cabinet = posts.map(function(x) { return person('', x[1], G[x[0] + '_minister'], G[x[0] + '_minister_party'] || 'parteilos'); }).join('');
 var btp = Q.bundestag_president || 'Klöckner';
-var koalition = (Q.coalition_name || '') + (Q.spd_toleration ? ' (von ' + Q.pp_dat + ' toleriert)' : '');
-if (gf) koalition = Q.coalition_name && Q.coalition_name != 'keine' && Q.coalition_name != 'geschäftsführende Regierung' ? 'Geschäftsführend, verhandelt wird ' + Q.coalition_name : 'Geschäftsführend bis zur Kanzlerwahl';
-document.getElementById('regierung_view').innerHTML = '<div class="reg">' +
-    '<div class="reg_kanzler" style="' + flaeche(G.chancellor_party) + '">' + foto(G.chancellor, G.chancellor_party) +
-        '<div><div>Bundeskanzler\*in, ' + label(G.chancellor_party) + '</div><div class="reg_titel no-gl">' + (G.chancellor || '–') + '</div>' +
-        '<div class="reg_koalition">' + koalition + '</div><div class="reg_anteile no-gl">' +
-        Object.keys(zahl).sort(function(a, b) { return zahl[b] - zahl[a]; }).map(function(p) {
-            return '<span><i style="background:' + farbe(p) + '"></i>' + label(p) + ' ' + zahl[p] + '</span>';
-        }).join('') + '</div></div></div>' +
+// die Koalition steht schon in der Zeile „Rolle“, wenn wir regieren oder tolerieren
+var koalition = Q.spd_in_government || Q.spd_toleration ? '' : 'Koalition: ' + (Q.coalition_name || 'keine');
+if (gf) koalition = Q.coalition_name && Q.coalition_name != 'keine' && Q.coalition_name != 'geschäftsführende Regierung' ? 'Regierung geschäftsführend im Amt, verhandelt wird ' + Q.coalition_name : 'Regierung geschäftsführend im Amt bis zur Kanzlerwahl';
+document.getElementById('regierung_view').innerHTML = '<div class="reg">' + (koalition ? '<div class="reg_koalition">' + koalition + '</div>' : '') +
+    '<div class="reg_spitze">' + person('gross', 'Bundeskanzler\*in', G.chancellor, G.chancellor_party) +
+        (vice ? person('', 'Vizekanzler\*in', G[vice + '_minister'], viceParty) : '') + '</div>' +
     '<div class="reg_kabinett">' + cabinet + '</div>' +
-    '<div class="reg_staat">' + staat('Bundespräsident\*in', Q.president) + staat('Bundestagspräsident\*in', btp) + '</div></div>';
+    '<div class="reg_staat">' + person('klein', 'Bundespräsident\*in', Q.president, slot(PERSON[Q.president])) + person('klein', 'Bundestags&shy;präsident\*in', btp, slot(PERSON[btp])) + '</div></div>';
 
 // Bundestag: 733 Sitze bis zur Wahl 2025 (20. Wahlperiode), danach 630; Verteilung nach größtem Rest
 var seats = Q.bundestag_seats || 630;
