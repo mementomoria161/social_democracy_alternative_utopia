@@ -12,7 +12,7 @@
   var main = function(dendryUI) {
     ui = dendryUI;
     game = ui.game;
-    // Ordner starten geschlossen, kein Reiter ist gewählt (game.css „Seitenleiste als Kachelreihe“)
+    // Ordner starten geschlossen, kein Reiter ist gewählt (game.css „Seitenleiste als Ordnerreihe“)
     if (window.matchMedia('(min-width: 1024px)').matches) {
         document.body.classList.add('ordner-zu');
         document.getElementById('main_tab').classList.remove('active');
@@ -1475,7 +1475,7 @@
   // Zweite Zeile der Kopfleiste (#lage in index.html, game.css „Lageleiste“): Datum, Zeitleiste vom Spielstart (Nov. 2024) bis zur
   // Bilanz Ende 2030 (events/1934_end) mit Bundes- und Landtagswahlen, dazu die Ressourcen. Die Marke „heute“ rückt beim Monatswechsel
   // per CSS-Übergang weiter; deshalb wird das Gerüst nur neu gebaut, wenn sich die Wahltermine ändern.
-  // Symbole (24er-Raster wie die Ordner): Münzstapel = Parteiressourcen, Häkchen im Kasten = politisches Kapital,
+  // Symbole (Strichzeichnung im 24er-Raster): Münzstapel = Parteiressourcen, Häkchen im Kasten = politisches Kapital,
   // Euro-Zeichen wie der Ordner „Haushalt“ = Haushaltsspielraum. Die Kostenmarken auf den Handkarten (decorateContent) nutzen dieselben.
   var LAGE_ICON = {
       resources: '<svg class="lage_icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v4.5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 10.5V15c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4.5M5 15v3.4C5 19.8 8.1 21 12 21s7-1.2 7-2.6V15"/></svg>',
@@ -1758,35 +1758,89 @@
           window.alert('Im historischen Modus sind keine Umfragen verfügbar.');
           return;
       }
-      // Ordnerreihe (game.css „Seitenleiste als Kachelreihe“): Klick auf den offenen Ordner schließt ihn
+      // Ordnerreihe (game.css „Seitenleiste als Ordnerreihe“): Klick auf den offenen Ordner schließt ihn
       var ordner = window.matchMedia('(min-width: 1024px)').matches;
       var q = document.getElementById('qualities');
       var zu = document.body.classList.contains('ordner-zu');
       if (ordner && !zu && newTab == window.statusTab) { window.closeOrdner(); return; }
-      document.body.classList.remove('ordner-zu');
-      q.scrollTop = 0;
       var tabButton = document.getElementById(tabId);
-      var tabButtons = document.getElementsByClassName('tab_button');
-      for (i = 0; i < tabButtons.length; i++) {
-        tabButtons[i].className = tabButtons[i].className.replace(' active', '');
+      var alt = document.querySelector('.tab_button.active');
+      var altFarbe = alt && getComputedStyle(alt).getPropertyValue('--kachel').trim();
+      var umschalten = function() {
+          document.body.classList.remove('ordner-zu');
+          if (alt) alt.classList.remove('active');
+          tabButton.classList.add('active');
+          window.statusTab = newTab;
+          // vor der Bewegung zeichnen: Diagramme kosten sonst deren erste Bilder
+          window.updateSidebar();
+          q.scrollTop = 0;
+      };
+      if (!ordner || reducedMotion()) { umschalten(); return; }
+      if (zu) {
+          ordnerRuecken(umschalten);
+          ordnerFenster(tabButton, true);
+          return;
       }
-      tabButton.className += ' active';
-      // Fenster springt aus dem Ordner auf (wie das Szenenfenster beim Ausspielen einer Karte)
-      if (ordner && zu && !reducedMotion()) {
-          var b = tabButton.getBoundingClientRect(), r = q.getBoundingClientRect();
-          q.style.transformOrigin = (b.left + b.width / 2 - r.left) + 'px ' + (b.bottom - r.top) + 'px';
-          q.animate([{transform: 'scale(0.1)', opacity: 0}, {transform: 'none', opacity: 1}],
-                    {duration: 380, easing: 'cubic-bezier(.2,.7,.3,1)'});
-      }
-      window.statusTab = newTab;
-      window.updateSidebar();
+      umschalten();
+      // Wechsel bei offenem Fenster: Kopf blendet von der alten in die neue Farbe
+      var kopf = q.querySelector('.ordner_titel');
+      if (kopf && altFarbe) kopf.animate([{backgroundColor: altFarbe}, {}], {duration: 200, easing: 'ease-out'});
   };
 
   window.closeOrdner = function() {
-      document.body.classList.add('ordner-zu');
       var b = document.querySelector('.tab_button.active');
-      if (b) b.classList.remove('active');
+      var zuklappen = function() { document.body.classList.add('ordner-zu'); };
+      if (!b || reducedMotion() || !window.matchMedia('(min-width: 1024px)').matches) {
+          zuklappen();
+          if (b) b.classList.remove('active');
+          return;
+      }
+      document.getElementById('qualities').classList.add('geht-zu');
+      ordnerRuecken(zuklappen);
+      ordnerFenster(b, false);
   };
+
+  // Öffnen und Schließen eines Ordners (game.css „Seitenleiste als Ordnerreihe“). Das Fenster wird nicht skaliert, sondern aus
+  // der Breite des Ordners heraus freigelegt (clip-path); so bleiben Steg und Kopf in jedem Bild bündig. Ein Klick mitten in
+  // der Bewegung kehrt sie an der erreichten Stelle um.
+  var ORDNER_STEG = 90, ORDNER_AUF = 380, ORDNER_ZU = 260, ORDNER_KURVE = 'cubic-bezier(.22,.8,.3,1)';
+  var ordnerLauf = null;
+  function ordnerFenster(knopf, auf) {
+      var q = document.getElementById('qualities');
+      var stand = ordnerLauf ? getComputedStyle(q).clipPath : null;
+      if (ordnerLauf) { ordnerLauf.onfinish = null; ordnerLauf.cancel(); ordnerLauf = null; }
+      if (auf) q.classList.remove('geht-zu');
+      var b = knopf.getBoundingClientRect(), r = q.getBoundingClientRect();
+      var klein = 'inset(0px ' + Math.max(0, r.right - b.right) + 'px ' + r.height + 'px ' + Math.max(0, b.left - r.left) + 'px)';
+      var gross = 'inset(0px 0px 0px 0px)';
+      var lauf = ordnerLauf = q.animate([{clipPath: stand && stand != 'none' ? stand : (auf ? klein : gross)}, {clipPath: auf ? gross : klein}],
+          auf ? {duration: ORDNER_AUF, delay: stand ? 0 : ORDNER_STEG, easing: ORDNER_KURVE, fill: 'both'}
+              : {duration: ORDNER_ZU, easing: 'cubic-bezier(.5,0,.7,.4)', fill: 'both'});
+      lauf.onfinish = function() {
+          ordnerLauf = null;
+          if (!auf) {
+              q.classList.remove('geht-zu');
+              knopf.classList.remove('active'); // jetzt erst zieht sich der Steg ein
+          }
+          lauf.cancel();
+      };
+  }
+  // Szenentext und Karten: aendern() verschiebt sie auf einen Schlag, danach gleiten sie von der alten an die neue Stelle.
+  // Eigenschaft translate statt transform, damit die Drehung der Karten im Fächer bleibt.
+  function ordnerRuecken(aendern) {
+      var teile = Array.prototype.slice.call(document.querySelectorAll(document.body.classList.contains('hand-view') ?
+          '#content .card-in-hand, #content .pinned-card, #content .deck, #content .pinned-text-description' : '#content, #played_card'));
+      var mitte = function(el) { var r = el.getBoundingClientRect(); return r.width ? r.left + r.width / 2 : null; };
+      var vorher = teile.map(mitte);
+      teile.forEach(function(el) { if (el.ordnerGleiten) el.ordnerGleiten.cancel(); });
+      aendern();
+      var nachher = teile.map(mitte);
+      teile.forEach(function(el, i) {
+          if (vorher[i] === null || nachher[i] === null || Math.abs(vorher[i] - nachher[i]) < 1) return;
+          el.ordnerGleiten = el.animate([{translate: (vorher[i] - nachher[i]) + 'px 0'}, {translate: '0 0'}],
+              {duration: ORDNER_STEG + ORDNER_AUF, easing: ORDNER_KURVE});
+      });
+  }
 
   window.onDisplayContent = function() {
       window.updateSidebar();

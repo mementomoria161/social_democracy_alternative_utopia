@@ -1124,7 +1124,7 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
 /* Spielfläche: scrollt selbst, wenn ein Szenentext länger ist */
 #stage {
   display: flex; justify-content: center; align-items: flex-start; gap: 2em; padding: 2em 1.5em; box-sizing: border-box;
-  min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
 }
 #content { flex: 0 1 600px; max-width: 600px; margin: 0; position: relative; }
 #played_card { position: sticky; top: 0; flex: none; }
@@ -1413,16 +1413,18 @@ body { --viz-font: var(--sans); --side-small: 0.85em; }
 .kl_now_grid { grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); }
 
 /* ======================================================================================
-   Seitenleiste als Kachelreihe (Dez. 2026, nur ab 1024 px; früher Manila-Ordner, daher die Namen im Code). Die Spielfläche
-   reicht über die ganze Breite. Oben links liegt je Reiter eine farbige Kachel mit gezeichnetem Symbol. Ein Klick öffnet
-   darunter links ein scrollbares Fenster (#qualities, 40 % breit, mindestens 420 px), das aus der Kachel aufspringt
-   (changeTab in game.js) und oben ihre Farbe trägt; Szenentext und Karten rücken so lange nach rechts.
-   Noch einmal auf die Kachel schließt (body.ordner-zu, Startzustand).
+   Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px). Die Spielfläche reicht über die ganze Breite. Oben links liegt
+   je Reiter ein farbiger Ordner: dunklere Rückwand mit schräger Lasche, ein Blatt Papier, davor der Deckel mit Symbol und Name.
+   Ein Klick öffnet darunter links ein scrollbares Fenster (#qualities, 40 % breit, mindestens 420 px) mit einem Kopf in der
+   Farbe des Ordners. Eine Bewegung in zwei Teilen: Der Deckel wächst nach unten (.tab_button::after, --ordner-steg), dann
+   geht aus genau dieser Breite das Fenster auf (ordnerFenster in game.js); Szenentext und Karten rücken so lange nach rechts.
+   Noch einmal auf den Ordner schließt rückwärts (body.ordner-zu, Startzustand).
    ====================================================================================== */
 .ordner_icon { display: none; }
 @media screen and (min-width: 1024px) {
   body {
-    --ordner-b: max(420px, 40vw); --ordner-w: clamp(56px, 5.3vw, 88px); --ordner-reihe: calc(var(--ordner-w) * 0.86);
+    --ordner-b: max(420px, 40vw); --ordner-w: clamp(56px, 5.3vw, 88px); --ordner-reihe: calc(var(--ordner-w) * 0.96);
+    --lasche: calc(var(--ordner-w) * 0.12); --ordner-steg: 14px;
   }
   #mid_panel { grid-template-columns: minmax(0, 1fr); }
   #mid_panel > .background, #stage { grid-column: 1; }
@@ -1432,38 +1434,55 @@ body { --viz-font: var(--sans); --side-small: 0.85em; }
     padding: 2em 1.5em; box-sizing: border-box; background: none; border: 0; box-shadow: none;
   }
   .tools, .tools.left, body.dark-mode .tools {
-    position: relative; display: flex; flex-direction: column; gap: 14px; width: var(--ordner-b); height: 100%;
+    position: relative; display: flex; flex-direction: column; gap: var(--ordner-steg); width: var(--ordner-b); height: 100%;
     padding: 0; background: none; border: 0; box-shadow: none;
   }
   .tab_container {
     position: static; display: flex; gap: clamp(4px, 0.5vw, 8px); flex: none; margin: 0; padding: 0; background: none; pointer-events: auto;
   }
   .tab_button {
-    position: relative; flex: none; width: var(--ordner-w); height: calc(var(--ordner-w) * 0.86); margin: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; padding: 0 1px 7px;
+    position: relative; isolation: isolate; flex: none; width: var(--ordner-w); height: var(--ordner-reihe); margin: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: clamp(3px, 0.35vw, 6px); padding: 0 1px clamp(5px, 0.5vw, 8px);
     font: 700 clamp(9px, 0.74vw, 12.5px)/1 var(--sans); color: #fff;
-    background: var(--kachel); border: 0; border-radius: 0; cursor: pointer; transition: transform 0.15s;
+    background: none; border: 0; border-radius: 0; cursor: pointer; transition: transform 0.18s ease-out;
+    --ruecken: color-mix(in srgb, var(--kachel) 62%, #000); --blatt: calc(var(--lasche) * 0.55);
   }
-  /* Symbole als Strichzeichnung in index.html (24er-Raster), weiß auf der Farbe der Kachel */
-  .ordner_icon {
-    display: block; width: calc(var(--ordner-w) * 0.44); height: calc(var(--ordner-w) * 0.44);
-    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  /* Umriss mit Lasche; von vorn nach hinten: Deckel, Blatt, Rückwand. Beim Zeigen schaut das Blatt weiter heraus,
+     im offenen Ordner ist es weg (es liegt als Fenster darunter) */
+  .tab_button::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    clip-path: polygon(0 0, 40% 0, calc(40% + var(--lasche)) var(--lasche), 100% var(--lasche), 100% 100%, 0 100%);
+    background:
+      linear-gradient(var(--kachel), var(--kachel)) 0 100% / 100% calc(100% - var(--lasche) * 2.1) no-repeat,
+      linear-gradient(#fff, #fff) 50% 100% / 88% calc(100% - var(--lasche) * 2.1 + var(--blatt)) no-repeat,
+      var(--ruecken);
+    transition: background-size 0.18s ease-out;
   }
-  .tab_button:hover { background: var(--kachel); transform: translateY(-4px); }
-  /* offen: die Kachel wächst bis an ihr Fenster */
-  .tab_button.active { background: var(--kachel); box-shadow: 0 14px 0 var(--kachel); }
+  .tab_button:hover { background: none; transform: translateY(-4px); --blatt: calc(var(--lasche) * 0.85); }
+  /* Steg vom Deckel zum Fenster; 5 px Überstand, damit beim Zurücksinken aus dem Zeigezustand keine Fuge aufgeht */
+  .tab_button::after {
+    content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: calc(var(--ordner-steg) + 6px); z-index: -1;
+    background: var(--kachel); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.12s ease-out;
+  }
+  .tab_button.active { background: none; --blatt: 0px; }
+  .tab_button.active::after { transform: none; transition-timing-function: ease-in; }
   .tab_button.active:hover { transform: none; }
+  /* Symbole als gefüllte Zeichen in index.html (24er-Raster), weiß auf dem Deckel; .aus = in der Deckelfarbe ausgespart */
+  .ordner_icon { display: block; width: calc(var(--ordner-w) * 0.34); height: calc(var(--ordner-w) * 0.34); fill: currentColor; stroke: none; }
+  .ordner_icon .aus { fill: none; stroke: var(--kachel); stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: miter; }
+  .ordner_icon .dick { stroke-width: 2.1; stroke-linecap: butt; }
+  .ordner_icon .vorn { stroke: var(--kachel); stroke-width: 1.6; paint-order: stroke; }
   .tab_button:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
   /* Fenster: wie das Szenenfenster (#content) */
   #qualities {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
     padding: 0 1.4em 2em; box-sizing: border-box; background-color: var(--content-bg-color);
   }
-  body.ordner-zu #qualities { display: none; }
+  body.ordner-zu #qualities:not(.geht-zu) { display: none; }
+  #qualities.geht-zu { pointer-events: none; }
   /* Spielfläche: Szenen beginnen unter der Ordnerreihe (die Stapel der Handansicht stehen mit ihr in einer Zeile),
      bei offenem Fenster rechts daneben */
-  #stage { transition: padding-left 0.3s ease; }
-  body.vorspiel #stage { transition: none; } /* sonst rutscht das Hauptmenü beim Laden von rechts herein */
+  /* der Platz springt sofort um (sonst bricht der Text in jedem Bild neu um), die Inhalte gleiten nach: ordnerRuecken in game.js */
   body:not(.hand-view):not(.vorspiel) #stage { padding-top: calc(2em + var(--ordner-reihe) + 14px); }
   body:not(.ordner-zu):not(.vorspiel) #stage { padding-left: calc(1.5em + var(--ordner-b) + 1.5em); }
   /* bei offenem Fenster ist die gespielte Karte kleiner, unter 1280 px fehlt sie ganz, damit der Szenentext lesbar bleibt */
@@ -1574,7 +1593,7 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
    - Auswahlmöglichkeiten gezählt wie die Absätze eines Artikels: (1), (2), (3). Gelb (Textmarker) heißt überall: gewählt.
    - Jeder Reiter hat eine eigene Farbe (--kachel), die sein Fenster als Kopf übernimmt. Weiße Schrift hat darauf mindestens 4,5 : 1.
    ====================================================================================== */
-#main_tab { --kachel: #151515; } #government_tab { --kachel: #d0021b; } #haushalt_tab { --kachel: #b84a00; } #poll_tab { --kachel: #1270ab; }
+#main_tab { --kachel: #151515; --ruecken: #4a4a4a; } #government_tab { --kachel: #d0021b; } #haushalt_tab { --kachel: #b84a00; } #poll_tab { --kachel: #1270ab; }
 #paramilitary_tab { --kachel: #6b2c91; } #econ_tab { --kachel: #0b5c66; } #klima_tab { --kachel: #2f7d32; }
 .tools { --kopf: #151515; }
 .tools:has(#government_tab.active) { --kopf: #d0021b; } .tools:has(#haushalt_tab.active) { --kopf: #b84a00; }
