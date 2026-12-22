@@ -653,85 +653,40 @@ body.dark-mode .poll_stack .union {
   margin: 0.3em 0;
   padding-left: 1.2em;
 }
-/* Bundesregierung (Szene status.government): passt auf eine Seite. Spitzen von Staat und Regierung im Zweierraster, Foto links
-   und Text rechts, darunter das Kabinett; die Fotos schrumpfen mit der Fensterhöhe */
-.gov_chart {
-    --foto: clamp(40px, 6.8vh, 66px);
-    --foto-gross: clamp(50px, 8.4vh, 80px);
-    text-align: center;
-    text-indent: 0;
-}
-.gov_row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6em 1em;
-    margin-bottom: 0.7em;
-}
-.gov_cabinet {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.6em 0.3em;
-    padding-top: 0.8em;
-    border-top: 2px solid var(--card-border-color);
-}
-.gov_card {
-    min-width: 0;
-    line-height: 1.25;
-    font-size: 0.95em;
-}
-.gov_row .gov_card {
-    display: grid;
-    grid-template-columns: var(--foto-gross) minmax(0, 1fr);
-    grid-template-rows: 1fr auto 1fr;
-    align-items: center;
-    column-gap: 0.7em;
-    text-align: left;
-}
-.gov_photo {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: var(--foto);
-    height: var(--foto);
-    margin: 0 auto 0.3em auto;
-    border: 3px solid;
-    border-radius: 50%;
-    overflow: hidden;
-    color: #fff;
-    font-size: 1.1em;
-    box-shadow: 0 0 0 1px var(--border-color);
-}
-.gov_card.big .gov_photo {
-    width: var(--foto-gross);
-    height: var(--foto-gross);
-}
-.gov_photo img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
-}
-.gov_role, .gov_party {
-    font-size: 0.85em;
-    opacity: 0.75;
-}
-.gov_name {
-    font-weight: bold;
-}
-.gov_row .gov_photo { grid-row: 1 / 4; margin: 0 auto; }
-.gov_row .gov_role { align-self: end; }
-.gov_row .gov_party { align-self: start; }
+/* Bundesregierung (Szene status.government): Aufmacher mit der Kanzlerschaft auf einer Fläche in Parteifarbe, darunter das Kabinett als
+   Porträtkacheln mit Namensband in der Farbe der Partei, abgesetzt die Staatsspitze. Maße nach Fensterhöhe, damit alles auf eine Seite passt */
+.reg { --kachel-h: clamp(52px, 22vh - 101px, 104px); text-indent: 0; line-height: 1.2; }
+.reg_foto { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 1.6em; font-weight: 700; }
+.reg_foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.reg_kanzler { display: grid; grid-template-columns: 34% minmax(0, 1fr); min-height: clamp(118px, 40vh - 155px, 210px); }
+.reg_kanzler > div:last-child { display: flex; flex-direction: column; min-width: 0; padding: 0.8em 1em 0.9em; }
+.reg_titel { font: 400 clamp(1.8em, 5.4vh, 3em)/1 var(--titel, var(--sans)); text-transform: uppercase; margin: 0.12em 0 auto; overflow-wrap: anywhere; }
+.reg_koalition { font-size: 1.15em; font-weight: 700; margin-bottom: 0.45em; }
+.reg_anteile { display: flex; flex-wrap: wrap; gap: 0.2em 1em; font-size: 0.92em; }
+.reg_anteile i { display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.35em; border: 1.5px solid currentColor; vertical-align: -0.05em; }
+.reg_kanzler .gl, .reg_kanzler .gl:hover { color: inherit; text-decoration-color: currentColor; }
+.reg_kabinett { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; margin: 6px 0 0; }
+.reg_minister { position: relative; min-width: 0; }
+.reg_minister .reg_foto { height: var(--kachel-h); }
+.reg_name { padding: 0.28em 0.45em; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reg_ressort { padding-top: 0.2em; font-size: var(--side-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reg_vize { position: absolute; top: 0; left: 0; z-index: 1; padding: 0.3em 0.5em; background: var(--de-gold); color: var(--de-schwarz); font-size: 0.78em; font-weight: 700; line-height: 1; }
+.reg_staat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 0.7em; padding-top: 0.7em; border-top: 2px solid currentColor; }
+.reg_staat > div { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0.7em; align-items: center; }
+.reg_staat .reg_foto { height: 46px; border-bottom: 5px solid; box-sizing: border-box; }
+.reg_staat small { display: block; font-size: var(--side-small); }
 @media screen and (max-width: 560px) {
-  .gov_card {
-      font-size: 0.8em;
-  }
-  .gov_row { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 0.6em 0.5em; }
-  .gov_row .gov_card { column-gap: 0.5em; }
+  .reg_name { font-size: 0.85em; }
+  .reg_ressort { white-space: normal; }
+  .reg_kabinett { gap: 8px 4px; }
+}
+@media screen and (max-height: 780px) { /* niedrige Fenster: Staatsspitze ohne Fotos, der Platz geht ans Kabinett */
+  .reg { --kachel-h: clamp(66px, 22vh - 86px, 104px); }
+  .reg_kanzler { min-height: clamp(112px, 40vh - 163px, 210px); }
+  .reg_kanzler > div:last-child { padding: 0.5em 1em 0.6em; }
+  .reg_staat { margin-top: 0.4em; padding-top: 0.4em; }
+  .reg_staat > div { display: block; }
+  .reg_staat .reg_foto { display: none; }
 }
 
 /* ---------- Diagramme: gemeinsame Farben und Bausteine (Zeichencode: charts.js und spiel/*.js) ----------
@@ -869,57 +824,80 @@ body {
 
 .econ_legend { display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; margin: 0.3em 0; }
 
-/* Gruppen-Reiter (Durchgang 4.5): Lagerfarben aus der Kategorienpalette des Wirtschafts-Reiters, rechts braun */
-#grp_graph {
-  display: block;
-  overflow: visible;
-  font-size: 10px;
-  max-width: 100%;
-  margin: 0 0 0.3em;
-}
-.grp_ring { fill: none; stroke: currentColor; stroke-opacity: 0.12; stroke-dasharray: 2 4; }
+/* Politik-Reiter (spiel/politik.js). Farben der Verhältnisse kommen aus GRP_REL; Schrift bleibt in der Textfarbe, damit sie lesbar ist */
+[data-key] { cursor: pointer; outline-offset: 2px; }
+.pol_name { font-weight: 700; line-height: 1.15; }
+.pol_gruppe .pol_name { font-size: 0.96em; }
+.pol_wort { text-align: right; line-height: 1.15; }
+/* Parteien */
+.pol_kopf, .pol_partei { display: grid; grid-template-columns: 4.3em 5.4em minmax(0, 1fr) 6.6em; align-items: center; gap: 0 0.9em; }
+.pol_kopf { font-size: var(--side-small); margin-bottom: 0.4em; grid-template-columns: calc(4.3em / 0.85) calc(5.4em / 0.85) minmax(0, 1fr) calc(6.6em / 0.85); }
+.pol_skala { display: flex; justify-content: space-between; }
+.pol_skala i { font-style: normal; }
+.pol_partei { margin-bottom: 5px; }
+.pol_partei:hover, .pol_partei.sel, .pol_fac:hover, .pol_fac.sel, .pol_gruppe:hover, .pol_gruppe.sel { background: var(--viz-soft); }
+.pol_wert { font-size: 1.55em; line-height: 1; padding: 0.42em 0; text-align: center; font-variant-numeric: tabular-nums; width: calc(4.3em / 1.55); }
+.pol_wert small { font-size: 0.6em; }
+.pol_partei .pol_name { font-size: 1.1em; }
+.pol_achse { position: relative; align-self: stretch; background: linear-gradient(currentColor, currentColor) 50% 0 / 2px 100% no-repeat, var(--viz-soft); }
+.pol_achse i { position: absolute; top: 22%; bottom: 22%; min-width: 4px; }
+/* Strömungen */
+#qualities h2.pol_titel { margin-top: 0; }
+.pol_kraefte { display: flex; gap: 2px; height: 3.6em; margin-bottom: 0.7em; }
+.pol_kraefte > div { flex: 0 1 0; min-width: 0; display: flex; align-items: flex-end; padding: 0.4em; box-sizing: border-box; overflow: hidden; font-weight: 700; line-height: 1.1; }
+.pol_kraefte span { min-width: 0; font-size: 0.92em; }
+.pol_kraefte > .sel { box-shadow: inset 0 -5px 0 var(--de-gold); }
+.pol_fac { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15em 1em; padding: 0.55em 0.4em 0.55em 1.3em; border-top: 1px solid var(--card-border-color); }
+.pol_farbe { position: absolute; left: 0; top: 0.55em; bottom: 0.55em; width: 0.6em; }
+.pol_fac_kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7em; }
+.pol_fac_kopf b { font-size: 1.15em; }
+.pol_unmut { display: flex; align-items: center; gap: 0.6em; }
+.pol_stufen { display: flex; gap: 2px; }
+.pol_stufen i { width: 0.75em; height: 0.75em; background: color-mix(in srgb, var(--text-color) 14%, var(--content-bg-color)); }
+.pol_einfluss { grid-column: 1 / -1; line-height: 1.3; }
+#qualities .pol_einfluss p { margin: 0; padding-left: 1.1em; text-indent: -1.1em; }
+.pol_einfluss .gl:not(:hover) { text-decoration: none; } /* Erklärung beim Zeigen, aber keine Zeile voller Striche */
+.plus, .minus { display: inline-block; width: 1.1em; text-indent: 0; font-style: normal; font-weight: 700; }
+.plus { color: var(--viz-good); }
+.minus { color: var(--viz-bad); }
+/* Interessengruppen: Netz und Übersicht */
+#grp_graph { display: block; overflow: visible; max-width: 100%; }
 .grp_edge { fill: none; stroke-linecap: round; transition: stroke-opacity 0.15s; }
-.grp_edge.pos { stroke: var(--viz-pos); }
-.grp_edge.neg { stroke: var(--viz-neg); }
-.grp_edge.dim { stroke-opacity: 0.06 !important; }
-.grp_edge.hi { stroke-opacity: 0.95 !important; }
-.grp_node { cursor: pointer; outline: none; transition: opacity 0.15s; }
+.grp_edge.inaktiv { stroke-dasharray: 2 5; }
+.grp_edge.dim { stroke-opacity: 0.1; }
+.grp_node { outline: none; transition: opacity 0.15s; }
 .grp_node.dim { opacity: 0.3; }
-.grp_node.inactive .grp_dot { fill-opacity: 0.25; stroke: currentColor; stroke-dasharray: 2 2; }
-.grp_node.inactive .grp_label { opacity: 0.55; }
-.grp_dot { stroke: var(--content-bg-color); stroke-width: 1.5; }
-.grp_node.sel .grp_dot, .grp_node.sel .grp_fac, .grp_node.sel .grp_party, .grp_node:focus .grp_dot { stroke: currentColor; stroke-width: 2.5; }
-.grp_label, .grp_fac_label, .grp_party_label { fill: currentColor; }
-.grp_label { font-size: 10px; }
-.grp_arrow.up { fill: var(--viz-good); }
-.grp_arrow.down { fill: var(--viz-bad); }
-.grp_fac { fill-opacity: 0.55; stroke: var(--content-bg-color); stroke-width: 1; }
-.grp_fac_label { font-size: 9px; font-style: italic; opacity: 0.85; }
-.grp_fac_label.tree, .grp_label.tree { paint-order: stroke; stroke: var(--content-bg-color); stroke-width: 3px; stroke-linejoin: round; }
-.grp_party { stroke: var(--content-bg-color); stroke-width: 1; }
-body.dark-mode .grp_party.union { fill: #888; }
-.grp_party_label { font-size: 9px; opacity: 0.85; }
-.grp_player { stroke: var(--content-bg-color); stroke-width: 2; }
-.grp_legend { margin: 0 0 1em; }
-.grp_line {
-  display: inline-block;
-  width: 1.4em;
-  height: 0;
-  border-top: 2px solid var(--viz-pos);
-  vertical-align: middle;
-  margin-right: 0.3em;
-}
-.grp_line.neg { border-top-color: var(--viz-neg); }
-.grp_line { border-top-width: 3px; }
+.grp_dot { stroke-width: 2; }
+.grp_node.inaktiv .grp_dot { fill: var(--content-bg-color); stroke-dasharray: 3 3; }
+.grp_node.sel .grp_dot, .grp_node:focus-visible .grp_dot { stroke: var(--text-color); stroke-width: 3; }
+.grp_label { fill: currentColor; font-size: 12.5px; paint-order: stroke; stroke: var(--content-bg-color); stroke-width: 4px; stroke-linejoin: round; }
+.pol_gruppen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45em 1.6em; }
+.pol_gruppe { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2em 0.6em; align-items: end; }
+.pol_gruppe.inaktiv .pol_name { font-weight: 400; }
+.pol_staerke { grid-column: 1 / -1; height: 6px; background: var(--viz-soft); }
+.pol_staerke i { display: block; height: 100%; }
+.grp_legend { margin: 0.7em 0; }
 .grp_scale { white-space: nowrap; }
 .grp_scale i { display: inline-block; width: 0.8em; height: 0.6em; vertical-align: middle; }
 .grp_word { font-weight: bold; }
-/* Übersicht unter der Grafik: Zeilen wie die übrigen Absätze des Reiters, anklickbar */
-.grp_item { cursor: pointer; }
-.grp_item:hover, .grp_item.sel { background: var(--viz-soft); }
 .grp_trend { font-size: 0.8em; }
 .grp_trend.up { color: var(--viz-good); }
 .grp_trend.down { color: var(--viz-bad); }
+@media screen and (max-width: 560px) {
+  .pol_kopf, .pol_partei { grid-template-columns: 3.6em 4.6em minmax(0, 1fr) 5.4em; gap: 0 0.5em; }
+  .pol_wert { width: calc(3.6em / 1.55); }
+  .pol_skala i:nth-child(2) { display: none; }
+  .grp_label { font-size: 11px; }
+  .pol_gruppen { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (max-height: 780px) { /* niedrige Fenster: enger, damit die Ansicht möglichst auf eine Seite passt */
+  .pol_kraefte { height: 2.4em; margin-bottom: 0.4em; }
+  .pol_fac { padding-top: 0.3em; padding-bottom: 0.3em; line-height: 1.25; }
+  .pol_farbe { top: 0.3em; bottom: 0.3em; }
+  .pol_einfluss { font-size: 0.94em; line-height: 1.2; }
+  .pol_gruppen { row-gap: 0.25em; }
+  .grp_legend { margin: 0.4em 0; }
+}
 
 /* Klima-Reiter (Durchgang 4.6): Strommix-Farben nach Energieträger, Ampel, Pfade. Hell und dunkel über CSS-Variablen. */
 body {
@@ -1354,9 +1332,9 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
 .poll_select, #klima_view .poll_select { display: block; margin: 0 0 0.8em; }
 .poll_select select { font-family: inherit; font-size: 0.9em; padding: 0.15em 0.4em; margin-left: 0.3em; }
 .viz_key, .viz_unit, .viz_tip, .poll_note, .poll_why, .econ_legend,
-.gov_role, .gov_party, .grp_trend { font-size: var(--side-small); }
+.grp_trend { font-size: var(--side-small); }
 .poll_why .poll_note { font-size: 1em; }
-.poll_top, .gov_table, .gov_card, .gov_table td:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.poll_top, .gov_table, .gov_table td:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
 .box, .econ_swatch {
   display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.35em; vertical-align: -0.05em; outline: 1px solid var(--border-color);
 }
@@ -1443,7 +1421,7 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 .sec_pills button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
 #qualities .sec_aus { display: none !important; }
 /* Abschnittsüberschriften der Szene: stehen auf den Pillen */
-#qualities h1.sec_kopf { display: none; }
+#qualities h1.sec_kopf, #qualities > p:empty { display: none; } /* leere Absätze entstehen um die HTML-Blöcke der Szene */
 
 /* Kopfleiste ab 1024 px als Raster: links der Titel, rechts Lageleiste und die Symbole für Speichern/Laden
    und Einstellungen (index.html, Name im Tooltip).

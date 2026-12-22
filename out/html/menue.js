@@ -98,7 +98,7 @@
       ansicht[name] = wert;
       try { localStorage[schluessel()] = JSON.stringify(ansicht); } catch (e) { melde('Der Browser erlaubt kein Speichern.'); }
       wendeAnsichtAn();
-      if (name == 'design') { // Diagramme lesen Schrift und Farben beim Zeichnen
+      if (name == 'design' || name == 'farbe') { // Diagramme lesen Schrift und Farben beim Zeichnen
           window.updateSidebar();
           window.decorateContent();
       }
