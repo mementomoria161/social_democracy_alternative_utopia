@@ -1,8 +1,8 @@
 """Zeichnet out/html/img/reichstag_illustration.svg: das Foto des Hauptmenüs (Reichstag mit Flagge) als Strichillustration.
 
 Vorlage ist das Original von img/reichstag_flagge.jpg in voller Auflösung (2664 x 2645, Ввласенко, CC BY-SA 3.0, Adresse in
-credits_images.txt); Perspektive und Ausschnitt bleiben die des Fotos. Schwarze Konturen auf dem Gold der Flagge, tiefe Schatten in
-dunklerem Gold, Flagge in Farbe. Ablauf:
+credits_images.txt); Perspektive und Ausschnitt bleiben die des Fotos. Schwarze Konturen auf Grau, tiefe Schatten in
+dunklerem Grau, Flagge in Farbe. Ablauf:
   1. Seitenflügel für Breitbild um ihre eigenen Fensterachsen verlängern (das Foto ist quadratisch; der Rest ist unverändert).
   2. Kanten entlang des Kantenflusses suchen (flow-based difference of Gaussians), grob für die Architektur, fein für
      Kapitelle, Giebelrelief, Türme und Inschrift; dazu die Umrisslinie gegen den Himmel.
@@ -22,7 +22,7 @@ from scipy.ndimage import binary_dilation, binary_erosion, binary_opening, convo
 from skimage.measure import approximate_polygon, find_contours
 from skimage.morphology import skeletonize
 
-GRUND, SCHATTEN, INK = '#ffcc00', '#d99e00', '#140f0f'      # Grund = Gold der Flagge = --de-gold in game.css
+GRUND, SCHATTEN, INK = '#b9b9b9', '#929292', '#140f0f'      # Grund = --buehne-grau in game.css
 FL_SCHWARZ, FL_ROT, FL_ROT_DUNKEL, FL_GOLD, FL_GOLD_DUNKEL = '#140f0f', '#e8202a', '#b3121b', '#ffcc00', '#dba400'
 LINKS, RECHTS = 320, 380          # Verlängerung der Flügel
 ACHSE_L, ACHSE_R = 157., 254.     # Abstand der Fensterachsen
