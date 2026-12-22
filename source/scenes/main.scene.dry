@@ -51,7 +51,7 @@ is-deck: true
 # Wahlkampfstapel (Nov. 2026): im Bundestagswahlkampf (sechs Monate vor der Wahl oder nach der Auflösung des Bundestags)
 # ein dritter Stapel mit den Wahlkampfkarten aus den Parteiangelegenheiten (#wahlkampf). Weicher Trennstrich wie bei @party.
 title: Bundestags­wahlkampf
-card-image: img/plakatwand.jpg
+card-image: img/wahlplakat.jpg
 is-deck: true
 view-if: bundestag_dissolved = 1 or (next_election_time > time and next_election_time - time <= 6)
 

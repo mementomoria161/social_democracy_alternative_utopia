@@ -3,11 +3,11 @@ subtitle: Neue Doppelspitze, alte Wunden.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/parteitag.jpg
+card-image: img/spd_parteitag_saal.jpg
 view-if: player = "spd" and (year = 2025 and month = 6 and spd_parteitag_2025_seen = 0)
 max-visits: 1
 on-arrival: spd_parteitag_2025_seen = 1; esken_advisor = 0; bas_advisor = 1
-face-image: img/parteitag.jpg
+face-image: img/spd_parteitag_saal.jpg
 
 # SPD-spezifisch (Parteitag, Beraterwechsel Esken -> Bas, wie im Januar 2026).
 # Historisch: Parteitag 27.-29.06.2025 in Berlin, Bas mit 95 Prozent gewählt, Klingbeil mit 64,9 Prozent bestätigt,

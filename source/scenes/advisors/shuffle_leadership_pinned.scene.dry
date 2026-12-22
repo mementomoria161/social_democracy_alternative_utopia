@@ -5,6 +5,6 @@ new-page: true
 is-card: true
 is-pinned-card: true
 on-arrival: shuffle_leadership_timer = 6
-card-image: img/parteitag.jpg
+card-image: img/spd_buehne.jpg
 go-to: shuffle_leadership.rm_main
 

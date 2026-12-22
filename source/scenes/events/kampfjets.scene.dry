@@ -2,9 +2,9 @@ title: Kampfjets
 subtitle: Eine politische Frage
 tags: eventkarte
 is-pinned-card: true
-card-image: img/kampfjet.jpg
+card-image: img/f35.jpg
 on-arrival: panzerkreuzer_seen = 1
-face-image: img/kampfjet.jpg
+face-image: img/f35.jpg
 view-if: panzerkreuzer_seen = 0 and year = 2026 and month >= 8 and bundeswehr_minister_party != "SPD" and spd_in_government = 1
 new-page: true
 

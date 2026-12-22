@@ -3,7 +3,7 @@ subtitle: Eine Gruppe gewinnt an Bedeutung oder verschwindet von der Bildfläche
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/kundgebung.jpg
+card-image: img/kundgebung_platz.jpg
 view-if: grp_news_on = 1
 max-visits: 12
 on-arrival: {!
@@ -17,7 +17,7 @@ Q.grp_name = g ? g.name : 'Eine Gruppe';
 Q.grp_info = g ? g.desc : '';
 Q.grp_msg = g && Q.grp_why && Q.grp_why[g.id] ? 'Antrieb: ' + Q.grp_why[g.id] + '.' : '';
 !}
-face-image: img/kundgebung.jpg
+face-image: img/kundgebung_platz.jpg
 
 = Bewegung im Wandel
 

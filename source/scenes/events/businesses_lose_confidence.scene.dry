@@ -6,7 +6,7 @@ max-visits: 1
 on-arrival: impuls_alq += 1; new_middle_spd -= 6; old_middle_spd -= 6; rural_spd -= 5; workers_spd -= 4; unemployed_spd -= 4; fdp_relation -= 6; impuls_bip -= 1
 tags: eventkarte
 is-pinned-card: true
-card-image: img/boerse.jpg
+card-image: img/leerstand.jpg
 
 = Die Wirtschaft verliert das Vertrauen
 

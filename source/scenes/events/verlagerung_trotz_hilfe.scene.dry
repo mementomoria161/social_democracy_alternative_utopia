@@ -3,7 +3,7 @@ subtitle: Ein Unternehmen hat Hilfe bekommen und will trotzdem gehen.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/boerse.jpg
+card-image: img/continental_werk.jpg
 view-if: spd_in_government and konditionalitaet >= 1 and verlagerung_seen = 0 and kond_time > 0 and time >= kond_time + 10 and year >= 2027 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: verlagerung_seen = 1; workers_afd += 1

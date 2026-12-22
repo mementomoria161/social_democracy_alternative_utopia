@@ -5,7 +5,7 @@ view-if: (year == 2026 or year == 2027 or year == 2028 or year == 2029) and mont
 on-arrival: emergency_cuts_timer = 12
 tags: eventkarte
 is-pinned-card: true
-card-image: img/boerse.jpg
+card-image: img/schuldenuhr.jpg
 max-visits: 4
 
 = Kürzungspaket

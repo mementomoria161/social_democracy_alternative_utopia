@@ -3,12 +3,12 @@ subtitle: Der Kanzler stellt sie, um sie zu verlieren.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/bundestag_plenum.jpg
+card-image: img/scholz_bundestag.jpg
 view-if: vertrauensfrage_seen = 0 and ampel_aus_seen = 1 and n_elections = 0 and year = vf_year and month = vf_month
 max-visits: 1
 priority: 0
 on-arrival: vertrauensfrage_seen = 1; bundestag_dissolved = 1
-face-image: img/bundestag_plenum.jpg
+face-image: img/scholz_bundestag.jpg
 go-to: linke if player = "linke"; spd if player = "spd"
 
 # Prolog: Vertrauensfrage nach Art. 68 GG und Auflösung des Bundestags. Setzt bundestag_dissolved (Wahlkampf-Events).

@@ -4,7 +4,7 @@ view-if: player = "spd" and year <= 2029 and inter_party_relationships_timer <= 
 tags: party_affairs
 is-card: true
 on-arrival: month_actions += 1; inter_party_relationships_timer = 6;
-card-image: img/bundestag_plenum.jpg
+card-image: img/rot_gruen_vertrag.jpg
 max-visits: 12
 
 = Beziehungen zu anderen Parteien

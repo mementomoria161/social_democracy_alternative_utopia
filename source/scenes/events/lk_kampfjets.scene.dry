@@ -1,7 +1,7 @@
 title: Kampfjets
 subtitle: Kitas statt Kampfjets?
 new-page: true
-face-image: img/kampfjet.jpg
+face-image: img/f35.jpg
 view-if: player = "linke" and not spd_in_government and lk_kampfjets_seen = 0 and ((year = 2026 and month >= 8) or year = 2027)
 max-visits: 1
 on-arrival: lk_kampfjets_seen = 1

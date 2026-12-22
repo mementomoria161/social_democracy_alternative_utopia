@@ -5,9 +5,9 @@ view-if: year >= 2027 and coup_progress >= 10 and march_on_berlin_timer = 0
 on-arrival: march_on_berlin_seen += 1; march_on_berlin_timer += 12; coup_progress -= 5; strife += 1; pro_republic -= 2
 tags: eventkarte
 is-pinned-card: true
-card-image: img/reichstag_2.jpg
+card-image: img/reichsbuerger.jpg
 max-visits: 2
-face-image: img/reichstag_2.jpg
+face-image: img/reichsbuerger.jpg
 
 # Nov. 2026: ersetzt den „Sturm auf Berlin“ (Weimar: Kapp-Putsch 1920, Marsch auf Rom/Berlin). Dort entschied die Stärke von
 # Demokratiebewegung und rechter Straße über Putsch, Generalstreik und Bürgerkrieg, und ein AfD-Bundespräsident konnte den

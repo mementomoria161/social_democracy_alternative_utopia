@@ -4,7 +4,7 @@ is-card: true
 tags: party_affairs
 view-if: player = "linke" and international_relations_timer <= 0
 on-arrival: month_actions += 1; international_relations_timer += 12;
-card-image: img/international.jpg
+card-image: img/europaeische_linke.jpg
 max-visits: 4
 
 # Linke-Fassung von international_relations (Durchgang 4.3). Gleiche Variablen wie das SPD-Original.

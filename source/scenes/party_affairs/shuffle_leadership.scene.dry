@@ -4,7 +4,7 @@ is-card: true
 tags: party_affairs
 view-if: shuffle_leadership_timer = 0 and difficulty >= 0
 on-arrival: shuffle_leadership_timer = 8
-card-image: img/parteitag.jpg
+card-image: img/spd_buehne.jpg
 go-to: rm_main
 
 Ein Wechsel an der Spitze tut immer weh, doch vielleicht ist er nötig, um auf neue Umstände zu reagieren.

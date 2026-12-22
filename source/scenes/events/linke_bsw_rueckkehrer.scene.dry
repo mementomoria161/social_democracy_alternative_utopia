@@ -3,7 +3,7 @@ subtitle: Seit einem Jahr liegt das BSW unter fünf Prozent.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/linke_fraktion.jpg
+card-image: img/wagenknecht.jpg
 view-if: player = "linke" and n_elections >= 1 and bsw_unter5 >= 12 and chancellor_party != "AfD"
 max-visits: 1
 

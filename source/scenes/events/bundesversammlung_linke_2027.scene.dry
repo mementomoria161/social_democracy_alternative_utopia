@@ -3,11 +3,11 @@ subtitle: Wer folgt auf Frank-Walter Steinmeier?
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/bundesversammlung.jpg
+card-image: img/bundestag_adler.jpg
 view-if: player = "linke" and year = 2027 and (month = 1 or month = 2) and presidential_election_seen = 0
 max-visits: 1
 on-arrival: presidential_election_seen = 1; afd_candidate = "Berthold"
-face-image: img/bundesversammlung.jpg
+face-image: img/bundestag_adler.jpg
 
 # Linke-Fassung von bundespraesidentenwahl_2027. Realer Stand Nov. 2026: Bundesversammlung am 30.01.2027 (1260 Mitglieder,
 # absolute Mehrheit 631); Ilse Aigner (CSU) als gemeinsame Kandidatin von Union, SPD und Grünen (9.11.2026), AfD: Thomas

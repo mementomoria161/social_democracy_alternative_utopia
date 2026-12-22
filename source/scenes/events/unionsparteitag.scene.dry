@@ -4,7 +4,7 @@ view-if: year = 2028 and month = 11 and union_kfrage_seen = 0
 max-visits: 1
 tags: eventkarte
 is-pinned-card: true
-card-image: img/parteitag.jpg
+card-image: img/cdu_parteitag.jpg
 new-page: true
 on-arrival: union_kfrage_seen = 1
 

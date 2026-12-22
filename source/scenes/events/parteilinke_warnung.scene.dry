@@ -3,11 +3,11 @@ subtitle: Die SPD-Linke droht mit dem Bruch.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/parteitag.jpg
+card-image: img/juso_rede.jpg
 view-if: player = "spd" and left_dissent >= 45 and left_split_warn = 0 and left_split = 0
 max-visits: 1
 on-arrival: left_split_warn = time
-face-image: img/parteitag.jpg
+face-image: img/juso_rede.jpg
 
 # Realitätscheck Nov. 2026 (P2): Vorher spaltete sich die Parteilinke ohne Vorwarnung ab, sobald left_dissent 60 erreichte.
 # Eine Abspaltung von links wäre ein Beben (die letzte relevante war die WASG 2004/05) und hätte Vorzeichen. Jetzt gibt es

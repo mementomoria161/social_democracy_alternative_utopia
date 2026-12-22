@@ -3,13 +3,13 @@ subtitle: Eine Grundgesetzänderung zur Schuldenbremse, bevor der neue Bundestag
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/reichstag_2.jpg
+card-image: img/carolabruecke.jpg
 view-if: sondervermoegen_seen = 0 and n_elections = 1 and year = 2025 and time >= last_election_time + 1 and chancellor_party != "AfD"
 max-visits: 1
 priority: 1
 on-arrival: sondervermoegen_seen = 1
 go-to: linke if player = "linke" and not spd_in_government; spd if player = "spd" or spd_in_government
-face-image: img/reichstag_2.jpg
+face-image: img/carolabruecke.jpg
 
 # Prolog nach der Wahl (einen Monat danach). Setzt sondervermoegen (0/1/2) und das politische Kapital (budget).
 # Historisch: Beschluss im alten Bundestag am 18.03.2025, Bundesrat 21.03.2025: Sondervermögen Infrastruktur

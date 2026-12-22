@@ -3,12 +3,12 @@ subtitle: Die Linke wächst wie nie zuvor.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/linke_parteitag.jpg
+card-image: img/vanaken_reichinnek.jpg
 view-if: player = "linke" and n_elections >= 1 and year = 2025 and month >= 3 and month <= 4 and mitgliederboom = 0
 max-visits: 1
 priority: 1
 on-arrival: mitgliederboom = 1; dues += 1 if dues < 4; resources += 1
-face-image: img/linke_parteitag.jpg
+face-image: img/vanaken_reichinnek.jpg
 
 # Linke, Durchgang 4.3. Historisch: Ende 2024 etwa 58.000 Mitglieder, im Frühjahr 2025 über 100.000 (die meisten
 # Eintritte nach der Abstimmung mit AfD-Stimmen Ende Januar und im Wahlkampf); Durchschnittsalter der Neuen unter 30.

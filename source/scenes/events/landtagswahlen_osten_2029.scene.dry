@@ -3,7 +3,7 @@ subtitle: Sachsen, Thüringen und Brandenburg wählen.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/wahlkampf.jpg
+card-image: img/landtag_dresden.jpg
 view-if: year = 2029 and month = 9
 max-visits: 1
 on-arrival: {!
@@ -16,7 +16,7 @@ if (Q.brandenburg_lost) Q.nazi_urgency = (Q.nazi_urgency || 0) + 1;
 if (Q.afd_r >= 30) Q.strife = (Q.strife || 0) + 1;
 !}
 go-to: linke if player = "linke"
-face-image: img/wahlkampf.jpg
+face-image: img/landtag_dresden.jpg
 
 # Fiktives Szenario; Ausgang hängt von den Umfragen ab.
 

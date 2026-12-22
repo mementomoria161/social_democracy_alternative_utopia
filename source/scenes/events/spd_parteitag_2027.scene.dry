@@ -3,12 +3,12 @@ subtitle: Die SPD wählt ihre Spitze neu.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/parteitag.jpg
+card-image: img/bremen_rathaus.jpg
 view-if: year = 2027 and month = 1 and spd_parteitag_2027_seen = 0 and bas_ruecktritt_seen = 1
 go-to: linke if player = "linke"; spd if player = "spd"
 max-visits: 1
 on-arrival: spd_parteitag_2027_seen = 1
-face-image: img/parteitag.jpg
+face-image: img/bremen_rathaus.jpg
 
 # Realer Stand (dpa, ZDF, Stuttgarter Zeitung, Ende November 2026): Nach dem Rücktritt von Bärbel Bas wählt die SPD auf einem
 # Bundesparteitag am 16./17.01.2027 in Bremen den gesamten Vorstand neu. Hubertus Heil hat seine Kandidatur erklärt, Lars

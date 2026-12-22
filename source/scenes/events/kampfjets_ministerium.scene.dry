@@ -3,7 +3,7 @@ subtitle: Eine politische Frage
 on-arrival: panzerkreuzer_seen = 1
 view-if: panzerkreuzer_seen = 0 and (year > 2026 or (year = 2026 and month >= 8)) and bundeswehr_minister_party = "SPD" and spd_in_government = 1
 new-page: true
-face-image: img/kampfjet.jpg
+face-image: img/f35.jpg
 
 = Kampfjets
 

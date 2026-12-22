@@ -8,7 +8,7 @@ on-arrival: return_to_normalcy = 1; workers_afd -= 1; unemployed_afd -= 1; recht
 # Abspaltungen 2015 und 2017 ohne dauerhaften Einbruch; Wirtschaftslage erklärt ihre Zustimmung kaum (SOEP). Nur nach einer echten Krise.
 tags: eventkarte
 is-pinned-card: true
-card-image: img/boerse.jpg
+card-image: img/biergarten.jpg
 
 = Zurück zur Normalität
 

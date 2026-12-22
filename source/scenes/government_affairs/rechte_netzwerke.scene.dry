@@ -4,7 +4,7 @@ is-card: true
 tags: govt_affairs
 on-arrival: rechte_netzwerke_timer = 6; month_actions += 1
 view-if: spd_in_government = 1 and rechte_netzwerke_timer = 0
-card-image: img/untersuchungsausschuss.jpg
+card-image: img/verfassungsschutz.jpg
 max-visits: 1
 
 = Rechte Netzwerke in den Sicherheitsbehörden

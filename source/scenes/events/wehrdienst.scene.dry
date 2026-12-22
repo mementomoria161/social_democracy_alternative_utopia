@@ -3,7 +3,7 @@ subtitle: Die Union will den freiwilligen Wehrdienst verschärfen.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/kampfjet.jpg
+card-image: img/geloebnis_reichstag.jpg
 view-if: year = 2026 and month >= 7 and ((player = "spd" and spd_in_government) or (player = "linke" and not spd_in_government))
 go-to: linke if player = "linke" and not spd_in_government
 max-visits: 1

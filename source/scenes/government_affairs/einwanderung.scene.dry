@@ -5,7 +5,7 @@ is-card: true
 tags: govt_affairs, cabinet
 on-arrival: einwanderung_timer = 12; month_actions += 1
 view-if: spd_in_government = 1 and labor_minister_party = "SPD" and year >= 2026 and einwanderung_timer <= 0
-card-image: img/boerse.jpg
+card-image: img/einbuergerung.jpg
 
 # Dez. 2026: ersetzt die Eventkarte fachkraefte_2027 (Entwurf im Artefakt „Ereignisse im Spielverlauf“). Real: Fachkräfteeinwanderungs-
 # gesetz (2023, Stufen 2023–2024), Westbalkanregelung seit Juni 2024 mit 50.000 Zustimmungen im Jahr; die Engpassanalyse der

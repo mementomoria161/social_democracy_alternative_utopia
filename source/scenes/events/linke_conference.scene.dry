@@ -5,7 +5,7 @@ view-if: player = "spd" and (linke_relation >= 50 and (wittorf_soviet_union = 1 
 max-visits: 1
 tags: eventkarte
 is-pinned-card: true
-card-image: img/linke_fraktion.jpg
+card-image: img/linke_parteitagshalle.jpg
 
 = Parteitag der Linken
 

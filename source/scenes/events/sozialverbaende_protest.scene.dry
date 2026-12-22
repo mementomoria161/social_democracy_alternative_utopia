@@ -3,11 +3,11 @@ subtitle: VdK, Paritätischer, Diakonie und Gewerkschaften rufen zu Kundgebungen
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/sozialstaat.jpg
+card-image: img/sozialprotest.jpg
 view-if: year >= 2026 and g_vdk >= 55 and ga_vdk = 1 and (haushaltsluecke_seen = 1 or welfare <= -1)
 max-visits: 1
 on-arrival: gm_vdk += 2
-face-image: img/sozialstaat.jpg
+face-image: img/sozialprotest.jpg
 
 # Durchgang 4.5 (Gruppen), fiktiv (nach dem Spielstart). Wird ausgelöst, wenn die Sozialverbände stark sind (g_vdk) und
 # gekürzt wird oder die Haushaltslücke 2027 diskutiert wurde. Starke Sozialverbände machen Kürzungen teuer.

@@ -3,12 +3,12 @@ subtitle: Der Bundestag stimmt über eine Resolution zum Schutz jüdischen Leben
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/synagoge.jpg
+card-image: img/holocaust_mahnmal.jpg
 # Dez. 2026: im SPD-Spiel erst im Dezember, um den vollen November (Ampel-Aus, K-Frage) zu entzerren.
 view-if: year = 2024 and ((month = 11 and player = "linke") or (month = 12 and player = "spd"))
 max-visits: 1
 priority: 2
-face-image: img/synagoge.jpg
+face-image: img/holocaust_mahnmal.jpg
 
 # Durchgang 4.5 (Gruppen). Historisch: Antrag „Nie wieder ist jetzt: Jüdisches Leben in Deutschland schützen, bewahren und
 # stärken“ der Fraktionen SPD, CDU/CSU, Grüne und FDP, vom Bundestag am 7. November 2024 angenommen (Drucksache 20/13627).

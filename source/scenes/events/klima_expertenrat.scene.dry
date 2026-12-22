@@ -3,11 +3,11 @@ subtitle: Das Klimaziel 2030 rückt außer Reichweite.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/windpark.jpg
+card-image: img/solarpark.jpg
 view-if: year >= 2026 and month = 5 and cl_gap2030 > 15 and expertenrat_last_year != year and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: klima_expertenrat_seen += 1; expertenrat_last_year = year; gm_klima += 1; budget -= 1 if year >= 2029 and cl_gap2030 > 30
-face-image: img/windpark.jpg
+face-image: img/solarpark.jpg
 
 # Durchgang 4.6 (Klima). Real: Der Expertenrat für Klimafragen prüft jedes Frühjahr die Projektionsdaten des Umweltbundesamts;
 # nach dem Klimaschutzgesetz (Novelle 2024) muss die Bundesregierung nachsteuern, wenn zwei Jahre in Folge eine Zielverfehlung

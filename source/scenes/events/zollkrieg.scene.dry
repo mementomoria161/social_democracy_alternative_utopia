@@ -8,10 +8,10 @@ on-arrival: black_thursday_seen = 1; zollkrieg_2027 = 1; workers_linke += 2; wor
 # die schwächere Nachfrage dämpft; netto kaum Effekt).
 tags: eventkarte
 is-pinned-card: true
-card-image: img/boerse.jpg
+card-image: img/hafen_hamburg.jpg
 view-if: year = 2027 and month >= 4 and zollkrieg_roll < 0.35
 max-visits: 1
-face-image: img/boerse.jpg
+face-image: img/hafen_hamburg.jpg
 
 # Ehemals Börsenkrach 1929. black_thursday_seen ist seit Spielbeginn 1 (Krise läuft), hier nur der zusätzliche Schock.
 # Zustimmung zur AfD (Nov. 2026 gesenkt, vorher +3 bis +5 in allen Gruppen): Ein Handelskonflikt ist keine Finanzkrise; nach

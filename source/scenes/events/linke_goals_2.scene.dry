@@ -4,7 +4,7 @@ on-arrival: linke_goals_seen = 1; agriculture_goal = 1; economy_goal = 1; labor_
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/linke_fraktion.jpg
+card-image: img/linke_vorstand_pk.jpg
 
 = Forderungen der Linken
 

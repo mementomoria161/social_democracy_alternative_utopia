@@ -3,12 +3,12 @@ subtitle: Spitzenkandidatur für die Neuwahl
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/portraits/Reichinnek.jpg
+card-image: img/linke_blumen.jpg
 view-if: player = "linke" and year = 2024 and month = 11 and ampel_aus_seen = 1 and spitzenduo_seen = 0
 max-visits: 1
 priority: 2
 on-arrival: spitzenduo_seen = 1
-face-image: img/portraits/Reichinnek.jpg
+face-image: img/linke_blumen.jpg
 
 # Linke-Gegenstück zu k_frage (Durchgang 4.2). Historisch: Jan van Aken und Heidi Reichinnek führen die Linke
 # als Spitzenduo in die Bundestagswahl 2025 (Nominierung Ende 2024).

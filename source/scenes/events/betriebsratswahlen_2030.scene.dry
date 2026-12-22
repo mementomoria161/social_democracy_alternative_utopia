@@ -3,7 +3,7 @@ subtitle: Bis Ende Mai wählen die Beschäftigten ihre Betriebsräte.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/streik.jpg
+card-image: img/betriebsrat_schild.jpg
 view-if: year = 2030 and month >= 3 and br_wahl_2030_seen = 0
 max-visits: 1
 on-arrival: br_wahl_2030_seen = 1

@@ -6,8 +6,8 @@ max-visits: 1
 on-arrival: workers_spd -= 1; new_middle_spd -= 1; old_middle_spd -= 1; rural_spd -= 1; rentner_spd -= 1; unemployed_spd -= 1; new_middle_gruene -= 2; pro_republic -= 2
 tags: eventkarte
 is-pinned-card: true
-card-image: img/untersuchungsausschuss.jpg
-face-image: img/untersuchungsausschuss.jpg
+card-image: img/bauruine.jpg
+face-image: img/bauruine.jpg
 
 = Bauaffäre
 

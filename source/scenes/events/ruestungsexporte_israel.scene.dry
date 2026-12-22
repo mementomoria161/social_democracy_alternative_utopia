@@ -3,11 +3,11 @@ subtitle: Der Kanzler stoppt Lieferungen, die im Gazastreifen eingesetzt werden 
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/kabinett.jpg
+card-image: img/merkava.jpg
 view-if: year = 2025 and month >= 8 and month <= 9 and chancellor = "Merz"
 max-visits: 1
 on-arrival: palestine_debate += 0.5
-face-image: img/kabinett.jpg
+face-image: img/merkava.jpg
 
 # Durchgang 4.5 (Gruppen). Historisch: Am 8. August 2025 kündigte Bundeskanzler Merz an, bis auf Weiteres keine Ausfuhren von
 # Rüstungsgütern zu genehmigen, die im Gazastreifen zum Einsatz kommen können (Anlass: Beschluss der israelischen Regierung, die

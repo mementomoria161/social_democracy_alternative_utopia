@@ -3,7 +3,7 @@ subtitle: Nach dem Waffenstillstand beginnt die Debatte im Inland.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/kampfjet.jpg
+card-image: img/berlin_hbf_ukraine.jpg
 view-if: ukraine_ceasefire_seen = 1 and ukraine_nachkrieg_seen = 0 and time >= ukraine_ceasefire_time + 4 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: ukraine_nachkrieg_seen = 1

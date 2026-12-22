@@ -4,7 +4,7 @@ view-if: player = "linke" and year <= 2029 and inter_party_relationships_timer <
 tags: party_affairs
 is-card: true
 on-arrival: month_actions += 1; inter_party_relationships_timer = 6;
-card-image: img/bundestag_plenum.jpg
+card-image: img/unterschrift.jpg
 max-visits: 12
 
 # Linke-Fassung von inter_party_relationships (Durchgang 4.3). Slot linke = SPD: linke_relation ist das Verhältnis zur SPD.

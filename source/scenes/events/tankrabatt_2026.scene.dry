@@ -3,11 +3,11 @@ subtitle: Die Koalition senkt die Steuer auf Sprit.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/international.jpg
+card-image: img/tankstelle.jpg
 view-if: year = 2026 and month = 5 and tankrabatt_seen = 0 and golfkrieg_seen = 1
 max-visits: 1
 on-arrival: tankrabatt_seen = 1; tankrabatt = 2
-face-image: img/international.jpg
+face-image: img/tankstelle.jpg
 
 # Real (Bundesregierung „Energiesteuersenkung im Mai und Juni“; Monopolkommission): befristete Senkung der Energiesteuer auf
 # Benzin und Diesel im Mai und Juni 2026; ein großer Teil kam an, aber nicht alles. tankrabatt = Monate mit Rabatt (climate_data).

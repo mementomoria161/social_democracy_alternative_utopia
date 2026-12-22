@@ -3,12 +3,12 @@ subtitle: Die Koalition verschärft die Regeln für Arbeitsuchende.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/jobcenter.jpg
+card-image: img/jobcenter_leipzig.jpg
 view-if: year = 2025 and month = 10 and ((player = "spd" and spd_in_government and union_in_government) or (player = "linke" and not spd_in_government and linke_in_government and union_in_government)) and grundsicherung_2025_seen = 0
 go-to: linke if player = "linke" and not spd_in_government
 max-visits: 1
 on-arrival: grundsicherung_2025_seen = 1
-face-image: img/jobcenter.jpg
+face-image: img/jobcenter_leipzig.jpg
 
 # Ereignis 2025 (Regierung mit der Union). Historisch: Koalitionsausschuss am 09.10.2025, „Neue Grundsicherung“ mit
 # strengeren Mitwirkungspflichten und Sanktionen bis zur vollständigen Streichung der Leistungen; Kritik von Jusos und SPD-Linken.

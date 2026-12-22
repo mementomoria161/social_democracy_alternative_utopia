@@ -3,10 +3,10 @@ subtitle: Wie lange trägt die Tolerierung?
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/bundestag_plenum.jpg
+card-image: img/ausschusssaal.jpg
 view-if: player = "spd" and spd_toleration = 1 and spd_in_government = 0 and chancellor_party = "Union" and minderheit_seen < n_elections and time >= last_election_time + 7
 on-arrival: minderheit_seen = n_elections; minderheit_frist = 0
-face-image: img/bundestag_plenum.jpg
+face-image: img/ausschusssaal.jpg
 
 # Nov. 2026 (Realitätscheck): Eine von der SPD tolerierte Unions-Minderheitsregierung lief vorher eine ganze Wahlperiode.
 # Im Bund gab es Minderheitsregierungen nur für Wochen (1966, 1972, 1982). Spätestens beim ersten eigenen Haushalt muss

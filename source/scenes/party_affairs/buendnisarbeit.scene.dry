@@ -5,7 +5,7 @@ is-card: true
 tags: party_affairs
 view-if: buendnis_timer <= 0
 on-arrival: month_actions += 1; buendnis_timer = 6
-card-image: img/kundgebung.jpg
+card-image: img/dgb_kundgebung.jpg
 
 # Durchgang 4.5: Arbeit mit Interessengruppen und Bewegungen (beide Parteien). Logik und Wirkungen: groups_data (GRP.act),
 # Stärke und Verhältnis im Reiter „Politik“. Rechte Mobilisierung ist kein Bündnispartner und fehlt hier.

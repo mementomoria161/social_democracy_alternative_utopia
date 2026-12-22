@@ -3,13 +3,13 @@ subtitle: Im Haushalt 2027 fehlen über 30 Milliarden Euro.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/portraits/Klingbeil.jpg
+card-image: img/finanzministerium.jpg
 view-if: year = 2026 and month >= 6 and month <= 8 and (player = "spd" or (player = "linke" and not spd_in_government and linke_in_government and finance_minister_party == "Linke"))
 # Realitätscheck Nov. 2026 (P1): vorher nur mit SPD-Finanzminister; jetzt auch ohne Finanzressort und in der Opposition (@ohne).
 go-to: linke if player = "linke" and not spd_in_government; ohne if player = "spd" and finance_minister_party != "SPD"
 max-visits: 1
 on-arrival: haushaltsluecke_seen = 1; budget -= 1 if budget >= 1; crisis_urgency += 1
-face-image: img/portraits/Klingbeil.jpg
+face-image: img/finanzministerium.jpg
 
 = Die Haushaltslücke
 

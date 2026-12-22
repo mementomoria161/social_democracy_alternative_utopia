@@ -3,11 +3,11 @@ subtitle: Kalter Winter, leere Speicher, ausfallende Lieferungen.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/waermepumpe.jpg
+card-image: img/lng_tanker.jpg
 view-if: cl_gaskrise = year and month >= 11 and chancellor_party != "AfD"
 max-visits: 1
 on-arrival: klima_gaspreis_seen = 1; cl_gas_shock += 30; gm_bda += 2; gm_vdk += 1
-face-image: img/waermepumpe.jpg
+face-image: img/lng_tanker.jpg
 
 # Durchgang 4.6 (Klima), FIKTIV: Gaspreisschock (climate_data: cl_gaskrise, 30 % je Herbst ab 2027, höchstens einmal). Erhöht den
 # Börsenpreis für Gas um 30 Euro je MWh (klingt ab) und damit über das Klimamodell Strom- und Gaspreise, energy_price und Inflation.

@@ -4,7 +4,7 @@ is-card: true
 tags: govt_affairs, cabinet
 on-arrival: {! var sw = {'SPD': 'Linke', 'Linke': 'SPD'}; ['chancellor', 'labor_minister', 'interior_minister', 'finance_minister', 'economic_minister', 'justice_minister', 'foreign_minister', 'bundeswehr_minister', 'agriculture_minister'].forEach(function(k) { var p = Q[k + '_party']; Q[k + '_party_disp'] = Q.player == 'linke' ? (sw[p] || p) : p; });  Q.shuffle_cabinet_timer = 6; !}
 view-if: spd_in_government == 1 and shuffle_cabinet_timer == 0 and chancellor_party == "SPD" and not in_spd_majority and not in_emergency_government and not in_left_front
-card-image: img/kabinett.jpg
+card-image: img/kanzleramt.jpg
 
 Sollen wir das Kabinett umbilden? Das könnte unsere Koalitionspartner verärgern.
 

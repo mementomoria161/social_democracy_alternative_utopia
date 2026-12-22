@@ -5,9 +5,9 @@ view-if: spd_in_government = 1 and (year = 2026 or year = 2027 or year = 2028) a
 on-arrival: unemployment_insurance_crisis += 1; budget -= 1 if budget >= 1; unemployment_insurance_timer = 8; crisis_urgency += 1; unemployment_insurance_threshold = unemployed
 tags: eventkarte
 is-pinned-card: true
-card-image: img/jobcenter.jpg
+card-image: img/arbeitsagentur_nuernberg.jpg
 max-visits: 2
-face-image: img/jobcenter.jpg
+face-image: img/arbeitsagentur_nuernberg.jpg
 
 = Krise der Arbeitslosenversicherung
 

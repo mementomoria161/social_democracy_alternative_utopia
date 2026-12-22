@@ -3,11 +3,11 @@ subtitle: Die IG Metall wehrt sich gegen Werksschließungen und Lohnkürzungen.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/werksschliessung.jpg
+card-image: img/vw_werk.jpg
 view-if: year = 2024 and month = 12
 max-visits: 1
 on-arrival: gm_dgb += 2; g_dgb += 4
-face-image: img/werksschliessung.jpg
+face-image: img/vw_werk.jpg
 
 # Durchgang 4.5 (Gruppen). Historisch: VW forderte im Herbst 2024 zehn Prozent Lohnkürzung und drohte mit Werksschließungen;
 # Warnstreiks am 2. und 9. Dezember 2024 in fast allen deutschen Werken; Einigung am 20. Dezember 2024 (keine Werksschließung,

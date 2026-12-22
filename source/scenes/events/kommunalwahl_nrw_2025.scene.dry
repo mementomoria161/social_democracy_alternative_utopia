@@ -3,12 +3,12 @@ subtitle: Das Ruhrgebiet wählt neu.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/werksschliessung.jpg
+card-image: img/rathaus_gelsenkirchen.jpg
 view-if: year = 2025 and month = 9 and kommunalwahl_nrw_2025_seen = 0
 go-to: linke if player = "linke"
 max-visits: 1
 on-arrival: kommunalwahl_nrw_2025_seen = 1
-face-image: img/werksschliessung.jpg
+face-image: img/rathaus_gelsenkirchen.jpg
 
 # Ereignis 2025. Kommunalwahl NRW am 14.09.2025 (Stichwahlen 28.09.): CDU 33,3, SPD 22,1, AfD 14,5, Grüne 13,5 Prozent.
 # Die SPD verliert das Oberbürgermeisteramt in Dortmund an die CDU; AfD-Kandidaten erreichen Stichwahlen, u. a. in Gelsenkirchen, und verlieren sie.

@@ -3,7 +3,7 @@ subtitle: Die SPD streitet über ihren Kurs gegenüber der Linken.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/linke_fraktion.jpg
+card-image: img/spd_parteitag_saal.jpg
 view-if: player = "linke" and linke_relation >= 50 and year = 2027 and month >= 5 and month <= 7
 max-visits: 1
 go-to: open if linke_relation >= 60 or communist_coalition >= 3; closed if linke_relation < 60 and communist_coalition < 3

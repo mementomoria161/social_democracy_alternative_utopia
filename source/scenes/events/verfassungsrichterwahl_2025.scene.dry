@@ -3,12 +3,12 @@ subtitle: Die Union lässt eine abgesprochene Wahl platzen.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/untersuchungsausschuss.jpg
+card-image: img/bundestag_adler.jpg
 view-if: year = 2025 and month = 7 and ((player = "spd" and spd_in_government and union_in_government) or (player = "linke" and not spd_in_government and linke_in_government and union_in_government)) and verfassungsrichterwahl_seen = 0
 go-to: linke if player = "linke" and not spd_in_government
 max-visits: 1
 on-arrival: verfassungsrichterwahl_seen = 1; coalition_dissent += 1
-face-image: img/untersuchungsausschuss.jpg
+face-image: img/bundestag_adler.jpg
 
 # Ereignis 2025 (Schwarz-Rot oder Kenia). Historisch: Wahl am 11.07.2025 von der Tagesordnung genommen,
 # Frauke Brosius-Gersdorf zieht ihre Kandidatur am 07.08.2025 zurück, im September wird Sigrid Emmenegger gewählt.

@@ -3,14 +3,14 @@ subtitle: [+ pp_Full +] beschließt ihr Wahlprogramm.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/parteitag.jpg
+card-image: img/scholz_parteitag.jpg
 # Dez. 2026: im Januar wie die realen Parteitage (Dezember nur bei Wahl im Januar), entzerrt den vollen Dezember.
 view-if: wahlprogramm_seen = 0 and bundestag_dissolved = 1 and n_elections = 0 and (year = 2025 or next_election_month = 1)
 max-visits: 1
 priority: 0
 on-arrival: wahlprogramm_seen = 1
 go-to: linke if player = "linke"; spd if player = "spd"
-face-image: img/parteitag.jpg
+face-image: img/scholz_parteitag.jpg
 
 # SPD-spezifisch (Wahlprogramm und Parteitag).
 # Historisch: Parteitag am 11.01.2025, Programm „Mehr für Dich. Besser für Deutschland.“ (Mindestlohn 15 Euro,

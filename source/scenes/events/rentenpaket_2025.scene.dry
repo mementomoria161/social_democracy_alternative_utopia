@@ -3,12 +3,12 @@ subtitle: Das Rentenpaket wackelt.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/sozialstaat.jpg
+card-image: img/junge_union.jpg
 view-if: year = 2025 and month >= 11 and ((player = "spd" and spd_in_government and union_in_government) or (player = "linke" and not spd_in_government and linke_in_government and union_in_government)) and rentenpaket_2025_seen = 0
 go-to: linke if player = "linke" and not spd_in_government
 max-visits: 1
 on-arrival: rentenpaket_2025_seen = 1
-face-image: img/sozialstaat.jpg
+face-image: img/junge_union.jpg
 
 # Ereignis 2025 (Regierung mit der Union). Historisch: 18 Abgeordnete der Jungen Gruppe der Union drohen mit Ablehnung
 # der Haltelinie von 48 Prozent bis 2031; Beschluss am 05.12.2025 mit Kanzlermehrheit, Enthaltung der Linken senkt

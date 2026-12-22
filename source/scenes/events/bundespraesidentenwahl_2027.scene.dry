@@ -7,9 +7,9 @@ new-page: true
 on-arrival: schwesig_campaign = 0; hitler_support_hindenburg = 0; presidential_election_seen = 1; afd_candidate = "Berthold"; gruene_support_schwesig = 0; linke_support_schwesig = 0; spd_support_thalmann = 0
 tags: eventkarte
 is-pinned-card: true
-card-image: img/bundesversammlung.jpg
+card-image: img/bellevue.jpg
 go-to: pres_election
-face-image: img/bundesversammlung.jpg
+face-image: img/bellevue.jpg
 
 # Realer Stand (Nov. 2026, Quelle: de.wikipedia.org/wiki/Wahl_des_deutschen_Bundespräsidenten_2027, LpB BW):
 # 18. Bundesversammlung am 30. Januar 2027 im Reichstagsgebäude, 1260 Mitglieder, absolute Mehrheit 631.

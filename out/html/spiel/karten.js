@@ -243,10 +243,11 @@
   // Party-specific pictures (card-image/face-image know no conditions): shared scenes name the SPD picture,
   // in the Linke game it is swapped for the Linke counterpart. Content-heavy cards have their own Linke file instead.
   window.PARTY_IMAGES = {
-      'img/ortsverein.jpg': 'img/linke_infostand.jpg',
-      'img/parteitag.jpg': 'img/linke_parteitag.jpg',
+      'img/spd_buero.jpg': 'img/linke_infostand.jpg',
+      'img/wahlkampf.jpg': 'img/linke_infostand.jpg',
+      'img/spd_buehne.jpg': 'img/linke_parteitag.jpg',
       'img/volkspartei.jpg': 'img/karl_liebknecht_haus.jpg',
-      'img/spd_fraktion.jpg': 'img/linke_fraktion.jpg'
+      'img/spd_fraktion_schild.jpg': 'img/linke_buehne.jpg'
   };
   window.applyPartyImages = function(player) {
       player = player || 'spd';

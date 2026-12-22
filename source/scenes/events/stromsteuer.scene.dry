@@ -3,7 +3,7 @@ subtitle: Wer wird bei den Strompreisen entlastet?
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/boerse.jpg
+card-image: img/umspannwerk.jpg
 view-if: year = 2025 and month >= 7 and month <= 9 and ((player = "spd" and spd_in_government and union_in_government) or (player = "linke" and not spd_in_government and linke_in_government and union_in_government))
 go-to: linke if player = "linke" and not spd_in_government
 max-visits: 1

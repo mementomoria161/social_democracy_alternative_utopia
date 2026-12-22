@@ -3,11 +3,11 @@ subtitle: Ein Stimmungstest für die Union
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/wahlkampf.jpg
+card-image: img/maximilianeum.jpg
 view-if: year = 2028 and month = 10 and by_he_2028_seen = 0
 max-visits: 1
 on-arrival: by_he_2028_seen = 1; csu_stark = 1 if union_votes >= 20; afd_land_stark = 1 if afd_votes >= 27
-face-image: img/wahlkampf.jpg
+face-image: img/maximilianeum.jpg
 
 # Termine real: Herbst 2028 (Bundeswahlleiterin). 2023: Bayern CSU 37,0, FW 15,8, AfD 14,6, Grüne 14,4, SPD 8,4; Hessen CDU 34,6,
 # AfD 18,4, SPD 15,1, Grüne 14,8; seit 2024 CDU/SPD-Koalition unter Boris Rhein. Ausgang Fiktion; csu_stark wirkt auf die

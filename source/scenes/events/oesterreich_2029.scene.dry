@@ -3,11 +3,11 @@ subtitle: Die FPÖ wird stärkste Kraft und stellt den Kanzler.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/international.jpg
+card-image: img/parlament_wien.jpg
 view-if: year = 2029 and month >= 10
 max-visits: 1
 on-arrival: austrian_parliament_seen = 1; rechts_strength += 2
-face-image: img/international.jpg
+face-image: img/parlament_wien.jpg
 
 # Fiktives Szenario (nach dem Spielstart). Regulärer Termin: Herbst 2029, fünf Jahre nach der Wahl vom 29.09.2024,
 # bei der die FPÖ mit 28,8 % stärkste Kraft wurde, die Regierungsbildung mit der ÖVP im Februar 2025 aber scheiterte.

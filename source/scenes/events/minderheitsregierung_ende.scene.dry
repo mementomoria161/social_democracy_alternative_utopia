@@ -3,10 +3,10 @@ subtitle: Der Kanzler will Klarheit.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/bundestag_plenum.jpg
+card-image: img/reichstag_gewitter.jpg
 view-if: player = "spd" and spd_toleration = 1 and spd_in_government = 0 and chancellor_party = "Union" and minderheit_frist > 0 and time >= minderheit_frist
 on-arrival: minderheit_frist = 0
-face-image: img/bundestag_plenum.jpg
+face-image: img/reichstag_gewitter.jpg
 
 # Ende des befristeten Tolerierungsvertrags (events/minderheitsregierung): Koalition oder Neuwahl, keine weitere Tolerierung.
 

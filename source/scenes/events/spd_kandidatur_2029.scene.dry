@@ -3,11 +3,11 @@ subtitle: Die Kanzlerkandidatur für 2029
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/wahlkampf.jpg
+card-image: img/willy_brandt_haus_innen.jpg
 view-if: player = "spd" and year = 2028 and month = 9 and spd_kandidatur_seen = 0
 max-visits: 1
 on-arrival: spd_kandidatur_seen = 1
-face-image: img/wahlkampf.jpg
+face-image: img/willy_brandt_haus_innen.jpg
 
 # Realitätscheck Nov. 2026 (G1, Siegpfad): eine erarbeitbare Kette zur Kanzlerschaft. Fiktion. Boris Pistorius führt seit
 # Jahren die Beliebtheitslisten an (ARD-DeutschlandTrend, ZDF-Politbarometer). Rückenwind gibt es, wenn die Partei geschlossen

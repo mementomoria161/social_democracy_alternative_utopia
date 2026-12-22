@@ -3,11 +3,11 @@ subtitle: Die Zahl der Asylanträge steigt wieder stark.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/international.jpg
+card-image: img/boot_mittelmeer.jpg
 view-if: year = mig_crisis_year and month >= 6 and mig_crisis_seen = 0
 max-visits: 1
 on-arrival: mig_crisis_seen = 1; mig_asyl += 120; mig_dev += 6
-face-image: img/international.jpg
+face-image: img/boot_mittelmeer.jpg
 
 # Fiktives Szenario (nach dem Spielstart), in knapp jedem zweiten Spiel in einem der Jahre 2027 bis 2029 (mig_crisis_year,
 # root.start). Der Asylzugang steigt von rund 71.000 auf etwa 190.000 im Jahr, weniger als 2023 (329.120 Erstanträge) und

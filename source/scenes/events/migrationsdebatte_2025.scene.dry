@@ -3,12 +3,12 @@ subtitle: Nach Magdeburg und Aschaffenburg verschiebt sich die Debatte.
 new-page: true
 tags: eventkarte
 is-pinned-card: true
-card-image: img/medien.jpg
+card-image: img/gedenken_magdeburg.jpg
 view-if: year = 2025 and month = 1 and n_elections = 0 and migrationsdebatte_seen = 0
 max-visits: 1
 priority: 1
 on-arrival: migrationsdebatte_seen = 1; mig_dev += 6
-face-image: img/medien.jpg
+face-image: img/gedenken_magdeburg.jpg
 
 # Prolog (Januar 2025). Anschläge sachlich benennen, keine Sensationalisierung.
 # Magdeburg: 20.12.2024, sechs Tote, über 300 Verletzte. Aschaffenburg: 22.01.2025, zwei Tote.
