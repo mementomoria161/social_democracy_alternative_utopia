@@ -71,7 +71,7 @@
 
   // ---------- Einstellungen ----------
   // Ein Eintrag im localStorage für alle Einstellungen der Ansicht. Farbschema und Schriftgröße gingen früher beim Neuladen verloren.
-  var ansicht = {farbe: 'hell', schrift: 1.1, bild: true, bewegung: true, fotos: false};
+  var ansicht = {design: 'magazin', farbe: 'hell', schrift: 1.1, bild: true, bewegung: true, fotos: false};
   var schluessel = function() { return ui.game.title + '_ansicht'; };
   var systemDunkel = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -82,14 +82,17 @@
       else { ansicht.fotos = !!ui.show_portraits; ansicht.bild = !ui.disable_bg; } // Einstellungen aus der alten Tabelle
   };
   var wendeAnsichtAn = function() {
+      window.setzeDesign(ansicht.design); // index.html
       var k = document.body.classList;
       ui.dark_mode = ansicht.farbe == 'dunkel' || (ansicht.farbe == 'auto' && systemDunkel.matches);
       k.toggle('dark-mode', ui.dark_mode);
       k.toggle('ohne-bild', !ansicht.bild);
       k.toggle('ohne-bewegung', !ansicht.bewegung);
       ui.font_size = ansicht.schrift;
-      document.getElementById('content').style.fontSize = ansicht.schrift + 'em';
-      document.getElementById('stats_sidebar').style.fontSize = (ansicht.schrift - 0.1).toFixed(2) + 'em';
+      // Klassisch, Größe „Normal“: wie früher nach game.css (auf dem Handy etwas kleiner)
+      var nachCss = ansicht.design == 'klassisch' && ansicht.schrift == 1.1;
+      document.getElementById('content').style.fontSize = nachCss ? '' : ansicht.schrift + 'em';
+      document.getElementById('stats_sidebar').style.fontSize = nachCss ? '' : (ansicht.schrift - 0.1).toFixed(2) + 'em';
       ui.show_portraits = ansicht.fotos;
       ui.disable_bg = false; // sonst unterdrückt die Engine auch die Fotos im Text; das Hintergrundbild regelt body.ohne-bild
   };
@@ -97,10 +100,15 @@
       ansicht[name] = wert;
       try { localStorage[schluessel()] = JSON.stringify(ansicht); } catch (e) { melde('Der Browser erlaubt kein Speichern.'); }
       wendeAnsichtAn();
+      if (name == 'design') { // Diagramme lesen Schrift und Farben beim Zeichnen
+          window.updateSidebar();
+          window.decorateContent();
+      }
   };
 
   var AN_AUS = [[true, 'An'], [false, 'Aus']];
   var EINSTELLUNGEN = [
+      {name: 'design', titel: 'Design', text: 'Farbige Flächen und große Überschriften oder das frühere Aussehen', wahl: [['magazin', 'Magazin'], ['klassisch', 'Klassisch']]},
       {name: 'farbe', titel: 'Farbschema', wahl: [['hell', 'Hell'], ['dunkel', 'Dunkel'], ['auto', 'Wie das Gerät']]},
       {name: 'schrift', titel: 'Schriftgröße', wahl: [[1, 'Klein'], [1.1, 'Normal'], [1.25, 'Groß'], [1.4, 'Sehr groß']]},
       {name: 'bild', titel: 'Hintergrundbild', text: 'Der gezeichnete Reichstag hinter der Spielfläche', wahl: AN_AUS},

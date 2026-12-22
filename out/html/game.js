@@ -103,6 +103,7 @@
       }
       return {x: r.left + r.width / 2, y: r.top + r.height / 2, w: el.offsetWidth * scale, rot: rot};
   };
+  var klassisch = function() { return document.documentElement.getAttribute('data-design') == 'klassisch'; }; // Design (index.html)
   var reducedMotion = function() { return document.body.classList.contains('ohne-bewegung') || window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   document.addEventListener('click', function(e) {
       // Capture-Phase: läuft vor dem Klick-Handler der Engine, die danach den Inhalt ersetzt
@@ -166,7 +167,7 @@
           (has('govt_affairs') || /\.govt$/.test(id)) ? 'regierung' : (has('party_affairs') || /\.party$/.test(id)) ? 'partei' : '';
   };
   // Rubrik über der ersten Überschrift einer Szene („Ereignis · Januar 2025“), gesetzt wie „ARTIKEL 5“ im Grundgesetz-Magazin
-  // (game.css „Magazin-Stil“). Die Kartenart steht in #content[data-kat] und bestimmt die Farbe.
+  // (design_magazin.css; im klassischen Design ausgeblendet). Die Kartenart steht in #content[data-kat] und bestimmt die Farbe.
   var RUBRIK = {event: 'Ereignis', partei: 'Partei', regierung: 'Regierung', berater: 'Beratung'};
   var setRubrik = function(content, sceneId, Q) {
       var kat = kartenArt(sceneId.split('.')[0]);
@@ -1532,7 +1533,7 @@
       if (datum.textContent != month) {
           datum.textContent = month;
           if (lageLast.month && !reducedMotion())
-              datum.animate([{color: lageVar('--de-rot'), transform: 'scale(1.12)'}, {transform: 'none'}], {duration: 900, easing: 'ease-out'});
+              datum.animate([{color: lageVar(klassisch() ? '--link-color' : '--de-rot'), transform: 'scale(1.12)'}, {transform: 'none'}], {duration: 900, easing: 'ease-out'});
           lageLast.month = month;
       }
       box.querySelector('.zl_fill').style.width = now + '%';
@@ -1776,6 +1777,16 @@
           q.scrollTop = 0;
       };
       if (!ordner || reducedMotion()) { umschalten(); return; }
+      if (klassisch()) {
+          umschalten();
+          if (zu) { // Fenster springt aus dem Ordner auf
+              var b = tabButton.getBoundingClientRect(), r = q.getBoundingClientRect();
+              q.style.transformOrigin = (b.left + b.width / 2 - r.left) + 'px ' + (b.bottom - r.top) + 'px';
+              q.animate([{transform: 'scale(0.1)', opacity: 0}, {transform: 'none', opacity: 1}],
+                        {duration: 380, easing: 'cubic-bezier(.2,.7,.3,1)'});
+          }
+          return;
+      }
       if (zu) {
           ordnerRuecken(umschalten);
           ordnerFenster(tabButton, true);
@@ -1790,7 +1801,7 @@
   window.closeOrdner = function() {
       var b = document.querySelector('.tab_button.active');
       var zuklappen = function() { document.body.classList.add('ordner-zu'); };
-      if (!b || reducedMotion() || !window.matchMedia('(min-width: 1024px)').matches) {
+      if (!b || klassisch() || reducedMotion() || !window.matchMedia('(min-width: 1024px)').matches) {
           zuklappen();
           if (b) b.classList.remove('active');
           return;
