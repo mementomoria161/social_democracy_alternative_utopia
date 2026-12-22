@@ -12,7 +12,7 @@ body {
   --tab-hover-color: #ececec;
   --card-border-color: #ccc; 
   --card-bg-color: #ddd; 
-  font-family: "Minion Pro", Georgia, serif;
+  font-family: var(--serif);
   background-color: var(--bg-color);
   padding: 0;
   line-height: 155%;
@@ -242,7 +242,7 @@ blockquote + blockquote.attribution {
     margin-right: -0.6em;
 }
 .tab_button {
-    font-family: "Minion Pro", Georgia, serif;
+    font-family: var(--serif);
     background-color: var(--tab-color);
     color: var(--text-color);
     /*float: left;*/
@@ -271,26 +271,6 @@ blockquote + blockquote.attribution {
     z-index: 2;
     overflow: scroll;
 }
-.options h3 {
-    text-align: center;
-}
-.music_player {
-    text-align: left;
-}
-.options {
-    text-align: right;
-}
-.overlay_top {
-    position: relative;
-    max-width: 540px;
-    margin: 100px auto;
-    background: rgb(50,50,50);
-    border: 2px solid;
-    color: white;
-}
-.save_info {
-    min-width: 10em;
-}
 .background {
     position: fixed;
     width: 100%;
@@ -315,13 +295,6 @@ blockquote + blockquote.attribution {
 #bg1 {
     z-index: -99;
 }
-.b {
-}
-.save_button {
-}
-.delete_button {
-}
-
 /*
  * Card stuff for dendrynexus
  * 
@@ -803,7 +776,7 @@ body {
   --viz-hatch: color-mix(in srgb, var(--text-color) 13%, transparent);
   --viz-soft: color-mix(in srgb, var(--text-color) 6%, transparent);
   --viz-zero: color-mix(in srgb, var(--text-color) 55%, transparent);
-  --viz-font: "Archivo", "Arial Narrow", sans-serif;
+  --viz-font: var(--sans);
 }
 .viz_card {
   padding: 0.45em 0 0.5em; margin: 0 0 1.3em; text-indent: 0; color: var(--viz-ink);
@@ -1016,18 +989,13 @@ select option, select optgroup {
    vor dem Reichstag (Hintergrund img/reichstag_flagge.jpg aus set-bg). Stapel oben rechts, Hand und Berater als Kartenfächer unten,
    gespielte Karte groß neben dem Szenenfenster. Farben und Inhalte wie im klassischen Design.
    Zugehöriges JS: decorateContent in game.js (Kartentitel, Fächerwinkel, body.hand-view, #played_card).
-   Schrift der Kopfleiste: Archivo (SIL Open Font License, fonts/OFL-Archivo.txt; Fontsource 5.3).
+   Schrift der Oberfläche: Montserrat (SIL Open Font License, fonts/OFL-Montserrat.txt; Version 9.000, Schnitte 300, 500, 700, 800).
    ====================================================================================== */
-@font-face {
-  font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
-  src: url(fonts/archivo-latin-standard-normal.woff2) format("woff2-variations");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
-  src: url(fonts/archivo-latin-ext-standard-normal.woff2) format("woff2-variations");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
+@font-face { font-family: "Montserrat"; font-style: normal; font-display: swap; font-weight: 300; src: url(fonts/montserrat-light.woff) format("woff"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/montserrat-medium.woff) format("woff"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/montserrat-bold.woff) format("woff"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-display: swap; font-weight: 800; src: url(fonts/montserrat-extrabold.woff) format("woff"); }
+body { --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; --serif: "Minion Pro", Georgia, serif; }
 /* Seite immer genau so hoch wie das Fenster: Kopfleiste fest, gescrollt wird nur in Seitenleiste und Spielfläche */
 html, body { height: 100%; overflow: hidden; }
 body { margin: 0; --cw: 150px; --ch: 220px; --fan-step: 8deg; --fan-r: 1000px; }
@@ -1047,11 +1015,11 @@ header {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
 header h1, header h2 { background: none; padding: 0; margin: 0; }
-header h1 { font: 700 22px/1.2 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; }
+header h1 { font: 700 22px/1.2 var(--sans); }
 header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
 #header-links {
   order: 3; margin: 0 0 0 auto; padding: 0; float: none; box-shadow: none; background: none;
-  font: 500 13.5px "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 500 13.5px var(--sans);
 }
 #header-links a { color: var(--text-color); padding: 0 0 0 18px; }
 #header-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -1063,7 +1031,7 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
 #lage {
   order: 2; flex: none; display: flex; align-items: center; gap: 14px; align-self: center;
   margin: 0 0 0 auto; padding: 0;
-  font: 500 13.5px "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 500 13.5px var(--sans);
 }
 #lage[hidden] { display: none; }
 #header-links { margin-left: 22px; } /* #lage steht davor (order), schiebt beides nach rechts */
@@ -1126,7 +1094,7 @@ header h2 { font-size: 14px; line-height: 1.3; opacity: 0.75; }
 .card-cost { position: absolute; top: 8px; right: -9px; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; pointer-events: none; }
 .cc_teil {
   display: inline-flex; align-items: center; gap: 2px; padding: 3px 7px 3px 5px; border-radius: 999px;
-  font: 700 13px/1 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 700 13px/1 var(--sans);
   background: var(--text-color); color: var(--content-bg-color); border: 1.5px solid var(--text-color); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 .cc_teil .lage_icon { width: 14px; height: 14px; }
@@ -1210,7 +1178,7 @@ body.hand-view #stage { overflow: hidden; }
   #view_toggle button {
     flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 6px;
     border: 0; background: none; color: var(--text-color); opacity: 0.6; cursor: pointer;
-    font: 500 12px "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 500 12px var(--sans);
     border-top: 3px solid transparent; margin-top: -1px;
   }
   #view_toggle button[aria-pressed="true"] { opacity: 1; border-top-color: var(--link-color); }
@@ -1325,18 +1293,19 @@ body.hand-view.has-resting .pinned-text-description {
   body.hand-view.has-resting { --peek: 0.35; }
 }
 @media screen and (max-width: 700px) {
-  body.hand-view ul.decks { left: 50%; right: auto; transform: translateX(-50%); }
+  body.hand-view ul.decks { left: 50%; right: auto; transform: translateX(-50%); gap: 0.7em; }
 }
-/* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie, Farben aus der Diagrammpalette
-   (hell und dunkel). Eventkarten = Ereignisse im Monat ihres Datums, Partei-/Regierungsangelegenheiten = Aktionskarten. */
-[data-kat="event"] { --kat: var(--viz-s4); --kat-name: "Event"; }
-[data-kat="partei"] { --kat: var(--viz-s6); --kat-name: "Partei"; }
-[data-kat="regierung"] { --kat: var(--viz-s1); --kat-name: "Regierung"; }
-[data-kat="berater"] { --kat: var(--viz-s3); --kat-name: "Berater"; }
-[data-kat] > a.card { border: 3px solid var(--kat); }
+/* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie, Farben des
+   Abschnitts „Magazin-Stil“. Eventkarten = Ereignisse im Monat ihres Datums, Partei-/Regierungsangelegenheiten = Aktionskarten. */
+[data-kat="event"] { --kat: #d0021b; --kat-name: "Ereignis"; }
+[data-kat="partei"] { --kat: #151515; --kat-name: "Partei"; }
+[data-kat="regierung"] { --kat: #1270ab; --kat-name: "Regierung"; }
+[data-kat="berater"] { --kat: #2f7d32; --kat-name: "Beratung"; }
+/* Karte als farbige Magazinseite: Foto oben, Titel weiß auf der Farbe der Kartenart, deren Name klein oben links */
+[data-kat] > a.card, .card.played[data-kat] { border: 0 solid var(--kat); background-color: var(--kat); color: #fff; }
 body.hand-view [data-kat]::before {
-  content: var(--kat-name); position: absolute; top: -0.7em; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
-  background: var(--kat); color: #fff; font-size: 0.72em; font-weight: bold; border-radius: 999px; padding: 0.05em 0.6em; white-space: nowrap;
+  content: var(--kat-name); position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none;
+  background: var(--kat); color: #fff; font: 700 9.5px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 8px 6px;
 }
 /* Eventkarten ohne Zusammenfassung beim Überfahren; „Zurück auf die Hand“ (decorateContent) unter der Auswahl */
 [data-kat="event"] .card-tooltip { display: none !important; }
@@ -1373,96 +1342,57 @@ body.hand-view [data-kat]::before {
    Hauptmenü und Vorspiel (Dez. 2026). JS: decorateContent in game.js setzt
    body.vorspiel (vor dem Spielstart und bis zum Ende von ampel_aus: ohne Kopf- und Seitenleiste, Szene über die ganze Breite;
    Laden und Einstellungen stehen dann im Hauptmenü) und body.titelbild (root.start_menu: Kasten mittig über img/reichstag_flagge.jpg).
-   Kasten und Auswahl sind die normalen (#content, ul.choices); der Titel ist gesetzt wie die Kopfleiste (Archivo fett, Untertitel kursiv).
+   Kasten und Auswahl sind die normalen (#content, ul.choices); Gestaltung als Titelseite im Abschnitt „Magazin-Stil“.
    ====================================================================================== */
 body.vorspiel #tools_wrapper, body.vorspiel #view_toggle { display: none; } /* Kopfleiste: Abschnitt „Fächer der Kopfleiste“ */
 body.vorspiel #mid_panel > .background, body.vorspiel #stage, body.vorspiel.view-info #stage { grid-row: 1 / -1; grid-column: 1 / -1; }
 body.vorspiel.view-info #stage { display: flex; }
 body.titelbild #stage { align-items: center; justify-content: center; }
 body.titelbild #content > p:empty { display: none; }
-.titel { text-align: center; margin: 0.6em 0 1.4em; font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.titel { text-align: center; margin: 0.6em 0 1.4em; font-family: var(--sans); }
 #content .titel h1 {
-  margin: 0; font: 700 clamp(1.7rem, 7vw, 2.6rem)/1.1 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0; font: 700 clamp(1.7rem, 7vw, 2.6rem)/1.1 var(--sans);
   text-transform: none; letter-spacing: 0; text-shadow: none; overflow-wrap: anywhere;
 }
 .titel p { text-indent: 0; margin: 0; }
 .titel .titel-zusatz { font-size: clamp(1.1rem, 4.4vw, 1.5rem); font-weight: 700; line-height: 1.2; margin-top: 0.15em; }
-/* wie der Untertitel der Kopfleiste (header h2): Serifenschrift kursiv, gedämpft */
-.titel .titel-nach { font: italic 15px/1.3 "Minion Pro", Georgia, serif; opacity: 0.75; margin-top: 0.9em; }
 
 /* ======================================================================================
    Fächer der Kopfleiste (Dez. 2026, ersetzt die Kästen in der Spielfläche): Einstellungen (#options), Speichern/Laden (#save)
    und die Zeitleiste (.lage_pop aus drawLage) klappen als Verlängerung der schwarzen Kopfleiste nach unten auf und legen sich
-   über Ordner, Karten und Szene; der rote Streifen wandert an ihre Unterkante. game.js hängt #options und #save in den
+   über Ordner, Karten und Szene; der rote Streifen wandert an ihre Unterkante. menue.js hängt #options und #save in den
    header; die Symbole schalten über window.kopfFach um, ein Klick außerhalb der Kopfleiste oder Esc schließt. Farben: die
-   Variablen der Kopfleiste (Abschnitt „Deutschland-Design“), Schrift Archivo. Vor dem Spielstart (body.vorspiel) erscheint
+   Variablen der Kopfleiste (Abschnitt „Deutschland-Design“). Vor dem Spielstart (body.vorspiel) erscheint
    die Kopfleiste nur, solange ein Fach offen ist.
    ====================================================================================== */
 header > .overlay, .lage_pop {
   position: absolute; top: 100%; bottom: auto; left: 0; right: 0; z-index: 40; box-sizing: border-box; width: auto; height: auto;
   max-height: calc(100dvh - 72px); overflow: hidden auto; overscroll-behavior: contain;
   padding: 16px 28px 22px; cursor: default; text-align: left;
-  font: 500 14px/1.45 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 500 14px/1.45 var(--sans);
   background: var(--de-schwarz); color: var(--text-color); border: 0; border-top: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 3px 0 var(--de-rot), 0 16px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 3px 0 var(--de-rot);
 }
 body.vorspiel header:not(:has(> .overlay[style*="block"])) { display: none; }
 body.vorspiel header { grid-row: 1; grid-column: 1 / -1; align-self: start; }
-.overlay_top, table.overlay_top {
-  position: static; width: 100%; max-width: 760px; margin: 0 auto; box-sizing: border-box; border: 0;
-  background: none; color: inherit; box-shadow: none; padding: 0; font-size: 1em; text-align: left;
-}
-table.overlay_top { border-collapse: separate; border-spacing: 0; }
-.overlay h3, #saves_table caption, .lage_pop_titel {
+.lage_pop_titel {
   margin: 0 0 10px; padding: 0; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;
   text-align: left; color: var(--de-gold); opacity: 1; background: none;
 }
-#saves_table caption { caption-side: top; }
-.overlay table { width: 100%; border-collapse: collapse; }
-.overlay td { padding: 0.4em 0.3em; vertical-align: middle; white-space: nowrap; }
-.overlay tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.overlay tr:last-child { border-bottom: 0; }
-#saves_table td { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-#saves_table tr:nth-last-child(-n+2) td { border-bottom: 0; }
-.overlay tr:has(hr) { display: none; }
-.options td:first-child { width: 100%; }
-#saves_table td.save_info { width: 100%; white-space: normal; }
-.overlay button {
-  font: inherit; font-size: 0.92em; color: var(--de-gold); background: none; cursor: pointer;
-  border: 1px solid rgba(255, 204, 0, 0.45); border-radius: 999px; padding: 0.2em 0.85em;
-}
-.overlay button:hover { background: rgba(255, 204, 0, 0.14); border-color: var(--de-gold); }
-.overlay button:focus-visible { outline: 2px solid var(--de-gold); outline-offset: 1px; }
-.overlay .close_button { color: var(--text-color); border-color: rgba(255, 255, 255, 0.35); }
-.overlay input[type=radio] { accent-color: var(--de-gold); }
-.overlay input[type=file] { color: inherit; font: inherit; font-size: 0.9em; }
-.overlay .save_info { font-size: 0.88em; opacity: 0.75; }
-/* der Port hat keine Musik (Mitwirkende: „im Port ohne Musik“) */
-.overlay .music_player, .overlay tr:has(#music_text) { display: none; }
 @media screen and (max-width: 1023px) {
   header > .overlay, .lage_pop { padding: 12px 16px 18px; }
-  /* Speicherplätze untereinander: Knöpfe in einer Zeile, Spielstand darunter */
-  #saves_table, #saves_table tbody, #saves_table caption { display: block; }
-  #saves_table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.4em; padding: 0.45em 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-  #saves_table tr:nth-last-child(-n+2) { border-bottom: 0; }
-  #saves_table td, #saves_table td.save_info { padding: 0; border: 0; width: auto; white-space: normal; max-width: 100%; }
-  #saves_table input[type=file] { max-width: 100%; }
-  .overlay button { padding: 0.2em 0.6em; font-size: 0.85em; }
-  #saves_table td:first-child { min-width: 3.2em; }
-  #saves_table td.save_info { order: 9; flex-basis: 100%; }
-  #saves_table td.save_info:empty { display: none; }
 }
 
 /* ======================================================================================
    Seitenleiste: einheitliche Schrift (Dez. 2026). Maßstab sind die Reiter Status und Regierung.
-   - Eine Schrift: die Serifenschrift der Seite, auch in Diagrammen, Legenden und Auswahllisten (früher Archivo schmal).
+   - Eine Schrift: Montserrat (--sans), auch in Diagrammen, Legenden und Auswahllisten.
    - Zwei Textgrößen: 1em für Text und für Listen mit Werten (Bundestag, Umfrage, Haushalt, Strommix, Wirtschaftsbereiche),
      --side-small für Legenden über Diagrammen, Hinweise, Rollen und Veränderungen. Größer nur die Kennzahlen.
-   - Überschriften: h1 = Abschnitt (Versalien, gesperrt, mittig), h2 = Unterabschnitt (Kapitälchen, fett, links; ebenso
+   - Überschriften: h1 = Abschnitt (fett, links), h2 = Unterabschnitt (fett, links; ebenso
      Felder in Klima und Wirtschaft), eine Auswahl (.poll_select) steht als eigene Zeile darunter.
    - Werte in Listen halbfett mit Tabellenziffern, Farbkästchen überall gleich groß, Balken gleich dick.
    ====================================================================================== */
-body { --viz-font: "Minion Pro", Georgia, serif; --side-small: 0.85em; }
+body { --viz-font: var(--sans); --side-small: 0.85em; }
 .viz, .poll_select select { font-stretch: normal; }
 #qualities h1 { margin: 1.6em 0 0.7em; }
 #qualities > h1:first-child { margin-top: 0.4em; }
@@ -1483,26 +1413,16 @@ body { --viz-font: "Minion Pro", Georgia, serif; --side-small: 0.85em; }
 .kl_now_grid { grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); }
 
 /* ======================================================================================
-   Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px; ersetzt die Aktenmappe). Die Spielfläche reicht über die ganze
-   Breite. Oben links liegt je Reiter (Briefing) ein kleiner Ordner mit Titel und gezeichnetem Symbol nebeneinander (wie die Stapel oben rechts). Ein Klick öffnet
-   darunter links ein scrollbares Fenster (#qualities, so breit wie die frühere Seitenleiste: 40 %, mindestens 420 px),
-   das aus dem Ordner aufspringt (changeTab in game.js); Szenentext und Karten rücken so lange nach rechts.
-   Noch einmal auf den Ordner schließt (body.ordner-zu, Startzustand). Flach gezeichnet:
-   Karton mit klarer Kante und hartem Schatten, keine Verläufe; fast eckig (1 px) und leicht durchscheinend (--ordner-deck).
+   Seitenleiste als Kachelreihe (Dez. 2026, nur ab 1024 px; früher Manila-Ordner, daher die Namen im Code). Die Spielfläche
+   reicht über die ganze Breite. Oben links liegt je Reiter eine farbige Kachel mit gezeichnetem Symbol. Ein Klick öffnet
+   darunter links ein scrollbares Fenster (#qualities, 40 % breit, mindestens 420 px), das aus der Kachel aufspringt
+   (changeTab in game.js) und oben ihre Farbe trägt; Szenentext und Karten rücken so lange nach rechts.
+   Noch einmal auf die Kachel schließt (body.ordner-zu, Startzustand).
    ====================================================================================== */
 .ordner_icon { display: none; }
-body {
-  --mappe: #e2c98f; --mappe-hell: #f4e6c0; --mappe-kante: #b8995a; --mappe-ruecken: #cfb173; --tinte: #3b2f1c;
-  --schatten: rgba(40, 30, 10, 0.35);
-}
-body.dark-mode {
-  --mappe: #7a6640; --mappe-hell: #9a8456; --mappe-kante: #4d3f24; --mappe-ruecken: #66542f; --tinte: #f3ead6;
-  --schatten: rgba(0, 0, 0, 0.55);
-}
 @media screen and (min-width: 1024px) {
   body {
-    --ordner-b: max(420px, 40vw); --ordner-w: clamp(54px, 4.8vw, 82px); --ordner-reihe: calc(var(--ordner-w) * 0.8 + 8px);
-    --ordner-deck: 82%;
+    --ordner-b: max(420px, 40vw); --ordner-w: clamp(56px, 5.3vw, 88px); --ordner-reihe: calc(var(--ordner-w) * 0.86);
   }
   #mid_panel { grid-template-columns: minmax(0, 1fr); }
   #mid_panel > .background, #stage { grid-column: 1; }
@@ -1516,40 +1436,34 @@ body.dark-mode {
     padding: 0; background: none; border: 0; box-shadow: none;
   }
   .tab_container {
-    position: static; display: flex; gap: 10px; flex: none; margin: 0; padding: 0; background: none; pointer-events: auto;
+    position: static; display: flex; gap: clamp(4px, 0.5vw, 8px); flex: none; margin: 0; padding: 0; background: none; pointer-events: auto;
   }
   .tab_button {
-    position: relative; flex: none; width: var(--ordner-w); height: calc(var(--ordner-w) * 0.8); margin-top: 8px;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; padding: 0 2px 5px;
-    font: 600 clamp(9.5px, 0.85vw, 14px)/1 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinte);
-    background: color-mix(in srgb, var(--mappe) var(--ordner-deck), transparent); border: 1.5px solid var(--mappe-kante); border-radius: 0 1px 1px 1px;
-    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); box-shadow: 4px 4px 0 var(--schatten); cursor: pointer; transition: transform 0.15s;
+    position: relative; flex: none; width: var(--ordner-w); height: calc(var(--ordner-w) * 0.86); margin: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; padding: 0 1px 7px;
+    font: 700 clamp(9px, 0.74vw, 12.5px)/1 var(--sans); color: #fff;
+    background: var(--kachel); border: 0; border-radius: 0; cursor: pointer; transition: transform 0.15s;
   }
-  /* Lasche oben links */
-  .tab_button::before {
-    content: ""; position: absolute; left: -1.5px; bottom: 100%; width: 42%; height: 7px;
-    background: color-mix(in srgb, var(--mappe-ruecken) var(--ordner-deck), transparent); border: 1.5px solid var(--mappe-kante); border-bottom: 0; border-radius: 1px 1px 0 0;
-  }
-  /* Symbole als Strichzeichnung in index.html (24er-Raster), in der Tintenfarbe des Ordners */
+  /* Symbole als Strichzeichnung in index.html (24er-Raster), weiß auf der Farbe der Kachel */
   .ordner_icon {
-    display: block; width: calc(var(--ordner-w) * 0.4); height: calc(var(--ordner-w) * 0.4);
-    fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    display: block; width: calc(var(--ordner-w) * 0.44); height: calc(var(--ordner-w) * 0.44);
+    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
   }
-  .tab_button:hover { background: color-mix(in srgb, var(--mappe) var(--ordner-deck), transparent); transform: translateY(-4px); }
-  .tab_button.active, .tab_button.active::before { background: color-mix(in srgb, var(--mappe-hell) 92%, transparent); }
-  .tab_button.active { font-weight: 800; transform: translateY(-6px); }
+  .tab_button:hover { background: var(--kachel); transform: translateY(-4px); }
+  /* offen: die Kachel wächst bis an ihr Fenster */
+  .tab_button.active { background: var(--kachel); box-shadow: 0 14px 0 var(--kachel); }
+  .tab_button.active:hover { transform: none; }
   .tab_button:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
   /* Fenster: wie das Szenenfenster (#content) */
   #qualities {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
-    padding: 0.6em 1.4em 2em; box-sizing: border-box;
-    background-color: var(--content-bg-color); box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+    padding: 0 1.4em 2em; box-sizing: border-box; background-color: var(--content-bg-color);
   }
-  body.dark-mode #qualities { border: 4px double #888; }
   body.ordner-zu #qualities { display: none; }
   /* Spielfläche: Szenen beginnen unter der Ordnerreihe (die Stapel der Handansicht stehen mit ihr in einer Zeile),
      bei offenem Fenster rechts daneben */
   #stage { transition: padding-left 0.3s ease; }
+  body.vorspiel #stage { transition: none; } /* sonst rutscht das Hauptmenü beim Laden von rechts herein */
   body:not(.hand-view):not(.vorspiel) #stage { padding-top: calc(2em + var(--ordner-reihe) + 14px); }
   body:not(.ordner-zu):not(.vorspiel) #stage { padding-left: calc(1.5em + var(--ordner-b) + 1.5em); }
   /* bei offenem Fenster ist die gespielte Karte kleiner, unter 1280 px fehlt sie ganz, damit der Szenentext lesbar bleibt */
@@ -1561,44 +1475,38 @@ body.dark-mode {
    Deutschland-Design (Dez. 2026): Schwarz-Rot-Gold zieht sich als Farbschema durch die App, die Spielfläche liegt vor
    einer Illustration des Reichstagsgebäudes in Schwarz auf Gold (Abschnitt „Layout“). Bundesfarben nach dem Erscheinungsbild der Bundesregierung (Schwarz, Rot #DD0000,
    Gold #FFCC00); für Text auf hellem Papier ein dunkleres Rot, auf dunklem Grund Gold als Linkfarbe.
-   - Papier (Szenenfenster, Ordnerfenster, Karten): warmes Weiß, Schrift fast schwarz.
+   - Papier (Szenenfenster, Ordnerfenster): Weiß, Schrift fast schwarz; Einzelheiten im Abschnitt „Magazin-Stil“.
    - Kopfleiste: schwarz, darunter ein roter und ein goldener Streifen, zusammen die Flagge.
-   - Pillen (.sec_pills, höchstens eine Ebene: Ansichten eines Abschnitts stehen mit in der Leiste): aktiv schwarz mit goldener Schrift, im Dunkelmodus gold mit schwarzer.
-   - Ordnerfenster: oben ein Titel (Name des Ordners), darunter die Pillen der Abschnitte (sidebarPills in game.js).
-   - Ordner: Manila wie bisher, ohne Farbakzente.
    Parteifarben und die Diagrammreihen --viz-s1 … bleiben unverändert.
    ====================================================================================== */
 body {
   --de-schwarz: #151515; --de-rot: #dd0000; --de-gold: #ffcc00;
   --de-rot-text: #b0000d; --de-gold-text: #8a6400;
-  --bg-color: #efe9dc;
-  --content-bg-color: #fbf8f1;
-  --text-color: #1d1a16;
+  --bg-color: #ececec;
+  --content-bg-color: #ffffff;
+  --text-color: #151515;
   --link-color: var(--de-rot-text);
   --link-hover-color: rgba(221, 0, 0, 0.06);
-  --card-border-color: #d8cfbd;
-  --card-bg-color: #ece5d6;
-  --tab-bg-color: #e4dccb;
-  --pille-aktiv-bg: var(--de-schwarz); --pille-aktiv-fg: var(--de-gold);
+  --card-border-color: #d4d4d4;
+  --card-bg-color: #ececec;
+  --tab-bg-color: #ececec;
 }
 body.dark-mode {
-  --bg-color: #0c0b0a;
-  --content-bg-color: #1f1d1b;
-  --text-color: #f2ede4;
+  --bg-color: #0c0c0c;
+  --content-bg-color: #1c1c1c;
+  --text-color: #f4f4f4;
   --link-color: var(--de-gold);
   --link-hover-color: rgba(255, 204, 0, 0.08);
-  --card-border-color: #3e3934;
-  --card-bg-color: #2b2825;
-  --tab-bg-color: #2b2825;
-  --pille-aktiv-bg: var(--de-gold); --pille-aktiv-fg: var(--de-schwarz);
+  --card-border-color: #444444;
+  --card-bg-color: #2a2a2a;
+  --tab-bg-color: #2a2a2a;
 }
-body.dark-mode #content, body.dark-mode #qualities { border: 1px solid var(--card-border-color); }
 
 /* Kopfleiste schwarz; die Variablen gelten nur in ihr (Ressourcen-Pillen, Zeitleiste). Streifen Rot und Gold darunter. */
 header {
   --content-bg-color: #151515; --text-color: #f4efe6; --card-border-color: #3c3c3c; --link-color: var(--de-gold);
   background-color: var(--de-schwarz); color: var(--text-color); border-bottom: 0;
-  box-shadow: 0 3px 0 var(--de-rot), 0 8px 18px rgba(0, 0, 0, 0.35); margin-bottom: 3px;
+  box-shadow: 0 3px 0 var(--de-rot); margin-bottom: 3px;
 }
 header h2 { opacity: 0.65; }
 
@@ -1607,21 +1515,16 @@ header h2 { opacity: 0.65; }
 ul.choices li:hover, ul.choices li:focus-within { background-color: var(--link-hover-color); }
 body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } /* weißer Schein der alten Überschriften */
 
-/* Pillen: Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in game.js) */
+/* Abschnitte eines Ordners und ihre Ansichten in einer Leiste (.sec_pills aus sidebarPills in game.js): Text, der gewählte wie mit
+   dem Textmarker angestrichen */
 .sec_pills button {
-  font: 600 0.88em/1.2 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.01em;
-  padding: 0.38em 0.95em; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--card-border-color); background: color-mix(in srgb, var(--text-color) 5%, var(--content-bg-color)); color: var(--text-color);
+  font: 500 0.86em/1.2 var(--sans); padding: 0.35em 0.5em; border: 0; border-radius: 0; cursor: pointer; background: none; color: var(--text-color);
 }
-.sec_pills button:hover {
-  background: color-mix(in srgb, var(--de-gold) 22%, var(--content-bg-color)); color: var(--text-color); border-color: var(--de-gold-text);
-}
-.sec_pills button.active {
-  background: var(--pille-aktiv-bg); color: var(--pille-aktiv-fg); border-color: var(--pille-aktiv-bg); font-weight: 700;
-}
+.sec_pills button:hover { box-shadow: inset 0 -2px 0 var(--de-gold); }
+.sec_pills button.active { background: var(--de-gold); color: var(--de-schwarz); font-weight: 700; }
 .sec_pills {
-  display: flex; flex-wrap: wrap; gap: 6px; position: sticky; top: -0.6em; z-index: 3;
-  margin: 0 -1.4em 0.9em; padding: 0.5em 1.4em 0.7em;
+  display: flex; flex-wrap: wrap; gap: 2px 6px; position: sticky; top: 0; z-index: 3;
+  margin: 0 -1.4em 0.9em; padding: 0.55em 0.9em;
   background: var(--content-bg-color); border-bottom: 1px solid var(--card-border-color);
 }
 .sec_pills button { position: relative; }
@@ -1633,7 +1536,6 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 #qualities .sec_aus { display: none !important; }
 /* Ordnertitel (sidebarPills) statt der Abschnittsüberschriften der Szene */
 #qualities h1.sec_kopf { display: none; }
-#qualities > h1.ordner_titel { margin: 0.5em 0 0.5em; }
 
 
 /* Kopfleiste ab 1024 px als Raster: links Titel mit Untertitel darunter, rechts Lageleiste und die Symbole für Speichern/Laden
@@ -1662,3 +1564,191 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 }
 #header-links a:hover, #header-links a:focus-visible { background: rgba(255, 255, 255, 0.1); color: var(--de-gold); text-decoration: none; }
 .kopf_icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ======================================================================================
+   Magazin-Stil (Dez. 2026), angelehnt an „Das Grundgesetz als Magazin“ (dasgrundgesetz.de), verbunden mit dem Schwarz-Rot-Gold
+   und der Reichstagszeichnung von vorher. Übernommen ist nur die Art der Gestaltung, keine Bilder oder Texte:
+   - Montserrat für alles Gesetzte: Überschriften, Karten, Auswahl, Reiter. Der Fließtext der Szenen bleibt in der Serifenschrift.
+   - Überschriften groß, eng und in normaler Schreibung, darüber eine gesperrte rote Rubrik (.rubrik aus game.js) auf Textmarker.
+   - Volle Farbflächen ohne Verlauf, Rundung oder Schlagschatten; das Szenenfenster ist eine weiße Seite im schwarzen Rahmen.
+   - Auswahlmöglichkeiten gezählt wie die Absätze eines Artikels: (1), (2), (3). Gelb (Textmarker) heißt überall: gewählt.
+   - Jeder Reiter hat eine eigene Farbe (--kachel), die sein Fenster als Kopf übernimmt. Weiße Schrift hat darauf mindestens 4,5 : 1.
+   ====================================================================================== */
+#main_tab { --kachel: #151515; } #government_tab { --kachel: #d0021b; } #haushalt_tab { --kachel: #b84a00; } #poll_tab { --kachel: #1270ab; }
+#paramilitary_tab { --kachel: #6b2c91; } #econ_tab { --kachel: #0b5c66; } #klima_tab { --kachel: #2f7d32; }
+.tools { --kopf: #151515; }
+.tools:has(#government_tab.active) { --kopf: #d0021b; } .tools:has(#haushalt_tab.active) { --kopf: #b84a00; }
+.tools:has(#poll_tab.active) { --kopf: #1270ab; } .tools:has(#paramilitary_tab.active) { --kopf: #6b2c91; }
+.tools:has(#econ_tab.active) { --kopf: #0b5c66; } .tools:has(#klima_tab.active) { --kopf: #2f7d32; }
+.tab_button { font-family: var(--sans); }
+
+/* Seite */
+#content { border: 6px solid var(--de-schwarz); box-shadow: none; padding: 1.5em 1.7em 1.6em; font-family: var(--serif); }
+body.dark-mode { color-scheme: dark; }
+body.dark-mode:not(.hand-view):not(.titelbild) #content { outline: 1px solid var(--card-border-color); }
+#content p { text-indent: 0; }
+#content h1, #qualities h1 { font-family: var(--sans); text-transform: none; letter-spacing: -0.02em; text-shadow: none; }
+#content h1 { font-size: 1.75em; font-weight: 700; line-height: 1.12; margin: 1.4em 0 0.7em; text-wrap: balance; hyphens: auto; -webkit-hyphens: auto; }
+#content h1:first-child, #content .rubrik + h1 { margin-top: 0.3em; }
+#content .rubrik { margin: 0.2em 0 0; text-align: center; line-height: 1; }
+#content .rubrik { font: 700 0.62em/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--de-rot-text); }
+body.dark-mode #content .rubrik { color: var(--de-gold); }
+/* Vorspann */
+#content .rubrik + h1 + p { font: 500 0.94em/1.5 var(--sans); }
+#content select, #content button, #content input { font-family: var(--sans); }
+
+/* Auswahl */
+#content ul.choices { counter-reset: absatz; margin: 1.3em 0 0; border: 0; border-top: 3px solid var(--text-color); border-radius: 0; font-family: var(--sans); }
+#content ul.choices li {
+  counter-increment: absatz; position: relative; padding: 0.7em 0.6em 0.7em 2.5em; border-bottom: 1px solid var(--text-color);
+  font-size: 0.88em; line-height: 1.4;
+}
+#content ul.choices li::before { content: "(" counter(absatz) ")"; position: absolute; left: 0.6em; top: 0.95em; font-size: 0.78em; font-weight: 500; }
+#content ul.choices a { color: inherit; font-weight: 700; }
+#content ul.choices li div.subtitle { margin: 0.2em 0 0; font-style: normal; font-weight: 500; font-size: 0.92em; }
+#content ul.choices li.unavailable { color: var(--viz-muted); background: none !important; }
+#content ul.choices li:not(.unavailable):hover, #content ul.choices li:not(.unavailable):focus-within { background-color: var(--de-gold); color: var(--de-schwarz); }
+#content ul.choices li:not(.unavailable):hover .gl, #content ul.choices li:not(.unavailable):focus-within .gl { color: inherit; text-decoration-color: currentColor; }
+#content ul.choices a:focus-visible { outline: 2px solid var(--de-schwarz); outline-offset: 3px; }
+.zurueck-hand a { font: 700 0.85em var(--sans); color: var(--text-color); border-bottom: 2px solid var(--de-gold); }
+.zurueck-hand a:hover { background: var(--de-gold); color: var(--de-schwarz); }
+
+/* Karten */
+a.card, .card.played { padding: 0; border-radius: 0; border: 0 solid var(--content-bg-color); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+a.card:hover { box-shadow: 0 0 0 3px var(--de-schwarz); }
+a.card .card-img, .card.played .card-img { border-radius: 0; flex-basis: 62%; }
+.card-title { font: 700 0.76em/1.2 var(--sans); letter-spacing: -0.01em; padding: 4px 6px; }
+.card-tooltip { font: 500 12px/1.4 var(--sans); color: var(--text-color); border: 2px solid var(--de-schwarz); border-radius: 0; box-shadow: none; }
+.cc_teil { border-radius: 0; background: var(--de-gold); color: var(--de-schwarz); border-color: var(--de-gold); box-shadow: none; }
+.cc_teil.knapp { background: #fff; color: #a8243c; border-color: #fff; }
+.card-cost { right: 0; top: 0; gap: 1px; }
+/* Stapel: weiße Seiten mit schwarzer Kante */
+body { --kante: var(--de-schwarz); }
+body.dark-mode { --kante: #7a7a7a; }
+body.hand-view .deck a.card {
+  border: 2px solid var(--kante);
+  box-shadow: 3px 3px 0 -1px var(--content-bg-color), 4px 4px 0 0 var(--kante), 7px 7px 0 -1px var(--content-bg-color), 8px 8px 0 0 var(--kante);
+}
+body.hand-view .pinned-text-description, body.hand-view .deck-info {
+  border-radius: 0; box-shadow: none; background: var(--de-schwarz); color: #fff; font: 700 11.5px/1 var(--sans); padding: 7px 10px;
+}
+
+/* Fenster der Reiter: Kopf in der Farbe der Kachel */
+#qualities { font-family: var(--sans); font-size: 0.92em; line-height: 1.4; }
+#qualities h1 { font-size: 1.25em; font-weight: 700; text-align: left; }
+#qualities > h1.ordner_titel { margin: 0 -0.7em 0; padding: 0.55em 0.7em 0.5em; font-size: 2em; line-height: 1; background: var(--kopf); color: #fff; }
+#qualities > h1.ordner_titel .gl { color: inherit; text-decoration: none; }
+#qualities h2, .kl_panel_title { font-variant: normal; font-weight: 700; letter-spacing: 0; }
+.grp_label { font-size: 9.4px; letter-spacing: -0.02em; }
+.gl-pop { font-family: var(--sans); font-size: 0.82rem; border-width: 2px; }
+
+/* Kopfleiste */
+header h1 { font-weight: 800; letter-spacing: -0.03em; }
+@media screen and (min-width: 1024px) { header h1 { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+header h2 { font: 500 11.5px/1.4 var(--sans); }
+.lage_res { gap: 0; }
+#lage { font-size: 12.5px; }
+.lage_r { background: none; border: 0; border-radius: 0; padding: 2px 13px; }
+.lage_r.leer b { color: #ff7a7a; } /* lesbar auf der schwarzen Kopfleiste */
+.lage_r + .lage_r { border-left: 1px solid rgba(255, 255, 255, 0.28); }
+.lage_monat { border: 0; border-radius: 0; background: var(--de-gold); color: var(--de-schwarz); padding: 7px 10px 7px 13px; }
+.lage_monat:hover, .lage_monat:focus-visible, .lage_monat.offen { background: #fff; }
+.lage_pop > .lage_pop_titel, .lage_pop > .lage_pop_note { margin-left: auto; margin-right: auto; }
+.lage_pop_titel { font-size: 1.2em; letter-spacing: -0.01em; text-transform: none; }
+#header-links a { border-radius: 0; }
+#header-links a.offen { background: var(--de-gold); color: var(--de-schwarz); }
+#view_toggle button[aria-pressed="true"] { border-top-color: var(--de-gold); }
+
+/* Hauptmenü: Titelseite in Gold; eine rote Linie führt vom Untertitel um das Menü herum */
+body.titelbild #content { background: var(--de-gold); color: var(--de-schwarz); border: 14px solid #fff; outline: 0; width: 460px; flex: none; max-width: 100%; box-sizing: border-box; padding: 2.2em 2.2em 2.4em; }
+.titel { margin: 0; }
+#content .titel h1 { font: 800 clamp(1.45rem, 7.4vw, 2.5rem)/1 var(--sans); letter-spacing: -0.045em; white-space: nowrap; hyphens: none; -webkit-hyphens: none; }
+.titel .titel-nach { font: 500 0.66em/1.45 var(--sans); opacity: 1; margin: 0.8em auto 0; max-width: 24em; }
+.titel .titel-zusatz { font: 300 clamp(1.1rem, 5.4vw, 1.75rem)/1.1 var(--sans); letter-spacing: -0.03em; color: #c00012; margin-top: 0.3em; }
+body.titelbild #content ul.choices { position: relative; margin: 3.2em 0 0; padding: 1.1em 1.3em 1.1em 0; border: 1.5px solid #c00012; border-left: 0; }
+body.titelbild #content ul.choices::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 2.2em; border-left: 1.5px solid #c00012; }
+body.titelbild #content ul.choices li { border: 0; padding: 0.22em 0.4em; font-size: 1.3em; letter-spacing: -0.02em; }
+body.titelbild #content ul.choices li::before { content: none; }
+body.titelbild #content ul.choices li:hover, body.titelbild #content ul.choices li:focus-within { background: #fff; }
+
+/* ---------- Einstellungen und Spielstände (menue.js): Doppelseite im schwarzen Fach der Kopfleiste ---------- */
+.fach_seite { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px 44px; max-width: 1240px; margin: 0 auto; padding: 14px 0 6px; }
+.fach_links h3 { margin: 0 0 14px; font: 800 34px/1 var(--sans); letter-spacing: -0.04em; color: var(--de-gold); }
+.fach_links p { margin: 0 0 18px; text-indent: 0; font-size: 13px; line-height: 1.5; }
+.overlay button { font: 700 12px/1.2 var(--sans); cursor: pointer; border-radius: 0; }
+.overlay button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.fach_knopf { padding: 9px 14px; border: 0; background: var(--de-gold); color: var(--de-schwarz); }
+.fach_knopf:hover { background: #fff; }
+.fach_zu { position: absolute; top: 14px; right: 20px; padding: 6px 8px; border: 0; background: none; color: #fff; }
+.fach_zu:hover { background: var(--de-gold); color: var(--de-schwarz); }
+#options .fach_seite { max-width: 940px; }
+
+.wahl { border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.28); margin: 0; padding: 13px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 24px; }
+.wahl:last-child { border-bottom: 0; }
+.wahl legend { float: left; padding: 0; font: 700 16px/1.25 var(--sans); }
+.wahl p { grid-column: 1; margin: 0; text-indent: 0; font-size: 12px; opacity: 0.8; }
+.wahl_reihe { grid-column: 2; grid-row: 1 / 3; display: flex; flex-wrap: wrap; gap: 4px; }
+.wahl label { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 36px; box-sizing: border-box; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+.wahl label:hover { background: rgba(255, 255, 255, 0.14); }
+.wahl label:has(:checked) { background: var(--de-gold); color: var(--de-schwarz); font-weight: 700; }
+.wahl label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.wahl input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.wahl_schrift label { flex-direction: column; gap: 3px; justify-content: flex-end; font-size: 11px; }
+.wahl_schrift b { font-size: 1em; line-height: 1; }
+.probe { width: 16px; height: 22px; box-sizing: border-box; border: 1.5px solid #8a8a8a; background: #fff; }
+.probe.dunkel { background: #151515; }
+.probe.auto { background: linear-gradient(90deg, #fff 50%, #151515 50%); }
+
+/* Spielstand = Titelseite in der Farbe der Partei */
+.staende { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-right: 0; margin-top: 22px; }
+.stand { --stand: #3a3a3a; box-sizing: border-box; min-height: 186px; display: flex; flex-direction: column; padding: 12px 13px 11px; background: var(--stand); color: #fff; text-align: left; }
+.stand p { margin: 0; text-indent: 0; }
+.stand_ort { font: 700 10px/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; }
+.stand h4 { margin: 8px 0 8px; font: 800 23px/1 var(--sans); letter-spacing: -0.035em; }
+.stand_info { font-size: 12px; line-height: 1.4; }
+.stand .stand_zeit { margin-top: auto; padding-top: 10px; font-size: 11px; }
+.stand_knoepfe { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.stand_knoepfe button { padding: 6px 7px; font-size: 11px; border: 0; background: rgba(0, 0, 0, 0.28); color: #fff; }
+.stand_knoepfe button.haupt { flex: 1 0 100%; padding: 8px; font-size: 12.5px; background: #fff; color: var(--de-schwarz); }
+.stand_knoepfe button:not(.haupt) { flex: 1 1 auto; }
+.stand_knoepfe button:hover, .stand_knoepfe button.sicher { background: var(--de-gold); color: var(--de-schwarz); }
+.stand.leer { background: none; border: 1.5px dashed #777; color: #fff; justify-content: space-between; }
+.stand_plus { font: 500 14px/1.2 var(--sans); color: #b5b5b5; }
+button.stand.leer .stand_plus { font-weight: 700; color: var(--de-gold); }
+button.stand.leer:hover { border: 1.5px solid var(--de-gold); background: var(--de-gold); color: var(--de-schwarz); }
+button.stand.leer:hover .stand_plus { color: var(--de-schwarz); }
+
+#meldung {
+  position: fixed; left: 50%; bottom: 28px; z-index: 1100; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  padding: 12px 18px; background: var(--de-gold); color: var(--de-schwarz); border: 3px solid var(--de-schwarz); font: 700 14px/1.3 var(--sans);
+  transition: opacity 0.2s, transform 0.2s;
+}
+#meldung.da { opacity: 1; transform: translate(-50%, 0); }
+
+body.ohne-bild:not(.titelbild) #mid_panel::before { background: var(--buehne-licht), var(--de-gold); }
+body.ohne-bewegung, body.ohne-bewegung * { transition: none !important; }
+
+@media screen and (max-width: 1100px) { .staende { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media screen and (max-width: 1023px) {
+  .fach_seite { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 4px; }
+  .fach_links h3 { font-size: 28px; margin-bottom: 8px; }
+  .fach_links p { margin-bottom: 10px; }
+  .fach_zu { top: 10px; right: 10px; }
+  .staende { margin-top: 8px; }
+  .tab_button.active { background: var(--kachel); color: #fff; }
+  .tab_container { scrollbar-width: none; }
+  #meldung { bottom: 84px; }
+  .lage_r { padding: 2px 10px; }
+  .lage_r:first-child { padding-left: 0; }
+  #content { padding: 1.2em 1.1em 1.3em; }
+}
+@media screen and (max-width: 700px) {
+  .staende { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stand { padding: 10px; }
+  .stand h4 { font-size: 19px; }
+  .wahl { grid-template-columns: minmax(0, 1fr); }
+  .wahl_reihe { grid-column: 1; grid-row: auto; margin: 6px 0 0 -12px; }
+  .card-title { font-size: 0.66em; padding: 3px 4px; }
+  .card-cost .cc_teil { font-size: 11px; }
+  body.titelbild #content { padding: 1.8em 1.4em; border-width: 10px; }
+}

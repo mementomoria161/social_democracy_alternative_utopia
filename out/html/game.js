@@ -12,7 +12,7 @@
   var main = function(dendryUI) {
     ui = dendryUI;
     game = ui.game;
-    // Ordner starten geschlossen, kein Reiter ist gewählt (game.css „Seitenleiste als Ordnerreihe“)
+    // Ordner starten geschlossen, kein Reiter ist gewählt (game.css „Seitenleiste als Kachelreihe“)
     if (window.matchMedia('(min-width: 1024px)').matches) {
         document.body.classList.add('ordner-zu');
         document.getElementById('main_tab').classList.remove('active');
@@ -87,219 +87,7 @@
       ui.loadGame(url);
   };
 
-  // save/load buttons
-  window.updateSaveButtons = function() {
-      if (window.dendryUI.language && window.dendryUI.language == "de") {
-          for (var element of document.getElementsByClassName("save_button")) {
-              if (element.textContent == "Save") {
-                  element.textContent = "Speichern";
-              } else if (element.textContent == "Load") {
-                  element.textContent = "Laden";
-              }
-          } 
-      }
-      else {
-          for (var element of document.getElementsByClassName("save_button")) {
-              if (element.textContent == "Speichern") {
-                  element.textContent = "Save";
-              } else if (element.textContent == "Laden") {
-                  element.textContent = "Load";
-              }
-          }
-      }
-  };
-
-  window.onSave = function() {
-      window.updateSaveButtons();
-  };
-
-  window.onPopulateSaveSlots = function() {
-      window.updateSaveButtons();
-  };
-
-  window.showMods = function() {
-    window.hideOptions();
-    if (window.dendryUI.dendryEngine.state.sceneId.startsWith('mod_loader')) {
-        window.dendryUI.dendryEngine.goToScene('backSpecialScene');
-    } else {
-        window.dendryUI.dendryEngine.goToScene('mod_loader');
-    }
-  };
-
-  // TODO: update audio displays
-  window.updateAudio = function(song) {
-      var now_playing = document.getElementById('currently_playing');
-      if (song) {
-          var a = song.split('/');
-          now_playing.textContent = a[a.length-1];
-      } else {
-          var s = window.dendryUI.currentAudioURL;
-          var a = s.split('/');
-          now_playing.textContent = a[a.length-1];
-      }
-  };
-
-  // sets the volume
-  window.setVolume = function(volume) {
-      if (window.dendryUI.currentAudio) {
-          window.dendryUI.volume = volume/100;
-          window.dendryUI.currentAudio.volume = volume/100;
-      }
-  };
-
-  // go to the next song - this just sets the time to 9999 lol.
-  window.shuffle = function() {
-      if (window.dendryUI.currentAudio) {
-          window.dendryUI.currentAudio.currentTime = 9999;
-      }
-  };
-
-  // toggles pause or play of music
-  window.togglePausePlay = function() {
-      if (window.dendryUI.currentAudio) {
-          if (window.dendryUI.currentAudio.paused) {
-            window.dendryUI.currentAudio.play();
-            document.getElementById('pause-button-image').style.display = "inline";
-            document.getElementById('play-button-image').style.display = "none";
-            document.getElementById('pause-button');
-            document.getElementById('pause-button-text').textContent = "Pause";
-          } else {
-            window.dendryUI.currentAudio.pause();
-            document.getElementById('play-button-image').style.display = "inline";
-            document.getElementById('pause-button-image').style.display = "none";
-            document.getElementById('pause-button-text').textContent = "Abspielen";
-          }
-      }
-  };
-  
-  window.showOptions = function() {
-      var save_element = document.getElementById('options');
-      window.populateOptions();
-      save_element.style.display = "block";
-      if (!save_element.onclick) {
-          save_element.onclick = function(evt) {
-              var target = evt.target;
-              var save_element = document.getElementById('options');
-              if (target == save_element) {
-                  window.hideOptions();
-              }
-          };
-      }
-  };
-
-  window.hideOptions = function() {
-      var save_element = document.getElementById('options');
-      save_element.style.display = "none";
-  };
-
-  // Fächer der Kopfleiste (Dez. 2026): Einstellungen ('options') und Speichern/Laden ('save'). Die Symbole schalten ihr Fach um,
-  // es ist immer höchstens eines offen; null schließt alle. Offen heißt style.display = block (so setzt es auch die Engine).
-  window.kopfFachOffen = function() {
-      return ['options', 'save'].some(function(id) { var el = document.getElementById(id); return el && el.style.display == 'block'; });
-  };
-  window.kopfFach = function(id) {
-      var war = id && document.getElementById(id).style.display == 'block';
-      window.hideOptions();
-      window.dendryUI.hideSaveSlots();
-      if (war || !id) return;
-      if (id == 'options') window.showOptions(); else window.dendryUI.showSaveSlots();
-  };
-
-  window.disableBg = function() {
-      window.dendryUI.disable_bg = true;
-      document.body.style.backgroundImage = 'none';
-      window.dendryUI.saveSettings();
-  };
-
-  window.enableBg = function() {
-      window.dendryUI.disable_bg = false;
-      window.dendryUI.setBg(window.dendryUI.dendryEngine.state.bg);
-      window.dendryUI.saveSettings();
-  };
-
-  window.disableAnimate = function() {
-      window.dendryUI.animate = false;
-      window.dendryUI.saveSettings();
-  };
-
-  window.enableAnimate = function() {
-      window.dendryUI.animate = true;
-      window.dendryUI.saveSettings();
-  };
-
-  window.disableAnimateBg = function() {
-      window.dendryUI.animate_bg = false;
-      window.dendryUI.saveSettings();
-  };
-
-  window.enableAnimateBg = function() {
-      window.dendryUI.animate_bg = true;
-      window.dendryUI.saveSettings();
-  };
-
-  window.disableAudio = function() {
-      window.dendryUI.toggle_audio(false);
-      window.dendryUI.saveSettings();
-  };
-
-  window.enableAudio = function() {
-      window.dendryUI.toggle_audio(true);
-      window.dendryUI.saveSettings();
-  };
-
-  window.enableImages = function() {
-      window.dendryUI.show_portraits = true;
-      window.dendryUI.saveSettings();
-  };
-
-  window.disableImages = function() {
-      window.dendryUI.show_portraits = false;
-      window.dendryUI.saveSettings();
-  };
-
-  window.enableLightMode = function() {
-      window.dendryUI.dark_mode = false;
-      document.body.classList.remove('dark-mode');
-      window.dendryUI.saveSettings();
-  };
-  window.enableDarkMode = function() {
-      window.dendryUI.dark_mode = true;
-      document.body.classList.add('dark-mode');
-      window.dendryUI.saveSettings();
-  };
-
-  // populates the checkboxes in the options view
-  window.populateOptions = function() {
-    var disable_bg = window.dendryUI.disable_bg;
-    var animate = window.dendryUI.animate;
-    var disable_audio = window.dendryUI.disable_audio;
-    var show_portraits = window.dendryUI.show_portraits;
-    if (disable_bg) {
-        $('#backgrounds_no')[0].checked = true;
-    } else {
-        $('#backgrounds_yes')[0].checked = true;
-    }
-    if (animate) {
-        $('#animate_yes')[0].checked = true;
-    } else {
-        $('#animate_no')[0].checked = true;
-    }
-    if (disable_audio) {
-        $('#audio_no')[0].checked = true;
-    } else {
-        $('#audio_yes')[0].checked = true;
-    }
-    if (show_portraits) {
-        $('#images_yes')[0].checked = true;
-    } else {
-        $('#images_no')[0].checked = true;
-    }
-    if (window.dendryUI.dark_mode) {
-        $('#dark_mode')[0].checked = true;
-    } else {
-        $('#light_mode')[0].checked = true;
-    }
-  };
+  // Einstellungen und Speichern/Laden: menue.js
 
   // Spielfläche rechts (game.css „Layout“): Karten als Spielkarten mit Titel, Hand und Berater als Fächer,
   // die gespielte Karte bleibt neben dem Szenenfenster liegen, bis ihre Szene vorbei ist.
@@ -315,7 +103,7 @@
       }
       return {x: r.left + r.width / 2, y: r.top + r.height / 2, w: el.offsetWidth * scale, rot: rot};
   };
-  var reducedMotion = function() { return !document.body.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  var reducedMotion = function() { return document.body.classList.contains('ohne-bewegung') || window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   document.addEventListener('click', function(e) {
       // Capture-Phase: läuft vor dem Klick-Handler der Engine, die danach den Inhalt ersetzt
       if (e.target.closest && e.target.closest('#content ul.choices a')) { backState = null; return; } // gewählt: kein Zurück mehr
@@ -368,6 +156,31 @@
       e.choose(all.indexOf(ch[Math.floor(Math.random() * ch.length)]));
   };
 
+  // Art einer Karte bzw. ihrer Szene nach den Tags: Eventkarte, Berater, Regierungs- oder Parteiangelegenheit, sonst ''
+  var kartenArt = function(id) {
+      var scenes = window.dendryUI && window.dendryUI.game && window.dendryUI.game.scenes;
+      var t = (scenes && scenes[id] && scenes[id].tags) || [];
+      var has = function(x) { return t.indexOf(x) >= 0; };
+      return has('eventkarte') || has('event') ? 'event' :
+          (has('advisor') || id == 'shuffle_leadership_pinned') ? 'berater' :
+          (has('govt_affairs') || /\.govt$/.test(id)) ? 'regierung' : (has('party_affairs') || /\.party$/.test(id)) ? 'partei' : '';
+  };
+  // Rubrik über der ersten Überschrift einer Szene („Ereignis · Januar 2025“), gesetzt wie „ARTIKEL 5“ im Grundgesetz-Magazin
+  // (game.css „Magazin-Stil“). Die Kartenart steht in #content[data-kat] und bestimmt die Farbe.
+  var RUBRIK = {event: 'Ereignis', partei: 'Partei', regierung: 'Regierung', berater: 'Beratung'};
+  var setRubrik = function(content, sceneId, Q) {
+      var kat = kartenArt(sceneId.split('.')[0]);
+      if (kat) content.setAttribute('data-kat', kat); else content.removeAttribute('data-kat');
+      var h = content.querySelector('h1');
+      if (!h || !Q || !Q.year || !Q.started || content.querySelector('.rubrik')) return;
+      var monat = AKTUELL_MONTHS[(Q.month || 1) - 1] + ' ' + Q.year;
+      if (h.textContent.indexOf(monat) >= 0) return; // steht schon in der Überschrift
+      var r = document.createElement('p');
+      r.className = 'rubrik';
+      r.textContent = (kat ? RUBRIK[kat] + ' · ' : '') + monat;
+      h.parentNode.insertBefore(r, h);
+  };
+
   window.decorateContent = function() {
       var content = document.getElementById('content');
       if (!content) return;
@@ -391,11 +204,7 @@
       var scenes = window.dendryUI && window.dendryUI.game && window.dendryUI.game.scenes;
       // Stapel bekommen keinen Rahmen in Kartenfarbe
       content.querySelectorAll('li:not(.deck) > a.card[card-id]').forEach(function(a) {
-          var id = a.getAttribute('card-id'), t = (scenes && scenes[id] && scenes[id].tags) || [];
-          var has = function(x) { return t.indexOf(x) >= 0; };
-          var kat = has('eventkarte') ? 'event' :
-              (has('advisor') || id == 'shuffle_leadership_pinned') ? 'berater' :
-              (has('govt_affairs') || /\.govt$/.test(id)) ? 'regierung' : (has('party_affairs') || /\.party$/.test(id)) ? 'partei' : '';
+          var kat = kartenArt(a.getAttribute('card-id'));
           if (kat) a.parentNode.setAttribute('data-kat', kat);
       });
       var hand = !!content.querySelector('ul.hand');
@@ -447,6 +256,7 @@
       document.body.classList.toggle('titelbild', titel);
       document.body.classList.toggle('vorspiel', titel || !!(engine && engine.state &&
           (!engine.state.qualities.started || !engine.state.qualities.ampel_aus_seen || /^ampel_aus/.test(sceneId))));
+      if (hand || titel) content.removeAttribute('data-kat'); else setRubrik(content, sceneId, engine && engine.state && engine.state.qualities);
       if (playedCard && sceneId.split('.')[0] != playedCard.id.split('.')[0]) playedCard = null;
       // Eventkarten, die das Monatsende erzwingt (post_event.cards_choice), liegen genauso links wie ausgespielte
       var topId = sceneId.split('.')[0], top = scenes && scenes[topId];
@@ -501,6 +311,7 @@
       if (!playedCard) return;
       var card = document.createElement('div');
       card.className = 'card played';
+      if (kartenArt(playedCard.id)) card.setAttribute('data-kat', kartenArt(playedCard.id));
       if (playedCard.img) {
           var im = document.createElement('img');
           im.className = 'card-img';
@@ -1721,7 +1532,7 @@
       if (datum.textContent != month) {
           datum.textContent = month;
           if (lageLast.month && !reducedMotion())
-              datum.animate([{color: lageVar('--link-color'), transform: 'scale(1.12)'}, {transform: 'none'}], {duration: 900, easing: 'ease-out'});
+              datum.animate([{color: lageVar('--de-rot'), transform: 'scale(1.12)'}, {transform: 'none'}], {duration: 900, easing: 'ease-out'});
           lageLast.month = month;
       }
       box.querySelector('.zl_fill').style.width = now + '%';
@@ -1829,18 +1640,9 @@
       });
   };
 
-  window.drawPolls = function() {
-      var box = document.getElementById('poll_view');
-      var Q = dendryUI.dendryEngine.state.qualities;
-      if (!box || !window.d3 || !Q.classes || !Q.parties) return;
-      // slot spd = player party, slot linke = the other left party (PORT_2026.md, "Spielbare Parteien")
-      var names = pollNames(Q);
-      var colors = Object.assign({}, POLL_COLORS, {'spd': Q.pp_color || POLL_COLORS.spd, 'linke': Q.op_color || POLL_COLORS.linke});
+  // Sonntagsfrage im Spielstand Q in %, je Partei und je Gruppe; auch für die Kacheln der Spielstände (menue.js)
+  window.pollNow = function(Q) {
       var parties = Q.parties;
-      var groups = Q.classes.filter(function(c) { return POLL_GROUPS[c]; });
-
-      // aktueller Stand aus den Rohwerten, gleiche Formel wie in post_event (dort erst nach dem ersten Zug berechnet);
-      // ersetzt einen Monatseintrag mit demselben Datum
       var now = {'date': new Date(Q.year, Q.month - 1)};
       var support = {}, total = 0;
       for (var c of Q.classes) {
@@ -1854,6 +1656,21 @@
       }
       for (var p of parties) total += support[p];
       for (var p of parties) now[p] = total ? 100 * support[p] / total : 0;
+      return now;
+  };
+  window.drawPolls = function() {
+      var box = document.getElementById('poll_view');
+      var Q = dendryUI.dendryEngine.state.qualities;
+      if (!box || !window.d3 || !Q.classes || !Q.parties) return;
+      // slot spd = player party, slot linke = the other left party (PORT_2026.md, "Spielbare Parteien")
+      var names = pollNames(Q);
+      var colors = Object.assign({}, POLL_COLORS, {'spd': Q.pp_color || POLL_COLORS.spd, 'linke': Q.op_color || POLL_COLORS.linke});
+      var parties = Q.parties;
+      var groups = Q.classes.filter(function(c) { return POLL_GROUPS[c]; });
+
+      // aktueller Stand aus den Rohwerten, gleiche Formel wie in post_event (dort erst nach dem ersten Zug berechnet);
+      // ersetzt einen Monatseintrag mit demselben Datum
+      var now = window.pollNow(Q);
       var records = (Q.party_support_records || []).slice();
       var last = records[records.length - 1];
       if (last && new Date(last.date).getTime() == now.date.getTime()) records.pop();
@@ -1941,7 +1758,7 @@
           window.alert('Im historischen Modus sind keine Umfragen verfügbar.');
           return;
       }
-      // Ordnerreihe (game.css „Seitenleiste als Ordnerreihe“): Klick auf den offenen Ordner schließt ihn
+      // Ordnerreihe (game.css „Seitenleiste als Kachelreihe“): Klick auf den offenen Ordner schließt ihn
       var ordner = window.matchMedia('(min-width: 1024px)').matches;
       var q = document.getElementById('qualities');
       var zu = document.body.classList.contains('ordner-zu');
@@ -2012,45 +1829,10 @@
   window.dendryModifyUI = main;
   console.log("Modifying stats: see dendryUI.dendryEngine.state.qualities");
 
-  window.increaseFontSize = function() {
-        window.dendryUI.font_size += 0.1;
-        var fs = window.dendryUI.font_size;
-        var sidebar_fs = fs - 0.1;
-        document.getElementById("content").setAttribute("style", "font-size: " + fs + "em;");
-        document.getElementById("stats_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
-        document.getElementById('font_size_value').textContent = window.dendryUI.font_size.toFixed(1) + "em";
-        window.dendryUI.saveSettings();
-  }
-
-  window.decreaseFontSize = function() {
-        window.dendryUI.font_size -= 0.1;
-        var fs = window.dendryUI.font_size;
-        var sidebar_fs = fs - 0.1;
-        document.getElementById("content").setAttribute("style", "font-size: " + fs + "em;");
-        document.getElementById("stats_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
-        document.getElementById('font_size_value').textContent = window.dendryUI.font_size.toFixed(1) + "em";
-        window.dendryUI.saveSettings();
-  }
-
   window.onload = function() {
     window.dendryUI.loadSettings({show_portraits: false});
-    // Engine-Texte (dendrynexus) ins Deutsche übertragen
-    var alertDE = {'Saved.': 'Gespeichert.', 'Loaded.': 'Geladen.', 'No save available.': 'Kein Spielstand vorhanden.',
-                   'Saving and loading is currently disabled.': 'Speichern und Laden ist derzeit deaktiviert.'};
-    var origAlert = window.alert.bind(window);
-    window.alert = function(msg) { origAlert(alertDE[msg] || msg); };
-    var origPopulate = window.dendryUI.populateSaveSlots;
-    window.dendryUI.populateSaveSlots = function() {
-      origPopulate.apply(this, arguments);
-      var de = {'Load': 'Laden', 'Save': 'Speichern', 'Empty': 'Leer'};
-      document.querySelectorAll('[id^=save_button_], [id^=save_info_]').forEach(function(el) {
-        if (de[el.textContent]) { el.textContent = de[el.textContent]; }
-      });
-    };
     window.dendryUI.language = "de";
-    if (window.dendryUI.dark_mode) {
-        document.body.classList.add('dark-mode');
-    }
+    window.MENUE.init(); // Ansicht anwenden, Fächer „Einstellungen“ und „Speichern/Laden“ aufbauen (menue.js)
     // neue Inhalte (Szenentext, Auswahl, Karten) für die Spielfläche aufbereiten
     var ztTimer = null;
     new MutationObserver(function() {
@@ -2058,26 +1840,6 @@
         ztTimer = setTimeout(function() { ztTimer = null; window.decorateContent(); }, 0);
     }).observe(document.getElementById('content'), {childList: true, subtree: true}); // Karten ersetzt die Engine innerhalb der Listen
     window.decorateContent(); // die erste Seite (Hauptmenü) steht schon, bevor der Observer läuft
-    // Einstellungen und Speichern/Laden klappen als Teil der Kopfleiste auf und legen sich über die Seite (game.css „Fenster“)
-    ['options', 'save'].forEach(function(id) { document.querySelector('#mid_panel > header').appendChild(document.getElementById(id)); });
-    // ein Klick außerhalb der Kopfleiste schließt ein offenes Fach und wirkt sonst nicht (keine Karte versehentlich ausspielen)
-    document.addEventListener('click', function(evt) {
-        if (!window.kopfFachOffen() || evt.target.closest('header')) return;
-        evt.preventDefault(); evt.stopPropagation();
-        window.kopfFach(null);
-    }, true);
-    document.addEventListener('keydown', function(evt) { if (evt.key == 'Escape' && window.kopfFachOffen()) window.kopfFach(null); });
-    // fresh browser profiles have no saved font size yet
-    if (typeof window.dendryUI.font_size !== 'number') {
-        window.dendryUI.font_size = 1.1;
-    }
-    if (window.dendryUI.font_size != 1.1) {
-        var fs = window.dendryUI.font_size;
-        var sidebar_fs = fs - 0.1;
-        document.getElementById("content").setAttribute("style", "font-size: " + fs + "em;");
-        document.getElementById("stats_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
-    }
-    document.getElementById('font_size_value').textContent = window.dendryUI.font_size.toFixed(1) + "em";
     window.pinnedCardsDescription = "Beraterkarten: Aktionen sind nur alle 6 Monate nutzbar.";
   };
 
