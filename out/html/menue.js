@@ -1,4 +1,4 @@
-// Einstellungen und Speichern/Laden (Dez. 2026): Inhalt der beiden Fächer der Kopfleiste (#options, #save in index.html),
+// Einstellungen und Speichern/Laden (Dez. 2026): Inhalt der Fächer der Kopfleiste (#options, #save in index.html; #hilfe füllt hilfe.js),
 // Stil in game.css „Einstellungen und Spielstände“. Ersetzt die Tabellen der Engine (dendrynexus ui/browser.js); das Format der
 // Spielstände und ihre Schlüssel im localStorage sind unverändert, alte Stände bleiben lesbar.
 // Entfallen: Musik (der Port hat keine) und der Knopf „Mods“.
@@ -38,14 +38,20 @@
 
   // ---------- Fächer der Kopfleiste ----------
   // Es ist immer höchstens eines offen; null schließt alle. Offen heißt style.display = block (so setzt es auch die Engine).
+  var FAECHER = {
+      options: function() { baueEinstellungen(); },
+      save: function() { baueSpielstaende(); },
+      hilfe: function() { window.HILFE.baue(seite); } // nur im Debug-Modus (hilfe.js)
+  };
   window.kopfFachOffen = function() {
-      return ['options', 'save'].some(function(id) { return document.getElementById(id).style.display == 'block'; });
+      return Object.keys(FAECHER).some(function(id) { return document.getElementById(id).style.display == 'block'; });
   };
   window.kopfFach = function(id) {
+      if (id == 'hilfe' && !window.HILFE.an()) return;
       var war = id && document.getElementById(id).style.display == 'block';
-      ['options', 'save'].forEach(function(f) {
+      Object.keys(FAECHER).forEach(function(f) {
           var auf = f == id && !war;
-          if (auf) (f == 'options' ? baueEinstellungen : baueSpielstaende)();
+          if (auf) FAECHER[f]();
           document.getElementById(f).style.display = auf ? 'block' : 'none';
           var link = document.getElementById(f + '-link');
           if (link) { link.classList.toggle('offen', auf); link.setAttribute('aria-expanded', auf); }
@@ -275,7 +281,7 @@
           // Die Fächer hängen an der Kopfleiste (game.css „Fächer der Kopfleiste“). Ein Klick außerhalb schließt ein offenes Fach und
           // wirkt sonst nicht (keine Karte versehentlich ausspielen), Esc schließt ebenfalls.
           var kopf = document.querySelector('#mid_panel > header');
-          ['options', 'save'].forEach(function(id) { kopf.appendChild(document.getElementById(id)); });
+          Object.keys(FAECHER).forEach(function(id) { kopf.appendChild(document.getElementById(id)); });
           document.addEventListener('click', function(evt) {
               // Ziel nicht mehr im Dokument: Knopf eines Fachs, das sich gerade neu aufgebaut hat
               if (!window.kopfFachOffen() || !evt.target.isConnected || evt.target.closest('header')) return;

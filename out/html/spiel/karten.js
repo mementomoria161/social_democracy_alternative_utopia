@@ -157,6 +157,7 @@
       document.body.classList.toggle('titelbild', titel);
       document.body.classList.toggle('vorspiel', titel || !!(engine && engine.state &&
           (!engine.state.qualities.started || !engine.state.qualities.ampel_aus_seen || /^ampel_aus/.test(sceneId))));
+      document.body.classList.toggle('debug', window.HILFE.an()); // Fragezeichen in der Kopfleiste (hilfe.js)
       if (playedCard && sceneId.split('.')[0] != playedCard.id.split('.')[0]) playedCard = null;
       // Eventkarten, die das Monatsende erzwingt (post_event.cards_choice), liegen genauso links wie ausgespielte
       var topId = sceneId.split('.')[0], top = scenes && scenes[topId];

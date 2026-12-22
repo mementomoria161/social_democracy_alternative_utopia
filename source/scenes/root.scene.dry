@@ -42,6 +42,7 @@ this._runActions(g['root.choose_spd'].onArrival);
 this._runActions(g['ampel_aus'].onArrival);
 this._runActions(g['ampel_aus.frueh'].onArrival);
 Q.debug_autoplay = 3;
+Q.debug = 1; // zeigt die Hilfe in der Kopfleiste (out/html/hilfe.js)
 !}
 go-to: main
 
@@ -83,6 +84,7 @@ Q.annual_income = 0;
 Q.saves_disabled = 0;
 Q.discard_disabled = 0;
 Q.hand_size = 3;
+Q.debug = 0; // 1 = mit „Beginnen (Debug)“ gestartet
 Q.debug_autoplay = 0; // Debug-Modus: zufällig weiterspielen bis zu diesem Monat (spiel/karten.js debugStep)
 Q.starting_dissent = 1; // default dissent = normal
 Q.starting_relations = 1;
@@ -277,7 +279,7 @@ Q.inflation = 2.2;
 
 // economic growth (Destatis, BIP 2024: -0,2 % in der ersten Schätzung vom Januar 2025, später auf -0,5 % revidiert)
 Q.economic_growth = -0.2;
-// Trendwachstum, zu dem die Konjunktur ab Dezember 2026 zurückkehrt (post_event, erklärt im Tooltip zur Sonntagsfrage)
+// Trendwachstum, zu dem die Konjunktur ab Dezember 2026 zurückkehrt (post_event, erklärt in out/html/hilfe.js)
 
 // economic expansion timer
 Q.economic_expansion = 0;
