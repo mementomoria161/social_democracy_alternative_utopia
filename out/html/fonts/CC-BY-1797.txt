@@ -1,5 +1,0 @@
-1797 (Neue_Haut) © 2018 by Claustro Comfama San Ignacio is licensed under CC BY 4.0
-Gestaltung: Santiago Arango García
-Quelle: https://www.behance.net/gallery/149189809/1797-Claustro-Comfama-(Free)-Typeface
-Lizenz: https://creativecommons.org/licenses/by/4.0/legalcode
-Änderung: auf lateinische Zeichen verkleinert und in WOFF umgewandelt (tools/font_subset.py).

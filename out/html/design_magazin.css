@@ -1,10 +1,10 @@
 /* ======================================================================================
    Design „Magazin“ (Standard; Dez. 2026), angelehnt an „Das Grundgesetz als Magazin“ (dasgrundgesetz.de), verbunden mit dem Schwarz-Rot-Gold
    und der Reichstagszeichnung von vorher. Übernommen ist nur die Art der Gestaltung, keine Bilder oder Texte:
-   - Drei Schriften: 1797 (--titel, CC BY 4.0) für große Titel; Redaction (--serif, OFL) für alles, was man liest: Karten,
-     Szenentext, Auswahl; Darker Grotesque (--sans, OFL) für alles Bediente und Gemessene: Knöpfe, Ordner, Pillen, Zahlen, Diagramme.
-     Lizenzen in fonts/ und credits.scene.dry; Archivo (game.css) springt nur für fehlende Zeichen ein.
-   - Überschriften groß, eng und in normaler Schreibung, darüber eine gesperrte rote Rubrik (.rubrik aus spiel/karten.js) auf Textmarker.
+   - Drei Schriften im ganzen Projekt (alle SIL Open Font License, fonts/OFL-*.txt), mehr sollen es nicht werden:
+     Anton (--titel) in Versalien für große Titel, laut wie eine Schlagzeile oder ein Wahlplakat; Newsreader (--serif) für alles, was man liest:
+     Karten, Szenentext, Auswahl; Archivo (--sans, game.css, auch in „Klassisch“) für alles Bediente und Gemessene: Knöpfe, Ordner, Pillen, Zahlen, Diagramme.
+   - Überschriften groß, eng und in Versalien (aus ß wird dabei von selbst SS), darüber eine gesperrte rote Rubrik (.rubrik aus spiel/karten.js) auf Textmarker.
    - Volle Farbflächen ohne Verlauf, Rundung oder Schlagschatten; das Szenenfenster ist eine weiße Seite im schwarzen Rahmen.
    - Ausnahme sind die Karten: Sie sehen in beiden Designs aus wie Sammelkarten (weiß, abgerundet, eingebettetes Bild; game.css „Spielkarten“).
    - Auswahlmöglichkeiten gezählt wie die Absätze eines Artikels: (1), (2), (3). Gelb (Textmarker) heißt überall: gewählt.
@@ -12,18 +12,12 @@
    Lädt nach game.css und enthält nur, was sich vom anderen Design unterscheidet (siehe AGENTS.md, „Zwei Designs“).
    Umschalten: Einstellungen → Design (menue.js), window.setzeDesign im Kopf von index.html.
    ====================================================================================== */
-/* 1797 hat nur einen Schnitt (für alle Stärken angemeldet, sonst verfettet der Browser ihn künstlich) und kein ß:
-   Es kommt wie ł, ş usw. aus Archivo; deshalb brauchen alle Titel font-stretch: 62% und Stärke 700, damit das Ersatzzeichen schmal und fett genug ist.
-   size-adjust gleicht die kleinen Mittellängen von Redaction und Darker Grotesque aus, ascent/descent-override setzt die Versalien mittig in die Zeile. */
-@font-face { font-family: "1797"; font-display: swap; font-weight: 100 900; ascent-override: 83%; descent-override: 17%; line-gap-override: 0%; src: url(fonts/1797.woff) format("woff"); }
-@font-face { font-family: "Darker Grotesque"; font-display: swap; font-weight: 300 900; size-adjust: 122%; ascent-override: 78%; descent-override: 22%; line-gap-override: 0%; src: url(fonts/darkergrotesque.woff) format("woff"); }
-@font-face { font-family: "Redaction"; font-style: normal; font-display: swap; font-weight: 100 500; size-adjust: 110%; src: url(fonts/redaction-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Redaction"; font-style: normal; font-display: swap; font-weight: 100 500; size-adjust: 110%; src: url(fonts/redaction-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113; }
-@font-face { font-family: "Redaction"; font-style: italic; font-display: swap; font-weight: 100 900; size-adjust: 110%; src: url(fonts/redaction-latin-400-italic.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Redaction"; font-style: italic; font-display: swap; font-weight: 100 900; size-adjust: 110%; src: url(fonts/redaction-latin-ext-400-italic.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113; }
-@font-face { font-family: "Redaction"; font-style: normal; font-display: swap; font-weight: 600 900; size-adjust: 110%; src: url(fonts/redaction-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Redaction"; font-style: normal; font-display: swap; font-weight: 600 900; size-adjust: 110%; src: url(fonts/redaction-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113; }
-body { --sans: "Darker Grotesque", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --serif: "Redaction", Georgia, serif; --titel: "1797", "Archivo", sans-serif; }
+/* Anton hat nur einen Schnitt; er ist für alle Stärken angemeldet, sonst verfettet der Browser ihn künstlich. ascent/descent-override setzt
+   die Versalien mittig in die Zeile (die Umlautpunkte passen noch hinein), size-adjust gleicht die kleinen Mittellängen von Newsreader aus. */
+@font-face { font-family: "Anton"; font-display: swap; font-weight: 100 900; ascent-override: 103%; descent-override: 17%; line-gap-override: 0%; src: url(fonts/anton.woff) format("woff"); }
+@font-face { font-family: "Newsreader"; font-style: normal; font-display: swap; font-weight: 200 800; size-adjust: 108%; src: url(fonts/newsreader.woff) format("woff"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-display: swap; font-weight: 200 800; size-adjust: 108%; src: url(fonts/newsreader-italic.woff) format("woff"); }
+body { --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --serif: "Newsreader", Georgia, serif; --titel: "Anton", "Archivo", sans-serif; }
 @media screen and (max-width: 700px) { body.hand-view ul.decks { gap: 0.7em; } }
 
 /* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie, Farben wie
@@ -122,9 +116,9 @@ body.dark-mode {
 body.dark-mode { color-scheme: dark; }
 body.dark-mode:not(.hand-view):not(.titelbild) #content { outline: 1px solid var(--card-border-color); }
 #content p { text-indent: 0; }
-#content h1, #qualities > h1.ordner_titel, header h1, .fach_kopf h3 { font-family: var(--titel); font-weight: 700; font-stretch: 62%; text-transform: none; letter-spacing: 0; text-shadow: none; }
+#content h1, #qualities > h1.ordner_titel, header h1, .fach_kopf h3 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; text-shadow: none; }
 #qualities h1 { font-family: var(--sans); text-transform: none; letter-spacing: 0; text-shadow: none; }
-#content h1 { font-size: 2.3em; line-height: 1.02; margin: 1.4em 0 0.7em; text-wrap: balance; hyphens: auto; -webkit-hyphens: auto; }
+#content h1 { font-size: 1.9em; font-weight: 400; line-height: 1.18; margin: 1.4em 0 0.7em; text-wrap: balance; hyphens: auto; -webkit-hyphens: auto; }
 #content h1:first-child, #content .rubrik + h1 { margin-top: 0.3em; }
 #content .rubrik { margin: 0.2em 0 0; text-align: center; line-height: 1; }
 #content .rubrik { font: 700 0.62em/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--de-rot-text); }
@@ -139,7 +133,7 @@ body.dark-mode #content .rubrik { color: var(--de-gold); }
 }
 #content ul.choices li::before { content: "(" counter(absatz) ")"; position: absolute; left: 0.6em; top: 0.95em; font: 500 0.82em/1.4 var(--sans); }
 #content ul.choices a { color: inherit; font-weight: 700; }
-#content ul.choices li div.subtitle { margin: 0.2em 0 0; font: 500 0.95em/1.4 var(--sans); }
+#content ul.choices li div.subtitle { margin: 0.2em 0 0; font: 400 0.95em/1.4 var(--sans); }
 #content ul.choices li.unavailable { color: var(--viz-muted); background: none !important; }
 #content ul.choices li:not(.unavailable):hover, #content ul.choices li:not(.unavailable):focus-within { background-color: var(--de-gold); color: var(--de-schwarz); }
 #content ul.choices li:not(.unavailable):hover .gl, #content ul.choices li:not(.unavailable):focus-within .gl { color: inherit; text-decoration-color: currentColor; }
@@ -156,18 +150,18 @@ body.hand-view .pinned-text-description, body.hand-view .deck-info {
 }
 
 /* Fenster der Reiter: Kopf in der Farbe der Kachel */
-#qualities { font-family: var(--sans); font-weight: 500; font-size: 0.92em; line-height: 1.4; }
-#qualities h1 { font-size: 1.25em; font-weight: 800; text-align: left; }
-#qualities > h1.ordner_titel { margin: 0 -0.56em 0; padding: 0.44em 0.56em 0.4em; font-size: 2.5em; line-height: 1; background: var(--kopf); color: #fff; }
+#qualities { font-family: var(--sans); font-size: 0.92em; line-height: 1.4; }
+#qualities h1 { font-size: 1.25em; font-weight: 700; text-align: left; }
+#qualities > h1.ordner_titel { margin: 0 -0.667em 0; padding: 0.42em 0.667em 0.38em; font-size: 2.1em; font-weight: 400; line-height: 1.1; background: var(--kopf); color: #fff; }
 #qualities > h1.ordner_titel .gl { color: inherit; text-decoration: none; }
 #qualities h2 { font-variant: normal; font-weight: 700; letter-spacing: 0; }
 .grp_label { font-size: 9.4px; letter-spacing: -0.02em; }
-.gl-pop { font-family: var(--sans); font-weight: 500; font-size: 0.82rem; border-width: 2px; }
+.gl-pop { font-family: var(--sans); font-size: 0.82rem; border-width: 2px; }
 
 /* Kopfleiste */
-.fach_kopf h3 { font-size: 34px; }
+.fach_kopf h3 { font-size: 28px; }
 .stand h4 { font-family: var(--serif); }
-@media screen and (min-width: 1024px) { header h1 { font-size: 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+@media screen and (min-width: 1024px) { header h1 { font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 header h2 { font: 500 11.5px/1.4 var(--sans); }
 .lage_res { gap: 0; }
 #lage { font-size: 12.5px; }
@@ -183,7 +177,7 @@ header h2 { font: 500 11.5px/1.4 var(--sans); }
 /* Hauptmenü: Titelseite in Gold; eine rote Linie führt vom Untertitel um das Menü herum */
 body.titelbild #content { background: var(--de-gold); color: var(--de-schwarz); border: 14px solid #fff; outline: 0; width: 460px; flex: none; max-width: 100%; box-sizing: border-box; padding: 2.2em 2.2em 2.4em; }
 .titel { margin: 0; }
-#content .titel h1 { font: 700 condensed clamp(2rem, 11vw, 3.6rem)/1 var(--titel); letter-spacing: 0; white-space: nowrap; hyphens: none; -webkit-hyphens: none; }
+#content .titel h1 { font: 400 clamp(1.8rem, 9.4vw, 3.05rem)/1.15 var(--titel); text-transform: uppercase; letter-spacing: 0; white-space: nowrap; hyphens: none; -webkit-hyphens: none; }
 .titel .titel-nach { font: 500 0.66em/1.45 var(--sans); opacity: 1; margin: 0.8em auto 0; max-width: 24em; }
 .titel .titel-zusatz { font: italic 400 clamp(1.05rem, 5vw, 1.6rem)/1.2 var(--serif); letter-spacing: -0.01em; color: #c00012; margin-top: 0.3em; }
 body.titelbild #content ul.choices { position: relative; margin: 3.2em 0 0; padding: 1.1em 1.3em 1.1em 0; border: 1.5px solid #c00012; border-left: 0; }
@@ -202,6 +196,7 @@ body.titelbild #content ul.choices li:hover, body.titelbild #content ul.choices 
   #qualities > h1.ordner_titel { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
 }
 @media screen and (max-width: 700px) {
+  header h1 { font-size: min(3.75vw, 17px); letter-spacing: 0; } /* eine Zeile mit den Symbolen */
   .card-title { font-size: 0.6em; }
   .card-cost .cc_teil { font-size: 11px; }
   body.titelbild #content { padding: 1.8em 1.4em; border-width: 10px; }
