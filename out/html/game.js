@@ -7,7 +7,7 @@
     // Ordner starten geschlossen, kein Reiter ist gewählt (game.css „Seitenleiste als Ordnerreihe“)
     if (window.matchMedia('(min-width: 1024px)').matches) {
         document.body.classList.add('ordner-zu');
-        document.getElementById('main_tab').classList.remove('active');
+        document.getElementById('government_tab').classList.remove('active');
     }
 
     // Zentrale Zahlenformatierung für alle `[+ wert +]`-Einfügungen in Szenentexten.
@@ -100,7 +100,7 @@
   };
 
   window.justLoaded = true;
-  window.statusTab = "status";
+  window.statusTab = "status.government";
   window.dendryModifyUI = main;
   console.log("Modifying stats: see dendryUI.dendryEngine.state.qualities");
 

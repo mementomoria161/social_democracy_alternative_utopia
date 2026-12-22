@@ -1,63 +1,13 @@
-// Status „Aktuell“ und Lageleiste in der Kopfleiste
+// Lageleiste in der Kopfleiste
 (function() {
   var SPIEL = window.SPIEL;
   var AKTUELL_MONTHS = SPIEL.AKTUELL_MONTHS, grpEsc = SPIEL.grpEsc, reducedMotion = SPIEL.reducedMotion, klassisch = SPIEL.klassisch, econNum = SPIEL.econNum; // gemeinsam.js
-  var pollSonntag = SPIEL.pollSonntag; // umfragen.js
 
-  // Status-Reiter „Aktuell“ (Nov. 2026, ersetzt das Lagebild über der Hand): nur die eine wichtigste Sache des Monats.
-  // Reihenfolge: Bundestagswahlkampf (Umfragen mit Veränderung zu vor drei Monaten), Landtagswahl in diesem oder im
-  // nächsten Monat (Bundesumfrage), Koalitionskrise, Unruhe einer Strömung, Haushalt im Minus, Wirtschaftskrise.
   // Termine der Landtagswahlen wie die Eventkarten in source/scenes/events (landtagswahlen_*, saarland_2027 usw.).
   var AKTUELL_LTW = [[2025, 3, 'Bürgerschaftswahl in Hamburg'], [2026, 3, 'Landtagswahlen in Baden-Württemberg und Rheinland-Pfalz'],
       [2026, 9, 'Wahlen in Berlin, Mecklenburg-Vorpommern und Sachsen-Anhalt'], [2027, 4, 'Landtagswahl im Saarland'],
       [2027, 5, 'Landtagswahlen in NRW, Schleswig-Holstein und Bremen'], [2027, 10, 'Landtagswahl in Niedersachsen'],
       [2028, 10, 'Landtagswahlen in Bayern und Hessen'], [2029, 9, 'Landtagswahlen in Brandenburg, Sachsen und Thüringen']];
-
-  window.drawAktuell = function() {
-      var box = document.getElementById('aktuell_view');
-      var Q = dendryUI.dendryEngine.state.qualities;
-      if (!box || !Q.parties) return;
-      var de = function(x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ',').replace('-', '−'); };
-      var gov = !!Q.spd_in_government, title = '', text = '', polls = false;
-      var now = Q.year * 12 + Q.month, mw = (Q.next_election_time || 0) - (Q.time || 0);
-      var ltw = AKTUELL_LTW.filter(function(e) { var d = e[0] * 12 + e[1] - now; return d >= 0 && d <= 1; })[0];
-      var FAC = [['left', 'f_left'], ['center', 'f_center'], ['labor', 'f_labor'], ['reformist', 'f_reformist']];
-      if ((Q.neorevisionism || 0) >= 1) FAC.push(['neorevisionist', 'f_neorev']);
-      var fac = FAC.map(function(f) { return [Q[f[1]] || 'Eine Strömung', Q[f[0] + '_dissent'] || 0]; }).sort(function(a, b) { return b[1] - a[1]; })[0];
-      var cd = (Q.in_left_front || Q.in_popular_front) ? (Q.linke_coalition_dissent || 0) : (Q.coalition_dissent || 0);
-      if (Q.bundestag_dissolved || (mw >= 0 && mw <= 6)) {
-          title = mw <= 0 ? 'Bundestagswahl in diesem Monat' : 'Bundestagswahl im ' + AKTUELL_MONTHS[(Q.next_election_month || 1) - 1] + ' ' + Q.next_election_year;
-          text = 'Wahlkampf: Der Stapel „Bundestagswahlkampf“ liegt bei den Stapeln.';
-          polls = true;
-      } else if (ltw) {
-          title = ltw[2] + (ltw[0] * 12 + ltw[1] == now ? ' in diesem Monat' : ' im ' + AKTUELL_MONTHS[ltw[1] - 1]);
-          text = 'Landtagswahlen gelten als Stimmungstest für den Bund. Bundesumfrage:';
-          polls = true;
-      } else if (gov && !Q.in_spd_majority && cd >= 4) {
-          title = 'Koalitionskrise';
-          text = cd >= 5 ? 'Die Konflikte sind kritisch, die Koalition kann zerbrechen.' : 'Die Konflikte sind sehr hoch; wird es kritisch, droht der Bruch.';
-      } else if (fac && fac[1] >= 75) {
-          title = 'Unruhe in der Partei';
-          text = fac[0] + ': Unmut ' + Math.round(fac[1]) + ' von 100.';
-      } else if (gov && (Q.budget || 0) < 0) {
-          title = 'Kein politisches Kapital mehr';
-          text = 'Ohne Rückhalt lassen sich kaum noch Vorhaben durchsetzen.';
-      } else if ((Q.unemployed || 0) >= 8 || (Q.economic_growth || 0) < 0) {
-          title = (Q.economic_growth || 0) < 0 ? 'Die Wirtschaft schrumpft' : 'Hohe Arbeitslosigkeit';
-          text = 'Arbeitslosenquote ' + de(Q.unemployed || 0) + ' %, Wachstum ' + de(Q.economic_growth || 0) + ' %.';
-      }
-      // eigener Abschnitt (Pille) im Status; ist etwas los, bekommt die Pille einen roten Punkt (sidebarPills, data-hinweis)
-      if (!title) { box.removeAttribute('data-hinweis'); box.innerHTML = '<p class="poll_note">In diesem Monat steht nichts Besonderes an.</p>'; return; }
-      box.setAttribute('data-hinweis', '1');
-      var html = '<div class="viz_card"><p class="aktuell_text"><b>' + title + '.</b> ' + text + '</p>';
-      // Umfragen erst nach dem ersten Monatswechsel (vorher noch nicht normalisiert)
-      if (polls && (Q.spd_normalized || 0) > 0) {
-          var values = {};
-          Q.parties.forEach(function(p) { values[p] = 100 * (Q[p + '_normalized'] || 0); });
-          html += pollSonntag(values, Q, null);
-      }
-      box.innerHTML = html + '</div>';
-  };
 
   // ---------- Lageleiste (Dez. 2026, Rückmeldung aus dem ersten Testspiel: Datum und Ressourcen standen nur im Status-Ordner) ----------
   // Linker Teil der Kopfleiste (#lage in index.html, game.css „Lageleiste“): Datum, Zeitleiste vom Spielstart (Nov. 2024) bis zur
@@ -111,8 +61,11 @@
               }).join('') +
               '<span class="zl_jetzt"></span></div>' +
               '<p class="lage_pop_note"><span class="zl_legende btw"></span> Bundestagswahl <span class="zl_legende ltw"></span> Landtagswahl</p></div></div>' +
-              '<div class="lage_res"></div>';
+              '<span class="lage_wahl" tabindex="0"></span><div class="lage_res"></div>';
       }
+      var wahl = box.querySelector('.lage_wahl'), wm = Q.next_election_month, wj = Q.next_election_year;
+      wahl.textContent = wj ? 'Wahl: ' + AKTUELL_MONTHS[wm - 1] + ' ' + wj : '';
+      wahl.setAttribute('data-tip', Q.election_scheduled ? 'Nächste Bundestagswahl, angesetzt' : 'Nächste Bundestagswahl: noch nicht terminiert, regulärer Termin');
       var now = lagePos(Q.year, Q.month || 1);
       var datum = box.querySelector('.lage_datum');
       if (datum.textContent != month) {
@@ -124,7 +77,7 @@
       box.querySelector('.zl_fill').style.width = now + '%';
       box.querySelector('.zl_jetzt').style.left = now + '%';
       box.querySelector('.lage_zeit').setAttribute('aria-label', 'Zeitleiste November 2024 bis Dezember 2030, heute ' + month);
-      // Ressourcen: politisches Kapital und Haushaltsspielraum nur in der Regierung (wie im Status-Ordner)
+      // Ressourcen: politisches Kapital und Haushaltsspielraum nur in der Regierung
       var gov = !!Q.spd_in_government;
       var res = [{k: 'resources', v: Q.resources || 0, txt: String(Q.resources || 0),
                   tip: 'Geld, Personal und Ehrenamt der Partei. Viele Parteikarten kosten 1 bis 3; die Kosten stehen auf der Karte (Münzstapel) und unter jeder Option. ' +

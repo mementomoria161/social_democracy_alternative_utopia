@@ -1,45 +1,8 @@
 title: Status
 new-page: true
 is-special: true
-on-arrival: {!
-// German decimal comma; 0 must be shown too (it is falsy)
-var de1 = function(x) { return (+x || 0).toFixed(1).replace('.', ',').replace('-', '−'); };
-// eigenes Profil als Juniorpartner (post_event: ab 3 entfällt der Zusatzverlust)
-var pf = Q.profil || 0;
-Q.profil_text = pf < 1 ? 'kaum erkennbar' : pf < 2 ? 'schwach' : pf < 3 ? 'erkennbar' : 'klar';
-!}
 
-# Abschnitte als Pillen (spiel/reiter.js, sidebarPills): Überblick und Aktuell. Wirtschaft und Klima stehen in ihren eigenen Ordnern.
-= Überblick
-
-[+ month : month +] [+ year +]
-
-# Lagebeschreibung, früher als Text über der Hand (main.scene.dry)
-[? if year = 2024 and month = 11 : Die Ampel ist Geschichte. Bis zur Neuwahl regieren SPD und Grüne ohne eigene Mehrheit. ?]
-
-Parteiressourcen: [+ resources +]
-
-Rolle [+ pp_dat +]: [? if spd_toleration : Tolerierung ?][? if spd_in_government : Regierung – ?][? if spd_toleration == 0 and spd_in_government == 0 and spd_caretaker == 0 : Opposition ?][? if spd_caretaker : geschäftsführende Regierung ?]
-[? if spd_in_government or spd_toleration : [+ coalition_name +] ?]
-
-[? if spd_in_government and not in_spd_majority and not in_left_front : Koalitionskonflikte: [+ coalition_dissent : coalition_dissent +] ?]
-
-[? if spd_in_government and chancellor_party != "SPD" : Eigenes Profil in der Regierung: [+ profil_text +] ?]
-
-[? if spd_in_government and (in_left_front or in_popular_front): Konflikte mit [+ op_dat +]: [+ linke_coalition_dissent : coalition_dissent +] ?]
-
-Innerparteilicher Unmut: [+ dissent_percent : dissent +]
-
-[? if spd_in_government = 1 : Politisches Kapital: [+ budget +] ?]
-
-[? if spd_in_government = 1 : Haushaltsspielraum: [+ hh_spielraum +] Mrd. Euro ?]
-
-Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : month +] [+ next_election_year +] ?][? if not election_scheduled : noch nicht terminiert (regulär [+ next_election_month : month +] [+ next_election_year +]) ?]
-
-= Aktuell
-
-# die eine wichtigste Sache des Monats (out/html/spiel/lage.js, drawAktuell); eigener Abschnitt (Pille) im Status
-{!<div id="aktuell_view"></div>!}
+# Nur Träger der Reiter-Unterszenen (spiel/reiter.js); einen eigenen Ordner „Status“ gibt es nicht mehr.
 
 @economy
 
@@ -78,6 +41,11 @@ Nächste Bundestagswahl: [? if election_scheduled : [+ next_election_month : mon
 [? if spd_in_government = 0 : Ändern können wir den Haushalt nur in der Regierung. ?]
 
 @government
+on-arrival: {!
+// eigenes Profil als Juniorpartner (post_event: ab 3 entfällt der Zusatzverlust)
+var pf = Q.profil || 0;
+Q.profil_text = pf < 1 ? 'kaum erkennbar' : pf < 2 ? 'schwach' : pf < 3 ? 'erkennbar' : 'klar';
+!}
 on-display: {!
 if (!Q.parties || typeof document === 'undefined') return;
 var P = {
@@ -178,6 +146,8 @@ document.getElementById('bundestag_table').innerHTML = table +
 // Innenbreite des Fensters (ohne Innenabstand und Scrollleiste)
 var qEl = document.getElementById('qualities'), qCs = getComputedStyle(qEl);
 var width = qEl.clientWidth - parseFloat(qCs.paddingLeft) - parseFloat(qCs.paddingRight);
+// Ordner geschlossen (Regierung ist vorgewählt): ohne Breite kein Diagramm, beim Öffnen wird neu gezeichnet
+if (!(width > 0)) return;
 var svg = document.getElementById('bundestag_sidebar');
 svg.style.width = width + 'px';
 svg.style.height = width / 2 + 'px';
@@ -188,6 +158,14 @@ d3.select(svg).datum(rows.map(function(x) { return {id: x.id, legend: P[x.id][0]
 !}
 
 = Bundesregierung
+
+Rolle [+ pp_dat +]: [? if spd_toleration : Tolerierung – [+ coalition_name +] ?][? if spd_in_government : Regierung – [+ coalition_name +] ?][? if spd_toleration == 0 and spd_in_government == 0 and spd_caretaker == 0 : Opposition ?][? if spd_caretaker : geschäftsführende Regierung ?]
+
+[? if spd_in_government and not in_spd_majority and not in_left_front : Koalitionskonflikte: [+ coalition_dissent : coalition_dissent +] ?]
+
+[? if spd_in_government and chancellor_party != "SPD" : Eigenes Profil in der Regierung: [+ profil_text +] ?]
+
+[? if spd_in_government and (in_left_front or in_popular_front): Konflikte mit [+ op_dat +]: [+ linke_coalition_dissent : coalition_dissent +] ?]
 
 {!<div id="regierung_view"></div>!}
 

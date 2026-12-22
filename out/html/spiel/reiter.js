@@ -19,7 +19,6 @@
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));
       dendryUI.dendryEngine._runActions(scene.onDisplay);
-      window.drawAktuell();
       window.drawEnergie();
       window.drawPolls();
       window.drawEconomy();
@@ -33,8 +32,8 @@
   // Überschrift gibt es nicht, der Name steht auf dem Ordner selbst. Jede Überschrift „= …“ der Szene in status.scene.dry (h1 direkt in #qualities) beginnt einen Abschnitt; sie wird
   // ausgeblendet, ihr Text ist die Beschriftung der Pille (kürzer: SEC_PILL). Gezeigt wird nur der gewählte Abschnitt, damit
   // jeder Ordner auf eine Seite passt; mit nur einem Abschnitt gibt es keine Pillen. Gezeichnet wird vorher alles (Diagramme
-  // brauchen die Breite), danach werden die anderen ausgeblendet. Die Wahl merkt sich window.sidebarSec je Ordner; ein
-  // Abschnitt mit [data-hinweis] (Aktuell) bekommt einen roten Punkt. Erklärungen aus dem Glossar, die an den früheren
+  // brauchen die Breite), danach werden die anderen ausgeblendet. Die Wahl merkt sich window.sidebarSec je Ordner.
+  // Erklärungen aus dem Glossar, die an den früheren
   // Überschriften hingen, hängen jetzt an der Pille (SEC_GL, data-gl, glossar_daten.js), beim Reiter Politik an der Legende (spiel/politik.js).
   // Höchstens eine Pillenebene (Dez. 2026): Hat ein Abschnitt selbst Ansichten (SEC_SUB), stehen sie als eigene Pillen in derselben
   // Leiste statt als zweite Pillenreihe im Abschnitt. Eine solche Pille wählt den Abschnitt und setzt window[key] auf ihre Ansicht;
@@ -75,10 +74,9 @@
       var pills = [];
       secs.forEach(function(sec, i) {
           var sub = SEC_SUB[sec.name];
-          var hinweis = sec.els.some(function(el) { return el.matches('[data-hinweis]') || el.querySelector('[data-hinweis]'); });
-          if (!sub) { pills.push({sec: i, label: SEC_PILL[sec.name] || sec.name, title: SEC_PILL[sec.name] ? sec.name : '', gl: SEC_GL[sec.name], hinweis: hinweis}); return; }
-          sub.views.forEach(function(v, j) {
-              pills.push({sec: i, sub: sec.name, view: v[0], label: v[1], title: secs.length > 1 ? sec.name + ': ' + v[1] : '', hinweis: hinweis && j == 0});
+          if (!sub) { pills.push({sec: i, label: SEC_PILL[sec.name] || sec.name, title: SEC_PILL[sec.name] ? sec.name : '', gl: SEC_GL[sec.name]}); return; }
+          sub.views.forEach(function(v) {
+              pills.push({sec: i, sub: sec.name, view: v[0], label: v[1], title: secs.length > 1 ? sec.name + ': ' + v[1] : ''});
           });
       });
       if (pills.length < 2) return;
@@ -92,7 +90,6 @@
           b.setAttribute('role', 'tab');
           b.dataset.sec = p.sec;
           if (p.sub) { b.dataset.sub = p.sub; b.dataset.view = p.view; }
-          if (p.hinweis) b.classList.add('hinweis');
           b.onclick = function() {
               var sub = p.sub && SEC_SUB[p.sub];
               var gleich = (window.sidebarSec[tab] || 0) == p.sec;

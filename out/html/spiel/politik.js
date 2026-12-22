@@ -102,7 +102,8 @@
           var breit = facs.map(function(f) { return Math.max(64, frei * (Q[f[0] + '_strength'] || 0) / summe); });
           var ueber = breit.reduce(function(a, b) { return a + b; }, 0) - frei, luft = breit.reduce(function(a, b) { return a + b - 64; }, 0) || 1;
           var x0 = 0;
-          html = '<div class="pol_kraefte">' + facs.map(function(f, i) {
+          var gesamt = grpDis(Q.dissent_percent || 0);
+          html = '<p>Innerparteilicher Unmut: ' + grpWord(gesamt[1], gesamt[2]) + '</p><div class="pol_kraefte">' + facs.map(function(f, i) {
               var h = (Q.fac_hist || {})[f[0]] || [], d = h.length >= 2 ? h[h.length - 1] - h[0] : 0; // Veränderung über die letzten Monate, ab einem Prozentpunkt
               var dis = grpDis(Q[f[0] + '_dissent'] || 0), b = breit[i] - ueber * (breit[i] - 64) / luft;
               facPos[f[0]] = {x: x0, b: b};

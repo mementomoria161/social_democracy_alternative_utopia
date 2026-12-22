@@ -643,10 +643,13 @@ body.dark-mode .poll_stack .union {
 }
 /* Bundesregierung (Szene status.government): Aufmacher mit der Kanzlerschaft auf einer Fläche in Parteifarbe, darunter das Kabinett als
    Porträtkacheln mit Namensband in der Farbe der Partei, abgesetzt die Staatsspitze. Maße nach Fensterhöhe, damit alles auf eine Seite passt */
+/* Rolle und Koalitionskonflikte über dem Aufmacher: eng gesetzt, damit die Seite nicht scrollt */
+#qualities p:has(~ #regierung_view) { margin: 0 0 0.2em; text-indent: 0; line-height: 1.25; }
+#qualities p:has(+ #regierung_view) { margin: 0; }
 .reg { --kachel-h: clamp(52px, 22vh - 101px, 104px); text-indent: 0; line-height: 1.2; }
 .reg_foto { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 1.6em; font-weight: 700; }
 .reg_foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.reg_kanzler { display: grid; grid-template-columns: 34% minmax(0, 1fr); min-height: clamp(118px, 40vh - 155px, 210px); }
+.reg_kanzler { display: grid; grid-template-columns: 34% minmax(0, 1fr); min-height: clamp(118px, 40vh - 176px, 210px); }
 .reg_kanzler > div:last-child { display: flex; flex-direction: column; min-width: 0; padding: 0.8em 1em 0.9em; }
 .reg_titel { font: 400 clamp(1.8em, 5.4vh, 3em)/1 var(--titel, var(--sans)); text-transform: uppercase; margin: 0.12em 0 auto; overflow-wrap: anywhere; }
 .reg_koalition { font-size: 1.15em; font-weight: 700; margin-bottom: 0.45em; }
@@ -670,7 +673,7 @@ body.dark-mode .poll_stack .union {
 }
 @media screen and (max-height: 780px) { /* niedrige Fenster: Staatsspitze ohne Fotos, der Platz geht ans Kabinett */
   .reg { --kachel-h: clamp(66px, 22vh - 86px, 104px); }
-  .reg_kanzler { min-height: clamp(112px, 40vh - 163px, 210px); }
+  .reg_kanzler { min-height: clamp(112px, 40vh - 184px, 210px); }
   .reg_kanzler > div:last-child { padding: 0.5em 1em 0.6em; }
   .reg_staat { margin-top: 0.4em; padding-top: 0.4em; }
   .reg_staat > div { display: block; }
@@ -945,6 +948,7 @@ header {
   font: 500 13.5px var(--sans);
 }
 #lage[hidden] { display: none; }
+.lage_wahl { white-space: nowrap; font-weight: 700; }
 .lage_monat {
   position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 12px; cursor: pointer; outline: none;
   border: 1px solid var(--de-gold); border-radius: 999px; color: var(--de-gold);
@@ -1322,7 +1326,7 @@ body { --side-small: 0.85em; } /* --viz-font: je Design */
 @media screen and (min-width: 1024px) {
   body {
     --ordner-steg: 14px; /* --ordner-w (Breite), --ordner-reihe (Höhe), --ordner-luecke (Abstand): je Design */
-    --ordner-b: max(420px, 40vw, calc(7 * var(--ordner-w) + 6 * var(--ordner-luecke))); /* nie schmaler als die sieben Ordner */
+    --ordner-b: max(420px, 40vw, calc(6 * var(--ordner-w) + 5 * var(--ordner-luecke))); /* nie schmaler als die sechs Ordner */
   }
   #mid_panel { grid-template-columns: minmax(0, 1fr); }
   #mid_panel > .background, #stage { grid-column: 1; }
@@ -1386,10 +1390,6 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 .sec_pills { display: flex; flex-wrap: wrap; }
 .sec_pills:empty { display: none; } /* nur ein Abschnitt (Haushalt) */
 .sec_pills button { position: relative; }
-.sec_pills button.hinweis::after { /* etwas los im Abschnitt (Aktuell) */
-  content: ""; position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%;
-  background: var(--de-rot); border: 2px solid var(--content-bg-color);
-}
 .sec_pills button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
 #qualities .sec_aus { display: none !important; }
 /* Abschnittsüberschriften der Szene: stehen auf den Pillen */
