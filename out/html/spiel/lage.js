@@ -60,7 +60,7 @@
   };
 
   // ---------- Lageleiste (Dez. 2026, Rückmeldung aus dem ersten Testspiel: Datum und Ressourcen standen nur im Status-Ordner) ----------
-  // Zweite Zeile der Kopfleiste (#lage in index.html, game.css „Lageleiste“): Datum, Zeitleiste vom Spielstart (Nov. 2024) bis zur
+  // Linker Teil der Kopfleiste (#lage in index.html, game.css „Lageleiste“): Datum, Zeitleiste vom Spielstart (Nov. 2024) bis zur
   // Bilanz Ende 2030 (events/bilanz_2030) mit Bundes- und Landtagswahlen, dazu die Ressourcen. Die Marke „heute“ rückt beim Monatswechsel
   // per CSS-Übergang weiter; deshalb wird das Gerüst nur neu gebaut, wenn sich die Wahltermine ändern.
   // Symbole (Strichzeichnung im 24er-Raster): Münzstapel = Parteiressourcen, Häkchen im Kasten = politisches Kapital,
@@ -99,8 +99,8 @@
           box.setAttribute('data-key', key);
           var years = '';
           for (var y = 2025; y <= 2030; y++) years += '<span class="zl_jahr" style="left:' + lagePos(y, 1) + '%">' + y + '</span>';
-          // links die Ressourcen, rechts daneben der Monat; die Zeitleiste klappt beim Überfahren (oder Antippen) des Monats auf
-          box.innerHTML = '<div class="lage_res"></div>' +
+          // ganz links der Monat, daneben die Ressourcen; die Zeitleiste klappt beim Überfahren (oder Antippen) des Monats auf
+          box.innerHTML =
               '<div class="lage_monat" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false"' +
               ' onclick="if (event.target.closest(\'.lage_pop\')) return; this.classList.toggle(\'offen\'); this.setAttribute(\'aria-expanded\', this.classList.contains(\'offen\'));"' +
               ' onmouseleave="this.classList.remove(\'offen\'); this.setAttribute(\'aria-expanded\', \'false\');">' +
@@ -110,7 +110,8 @@
                   return '<span class="zl_mark ' + k.k + '" style="left:' + lagePos(k.y, k.m) + '%" tabindex="0" data-tip="' + grpEsc(k.t) + '"></span>';
               }).join('') +
               '<span class="zl_jetzt"></span></div>' +
-              '<p class="lage_pop_note"><span class="zl_legende btw"></span> Bundestagswahl <span class="zl_legende ltw"></span> Landtagswahl</p></div></div>';
+              '<p class="lage_pop_note"><span class="zl_legende btw"></span> Bundestagswahl <span class="zl_legende ltw"></span> Landtagswahl</p></div></div>' +
+              '<div class="lage_res"></div>';
       }
       var now = lagePos(Q.year, Q.month || 1);
       var datum = box.querySelector('.lage_datum');

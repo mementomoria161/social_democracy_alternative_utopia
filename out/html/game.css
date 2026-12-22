@@ -88,18 +88,6 @@ header {
 #header-links a {
   padding-right: 1em;
 }
-header h1 {
-  display: inline-block;
-  font-weight: normal;
-  margin: 0;
-  font-size: 1em;
-  /* readable over the map background */
-  background-color: var(--bg-color);
-  padding: 0 0.4em;
-}
-header h1 {
-  font-weight: bold;
-}
 
 .button-image {
     vertical-align:-0.25em;
@@ -940,26 +928,23 @@ header {
   background-color: var(--content-bg-color); border-bottom: 1px solid var(--card-border-color);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
-header h1 { background: none; padding: 0; margin: 0; }
-header h1 { font: 700 22px/1.2 var(--sans); }
 #header-links {
-  order: 3; margin: 0 0 0 auto; padding: 0; float: none; box-shadow: none; background: none;
+  margin: 0 0 0 auto; padding: 0; float: none; box-shadow: none; background: none;
   font: 500 13.5px var(--sans);
 }
 #header-links a { color: var(--text-color); padding: 0 0 0 18px; }
 #header-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Lageleiste (Dez. 2026, drawLage und markCardCosts in spiel/karten.js): in der Kopfleiste rechts vor „Speichern/Laden“ die
-   Ressourcen als Pillen, daneben der Monat. Überfahren, Fokus oder Antippen des Monats klappt darunter die Zeitleiste auf
+/* Lageleiste (Dez. 2026, drawLage und markCardCosts in spiel/karten.js): in der Kopfleiste ganz links der Monat, daneben die
+   Ressourcen als Pillen; rechts stehen nur Speichern/Laden und Einstellungen. Überfahren, Fokus oder Antippen des Monats klappt darunter die Zeitleiste auf
    (Nov. 2024 bis Dez. 2030, Bundestagswahlen als Raute, Landtagswahlen als Punkt, „heute“ als Marke in Linkfarbe, die beim
    Monatswechsel weiterrückt). Dieselben Symbole stehen als Kostenmarke oben rechts auf den Handkarten. */
 #lage {
-  order: 2; flex: none; display: flex; align-items: center; gap: 14px; align-self: center;
-  margin: 0 0 0 auto; padding: 0;
+  flex: none; display: flex; align-items: center; gap: 14px; align-self: center;
+  margin: 0; padding: 0;
   font: 500 13.5px var(--sans);
 }
 #lage[hidden] { display: none; }
-#header-links { margin-left: 22px; } /* #lage steht davor (order), schiebt beides nach rechts */
 .lage_monat {
   position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 12px; cursor: pointer; outline: none;
   border: 1px solid var(--de-gold); border-radius: 999px; color: var(--de-gold);
@@ -1026,11 +1011,14 @@ header h1 { font: 700 22px/1.2 var(--sans); }
 .cc_teil .lage_icon { width: 14px; height: 14px; }
 .cc_teil.knapp { background: var(--content-bg-color); color: var(--viz-bad); border-color: var(--viz-bad); }
 @media screen and (max-width: 1023px) {
-  #lage { order: 4; flex: 1 0 100%; justify-content: space-between; margin: 6px 0 -2px; }
-  #header-links { margin-left: auto; }
   .lage_res { gap: 6px; }
 }
 @media screen and (max-width: 700px) {
+  /* zwei Zeilen: oben Monat und Symbole, darunter die Ressourcen */
+  header { align-items: center; }
+  #lage { display: contents; }
+  .lage_res { order: 1; flex: 1 0 100%; font: 500 13.5px var(--sans); }
+  .lage_monat { font-family: var(--sans); }
   .lage_rn { display: none; }
   .lage_r { padding: 2px 9px 2px 6px; gap: 4px; }
   .lage_datum { font-size: 14px; }
@@ -1086,8 +1074,6 @@ body.hand-view #stage { overflow: hidden; }
   #tools_wrapper { border-right: 0; box-shadow: none; }
   body:not(.view-info) #tools_wrapper, body.view-info #stage { display: none; }
   header { padding: 8px 16px; gap: 2px 14px; }
-  header h1 { font-size: 18px; }
-  #header-links a { padding-left: 14px; }
   /* Reiter und Pillen stehen fest, nur der Inhalt scrollt */
   #tools_wrapper { overflow: hidden; }
   .tools, .tools.left, body.dark-mode .tools { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 0; }
@@ -1116,9 +1102,6 @@ body.hand-view #stage { overflow: hidden; }
 }
 @media screen and (max-width: 700px) {
   body { --cw: 108px; --ch: 162px; --fan-step: 5deg; --fan-r: 650px; }
-  header h1 { font-size: 16px; }
-  #header-links { margin-left: 0; font-size: 13px; }
-  #header-links a { padding: 0 14px 0 0; }
   .card.played { --cw: 110px !important; --ch: 160px !important; font-size: 1em; }
 }
 
@@ -1412,18 +1395,10 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 /* Abschnittsüberschriften der Szene: stehen auf den Pillen */
 #qualities h1.sec_kopf, #qualities > p:empty { display: none; } /* leere Absätze entstehen um die HTML-Blöcke der Szene */
 
-/* Kopfleiste ab 1024 px als Raster: links der Titel, rechts Lageleiste und die Symbole für Speichern/Laden
-   und Einstellungen (index.html, Name im Tooltip).
+/* Kopfleiste ab 1024 px: links Monat und Ressourcen, rechts die Symbole für Speichern/Laden und Einstellungen
+   (index.html, Name im Tooltip).
    Unter 1440 px tragen die Ressourcen-Pillen nur Symbol und Wert (Name im Tooltip). */
-@media screen and (min-width: 1024px) {
-  header {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
-    gap: 0 26px; padding: 10px 28px 10px;
-  }
-  header h1 { grid-column: 1; }
-  #lage { grid-column: 2; margin: 0; }
-  #header-links { grid-column: 3; margin: 0; }
-}
+@media screen and (min-width: 1024px) { header { align-items: center; padding: 10px 28px 10px; } }
 @media screen and (min-width: 1024px) and (max-width: 1439px) {
   .lage_rn { display: none; }
   .lage_r { padding: 3px 10px 3px 7px; }

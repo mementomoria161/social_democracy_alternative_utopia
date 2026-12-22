@@ -122,7 +122,6 @@
       if (ordner && !zu && newTab == window.statusTab) { window.closeOrdner(); return; }
       var tabButton = document.getElementById(tabId);
       var alt = document.querySelector('.tab_button.active');
-      var altFarbe = alt && getComputedStyle(alt).getPropertyValue('--kachel').trim();
       var umschalten = function() {
           document.body.classList.remove('ordner-zu');
           if (alt) alt.classList.remove('active');
@@ -150,12 +149,6 @@
           return;
       }
       umschalten();
-      // Wechsel bei offenem Fenster: Rahmen und Pillenleiste blenden von der alten in die neue Farbe
-      if (altFarbe) {
-          var blende = {duration: 200, easing: 'ease-out'};
-          document.getElementById('ordner_fenster').animate([{borderColor: altFarbe}, {}], blende);
-          document.getElementById('ordner_pillen').animate([{backgroundColor: altFarbe}, {}], blende);
-      }
   };
 
   window.closeOrdner = function() {

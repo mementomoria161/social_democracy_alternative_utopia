@@ -8,7 +8,7 @@
    - Volle Farbflächen ohne Verlauf, Rundung oder Schlagschatten; das Szenenfenster ist eine weiße Seite im schwarzen Rahmen.
    - Ausnahme sind die Karten: Sie sehen in beiden Designs aus wie Sammelkarten (weiß, abgerundet, eingebettetes Bild; game.css „Spielkarten“).
    - Auswahlmöglichkeiten wie im klassischen Design im umrahmten Kasten. Gelb (Textmarker) heißt bei Pillen und Kopfleiste: gewählt.
-   - Jeder Reiter hat eine eigene Farbe (--kachel), die sein Fenster als Rahmen und Pillenleiste übernimmt. Weiße Schrift hat darauf mindestens 4,5 : 1.
+   - Alle Ordner sind einfarbig anthrazit (--anthrazit), ihr Fenster übernimmt die Farbe als Rahmen und Pillenleiste; gewählt ist, was golden ist.
    Lädt nach game.css und enthält nur, was sich vom anderen Design unterscheidet (siehe AGENTS.md, „Zwei Designs“).
    Umschalten: Einstellungen → Design (menue.js), window.setzeDesign im Kopf von index.html.
    ====================================================================================== */
@@ -24,8 +24,7 @@
 body { --sans: "TeX Gyre Heros Cn", system-ui, -apple-system, "Segoe UI", sans-serif; --serif: "Instrument Serif", Georgia, serif; --titel: "Quaderni", "TeX Gyre Heros Cn", sans-serif; }
 @media screen and (max-width: 700px) { body.hand-view ul.decks { gap: 0.7em; } }
 
-/* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie, Farben wie
-   die Reiter. Eventkarten = Ereignisse im Monat ihres Datums, Partei-/Regierungsangelegenheiten = Aktionskarten. */
+/* Kartenarten (Nov. 2026, data-kat von decorateContent): Rahmen und Marke je Kategorie. Eventkarten = Ereignisse im Monat ihres Datums, Partei-/Regierungsangelegenheiten = Aktionskarten. */
 [data-kat="event"] { --kat: #d0021b; --kat-name: "Ereignis"; }
 [data-kat="partei"] { --kat: #151515; --kat-name: "Partei"; }
 [data-kat="regierung"] { --kat: #1270ab; --kat-name: "Regierung"; }
@@ -34,9 +33,9 @@ body { --viz-font: var(--sans); }
 
 /* ======================================================================================
    Seitenleiste als Ordnerreihe (Dez. 2026, nur ab 1024 px). Die Spielfläche reicht über die ganze Breite. Oben links liegt
-   je Reiter ein farbiger Ordner: dunklere Rückwand mit schräger Lasche, ein Blatt Papier, davor der Deckel mit Symbol und Name.
-   Ein Klick öffnet darunter links ein Fenster (#ordner_fenster, 40 % breit, mindestens 420 px) mit Pillenleiste und Rahmen in der
-   Farbe des Ordners, der Rahmen so dick wie der des Szenenfensters (--rahmen). Eine Bewegung in zwei Teilen: Der Deckel wächst nach unten (.tab_button::before, --ordner-steg), dann
+   je Reiter ein Ordner, alle in Anthrazit: Rückwand mit schräger Lasche, ein Blatt Papier, davor der Deckel mit Symbol und Name.
+   Ein Klick öffnet darunter links ein Fenster (#ordner_fenster, 40 % breit, mindestens 420 px) mit Pillenleiste und Rahmen in
+   derselben Farbe, der Rahmen so dick wie der des Szenenfensters (--rahmen). Eine Bewegung in zwei Teilen: Der Deckel wächst nach unten (.tab_button::before, --ordner-steg), dann
    geht aus genau dieser Breite das Fenster auf (ordnerFenster in spiel/reiter.js); Szenentext und Karten rücken so lange nach rechts.
    Noch einmal auf den Ordner schließt rückwärts (body.ordner-zu, Startzustand).
    ====================================================================================== */
@@ -47,7 +46,7 @@ body { --viz-font: var(--sans); }
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: clamp(3px, 0.35vw, 6px); padding: 0 1px clamp(5px, 0.5vw, 8px);
     font: 600 clamp(10px, 0.82vw, 13.5px)/1 var(--sans); color: #fff;
     background: none; border: 0; border-radius: 0; cursor: pointer; transition: transform 0.18s ease-out;
-    --ruecken: color-mix(in srgb, var(--kachel) 62%, #000); --blatt: calc(var(--lasche) * 0.55);
+    --blatt: calc(var(--lasche) * 0.55);
   }
   /* Umriss mit Lasche; von vorn nach hinten: Deckel, Blatt, Rückwand. Beim Zeigen schaut das Blatt weiter heraus,
      im offenen Ordner ist es weg (es liegt als Fenster darunter). Der Steg zum Fenster ist kein eigenes Teil: Der offene Ordner
@@ -57,21 +56,22 @@ body { --viz-font: var(--sans); }
     content: ""; position: absolute; inset: 0 0 calc(-1 * var(--unten, 0px)); z-index: -1;
     clip-path: polygon(0 0, 40% 0, calc(40% + var(--lasche)) var(--lasche), 100% var(--lasche), 100% 100%, 0 100%);
     background:
-      linear-gradient(var(--kachel), var(--kachel)) 0 calc(var(--lasche) * 2.1) / 100% 100% no-repeat,
+      linear-gradient(var(--anthrazit), var(--anthrazit)) 0 calc(var(--lasche) * 2.1) / 100% 100% no-repeat,
       linear-gradient(#fff, #fff) 50% calc(var(--lasche) * 2.1 - var(--blatt)) / 88% var(--ordner-w) no-repeat,
-      var(--ruecken);
+      var(--anthrazit);
     transition: background-position 0.18s ease-out, bottom 0.12s ease-out;
   }
   .tab_button:hover { background: none; transform: translateY(-4px); --blatt: calc(var(--lasche) * 0.85); }
   .tab_button.active { background: none; --blatt: 0px; --unten: calc(var(--ordner-steg) + 5px); }
   .tab_button.active:hover { transform: none; }
-  /* Symbole als gefüllte Zeichen in index.html (24er-Raster), weiß auf dem Deckel; .aus = in der Deckelfarbe ausgespart */
-  .ordner_icon.voll { display: block; width: calc(var(--ordner-w) * 0.34); height: calc(var(--ordner-w) * 0.34); fill: currentColor; stroke: none; }
-  .ordner_icon .aus { fill: none; stroke: var(--kachel); stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: miter; }
-  .ordner_icon .dick { stroke-width: 2.1; stroke-linecap: butt; }
-  .ordner_icon .vorn { stroke: var(--kachel); stroke-width: 1.6; paint-order: stroke; }
+  /* Symbole als feine Strichzeichnung in index.html (48er-Raster), weiß auf dem Deckel; .voll = kleine gefüllte Fläche */
+  .ordner_icon.fein {
+    display: block; width: calc(var(--ordner-w) * 0.4); height: calc(var(--ordner-w) * 0.4);
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ordner_icon.fein .voll { fill: currentColor; }
   #qualities { padding: 1.1em 1.4em 1.2em; }
-  #ordner_fenster { border: var(--rahmen) solid var(--kopf); }
+  #ordner_fenster { border: var(--rahmen) solid var(--anthrazit); }
   body.dark-mode #ordner_fenster { outline: 1px solid var(--card-border-color); }
 }
 
@@ -102,27 +102,21 @@ body.dark-mode {
 .sec_pills button { font: 500 0.92em/1.2 var(--sans); padding: 0.4em 0.6em; border: 0; border-radius: 0; cursor: pointer; background: none; color: #fff; }
 .sec_pills button:hover { box-shadow: inset 0 -2px 0 var(--de-gold); }
 .sec_pills button.active { background: var(--de-gold); color: var(--de-schwarz); font-weight: 700; }
-.sec_pills button.hinweis::after { border-color: var(--kopf); }
+.sec_pills button.hinweis::after { border-color: var(--anthrazit); }
 .sec_pills button:focus-visible { outline-color: #fff; }
 .sec_pills {
-  gap: 2px 4px; padding: 0.3em 0.8em 0.6em; background: var(--kopf);
+  gap: 2px 4px; padding: 0.3em 0.8em 0.6em; background: var(--anthrazit);
 }
 
-#main_tab { --kachel: #151515; --ruecken: #4a4a4a; } #government_tab { --kachel: #d0021b; } #haushalt_tab { --kachel: #b84a00; } #poll_tab { --kachel: #1270ab; }
-#paramilitary_tab { --kachel: #6b2c91; } #econ_tab { --kachel: #0b5c66; } #klima_tab { --kachel: #2f7d32; }
-.tools { --kopf: #151515; }
-.tools:has(#government_tab.active) { --kopf: #d0021b; } .tools:has(#haushalt_tab.active) { --kopf: #b84a00; }
-.tools:has(#poll_tab.active) { --kopf: #1270ab; } .tools:has(#paramilitary_tab.active) { --kopf: #6b2c91; }
-.tools:has(#econ_tab.active) { --kopf: #0b5c66; } .tools:has(#klima_tab.active) { --kopf: #2f7d32; }
 .tab_button { font-family: var(--sans); }
 
 /* Seite */
-body { --rahmen: 6px; } /* Szenenfenster und Ordnerfenster */
+body { --rahmen: 6px; --anthrazit: #4a4a4a; } /* Szenenfenster und Ordnerfenster */
 #content { border: var(--rahmen) solid var(--de-schwarz); box-shadow: none; padding: 1.5em 1.7em 1.6em; font-family: var(--serif); }
 body.dark-mode { color-scheme: dark; }
 body.dark-mode:not(.hand-view) #content { outline: 1px solid var(--card-border-color); }
 #content p { text-indent: 0; }
-#content h1, header h1, .fach_kopf h3 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; word-spacing: 0.06em; text-shadow: none; }
+#content h1, .fach_kopf h3 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; word-spacing: 0.06em; text-shadow: none; }
 #qualities h1 { font-family: var(--sans); text-transform: none; letter-spacing: 0; text-shadow: none; }
 #content h1 { font-size: 2.1em; font-weight: 400; line-height: 1.12; margin: 1.4em 0 0.7em; text-wrap: balance; hyphens: auto; -webkit-hyphens: auto; }
 #content h1:first-child { margin-top: 0.3em; }
@@ -149,7 +143,6 @@ body.hand-view .pinned-text-description, body.hand-view .deck-info {
 /* Kopfleiste */
 .fach_kopf h3 { font-size: 32px; }
 .stand h4 { font-family: var(--serif); }
-@media screen and (min-width: 1024px) { header h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 .lage_res { gap: 0; }
 #lage { font-size: 12.5px; }
 .lage_r { background: none; border: 0; border-radius: 0; padding: 2px 13px; }
@@ -168,14 +161,13 @@ body.hand-view .pinned-text-description, body.hand-view .deck-info {
 body.dark-mode .titel .titel-zusatz { color: var(--de-gold); }
 
 @media screen and (max-width: 1023px) {
-  .tab_button.active { background: var(--kachel); color: #fff; }
+  .tab_button.active { background: var(--anthrazit); color: #fff; }
   .tab_container { scrollbar-width: none; }
   .lage_r { padding: 2px 10px; }
-  .lage_r:first-child { padding-left: 0; }
   #content { padding: 1.2em 1.1em 1.3em; }
 }
 @media screen and (max-width: 700px) {
-  header h1 { font-size: min(4.4vw, 19px); } /* eine Zeile mit den Symbolen */
+  .lage_r:first-child { padding-left: 0; }
   .card-title { font-size: 0.8em; }
   .card-cost .cc_teil { font-size: 11px; }
 }
