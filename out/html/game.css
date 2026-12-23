@@ -1513,20 +1513,26 @@ body:has(#hilfe[style*="block"]) #view_toggle { display: none; } /* am Handy: di
 .hn text { fill: #fff; font: 500 14px var(--sans); cursor: default; }
 .hl { display: inline-block; width: 22px; height: 5px; margin: 0 6px 0 0; vertical-align: 0.2em; background: var(--viz-pos); }
 .hl.neg { margin-left: 14px; background: var(--viz-neg); }
-/* Ursachen: Name, Verlauf, Stand */
-.hu summary { display: grid; grid-template-columns: minmax(0, 1fr) 160px 56px 110px 20px; }
-.hu_f { width: 100%; height: 34px; }
-.hu summary b { text-align: right; font-size: 20px; font-variant-numeric: tabular-nums; }
-.hu summary small { font-weight: 400; font-size: 13px; }
-.hu_t { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-.hu_t h5 { margin-top: 10px; }
+/* Ursachen: Name, Verlauf, Stand, darunter der Regler („Was wäre, wenn?“); rechts bleibt das Ergebnis beim Scrollen stehen */
+.hw { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+.hu_z { padding: 4px 0 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+.hu .hu_k { display: grid; grid-template-columns: minmax(0, 1fr) 90px 56px 96px 20px; gap: 0 12px; align-items: center; width: 100%; min-height: 44px; padding: 4px; border: 0; background: none; color: #fff; text-align: left; font: 600 15px/1.3 var(--sans); }
+.hu .hu_k:hover { background: rgba(255, 255, 255, 0.08); }
+.hu_k::after { content: '+'; text-align: center; font: 400 24px/1 var(--sans); color: var(--de-gold); }
+.hu_k[aria-expanded="true"]::after { content: '−'; }
+.hu_f { grid-column: 2; width: 100%; height: 30px; }
+.hu_k b { grid-column: 3; text-align: right; font-size: 19px; font-variant-numeric: tabular-nums; }
+.hu_k small { font-weight: 400; font-size: 13px; }
+.hu_z.anders b { color: var(--de-gold); }
+.hu_z input { display: block; box-sizing: border-box; width: calc(100% - 8px); margin: 2px 4px 0; accent-color: var(--de-gold); }
+.hu_t { padding: 0 4px 8px; }
+.hu_t h5 { margin-top: 16px; }
 .hu_t .hb_z { grid-template-columns: minmax(90px, 1.3fr) minmax(0, 1fr) 40px; }
-/* Was wäre, wenn */
-.hw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; align-items: start; }
-.hw_s label { display: grid; grid-template-columns: 1fr auto; margin: 0 0 12px; font-size: 14px; }
-.hw_s output { font-weight: 700; font-variant-numeric: tabular-nums; }
-.hw_s input { grid-column: 1 / -1; width: 100%; margin: 6px 0 0; accent-color: var(--de-gold); }
-.hw_e .hb_z { grid-template-columns: 80px minmax(0, 1fr) 92px; min-height: 36px; }
+.hw_e { position: sticky; top: 0; background: var(--de-schwarz); }
+.hw_e h5 { margin-top: 12px; }
+.hw_e .hb_z { grid-template-columns: 64px minmax(0, 1fr) 84px; min-height: 34px; }
+.hw_z { margin-top: 14px; }
+.hw_z:disabled { opacity: 0.45; cursor: default; }
 /* Entscheidungen der Parteien */
 .hilfe_text .hv { max-width: none; margin: 0; padding: 0; list-style: none; }
 .hv li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 16px; }
@@ -1546,9 +1552,15 @@ body:has(#hilfe[style*="block"]) #view_toggle { display: none; } /* am Handy: di
   .hk_s + .hk_s::before { content: '↓'; left: 50%; top: -14px; }
   .hilfe_text .hs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hb_z { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 68px; gap: 0 10px; }
-  .hu summary { grid-template-columns: minmax(0, 1fr) 44px 20px; }
-  .hu summary .hu_f, .hu summary small { display: none; }
-  .hu_t, .hw { grid-template-columns: minmax(0, 1fr); }
+  .hw { grid-template-columns: minmax(0, 1fr); }
+  .hu .hu_k { grid-template-columns: minmax(0, 1fr) 56px 90px 20px; }
+  .hu_f { display: none; }
+  .hu_k b { grid-column: 2; }
+  .hw_e { order: -1; z-index: 1; padding-bottom: 10px; }
+  .hw_e h5 { margin: 6px 0 2px; }
+  .hw_e .hb_z { min-height: 22px; }
+  .hw_e .hb_leg { display: none; }
+  .hw_z { margin-top: 6px; }
   .hv li { grid-template-columns: minmax(0, 1fr); }
 }
 

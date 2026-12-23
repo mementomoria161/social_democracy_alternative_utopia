@@ -7,7 +7,7 @@
 // WICHTIG: Die Zahlen hier sind von Hand aus dem Code übernommen. Wer eine Formel ändert, ändert auch den Text hier.
 //
 // Neues Thema: HILFE.add({id, titel, kern, bild(Q), nachher(Q, el, zeige), werte(Q), text(Q), code}) und die id in GRUPPEN eintragen.
-//   kern     ein Satz: das Wichtigste
+//   kern     ein Satz: das Wichtigste (Text oder Funktion von Q)
 //   bild     HTML der Grafik (HILFE.balken, HILFE.zahlen oder eigenes); nachher bindet Klicks oder zeichnet mit VIZ
 //   text     Fragen mit frage(…), jede ein Absatz zum Aufklappen
 //   werte    Liste [Name, Wert, Quality-Name]; code: Fundstellen
@@ -49,7 +49,7 @@
   var zahlen = function(z) { return '<div class="hz">' + z.map(function(x) { return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>'; };
   Object.assign(HILFE, {num: num, plus: plus, pct: pct, frage: frage, liste: liste, tabelle: tabelle, balken: balken, zahlen: zahlen, GRUPPEN_NAMEN: GRUPPEN});
   // Reihenfolge und Gliederung der Themen links
-  var REIHE = [['Überblick', ['ueberblick', 'monat']], ['Umfragen', ['warum', 'ursachen', 'afd', 'wenn', 'parteien', 'wirklichkeit', 'umfragen', 'kampagnen']],
+  var REIHE = [['Überblick', ['ueberblick', 'monat']], ['Umfragen', ['warum', 'ursachen', 'afd', 'parteien', 'wirklichkeit', 'umfragen', 'kampagnen']],
       ['Wahl und Regierung', ['wahl', 'konflikte', 'ressourcen']], ['Das Land', ['wirtschaft', 'branchen', 'migration', 'klima']],
       ['Die Partei', ['stroemungen', 'richtung', 'gruppen']], ['Entwicklung', ['entwicklung']]];
   var gruenrot = function(v) { return v >= 0 ? 'var(--viz-pos)' : 'var(--viz-neg)'; };
@@ -61,7 +61,7 @@
           var k = function(id, titel, text) { return '<button type="button" data-thema="' + id + '"><b>' + titel + '</b><span>' + text + '</span></button>'; };
           return '<div class="hk"><div class="hk_s">' + k('monat', 'Karten', 'ein Zug, ein Monat') + '</div><div class="hk_s">' +
               k('wirtschaft', 'Wirtschaft', pct(Q.unemployed) + ' arbeitslos') + k('klima', 'Klima', num(Q.cl_total, 0) + ' Mio. t im Jahr') + k('migration', 'Migration', 'Problem für ' + pct(Q.mig_sal, 0)) +
-              k('stroemungen', 'Partei', pct(100 * (Q.dissent || 0), 0) + ' Unmut') + '</div><div class="hk_s">' + k('ursachen', 'Ursachen', 'zehn Kräfte ziehen an den Parteien') +
+              k('stroemungen', 'Partei', pct(100 * (Q.dissent || 0), 0) + ' Unmut') + '</div><div class="hk_s">' + k('ursachen', HILFE.ursachenZahl().replace(/^./, function(c) { return c.toUpperCase(); }) + ' Ursachen', 'bewegen die Umfragen') +
               k('parteien', 'Andere Parteien', 'handeln nach eigenen Regeln') + '</div><div class="hk_s">' + k('warum', 'Umfragen', Q.pp_name + ' ' + pct(window.pollNow(Q).spd)) + '</div><div class="hk_s">' +
               k('wahl', 'Bundestagswahl', 'in ' + num((Q.next_election_time || 0) - (Q.time || 0), 0) + ' Monaten') + '</div></div>';
       },
@@ -241,7 +241,7 @@
       text: function() {
           return frage('Wie wird die Bedeutung des Themas berechnet?', '<p><code>13 + 0,105 × Asylerstanträge (Tsd. im Jahr) − Arbeitslosigkeit über 7 % + Debatte</code></p>',
                   'Das gilt im ganzen Spiel. Die Zahl der Anträge folgt bis Herbst 2026 der Weltlage (BAMF) und pendelt sich dann bei 71 000 im Jahr ein. Die Debatte kommt aus Karten, Ereignissen und Vorstößen anderer Parteien und klingt um 8 % im Monat ab.') +
-              frage('Was bewirkt sie?', 'Je wichtiger das Thema, desto stärker die AfD, desto schwächer Grüne und Linke. Lässt es nach, geht auch die Wirkung zurück. Den Unterschied kannst du unter „Was wäre, wenn?“ ausprobieren.') +
+              frage('Was bewirkt sie?', 'Je wichtiger das Thema, desto stärker die AfD, desto schwächer Grüne und Linke. Lässt es nach, geht auch die Wirkung zurück. Den Unterschied kannst du unter „Die Ursachen“ mit dem Regler ausprobieren.') +
               frage('Hilft ein härterer Kurs?', 'Beim Thema selbst nicht: Wer ständig darüber redet, hält es oben. Der Dänische Kurs der SPD hebt es dauerhaft um etwa 2,5 Punkte.') +
               frage('Kann eine neue Fluchtbewegung kommen?', 'In 45 % der Spiele, zwischen 2027 und 2029. Das Jahr wird beim Spielstart ausgewürfelt (<code>mig_crisis_year</code>).');
       }, code: 'post_event.scene.dry (Abschnitt „Migration“), events/fluchtbewegung.scene.dry'});
@@ -373,7 +373,7 @@
           nav.querySelectorAll('button').forEach(function(b) {
               if (b.dataset.thema == t.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
           });
-          text.innerHTML = '<h3>' + t.titel + '</h3><p class="hilfe_kern">' + t.kern + '</p>' + (t.bild ? '<div class="hilfe_bild">' + t.bild(Q) + '</div>' : '') +
+          text.innerHTML = '<h3>' + t.titel + '</h3><p class="hilfe_kern">' + (typeof t.kern == 'function' ? t.kern(Q) : t.kern) + '</p>' + (t.bild ? '<div class="hilfe_bild">' + t.bild(Q) + '</div>' : '') +
               '<div class="hilfe_fragen">' + (t.text ? t.text(Q) : '') + '<details class="hilfe_frage technik"><summary>Werte und Fundstellen im Code</summary><div>' +
               (werte.length ? '<dl class="hilfe_werte">' + werte.map(function(w) { return '<div><dt>' + esc(w[0]) + '</dt><dd>' + esc(w[1]) + '</dd><code>' + esc(w[2]) + '</code></div>'; }).join('') + '</dl>' : '') +
               '<p class="hilfe_code">' + t.code + '</p></div></details></div>';

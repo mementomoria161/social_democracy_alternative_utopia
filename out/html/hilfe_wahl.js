@@ -1,5 +1,5 @@
-// Hilfe rund um das Wahlmodell (Dez. 2026): Warum steht wer wo, Ursachen, AfD, Was wäre wenn, andere Parteien, Vergleich mit der
-// Wirklichkeit. Alle Zahlen kommen aus dem laufenden Spiel: Q.wm und game.WAHL (source/scenes/wahl_data.scene.dry); Aufbau eines
+// Hilfe rund um das Wahlmodell (Dez. 2026): Warum steht wer wo, Ursachen (mit Reglern), AfD, andere Parteien, Vergleich mit der
+// Wirklichkeit. Die Ursachen sind überall dieselben: alle FAKTOREN mit Stand (H.ursachen), nie eine eigene Auswahl oder Anzahl. Alle Zahlen kommen aus dem laufenden Spiel: Q.wm und game.WAHL (source/scenes/wahl_data.scene.dry); Aufbau eines
 // Themas und Bausteine: hilfe.js. Aussehen: „Hilfe“ in game.css.
 (function() {
   'use strict';
@@ -12,7 +12,16 @@
   var namen = function(Q) { return window.SPIEL.pollNames(Q); };
   var parteien = function(Q) { return Q.parties.filter(function(p) { return (Q.wm.s[p] || 0) >= 0.5; }).sort(function(a, b) { return Q.wm.s[b] - Q.wm.s[a]; }); };
   var FEST = {eigen: 'Karten und Ereignisse'};
-  var fname = function(f) { return FEST[f] || wahl().FAKTOREN[f].name; };
+  var fname = function(f) { return FEST[f] || wahl().FAKTOREN[f].name.replace(/:.*/, ''); };
+  // Die Ursachen: alles mit einem Stand. Ohne Stand sind Hürde und Entscheidungen der Parteien; sie heißen in der Hilfe nicht Ursache.
+  var ursachen = H.ursachen = function() { var A = wahl(); return A ? A.TEILE.filter(function(f) { return !A.FAKTOREN[f].ohneStand; }) : []; };
+  var anzahl = H.ursachenZahl = function() { var n = ursachen().length; return ['keine', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'][n] || String(n); };
+  var gross = function(t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+  // Was in einer Grafik fehlt, weil es zu klein ist, wird darunter genannt
+  var ohneWirkung = function(Q, gezeigt) {
+      var f = Object.keys(Q.wm.b).filter(function(x) { return gezeigt.indexOf(x) < 0; });
+      return f.length ? ' Bisher kaum Wirkung: ' + f.map(fname).join('; ') + '.' : '';
+  };
   var MONAT = function(Q, zeit) { var n = Q.year * 12 + Q.month - 1 - (Q.time - zeit); return window.SPIEL.AKTUELL_MONTHS[n % 12] + ' ' + Math.floor(n / 12); };
 
   // Auswahl als Pillen; merkt sich die Wahl je Name
@@ -44,7 +53,7 @@
       };
       return '<div class="hb treppe">' + zeile((W.seit <= 2 ? 'November 2024' : MONAT(Q, W.seit)), von, start, F[p], pct(start), 'summe') +
           zeilen.map(function(z) { return zeile(z[0], z[2], z[3], z[1] > 0 ? 'var(--viz-pos)' : 'var(--viz-neg)', plus(z[1])); }).join('') +
-          zeile('heute', von, heute, F[p], pct(heute), 'summe') + '</div>' + (von ? '<p class="hilfe_leg">Die Skala beginnt bei ' + von + ' %.</p>' : '');
+          zeile('heute', von, heute, F[p], pct(heute), 'summe') + '</div>' + '<p class="hilfe_leg">' + (von ? 'Die Skala beginnt bei ' + von + ' %.' : '') + ohneWirkung(Q, teile.map(function(t) { return t[2]; })) + '</p>';
   };
 
   // Alle Parteien: links die Ursachen, rechts die Parteien; Breite der Bänder = Punkte seit Spielbeginn
@@ -60,9 +69,9 @@
           s += '<path data-p="' + p + '" data-f="' + t[0] + '" d="M270 ' + a + ' C 400 ' + a + ', 430 ' + b + ', 560 ' + b + '" stroke="var(' + (v > 0 ? '--viz-pos' : '--viz-neg') + ')" stroke-width="' + Math.min(16, 1 + 2 * Math.abs(v)).toFixed(1) + '"><title>' + fname(t[0]) + ': ' + N[p] + ' ' + plus(v) + ' Punkte</title></path>';
       }); });
       return '<div class="hn"><svg viewBox="0 0 740 ' + hoehe + '" role="img" aria-label="Welche Ursache welcher Partei nützt oder schadet">' + s +
-          T.map(function(t, i) { return '<text data-f="' + t[0] + '" x="258" y="' + (y(i, T.length) + 5) + '" text-anchor="end">' + fname(t[0]).replace(/:.*/, '') + '</text>'; }).join('') +
+          T.map(function(t, i) { return '<text data-f="' + t[0] + '" x="258" y="' + (y(i, T.length) + 5) + '" text-anchor="end">' + fname(t[0]) + '</text>'; }).join('') +
           P.map(function(p, j) { var b = y(j, P.length); return '<g data-p="' + p + '"><rect x="566" y="' + (b - 9) + '" width="18" height="18" fill="' + F[p] + '"/><text x="594" y="' + (b + 5) + '">' + N[p] + ' ' + num(W.s[p], 0) + ' %</text></g>'; }).join('') +
-          '</svg></div><p class="hilfe_leg"><i class="hl pos"></i>nützt <i class="hl neg"></i>schadet; je breiter, desto mehr Punkte seit Spielbeginn. Auf eine Partei oder Ursache zeigen hebt ihre Bänder hervor.</p>';
+          '</svg></div><p class="hilfe_leg"><i class="hl pos"></i>nützt <i class="hl neg"></i>schadet; je breiter, desto mehr Punkte seit Spielbeginn. Auf eine Partei oder Ursache zeigen hebt ihre Bänder hervor.' + ohneWirkung(Q, T.map(function(t) { return t[0]; })) + '</p>';
   };
   var netzBinden = function(el) {
       el.querySelectorAll('.hn text[data-f], .hn g[data-p]').forEach(function(n) {
@@ -73,7 +82,7 @@
   };
 
   H.add({id: 'warum', titel: 'Warum steht wer wo?',
-      kern: 'Jede Partei startet mit ihrem Umfragewert vom November 2024. Alles, was seitdem passiert ist, lässt sich einzelnen Ursachen zuordnen.',
+      kern: function() { return 'Jede Partei startet mit ihrem Umfragewert vom November 2024. Seitdem bewegen sie ' + anzahl() + ' Ursachen im Land, dazu die Entscheidungen der Parteien, unsere Karten und Ereignisse und die Fünf-Prozent-Hürde.'; },
       bild: function(Q) {
           if (!bereit(Q)) return LEER;
           var N = namen(Q);
@@ -114,42 +123,77 @@
       return '<svg class="hu_f" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="' + farbe + '" stroke-width="2.5" vector-effect="non-scaling-stroke" points="' +
           w.map(function(v, k) { return (160 * k / (w.length - 1)).toFixed(1) + ',' + (31 - 28 * (v - a) / (b - a)).toFixed(1); }).join(' ') + '"/></svg>';
   };
+  // Bereich der Regler
+  var BEREICH = {regierung: [40, 96], wirtschaft: [15, 100], migration: [5, 55], soziales: [20, 85], vertrauen: [30, 85], normal: [5, 85], klima: [10, 80], frieden: [0, 70]};
   H.add({id: 'ursachen', titel: 'Die Ursachen',
-      kern: 'Acht Stimmungen im Land bewegen die Umfragen. Die Linie zeigt, wie sie sich seit Spielbeginn entwickelt haben. Aufklappen zeigt, woraus sie bestehen und was wir tun können.',
+      kern: function() { return gross(anzahl()) + ' Ursachen im Land bewegen die Umfragen. Aufklappen zeigt, woraus sie bestehen und was wir tun können. Mit den Reglern kannst du ausprobieren: Was wäre, wenn? Dein Spiel ändert sich dadurch nicht.'; },
       bild: function(Q) {
           if (!bereit(Q)) return LEER;
-          var A = wahl(), W = Q.wm, N = namen(Q), k = 0;
-          return '<div class="hu">' + A.TEILE.filter(function(f) { return !A.FAKTOREN[f].ohneStand; }).map(function(f) {
-              var F = A.FAKTOREN[f], i = ++k, d = W.x[f] - W.x0[f], farbe = 'var(' + F.farbe + ')';
+          var A = wahl(), W = Q.wm, N = namen(Q);
+          return '<div class="hw"><div class="hu">' + ursachen().map(function(f, i) {
+              var F = A.FAKTOREN[f], x = W.x[f], farbe = 'var(' + F.farbe + ')', v = Math.round(x), r = BEREICH[f] || [v - 30, v + 30];
               var teile = (f == 'regierung' ? W.zufw : f == 'normal' ? W.normw : W.w[f]) || [];
               var wirkung = Q.parties.map(function(p) { return [p, W.b[f][p] || 0]; }).filter(function(x) { return Math.abs(x[1]) >= 0.1; }).sort(function(a, b) { return b[1] - a[1]; });
-              return '<details class="hilfe_frage"><summary><span class="hu_n">' + F.name + '</span>' + funken(Q, i, farbe) + '<b>' + num(W.x[f], 0) + (F.einheit == '%' ? ' %' : '') + '</b><small>' + (Math.abs(d) < 0.5 ? 'wie zu Beginn' : plus(d, 0) + ' seit Beginn') + '</small></summary><div class="hu_t"><div><h5>' +
-                  (f == 'regierung' ? 'Woraus sich die Zufriedenheit ergibt' : 'Woraus sie besteht') + '</h5>' +
+              return '<div class="hu_z"><button type="button" class="hu_k" aria-expanded="false" aria-controls="hu_' + f + '"><span>' + F.name + '</span>' + funken(Q, i + 1, farbe) + '<b></b><small></small></button>' +
+                  '<input type="range" min="' + Math.min(r[0], v) + '" max="' + Math.max(r[1], v) + '" value="' + v + '" data-f="' + f + '" aria-label="' + F.name + '">' +
+                  '<div class="hu_t" id="hu_' + f + '" hidden><h5>' + (f == 'regierung' ? 'Woraus sich die Zufriedenheit ergibt' : 'Woraus sie besteht') + '</h5>' +
                   balken(teile.filter(function(t) { return Math.abs(t[1]) >= 0.05; }).map(function(t) { return {name: t[0], wert: t[1], text: f == 'regierung' || f == 'normal' || teile.length > 1 ? plus(t[1], 0) : num(t[1], 0), farbe: farbe}; })) +
-                  '</div><div><h5>Wem sie bisher nützt und schadet</h5>' + (wirkung.length ? balken(wirkung.map(function(x) { return {name: N[x[0]], wert: x[1], text: plus(x[1]), farbe: x[1] > 0 ? 'var(--viz-pos)' : 'var(--viz-neg)'}; })) : '<p>Noch hat sich wenig bewegt.</p>') +
-                  '<h5>Was wir tun können</h5>' + liste.apply(null, HEBEL[f]) + '</div></div></details>';
-          }).join('') + '</div>';
+                  '<h5>Wem sie bisher nützt und schadet</h5>' + (wirkung.length ? balken(wirkung.map(function(x) { return {name: N[x[0]], wert: x[1], text: plus(x[1]), farbe: x[1] > 0 ? 'var(--viz-pos)' : 'var(--viz-neg)'}; })) : '<p>Noch hat sich wenig bewegt.</p>') +
+                  '<h5>Was wir tun können</h5>' + liste.apply(null, HEBEL[f] || []) + '</div></div>';
+          }).join('') + '</div><div class="hw_e"><h5>Umfragen auf Dauer</h5><div class="hw_b" aria-live="polite"></div><button type="button" class="hw_z">Zurück auf heute</button></div></div>' +
+          '<h5>Was außerdem zählt</h5>' + liste('<b>Entscheidungen der Parteien:</b> siehe „Was die anderen Parteien tun“', '<b>Karten und Ereignisse:</b> bringen oder kosten direkt Stimmen in einzelnen Wählergruppen',
+              '<b>Fünf-Prozent-Hürde:</b> Parteien ohne Fraktion werden weniger wahrgenommen');
+      },
+      nachher: function(Q, el) {
+          if (!bereit(Q)) return;
+          var A = wahl(), W = Q.wm, N = namen(Q), F = farben(Q), jetzt = A.anteile(Q), P = parteien(Q), regler = [].slice.call(el.querySelectorAll('.hu input'));
+          var start = regler.map(function(r) { return r.value; }), zurueck = el.querySelector('.hw_z');
+          var male = function() {
+              var X = {};
+              regler.forEach(function(r, i) {
+                  var f = r.dataset.f, z = r.parentNode, einheit = A.FAKTOREN[f].einheit == '%' ? ' %' : '', d = W.x[f] - W.x0[f], anders = r.value != start[i];
+                  if (anders) X[f] = +r.value;
+                  z.classList.toggle('anders', anders);
+                  z.querySelector('.hu_k b').textContent = r.value + einheit;
+                  z.querySelector('.hu_k small').textContent = anders ? 'heute ' + start[i] + einheit : Math.abs(d) < 0.5 ? 'wie zu Beginn' : plus(d, 0) + ' seit Beginn';
+              });
+              var neu = A.probe(Q, X);
+              el.querySelector('.hw_b').innerHTML = balken(P.map(function(p) {
+                  var d = neu[p] - jetzt[p];
+                  return {name: N[p], wert: neu[p], marke: jetzt[p], farbe: F[p], text: num(neu[p]) + ' <small>' + (Math.abs(d) < 0.05 ? '' : plus(d)) + '</small>'};
+              }), {min: 0, max: 40, marke: 'heute'});
+              zurueck.disabled = !Object.keys(X).length;
+          };
+          regler.forEach(function(r) { r.oninput = male; });
+          zurueck.onclick = function() { regler.forEach(function(r, i) { r.value = start[i]; }); male(); };
+          el.querySelectorAll('.hu_k').forEach(function(b) { b.onclick = function() {
+              var auf = b.getAttribute('aria-expanded') != 'true';
+              b.setAttribute('aria-expanded', auf); b.parentNode.querySelector('.hu_t').hidden = !auf;
+          }; });
+          male();
       },
       text: function() {
           return frage('Warum bekommt mal die Union und mal die AfD den Protest?', 'Ist die Union in der Opposition, sammelt sie Unzufriedene ein. Regiert sie selbst, geht dieser Protest nach und nach zur AfD. Dieselbe Unzufriedenheit nützt der AfD dann deutlich mehr.') +
-              frage('Welche zwei Ursachen fehlen in der Liste?', 'Sie haben keinen Stand, den man messen könnte: die Fünf-Prozent-Hürde, weil Parteien ohne Fraktion weniger wahrgenommen werden, und die Entscheidungen der Parteien selbst.') +
+              frage('Wie genau sind die Regler?', 'Die Rechnung ist dieselbe wie im Spiel. Sie zeigt das Ergebnis, wenn die Ursache lange so bliebe, und jede für sich. Im Spiel hängen sie zusammen: Wirtschaftliche Sorgen machen auch unzufriedener mit der Regierung.') +
               frage('Wie schnell wirkt eine Veränderung?', 'Wähler*innen reagieren verzögert. Jeden Monat kommt rund ein Drittel dessen an, was noch fehlt. Zufriedenheit und Normalisierung bewegen sich langsamer, mit etwa 15 % im Monat. Wer in der Regierung enttäuscht, verliert schnell und gewinnt langsam zurück.') +
               frage('Woher kommen die Stärken?', 'Die Richtung jeder Ursache ist durch Studien und Nachwahlbefragungen belegt. Wie stark sie wirkt, ist geschätzt: so eingestellt, dass dieselben Entscheidungen wie in Wirklichkeit etwa zu denselben Umfragen führen. Eine Messung ist das nicht.');
-      }, werte: function(Q) { return bereit(Q) ? wahl().TEILE.map(function(f) { return [wahl().FAKTOREN[f].name, num(Q.wm.x[f]), 'wm.x.' + f]; }) : []; }, code: CODE});
+      }, werte: function(Q) { return bereit(Q) ? ursachen().map(function(f) { return [fname(f), num(Q.wm.x[f]), 'wm.x.' + f]; }) : []; }, code: 'Regler: WAHL.probe; ' + CODE});
 
   // ---------- AfD ----------
   var quelle = function(url, text) { return '<a href="' + url + '" target="_blank" rel="noopener">' + text + '</a>'; };
-  // Stand der Ursache, wenn sie sich um zehn Punkte zum Guten ändert
-  var BESSER = [['regierung', -10, 'Unzufriedenheit mit der Regierung'], ['wirtschaft', -10, 'Wirtschaftliche Sorgen'], ['migration', -10, 'Migration als Thema'], ['soziales', -10, 'Soziale Sorgen'], ['vertrauen', 10, 'Vertrauen in die Demokratie'], ['normal', -10, 'Normalisierung der AfD']];
+  // Richtung der Besserung um zehn Punkte: nur beim Vertrauen nach oben
+  var besser = function(f) { return f == 'vertrauen' ? 10 : -10; };
   H.add({id: 'afd', titel: 'Warum ist die AfD so stark?',
       kern: 'Es ist nicht eine Ursache, es sind mehrere, die sich gegenseitig verstärken. Fast alle lassen sich durch Politik verändern.',
       bild: function(Q) {
           if (!bereit(Q)) return LEER;
-          var jetzt = wahl().anteile(Q).afd;
-          return '<h5>Woher ihre Punkte kommen</h5>' + treppe(Q, 'afd') + '<h5>Was zehn Punkte Besserung der AfD auf Dauer nähmen</h5>' + balken(BESSER.map(function(b) {
-              var X = {}; X[b[0]] = Q.wm.x[b[0]] + b[1];
-              return {name: b[2] + ' ' + plus(b[1], 0), wert: jetzt - wahl().probe(Q, X).afd, farbe: 'var(--viz-pos)'};
-          }).map(function(z) { z.text = plus(-z.wert); return z; }).sort(function(a, b) { return b.wert - a.wert; }), {min: 0});
+          var jetzt = wahl().anteile(Q).afd, z = ursachen().map(function(f) {
+              var X = {}; X[f] = Q.wm.x[f] + besser(f);
+              return {f: f, name: fname(f) + ' ' + plus(besser(f), 0), wert: jetzt - wahl().probe(Q, X).afd, farbe: 'var(--viz-pos)'};
+          }).sort(function(a, b) { return b.wert - a.wert; }), klein = z.filter(function(x) { return x.wert < 0.1; });
+          return '<h5>Woher ihre Punkte kommen</h5>' + treppe(Q, 'afd') + '<h5>Was zehn Punkte Besserung der AfD auf Dauer nähmen</h5>' +
+              balken(z.filter(function(x) { return x.wert >= 0.1; }).map(function(x) { x.text = plus(-x.wert); return x; }), {min: 0}) +
+              (klein.length ? '<p class="hilfe_leg">Ohne spürbare Wirkung auf die AfD: ' + klein.map(function(x) { return fname(x.f); }).join('; ') + '.</p>' : '');
       },
       text: function() {
           return frage('Liegt es nicht einfach an der Migration?', 'Sie ist für AfD-Wähler*innen das wichtigste Thema, erklärt den Zuwachs aber nicht allein. 2025 und 2026 gab es immer weniger Asylanträge, und trotzdem stieg die AfD weiter. 85 % der Befragten führten ihre Stärke im April 2025 eher auf Unzufriedenheit mit den anderen Parteien zurück, 12 % auf ihre Politik.') +
@@ -165,39 +209,6 @@
                   quelle('https://www.boeckler.de/de/pressemitteilungen-2675-afd-krisen-aengste-benachteiligungsgefuehle-70614.htm', 'WSI, Hans-Böckler-Stiftung 2025: Krisen, Ängste, Benachteiligungsgefühle'),
                   quelle('https://www.cambridge.org/core/journals/political-science-research-and-methods/article/does-accommodation-work-mainstream-party-strategies-and-the-success-of-radical-right-parties/5C3476FCD26B188C7399ADD920D71770', 'Krause, Cohen und Abou-Chadi 2023: Hilft Annäherung?')));
       }, code: CODE});
-
-  // ---------- Was wäre, wenn ----------
-  var SCHIEBER = [['regierung', 40, 96, 'Unzufrieden mit der Regierung'], ['wirtschaft', 15, 100, 'Wirtschaftliche Sorgen'], ['migration', 5, 55, 'Migration als Thema'], ['soziales', 20, 85, 'Soziale Sorgen'], ['vertrauen', 30, 85, 'Vertrauen in die Demokratie'], ['normal', 5, 85, 'Normalisierung der AfD']];
-  H.add({id: 'wenn', titel: 'Was wäre, wenn?',
-      kern: 'Stell die Stimmung im Land selbst ein und sieh, wohin sich die Umfragen auf Dauer bewegen würden. Dein Spiel ändert sich dadurch nicht.',
-      bild: function(Q) {
-          if (!bereit(Q)) return LEER;
-          return '<div class="hw"><div class="hw_s">' + SCHIEBER.map(function(s) {
-              var v = Math.round(Math.max(s[1], Math.min(s[2], Q.wm.x[s[0]])));
-              return '<label><span>' + s[3] + '</span><output>' + v + '</output><input type="range" min="' + s[1] + '" max="' + s[2] + '" value="' + v + '" data-f="' + s[0] + '"></label>';
-          }).join('') + '<button type="button" class="hw_z">Zurück auf heute</button></div><div class="hw_e" aria-live="polite"></div></div>';
-      },
-      nachher: function(Q, el) {
-          if (!bereit(Q)) return;
-          var N = namen(Q), F = farben(Q), jetzt = wahl().anteile(Q), P = parteien(Q), regler = [].slice.call(el.querySelectorAll('.hw input'));
-          var start = regler.map(function(r) { return r.value; });
-          var male = function() {
-              var X = {};
-              regler.forEach(function(r, i) { r.parentNode.querySelector('output').textContent = r.value; if (r.value != start[i]) X[r.dataset.f] = +r.value; });
-              var neu = wahl().probe(Q, X);
-              el.querySelector('.hw_e').innerHTML = balken(P.map(function(p) {
-                  var d = neu[p] - jetzt[p];
-                  return {name: N[p], wert: neu[p], marke: jetzt[p], farbe: F[p], text: num(neu[p]) + ' <small>' + (Math.abs(d) < 0.05 ? '' : plus(d)) + '</small>'};
-              }), {min: 0, max: 40, marke: 'heute'});
-          };
-          regler.forEach(function(r) { r.oninput = male; });
-          el.querySelector('.hw_z').onclick = function() { regler.forEach(function(r, i) { r.value = start[i]; }); male(); };
-          male();
-      },
-      text: function() {
-          return frage('Wie genau ist das?', 'Die Rechnung ist dieselbe wie im Spiel. Sie zeigt das Ergebnis, wenn die Stimmung lange so bliebe, und jede Ursache für sich. Im Spiel hängen sie zusammen: Wirtschaftliche Sorgen machen auch unzufriedener mit der Regierung.') +
-              frage('Wie komme ich im Spiel dorthin?', 'Unter „Die Ursachen“ steht bei jeder Stimmung, welche Karten sie verändern.');
-      }, code: 'WAHL.probe in ' + CODE});
 
   // ---------- Andere Parteien ----------
   H.add({id: 'parteien', titel: 'Was die anderen Parteien tun',
