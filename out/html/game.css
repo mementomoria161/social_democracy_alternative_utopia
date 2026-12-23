@@ -1590,6 +1590,31 @@ body:has(#hilfe[style*="block"]) #view_toggle { display: none; } /* am Handy: di
 }
 #meldung.da { opacity: 1; transform: translate(-50%, 0); }
 
+/* Monatswechsel (spiel/monatswechsel.js): Klappkalender über der Spielfläche (top = Unterkante der Kopfleiste), darunter die
+   Ereigniskarten des Monats, die danach auf die Hand gleiten. Klick oder Taste überspringt. */
+.monatswechsel {
+  position: fixed; inset: 0; z-index: 900; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(20px, 5vh, 52px);
+}
+.mw_grund { position: absolute; inset: 0; background: rgba(236, 236, 236, 0.86); }
+body.dark-mode .mw_grund { background: rgba(12, 12, 12, 0.84); }
+.mw_kalender { position: relative; display: flex; gap: 0.12em; font: 400 min(11vw, 11vh, 92px)/1 var(--titel); text-transform: uppercase; }
+.klapp { position: relative; height: 1.5em; perspective: 16em; }
+.klapp.mw_monat { width: 5em; }
+.klapp.mw_jahr { width: 2.5em; }
+.klapp_h { position: absolute; left: 0; right: 0; height: calc(50% - 1px); overflow: hidden; background: var(--de-schwarz); color: #fff; backface-visibility: hidden; }
+.klapp_h.oben { top: 0; transform-origin: 50% 100%; }
+.klapp_h.unten { bottom: 0; transform-origin: 50% 0; background: #242424; }
+body.dark-mode .klapp_h { background: #5a5a5a; }
+body.dark-mode .klapp_h.unten { background: var(--anthrazit); }
+.klapp_t { position: absolute; left: 0; right: 0; height: 1.5em; line-height: 1.5em; text-align: center; white-space: nowrap; }
+.klapp_h.oben .klapp_t { top: 0; }
+.klapp_h.unten .klapp_t { bottom: 0; }
+.mw_karten { position: relative; display: flex; justify-content: center; }
+.mw_karte { position: relative; flex: none; }
+.mw_karte + .mw_karte { margin-left: 24px; }
+.mw_karte a.card { cursor: pointer; }
+
 body.ohne-bild:not(.titelbild) #mid_panel::before { background: var(--buehne-licht), var(--buehne-grau); }
 body.ohne-bewegung, body.ohne-bewegung * { transition: none !important; }
 

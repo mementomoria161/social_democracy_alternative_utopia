@@ -171,6 +171,7 @@
       document.body.style.setProperty('--rest-n', restN);
       document.body.style.setProperty('--rest-step', Math.min(0.72, 2.2 / Math.max(1, restN - 1)));
       if (hand) flyBack(content); // erst hier: has-resting verschiebt die Hand
+      SPIEL.monatswechsel(content, hand, engine && engine.state && engine.state.qualities); // Klappkalender (monatswechsel.js)
       var sceneId = engine && engine.state && engine.state.sceneId ? String(engine.state.sceneId) : '';
       // Hauptmenü und Vorspiel (Einleitung, Parteiwahl, Chronik, Ende der Ampel) im Vollbild ohne Seitenleiste (game.css „Hauptmenü“)
       var titel = /^root\.start_menu/.test(sceneId);
@@ -284,4 +285,6 @@
           });
       }
   };
+
+  Object.assign(SPIEL, {cardPose: cardPose});
 }());

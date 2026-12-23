@@ -41,7 +41,7 @@
 
     // Spielstände mit alten Szenennamen beim Laden übersetzen (spiel/spielstand.js)
     var origSetState = enginePrototype.setState;
-    enginePrototype.setState = function(state) { return origSetState.call(this, window.SPIEL.uebersetzeStand(state)); };
+    enginePrototype.setState = function(state) { window.SPIEL.monatVergessen(); return origSetState.call(this, window.SPIEL.uebersetzeStand(state)); };
 
     // Engine-Texte (dendrynexus) ins Deutsche übertragen. Die Engine liegt in node_modules (nicht im Repo), deshalb
     // wird hier übersetzt statt dort geändert. Alle Strings: 'Continue...' (engine.js, Standardauswahl, wenn eine Szene
