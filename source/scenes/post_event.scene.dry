@@ -134,6 +134,11 @@ for (var party of Q.parties) {
 }
 
 
+// Kurs und Richtungsbeschlüsse (richtung_data): eine getroffene Wahl wirkt hier auf Stärke und Unmut der Strömungen
+if (!this.game.RICHTUNG) this._runActions(this.game.scenes.richtung_data.onArrival);
+if (Q.linie_eigentum === undefined) this.game.RICHTUNG.init(Q); // alte Spielstände
+if (Q.richtung_wahl) { this.game.RICHTUNG.beschliessen(Q, Q.richtung_wahl); Q.richtung_wahl = ''; }
+
 // set faction strength/dissent to 0
 for (var c of Q.factions) {
     if (Q[c+'_dissent'] < 0) {
@@ -326,6 +331,8 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
     // Tabelle, Treiber und Wirkungen: groups_data.scene.dry (GRP.month).
     if (!this.game.GRP) this._runActions(this.game.scenes.groups_data.onArrival);
     this.game.GRP.month(Q);
+    // Nachwirkung des Kurses und Widersprüche zum Regierungsalltag
+    this.game.RICHTUNG.month(Q);
     // Klima und Energie (Durchgang 4.6): Strommix, Emissionen, Energiepreise (speist energy_price), Prognose, Paris-Budget.
     // Modell und Quellen: climate_data.scene.dry (CLIM.month). Läuft vor der Phillips-Kurve, damit die Energiepreise auf die Inflation wirken.
     if (!this.game.CLIM) this._runActions(this.game.scenes.climate_data.onArrival);
@@ -851,6 +858,8 @@ if (this.ui && this.ui.show_portraits) {
     }
 }
 
+// Rückhalt und Kosten der Richtungsfragen für die nächste Hand (nach allen Änderungen des Monats)
+this.game.RICHTUNG.update(Q);
 !}
 go-to: cards_choice if event_card_due = 1; events_choice if has_event = 1 and event_card_due = 0; main if has_event = 0 and event_card_due = 0 and (difficulty = 0 or difficulty = 1 or hand_size == 3); main.main_easy if has_event = 0 and (difficulty < 0 or hand_size == 4)
 

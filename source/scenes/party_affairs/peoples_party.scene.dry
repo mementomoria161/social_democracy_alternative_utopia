@@ -31,7 +31,7 @@ In Ortsvereinen und Landesverbänden werben wir gegen den Widerstand von SPD-Lin
 @support_peoples_party
 choose-if: (neorevisionist_strength + reformist_strength >= left_strength + center_strength) and peoples_party_support >= 4
 unavailable-subtitle: Der Widerstand ist zu groß.
-on-arrival: neorevisionist_strength += 15; reformist_strength += 15; neorevisionist_dissent -= 10; reformist_dissent -= 10; peoples_party = 1; new_middle_spd -= 10; new_middle_gruene += 4; new_middle_linke += 4; rural_spd += 10; workers_spd += 4; old_middle_spd += 8; rentner_spd += 8; left_dissent += 25; center_dissent += 20; linke_relation -= 10; linke_coalition_dissent += 1; coalition_dissent -= 1; union_relation += 5*(1-dissent); fdp_relation += 5*(1-dissent)
+on-arrival: neorevisionist_strength += 15; reformist_strength += 15; neorevisionist_dissent -= 10; reformist_dissent -= 10; peoples_party = 1; richtung_wahl = "neorevisionist"; new_middle_spd -= 10; new_middle_gruene += 4; new_middle_linke += 4; rural_spd += 10; workers_spd += 4; old_middle_spd += 8; rentner_spd += 8; left_dissent += 15; center_dissent += 12; linke_relation -= 10; linke_coalition_dissent += 1; coalition_dissent -= 1; union_relation += 5*(1-dissent); fdp_relation += 5*(1-dissent)
 achievement: volkspartei
 
 Ein Sonderparteitag beschließt den Kurswechsel: Die SPD will wieder Partei der breiten Mitte sein, von der Pflegekraft bis zum Handwerksmeister, von der Großstadt bis ins Dorf. Die Parteilinke spricht von Verrat, und in den Universitätsstädten treten Mitglieder aus. Aber auf dem Land hört man uns wieder zu.
@@ -48,9 +48,11 @@ Sollen wir den neuen Kurs mit einer Kampagne bekannt machen?
 
 
 @support_peoples_party_hard
-subtitle: Das wird den Unmut in der Partei erhöhen.
+subtitle: Das wird den Unmut in der Partei stark erhöhen. [+ rs_neorevisionist +]
+unavailable-subtitle: [+ rs_neorevisionist +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_neorevisionist
 view-if: (neorevisionist_strength + reformist_strength < left_strength + center_strength) or (peoples_party_support < 4)
-on-arrival: neorevisionist_strength += 10; reformist_strength += 8; peoples_party = 1; new_middle_spd -= 12; new_middle_gruene += 5; new_middle_linke += 5; rural_spd += 10; workers_spd += 2; old_middle_spd += 8; rentner_spd += 8; left_dissent += 40; center_dissent += 40; linke_relation -= 10; linke_coalition_dissent += 1; coalition_dissent -= 1
+on-arrival: resources -= rc_neorevisionist; neorevisionist_strength += 10; reformist_strength += 8; peoples_party = 1; richtung_wahl = "neorevisionist"; new_middle_spd -= 12; new_middle_gruene += 5; new_middle_linke += 5; rural_spd += 10; workers_spd += 2; old_middle_spd += 8; rentner_spd += 8; left_dissent += 25; center_dissent += 25; linke_relation -= 10; linke_coalition_dissent += 1; coalition_dissent -= 1
 achievement: volkspartei
 
 Nach einem erbitterten Parteitag setzen wir den Kurswechsel knapp durch. SPD-Linke und Parteimitte sprechen von Verrat an den eigenen Werten, und in den Universitätsstädten treten Mitglieder aus. Aber die SPD ist nun wieder entschlossen, Volkspartei zu sein.

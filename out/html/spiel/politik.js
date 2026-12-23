@@ -13,6 +13,21 @@
   //   dünn dahinter die Bündnisse und Konflikte der Gruppen untereinander; Kreisgröße = Stärke, Pfeil = Trend.
   // Jede Interessengruppe hat überall ihre eigene Farbe (color in groups_data).
   // Daten und Modell: source/scenes/groups_data.scene.dry (dendryUI.game.GRP), Werte g_/gm_/gr_/ga_<id> und gl_<a>_<b> in den Qualities.
+  // Kurs und Richtungsbeschlüsse über den Strömungen (Daten: source/scenes/richtung_data.scene.dry); Einzelheiten im Tooltip
+  function kursZeile(Q) {
+      var eng = dendryUI.dendryEngine;
+      if (!dendryUI.game.RICHTUNG) eng._runActions(dendryUI.game.scenes.richtung_data.onArrival);
+      var R = dendryUI.game.RICHTUNG, tip = '';
+      var beschl = Object.keys(R.FRAGEN).map(function(k) {
+          var f = R.FRAGEN[k], n = Q['linie_' + f.id];
+          return n ? '<li>' + grpEsc(f.name) + ': <b>' + grpEsc(f[R.partei(Q)][n - 1][0]) + '</b></li>' : '';
+      }).join('');
+      var wider = R.widerspruch(Q).map(function(w) { return '<li>' + grpEsc(w[1]) + ' (' + grpEsc(Q[R.FN[w[0]]]) + ')</li>'; }).join('');
+      tip = (beschl ? '<p>Beschlüsse des Parteitags:</p><ul>' + beschl + '</ul>' : '<p>Der Parteitag hat noch keine Richtungsfrage entschieden.</p>') +
+          (wider ? '<p>Das sorgt für wachsenden Unmut:</p><ul>' + wider + '</ul>' : '');
+      return '<p class="pol_kurs" tabindex="0" data-tip-title="Kurs der Partei" data-tip="' + tip.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">Kurs: <b>' +
+          (Q.ideology ? grpEsc(R.KURSE[R.partei(Q)][Q.ideology].name) : 'offen') + '</b>' + (Q.kurs_fest ? ' (im Grundsatzprogramm)' : '') + '</p>';
+  }
   window.grpSel = null;
   window.grpView = 'groups'; // beim Start die Interessengruppen
   var GRP_FACTIONS = [['left', 'f_left'], ['labor', 'f_labor'], ['center', 'f_center'], ['reformist', 'f_reformist'], ['neorevisionist', 'f_neorev']];
@@ -103,7 +118,7 @@
           anteil.map(function(a, i) { return i; }).sort(function(a, b) { return (anteil[b] - proz[b]) - (anteil[a] - proz[a]); }).slice(0, fehlt).forEach(function(i) { proz[i]++; });
           var x0 = 0;
           var gesamt = grpDis(Q.dissent_percent || 0);
-          html = '<div class="pol_ganz" style="background:' + gesamt[2] + ';color:' + tinte(gesamt[2]) + '"><span class="no-gl"><b>' + partyName.spd + '</b> (Unmut ' + gesamt[1] + ')</span><b>100 %</b></div>' +
+          html = kursZeile(Q) + '<div class="pol_ganz" style="background:' + gesamt[2] + ';color:' + tinte(gesamt[2]) + '"><span class="no-gl"><b>' + partyName.spd + '</b> (Unmut ' + gesamt[1] + ')</span><b>100 %</b></div>' +
               '<div class="pol_kraefte">' + facs.map(function(f, i) {
               var h = (Q.fac_hist || {})[f[0]] || [], d = h.length >= 2 ? h[h.length - 1] - h[0] : 0; // Veränderung über die letzten Monate, ab einem Prozentpunkt
               var dis = grpDis(Q[f[0] + '_dissent'] || 0), b = frei * anteil[i] / 100;

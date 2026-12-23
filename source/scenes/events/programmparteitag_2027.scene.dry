@@ -1,0 +1,65 @@
+title: Das neue Grundsatzprogramm
+subtitle: [+ pp_Full +] schreibt auf, wer sie sein will.
+new-page: true
+tags: eventkarte
+is-pinned-card: true
+card-image: img/parteitag.jpg
+view-if: year = 2027 and month = 11 and programm_2027_seen = 0
+max-visits: 1
+on-arrival: programm_2027_seen = 1
+go-to: linke if player = "linke"; spd if player = "spd"
+
+# Beide Parteien wollen real bis Ende 2027 ein neues Grundsatzprogramm beschließen (SPD: ZDFheute, 01.12.2026; Linke: bis Herbst
+# 2027 mit Mitgliederentscheid, der Freitag und programm.die-linke.de). Der Ausgang ist Fiktion. Mechanik: richtung_data.
+
+= Das neue Grundsatzprogramm
+
+@spd
+# party: spd
+
+Zwanzig Jahre nach Hamburg gibt sich die SPD ein neues Grundsatzprogramm. Aus 111 Thesen ist ein Entwurf geworden, aus dem Entwurf ein Schlachtfeld aus Änderungsanträgen.
+
+[? if ideology != 0 : Seit einiger Zeit steht die Partei für einen erkennbaren Kurs: [+ kurs_name +]. Wird er zum Fundament, oder reicht er nur bis zum nächsten Vorsitz? ?][? if ideology = 0 : Einen gemeinsamen Kurs hat die Partei bis heute nicht. Nun muss sie sich festlegen, oder sie lässt es bleiben. ?]
+
+- @festschreiben
+- @abstimmung
+- @kompromiss
+
+@linke
+# party: linke
+
+Sechzehn Jahre nach Erfurt stimmt die Linke über ein neues Grundsatzprogramm ab, zum Schluss sollen alle Mitglieder entscheiden. Für die meisten von ihnen ist es das erste Programm, an dem sie mitgeschrieben haben.
+
+[? if ideology != 0 : Seit einiger Zeit steht die Partei für einen erkennbaren Kurs: [+ kurs_name +]. Wird er zum Fundament, oder reicht er nur bis zum nächsten Vorstand? ?][? if ideology = 0 : Einen gemeinsamen Kurs hat die Partei bis heute nicht. Nun muss sie sich festlegen, oder sie lässt es bleiben. ?]
+
+- @festschreiben
+- @abstimmung
+- @kompromiss
+
+@festschreiben
+title: Unseren Kurs im Programm verankern.
+subtitle: Er wirkt noch einmal anderthalb Jahre nach. Ein späterer Wechsel wird deutlich teurer.
+view-if: ideology != 0
+on-arrival: kurs_fest = 1; kurs_time = time; left_strength += 4 if ideology = "left"; center_strength += 4 if ideology = "centrist"; labor_strength += 4 if ideology = "labor"; reformist_strength += 4 if ideology = "reformist"; neorevisionist_strength += 4 if ideology = "neorevisionist"
+
+Die Überschrift des ersten Kapitels lautet: [+ kurs_name +]. Wer dagegen war, findet sich in einigen Halbsätzen wieder. Doch alle im Saal wissen, dass man sich von heute an auf diesen Text berufen wird.
+
+(Der Ausgang ist Fiktion.)
+
+@abstimmung
+title: Offen abstimmen lassen, ohne Empfehlung der Führung.
+subtitle: Derzeit am stärksten: [+ staerkste_name +].
+on-arrival: richtung_wahl = staerkster_kurs
+
+Die Führung hält sich zurück, und es wird die spannendste Abstimmung seit Jahren. Am Ende setzt sich die stärkste Strömung durch: [+ staerkste_name +]. Die Unterlegenen applaudieren pflichtschuldig oder gar nicht.
+
+(Der Ausgang ist Fiktion.)
+
+@kompromiss
+title: Einen Kompromiss suchen, mit dem alle leben können.
+subtitle: Beruhigt die Partei, aber wir stehen danach für keinen Kurs mehr.
+on-arrival: ideology = 0; kurs_fest = 0; left_dissent -= 5; center_dissent -= 5; labor_dissent -= 5; reformist_dissent -= 5; neorevisionist_dissent -= 5; new_middle_spd -= 0.5; workers_spd -= 0.5
+
+Das Programm wird mit über neunzig Prozent angenommen. Es enthält jedes Anliegen jeder Strömung, meist im selben Absatz. „Mutlos“, schreibt eine Zeitung, „geschlossen“, schreibt die Pressestelle.
+
+(Der Ausgang ist Fiktion.)

@@ -532,9 +532,9 @@ Obwohl wir vorne liegen, überlassen wir [+ union_leader +] das Kanzleramt. Viel
 @popular_front_coalition
 title: Rot-Grün-Rot
 subtitle: SPD + [+ gruene_name +] + Linke [? if sapd_formed: + Soziale Linke ?] ([+ popular_front_coalition_disp +] %)
-unavailable-subtitle: SPD + [+ gruene_name +] + Linke ([+ popular_front_coalition_disp +] %) – [? if linke_relation < 45 : Unser Verhältnis zur Linken ist zu schlecht. ?][? if gruene_relation < 40 : Unser Verhältnis zu den Grünen ist zu schlecht. ?][? if reformist_strength > 40 : Der Seeheimer Kreis blockiert ein Bündnis mit der Linken. ?]
+unavailable-subtitle: SPD + [+ gruene_name +] + Linke ([+ popular_front_coalition_disp +] %) – [? if linke_relation < 45 : Unser Verhältnis zur Linken ist zu schlecht. ?][? if gruene_relation < 40 : Unser Verhältnis zu den Grünen ist zu schlecht. ?][? if reformist_strength > 40 and linie_macht != 1 and linie_macht != 3 : Der Seeheimer Kreis blockiert ein Bündnis mit der Linken. ?][? if linie_macht = 3 : Unser Parteitag hat eine Koalition mit der Linken ausgeschlossen. ?]
 view-if: popular_front_coalition >= 50 and rotgruen_coalition < 50
-choose-if: linke_relation >= 45 and gruene_relation >= 40 and reformist_strength <= 40
+choose-if: linke_relation >= 45 and gruene_relation >= 40 and (reformist_strength <= 40 or linie_macht = 1) and linie_macht != 3
 
 Rot-Grün-Rot – auf Bundesebene seit Jahrzehnten diskutiert, nie gewagt. In Berlin, Bremen und Thüringen hat es solche Bündnisse gegeben. Doch die Linke stellt Bedingungen: Kein weiteres Aufrüsten, eine Vermögensteuer, ein Mietendeckel. Die Grünen bestehen auf Westbindung und Unterstützung der Ukraine.
 
@@ -569,9 +569,9 @@ Nach wochenlangen Verhandlungen steht der Koalitionsvertrag. Die erste rot-grün
 @left_coalition
 title: Rot-Rot?
 subtitle: SPD + Linke [? if sapd_formed: + Soziale Linke ?] ([+ left_coalition_disp +] %)
-unavailable-subtitle: SPD + Linke ([+ left_coalition_disp +] %) – [? if linke_relation < 55 : Unser Verhältnis zur Linken ist nicht gut genug. ?][? if communist_coalition < 2 : Die Partei ist für ein Bündnis allein mit der Linken nicht bereit. ?]
+unavailable-subtitle: SPD + Linke ([+ left_coalition_disp +] %) – [? if linie_macht = 3 : Unser Parteitag hat eine Koalition mit der Linken ausgeschlossen. ?][? if linke_relation < 55 : Unser Verhältnis zur Linken ist nicht gut genug. ?][? if communist_coalition < 2 : Die Partei ist für ein Bündnis allein mit der Linken nicht bereit. ?]
 view-if: left_coalition >= 50 and popular_front_coalition >= 50
-choose-if: linke_relation >= 55 and communist_coalition >= 2
+choose-if: linke_relation >= 55 and communist_coalition >= 2 and linie_macht != 3
 
 Es reicht für eine Koalition allein mit der Linken. Wirtschaft, Union und große Teile der Presse laufen Sturm. Auch in unserer Partei fragen viele, ob das klug ist.
 
@@ -1007,8 +1007,8 @@ Die Linke hat die absolute Mehrheit der Sitze gewonnen. Vor einem Jahr hätte da
 title: Rot-Grün-Rot
 subtitle: SPD + [+ gruene_name +] + Linke ([+ popular_front_coalition_disp +] %)
 view-if: popular_front_coalition >= 50 and spd_r > 0 and spd_r < 50
-choose-if: linke_relation >= 40 and gruene_relation >= 35 and left_strength <= 40
-unavailable-subtitle: SPD + [+ gruene_name +] + Linke ([+ popular_front_coalition_disp +] %) – [? if linke_relation < 40 : Die SPD will nicht mit uns regieren. ?][? if gruene_relation < 35 : Die Grünen verweigern sich. ?][? if left_strength > 40 : Die Sozialistische Linke lehnt eine Regierungsbeteiligung ab. ?]
+choose-if: linke_relation >= 40 and gruene_relation >= 35 and (left_strength <= 40 or linie_macht = 3) and linie_macht != 1
+unavailable-subtitle: SPD + [+ gruene_name +] + Linke ([+ popular_front_coalition_disp +] %) – [? if linke_relation < 40 : Die SPD will nicht mit uns regieren. ?][? if gruene_relation < 35 : Die Grünen verweigern sich. ?][? if left_strength > 40 and linie_macht != 1 and linie_macht != 3 : Die Sozialistische Linke lehnt eine Regierungsbeteiligung ab. ?][? if linie_macht = 1 : Unser Parteitag hat eine Regierungsbeteiligung ausgeschlossen. ?]
 on-arrival: spd_in_government = 1; linke_in_government = 1; gruene_in_government = 1; in_popular_front = 1; coalition_name = "Rot-Grün-Rot"; partner_party = "Linke"; coalition_dissent = 1; capital_strike_progress += 2; coup_progress += 1; linke_relation += 5; reformist_dissent -= 5; left_dissent += 5; foreign_minister_party = "Linke"; foreign_minister = "Mützenich"; interior_minister_party = "Linke"; interior_minister = "Fiedler"; justice_minister_party = "Grüne"; justice_minister = "Haßelmann"; labor_minister_party = "SPD"; labor_minister = "Reichinnek"; bundeswehr_minister_party = "Linke"; bundeswehr_minister = "Pistorius"; economic_minister_party = "Grüne"; economic_minister = "Dröge"; finance_minister_party = "Linke"; finance_minister = "Klingbeil"; agriculture_minister_party = "SPD"; agriculture_minister = "Schwerdtner"
 achievement: volksfront
 go-to: lk_chancellor_choice if spd_r >= linke_r and spd_r >= gruene_r; lk_spd_lead if linke_r > spd_r and linke_r >= gruene_r; gruene_lead if gruene_r > spd_r and gruene_r > linke_r
@@ -1019,8 +1019,8 @@ Rot-Grün-Rot im Bund: in Berlin, Bremen und Thüringen erprobt, im Bund nie gew
 title: Rot-Rot
 subtitle: SPD + Linke ([+ left_coalition_disp +] %)
 view-if: left_coalition >= 50 and spd_r > 0 and spd_r < 50
-choose-if: linke_relation >= 50 and left_strength <= 45
-unavailable-subtitle: SPD + Linke ([+ left_coalition_disp +] %) – [? if linke_relation < 50 : Die SPD traut uns nicht genug. ?][? if left_strength > 45 : Die Sozialistische Linke lehnt eine Regierungsbeteiligung ab. ?]
+choose-if: linke_relation >= 50 and (left_strength <= 45 or linie_macht = 3) and linie_macht != 1
+unavailable-subtitle: SPD + Linke ([+ left_coalition_disp +] %) – [? if linke_relation < 50 : Die SPD traut uns nicht genug. ?][? if left_strength > 45 and linie_macht != 1 and linie_macht != 3 : Die Sozialistische Linke lehnt eine Regierungsbeteiligung ab. ?][? if linie_macht = 1 : Unser Parteitag hat eine Regierungsbeteiligung ausgeschlossen. ?]
 on-arrival: spd_in_government = 1; linke_in_government = 1; in_left_front = 1; coalition_name = "Rot-Rot"; partner_party = "Linke"; coalition_dissent = 1; capital_strike_progress += 3; coup_progress += 2; linke_relation += 5; foreign_minister_party = "Linke"; foreign_minister = "Mützenich"; interior_minister_party = "Linke"; interior_minister = "Fiedler"; justice_minister_party = "SPD"; justice_minister = "Bünger"; labor_minister_party = "SPD"; labor_minister = "Reichinnek"; bundeswehr_minister_party = "Linke"; bundeswehr_minister = "Pistorius"; economic_minister_party = "SPD"; economic_minister = "Ramelow"; finance_minister_party = "Linke"; finance_minister = "Klingbeil"; agriculture_minister_party = "SPD"; agriculture_minister = "Schwerdtner"
 achievement: einheitsfront
 go-to: lk_chancellor_choice if spd_r >= linke_r; lk_spd_lead if linke_r > spd_r

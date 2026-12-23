@@ -1,0 +1,243 @@
+title: Richtungsstreit
+subtitle: Der Parteitag muss sich entscheiden.
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: player = "spd" and richtungsstreit_timer = 0 and richtung_offen > 0
+on-arrival: month_actions += 1; richtungsstreit_timer = 7
+card-image: img/willy_brandt_haus_innen.jpg
+
+# Fünf Richtungsfragen mit je drei Antworten (Dez. 2026). Haltungen der Strömungen, Rückhalt und Kosten: richtung_data.
+# Die Beschlüsse (linie_*) gelten mindestens zwei Jahre, danach kann die Frage neu aufgerufen werden.
+
+= Richtungsstreit
+
+Im Willy-Brandt-Haus stapeln sich die Anträge. Hinter den Spiegelstrichen stecken Fragen, um die sich die Partei seit Jahren herumdrückt, weil jede klare Antwort einen Flügel verärgert.
+
+[? if ideology != 0 : Unser Kurs ist: [+ kurs_name +]. Beschlüsse, die dazu passen, sind leichter durchzusetzen, andere schwerer. ?][? if ideology = 0 : Einen gemeinsamen Kurs haben wir nicht festgelegt. Jede Frage wird für sich ausgefochten. ?]
+
+Worüber soll der Parteitag streiten?
+
+- @eigentum
+- @macht
+- @frieden
+- @migration
+- @umbau
+- @vertagen
+
+@eigentum
+title: Eigentum und Verteilung
+subtitle: Wem soll das Land gehören? [? if linie_eigentum != 0 : Bisher gilt: [+ linie_eigentum_name +]. ?]
+view-if: offen_eigentum = 1
+
+Den reichsten zehn Prozent gehört mehr als die Hälfte des Vermögens in Deutschland, der ärmeren Hälfte fast nichts. Reicht es, sie zu besteuern, muss man an das Eigentum selbst, oder verschreckt beides nur die, die investieren sollen?
+
+- @e1
+- @e2
+- @e3
+- @vertagen
+
+@e1
+title: Vergesellschaften: große Wohnungskonzerne und Energienetze nach Artikel 15 in öffentliche Hand.
+subtitle: [+ rs_e1 +]
+unavailable-subtitle: [+ rs_e1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_eigentum != 1
+choose-if: resources >= rc_e1
+on-arrival: resources -= rc_e1; richtung_wahl = "e1"; nationalization_support += 1; unemployed_spd += 1*(1-dissent); workers_spd += 0.5*(1-dissent); old_middle_spd -= 1; union_relation -= 5; linke_relation += 5; gr_bda -= 12; capital_strike_progress += 1
+
+Zum ersten Mal seit Jahrzehnten fordert die SPD, Artikel 15 des Grundgesetzes auch anzuwenden. Wirtschaftsverbände sprechen von Enteignung, Mietervereine von einem Durchbruch. In der Regierung wird man uns an diesem Satz messen.
+
+@e2
+title: Umverteilen: Vermögensteuer, höhere Erbschaftsteuer für Reiche und eine Reform der Schuldenbremse.
+subtitle: [+ rs_e2 +]
+unavailable-subtitle: [+ rs_e2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_eigentum != 2
+choose-if: resources >= rc_e2
+on-arrival: resources -= rc_e2; richtung_wahl = "e2"; wtb_support += 1; workers_spd += 0.7*(1-dissent); old_middle_spd -= 0.5; union_relation -= 2; gr_dgb += 5; gr_vdk += 5; gr_bda -= 5
+
+Privateigentum bleibt, aber es soll wieder verpflichten. Mit den Einnahmen will die SPD Schulen, Pflege und Bahn bezahlen. Der linke Flügel nimmt mit, was er bekommen kann.
+
+@e3
+title: Wachstum zuerst: Unternehmen entlasten, den Sozialstaat straffen, keine neuen Steuern.
+subtitle: [+ rs_e3 +]
+unavailable-subtitle: [+ rs_e3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_eigentum != 3
+choose-if: resources >= rc_e3
+on-arrival: resources -= rc_e3; richtung_wahl = "e3"; old_middle_spd += 1.2*(1-dissent); new_middle_spd += 0.5*(1-dissent); unemployed_spd -= 1; workers_spd -= 0.5; union_relation += 5; fdp_relation += 4; linke_relation -= 5; gr_bda += 10; gr_vdk -= 8; gr_dgb -= 4
+
+Die SPD verabschiedet sich von der Vermögensteuer. Sozial sei, was Arbeit schaffe, ruft ein Redner, und die Hälfte des Saals zuckt zusammen: Den Satz kennt man von der Konkurrenz.
+
+@macht
+title: Die Machtfrage
+subtitle: Mit wem wollen wir das Land verändern? [? if linie_macht != 0 : Bisher gilt: [+ linie_macht_name +]. ?]
+view-if: offen_macht = 1
+
+Für Rot-Grün-Rot fehlen bisher die Stimmen, für Bündnisse mit der Union fehlt der Basis die Geduld. Manche wollen die Linke endlich als Partnerin behandeln. Andere halten das für den sichersten Weg, die Mitte zu verlieren.
+
+- @m1
+- @m2
+- @m3
+- @vertagen
+
+@m1
+title: Rot-Grün-Rot zum Ziel erklären.
+subtitle: [+ rs_m1 +]
+unavailable-subtitle: [+ rs_m1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_macht != 1
+choose-if: resources >= rc_m1
+on-arrival: resources -= rc_m1; richtung_wahl = "m1"; linke_relation += 10; gruene_relation += 5; union_relation -= 8; communist_coalition += 1; coalition_dissent += 1 if spd_in_government and union_in_government; new_middle_spd += 0.5*(1-dissent); old_middle_spd -= 1; rentner_spd -= 0.5
+
+Die SPD will nicht auf Dauer auf die Union angewiesen sein. Mit Grünen und Linken sollen Arbeitsgruppen ein gemeinsames Programm vorbereiten. Selbst ein starker Seeheimer Kreis kann ein solches Bündnis nach der Wahl nun nicht mehr blockieren.
+
+@m2
+title: Eigenständig bleiben: keine Koalitionsaussage, Inhalte entscheiden.
+subtitle: [+ rs_m2 +]
+unavailable-subtitle: [+ rs_m2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_macht != 2
+choose-if: resources >= rc_m2
+on-arrival: resources -= rc_m2; richtung_wahl = "m2"; profil += 1; linke_relation += 2; gr_dgb += 2
+
+Die SPD kämpft für sich selbst und schließt unter Demokrat\*innen niemanden aus. Das ist nicht aufregend, hält aber alle Türen offen.
+
+@m3
+title: Ein Bündnis der Mitte: verlässlich mit Union, Grünen und FDP, nicht mit der Linken.
+subtitle: [+ rs_m3 +]
+unavailable-subtitle: [+ rs_m3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_macht != 3
+choose-if: resources >= rc_m3
+on-arrival: resources -= rc_m3; richtung_wahl = "m3"; linke_relation -= 12; union_relation += 8; fdp_relation += 4; coalition_dissent -= 1 if spd_in_government and union_in_government; old_middle_spd += 0.8*(1-dissent); rentner_spd += 0.5*(1-dissent); new_middle_spd -= 0.7
+
+Ein Unvereinbarkeitsbeschluss schließt eine Koalition mit der Linken im Bund aus. Die Union lobt die Klarheit und weiß zugleich, dass wir nun kaum noch eine andere Option haben als sie.
+
+@frieden
+title: Frieden und Sicherheit
+subtitle: Was ist sozialdemokratische Friedenspolitik heute? [? if linie_frieden != 0 : Bisher gilt: [+ linie_frieden_name +]. ?]
+view-if: offen_frieden = 1
+
+Willy Brandt wird an diesem Tag von allen Seiten zitiert. Die einen erinnern an seine Ostverträge, die anderen daran, dass die Bundeswehr damals weit besser ausgestattet war als heute.[? if year > 2025 or (year = 2025 and month >= 7) : Im Juni 2025 hatte ein „Manifest“ aus der Partei Gespräche mit Russland und eine Abkehr von der Aufrüstung gefordert. ?]
+
+- @f1
+- @f2
+- @f3
+- @vertagen
+
+@f1
+title: Entspannungspolitik: Rüstungskontrolle, Gespräche mit Moskau, keine festen Aufrüstungsquoten.
+subtitle: [+ rs_f1 +]
+unavailable-subtitle: [+ rs_f1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_frieden != 1
+choose-if: resources >= rc_f1
+on-arrival: resources -= rc_f1; richtung_wahl = "f1"; pacifism += 2; linke_relation += 5; gruene_relation -= 5; union_relation -= 6; rentner_spd += 0.7*(1-dissent); new_middle_spd -= 0.7; gr_palaestina += 6; gr_kirchen += 4
+
+Sicherheit gebe es auf Dauer nur miteinander, heißt es im Beschluss. In den Kirchen und bei der Friedensbewegung wird er begrüßt, in Kyjiw und Warschau mit Sorge gelesen. Mehrere Verteidigungspolitiker\*innen verlassen vor der Abstimmung den Saal.
+
+@f2
+title: Verteidigen und verhandeln: die Ukraine unterstützen, die Bundeswehr ausstatten, Diplomatie nicht aufgeben.
+subtitle: [+ rs_f2 +]
+unavailable-subtitle: [+ rs_f2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_frieden != 2
+choose-if: resources >= rc_f2
+on-arrival: resources -= rc_f2; richtung_wahl = "f2"; union_relation += 1; gruene_relation += 2; gr_kirchen += 2
+
+Verteidigungsfähig sein, um nicht kämpfen zu müssen: Hinter dieser Formel versammelt sich die Mitte der Partei. Rüstung dürfe aber nicht aus dem Sozialetat bezahlt werden.
+
+@f3
+title: Die Zeitenwende vollenden: Europa muss sich selbst verteidigen können.
+subtitle: [+ rs_f3 +]
+unavailable-subtitle: [+ rs_f3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_frieden != 3
+choose-if: resources >= rc_f3
+on-arrival: resources -= rc_f3; richtung_wahl = "f3"; pacifism -= 2; union_relation += 6; gruene_relation += 3; linke_relation -= 7; old_middle_spd += 0.6*(1-dissent); rural_spd += 0.4*(1-dissent); workers_spd -= 0.4; gr_palaestina -= 8
+
+Die SPD verabschiedet sich von alten Gewissheiten: Frieden müsse man sich leisten können. Die Pläne für die Bundeswehr reichen weit in das nächste Jahrzehnt. In den Ortsvereinen fragt man, was dafür gestrichen wird.
+
+@migration
+title: Migration
+subtitle: Was sagen wir zu dem Thema, das andere bestimmen? [? if linie_migration != 0 : Bisher gilt: [+ linie_migration_name +]. ?]
+view-if: offen_migration = 1
+
+Kaum eine Debatte wird in Ortsvereinen so leise und in Hinterzimmern so laut geführt. Hat die SPD Wähler\*innen verloren, weil sie zu wenig über Probleme gesprochen hat, oder weil sie die Sätze der anderen nachspricht?
+
+- @g1
+- @g2
+- @g3
+- @vertagen
+
+@g1
+title: Einwanderungspartei: legale Wege, schnellere Arbeitserlaubnis, Schutz des Asylrechts.
+subtitle: [+ rs_g1 +]
+unavailable-subtitle: [+ rs_g1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_migration != 1
+choose-if: resources >= rc_g1
+on-arrival: resources -= rc_g1; richtung_wahl = "g1"; mig_dev -= 1; new_middle_spd += 1*(1-dissent); rural_spd -= 0.7; workers_spd -= 0.3; union_relation -= 5; gruene_relation += 5; linke_relation += 5; gr_kirchen += 8; gr_demo += 8
+
+Die SPD erklärt Deutschland zum Einwanderungsland und meint es als Versprechen. Kliniken, Handwerk und Kirchen stimmen zu. Die AfD hat ihr Thema für die nächsten Wochen.
+
+@g2
+title: Humanität und Ordnung: Regeln durchsetzen, Kommunen entlasten, Integration bezahlen.
+subtitle: [+ rs_g2 +]
+unavailable-subtitle: [+ rs_g2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_migration != 2
+choose-if: resources >= rc_g2
+on-arrival: resources -= rc_g2; richtung_wahl = "g2"; rentner_spd += 0.3*(1-dissent); workers_spd += 0.3*(1-dissent); gr_kirchen += 2
+
+Wer bleiben darf, soll schnell ankommen. Wer nicht bleiben darf, muss gehen. Bürgermeister\*innen fast aller Lager können damit arbeiten, und in Talkshows bringt es niemanden in Verlegenheit.
+
+@g3
+title: Begrenzung: weniger Asylzuwanderung als Bedingung für einen starken Sozialstaat.
+subtitle: [+ rs_g3 +]
+unavailable-subtitle: [+ rs_g3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_migration != 3
+choose-if: resources >= rc_g3
+on-arrival: resources -= rc_g3; richtung_wahl = "g3"; mig_dev += 3; workers_spd += 1*(1-dissent); rural_spd += 1*(1-dissent); new_middle_spd -= 1.5; peoples_party_support += 1; union_relation += 5; gruene_relation -= 7; linke_relation -= 7; gr_kirchen -= 8; gr_demo -= 10
+
+Ein Sozialstaat brauche Grenzen, sonst verliere er seine Mehrheit, sagt der Antragsteller. Die Jusos halten Schilder mit Namen von Ertrunkenen hoch. Der Antrag geht durch, das Bild geht um die Welt.
+
+@umbau
+title: Klima und Industrie
+subtitle: Was kommt zuerst, wenn beides nicht gleichzeitig geht? [? if linie_umbau != 0 : Bisher gilt: [+ linie_umbau_name +]. ?]
+view-if: offen_umbau = 1
+
+Im Saal sitzen der Betriebsrat eines Stahlwerks und eine junge Delegierte aus Freiburg nebeneinander. Beide wollen klimaneutralen Stahl. Uneins sind sie darüber, was geschieht, wenn er zu teuer ist.
+
+- @u1
+- @u2
+- @u3
+- @vertagen
+
+@u1
+title: Klimaschutz zuerst: Die Ziele gelten, auch wenn es wehtut.
+subtitle: [+ rs_u1 +]
+unavailable-subtitle: [+ rs_u1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_umbau != 1
+choose-if: resources >= rc_u1
+on-arrival: resources -= rc_u1; richtung_wahl = "u1"; gr_klima += 12; gruene_relation += 6; new_middle_spd += 1*(1-dissent); workers_spd -= 1; gr_dgb -= 6; gr_bda -= 6; klima_strength += 20
+
+Die Klimaziele sind keine Verhandlungsmasse, beschließt der Parteitag. Betriebe, die den Umbau verschleppen, sollen keine Hilfen mehr bekommen. Aus mehreren Werken kommen wütende Briefe.
+
+@u2
+title: Umbau mit den Beschäftigten: Geld nur gegen Standort- und Tarifgarantien.
+subtitle: [+ rs_u2 +]
+unavailable-subtitle: [+ rs_u2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_umbau != 2
+choose-if: resources >= rc_u2
+on-arrival: resources -= rc_u2; richtung_wahl = "u2"; wtb_support += 1; workers_spd += 0.7*(1-dissent); gr_dgb += 7; gr_klima += 2; gr_bda -= 3
+
+Kein Werk soll schließen, ohne dass Ersatz entsteht, und kein Konzern Geld bekommen, ohne sich zu binden. Die IG Metall schreibt an dem Antrag mit, und man merkt es ihm an.
+
+@u3
+title: Industrie zuerst: längere Fristen, günstige Energie, weniger Vorgaben.
+subtitle: [+ rs_u3 +]
+unavailable-subtitle: [+ rs_u3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_umbau != 3
+choose-if: resources >= rc_u3
+on-arrival: resources -= rc_u3; richtung_wahl = "u3"; workers_spd += 0.6*(1-dissent); old_middle_spd += 0.7*(1-dissent); new_middle_spd -= 1.2; union_relation += 5; gruene_relation -= 8; gr_bda += 8; gr_klima -= 14; gr_dgb += 2
+
+Klimaschutz, der Fabriken ins Ausland treibt, helfe niemandem, heißt es im Beschluss. In den Industrierevieren atmet man auf. Die Klimabewegung hängt ein Transparent an unsere Parteizentrale.
+
+@vertagen
+title: Die Frage vertagen.
+subtitle: Der Antrag wird an den Vorstand überwiesen.
+on-arrival: left_dissent += 1; center_dissent += 1; labor_dissent += 1; reformist_dissent += 1
+
+Die Antragskommission findet eine Formulierung, in der alle etwas wiedererkennen und die nichts entscheidet.

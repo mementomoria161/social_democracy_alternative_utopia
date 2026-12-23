@@ -1,69 +1,79 @@
 title: Grundsatzfragen
+subtitle: Was für eine Partei wollen wir sein?
 new-page: true
 is-card: true
 tags: party_affairs
 view-if: player = "spd" and ideology_timer = 0
 on-arrival: month_actions += 1; ideology_timer = 18
 card-image: img/spd_mitgliedsbuch.jpg
-max-visits: 3
+max-visits: 4
+
+# Der Kurs der Partei (Dez. 2026 neu): Rückhalt, Kosten und Folgen stehen in richtung_data. Der fünfte Kurs (Dänischer Kurs)
+# hat eigene Karten (neorevisionism, peoples_party). Real: Hamburger Programm von 2007; 111 Thesen für ein neues
+# Grundsatzprogramm am 01.12.2026, Beschluss bis Ende 2027 geplant (ZDFheute, 01.12.2026).
 
 = Grundsatzfragen
 
-Die SPD arbeitet an einem neuen Grundsatzprogramm, und die Strömungen ringen um die Richtung. Woran soll sich die Partei in den nächsten Jahren orientieren?
+Das Hamburger Programm von 2007 war ein Friedensschluss: Der demokratische Sozialismus blieb als Ziel stehen, die Agenda 2010 blieb Politik. Fast zwanzig Jahre später hält der Kompromiss nicht mehr. Ist der Kapitalismus etwas, das die SPD überwinden, zähmen oder in Schwung bringen will? Für wen macht sie Politik, und gegen wen?
 
-[? if ideology != 0 : Wir haben uns zuletzt für eine Ausrichtung entschieden. Ein Kurswechsel hätte wohl seinen Preis. ?]
+[? if ideology != 0 : Unser Kurs ist bisher: [+ kurs_name +]. Ein Wechsel kostet zusätzlich Kraft und verunsichert viele Mitglieder. ?][? if kurs_fest = 1 : Er steht sogar im Grundsatzprogramm. ?]
 
-- @class_struggle: Umverteilung von oben nach unten: Vermögensteuer, starke Gewerkschaften, ein Bruch mit der Schuldenbremse.
-- @centrist: Die linke Mitte: verlässlich regieren, Kompromisse schmieden, das Land zusammenhalten.
-- @labor: Gute Arbeit: Tarifbindung, Industriearbeitsplätze, sichere Renten.
-- @reform: Die neue Mitte: Wirtschaftskompetenz, solide Finanzen und Bündnisse mit der Union.
+Wer eine Mehrheit der Strömungen hinter sich hat, setzt seinen Kurs ohne Mühe durch. Wer sie nicht hat, muss Landesverbände bearbeiten, Mehrheiten organisieren und Zusagen machen.
+
+- @class_struggle
+- @centrist
+- @labor
+- @reform
+- @vertagen
 - @easy_discard
 
 @class_struggle
-on-arrival: {!
-if (Q.ideology && Q.ideology != "left") {
-    Q.changed = 1;
-}
-!}
-go-to: changed if changed = 1
-on-departure: ideology = "left"; left_strength += 10; communist_coalition += 1; left_dissent -= 5; union_relation -= 3; fdp_relation -= 5; nationalization_support += 1; linke_relation += 3
+title: Demokratischer Sozialismus: Wer über Eigentum schweigt, verwaltet nur die Ungleichheit.
+subtitle: [+ rs_left +]
+unavailable-subtitle: [+ rs_left +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_left
+on-arrival: resources -= rc_left; richtung_wahl = "left"; communist_coalition += 1; union_relation -= 4; fdp_relation -= 5; linke_relation += 5; nationalization_support += 1; socialism += 1; gr_bda -= 8; gr_dgb += 3
 
-Die Parteilinke setzt sich durch. Die SPD will wieder die Verteilungsfrage stellen – und schließt ein Bündnis mit der Linken nicht mehr aus.
+Die Parteilinke setzt sich durch. Der Beschluss nennt den Kapitalismus beim Namen: Demokratie dürfe nicht am Werkstor enden, und wer Wohnungen, Netze und Daten besitze, habe Macht, die niemand gewählt hat. Reformen sollen wieder über das Bestehende hinausweisen.
+
+Im Seeheimer Kreis spricht man von einer Rückkehr in die siebziger Jahre. Bei den Jusos wird gesungen.
 
 @centrist
-on-arrival: {!
-if (Q.ideology && Q.ideology != "centrist") {
-    Q.changed = 1;
-}
-!}
-go-to: changed if changed = 1
-on-departure: ideology = "centrist"; center_strength += 10; center_dissent -= 10; left_dissent -= 5; reformist_dissent -= 5
+title: Linke Mitte: Der Markt braucht einen starken Sozialstaat, das Land braucht Zusammenhalt.
+subtitle: [+ rs_centrist +]
+unavailable-subtitle: [+ rs_centrist +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_centrist
+on-arrival: resources -= rc_centrist; richtung_wahl = "centrist"; center_dissent -= 3; gr_vdk += 4; gr_kirchen += 3
 
-Die Parteimitte setzt sich durch. Die SPD versteht sich als Partei des Ausgleichs, die das Land zusammenhält.
+Die Parteimitte setzt sich durch. Die SPD will den Kapitalismus nicht abschaffen, sondern bändigen: mit einem Sozialstaat, der vorsorgt, bevor etwas schiefgeht, mit guten Schulen und verlässlichen Regeln. Volkspartei sei man, wenn die Pflegerin und der Ingenieur sich gleichermaßen gemeint fühlen.
+
+Den einen ist das zu wenig Aufbruch, den anderen zu viel Staat. Leben können damit die meisten.
 
 @labor
-on-arrival: {!
-if (Q.ideology && Q.ideology != "labor") {
-    Q.changed = 1;
-}
-!}
-go-to: changed if changed = 1
-on-departure: ideology = "labor"; labor_strength += 10; wtb_support += 1; labor_dissent -= 5; linke_relation -= 3
+title: Partei der Arbeit: Nicht das Milieu zählt, sondern der Lohnzettel.
+subtitle: [+ rs_labor +]
+unavailable-subtitle: [+ rs_labor +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_labor
+on-arrival: resources -= rc_labor; richtung_wahl = "labor"; wtb_support += 1; linke_relation -= 2; gr_dgb += 10; gr_klima -= 4
 
-Der Gewerkschaftsflügel setzt sich durch. Die SPD will in der Regierung für die Beschäftigten liefern und mit einer Investitionsoffensive Industriearbeitsplätze sichern.
+Der Gewerkschaftsflügel setzt sich durch. Die SPD soll wieder in Betrieben zu Hause sein: Tarifbindung, Mitbestimmung, sichere Renten und Industrie, die im Land bleibt. Theorie sei schön, sagt ein Betriebsrat unter Beifall, aber am Monatsende zähle, was auf dem Konto ist.
+
+In den Universitätsstädten fragen sich manche Mitglieder, ob sie noch gemeint sind.
 
 @reform
-on-arrival: {!
-if (Q.ideology && Q.ideology != "reformist") {
-    Q.changed = 1;
-}
-!}
-go-to: changed if changed = 1
-on-departure: ideology = "reformist"; reformist_strength += 10; democratization += 1; reformist_dissent -= 5; union_relation += 5; fdp_relation += 5; linke_relation -= 8; moderate_plan_support += 1
+title: Neue Mitte: Erst erwirtschaften, dann verteilen. Fördern, aber auch fordern.
+subtitle: [+ rs_reformist +]
+unavailable-subtitle: [+ rs_reformist +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_reformist
+on-arrival: resources -= rc_reformist; richtung_wahl = "reformist"; democratization += 1; union_relation += 6; fdp_relation += 5; linke_relation -= 8; moderate_plan_support += 1; gr_bda += 10; gr_vdk -= 6; gr_dgb -= 3
 
-Der Seeheimer Kreis setzt sich durch. Die SPD will Wirtschaftskompetenz zurückgewinnen und sich als verlässliche Partnerin der anderen demokratischen Parteien zeigen.
+Der Seeheimer Kreis setzt sich durch. Wohlstand entstehe in Unternehmen und nicht in Parteitagsbeschlüssen, heißt es nun. Die SPD will Aufstieg durch Leistung ermöglichen, den Sozialstaat treffsicherer machen und im Bündnis der Mitte regieren.
 
-@changed
-on-arrival: left_dissent += 5; center_dissent += 5; labor_dissent += 5; reformist_dissent += 5
+Die Parteilinke erinnert an 2003 und an all die Mitglieder, die danach gingen.
 
-Wir haben die Richtung gewechselt. Viele in der Partei fühlen sich orientierungslos.
+@vertagen
+title: Die Kursfrage offenlassen.
+subtitle: Niemand gewinnt, niemand verliert.
+on-arrival: left_dissent += 1; center_dissent += 1; labor_dissent += 1; reformist_dissent += 1
+
+Eine Arbeitsgruppe soll die Debatte „ergebnisoffen begleiten“. Alle wissen, was das heißt.

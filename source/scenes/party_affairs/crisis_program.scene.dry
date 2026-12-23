@@ -27,8 +27,10 @@ Die deutsche Wirtschaft stagniert seit Jahren. Autoindustrie, Chemie und Stahl b
 - @easy_discard
 
 @support_centrist
-subtitle: [? if player = "spd" and sondervermoegen = 2 : Haushaltsdisziplin wahren und das Sondervermögen klug ausgeben. ?][? if player = "spd" and sondervermoegen < 2 : Haushaltsdisziplin wahren und die Wettbewerbsfähigkeit stärken. ?][? if player = "linke" : Ein Sofortprogramm gegen hohe Preise und Mieten. ?]
-on-arrival: center_strength += 5; center_dissent -= 5; labor_dissent += 10; wtb_support -= 1; left_dissent += 10;
+subtitle: [? if player = "spd" and sondervermoegen = 2 : Haushaltsdisziplin wahren und das Sondervermögen klug ausgeben. ?][? if player = "spd" and sondervermoegen < 2 : Haushaltsdisziplin wahren und die Wettbewerbsfähigkeit stärken. ?][? if player = "linke" : Ein Sofortprogramm gegen hohe Preise und Mieten. ?] [+ rs_w_center +]
+choose-if: resources >= rc_w_center
+unavailable-subtitle: [+ rs_w_center +] Dafür fehlen uns die Ressourcen.
+on-arrival: resources -= rc_w_center; center_strength += 5; center_dissent -= 5; labor_dissent += 10; wtb_support -= 1; left_dissent += 10;
 
 [? if player = "spd" : Gewerkschaften und SPD-Linke sind empört: Während Fabriken schließen, verwalte die SPD nur den Mangel. Die Haushälter halten dagegen: Mit neuen Schulden würden falsche Hoffnungen geweckt und die nächste Generation belastet. ?][? if player = "linke" : Gewerkschafter\*innen und Sozialistische Linke sind enttäuscht: Während Fabriken schließen, verteile die Partei nur Pflaster. Der Parteivorstand hält dagegen: Wer heute die Miete nicht zahlen kann, hat von einem Fünfjahresplan nichts. ?]
 
@@ -36,10 +38,10 @@ on-arrival: center_strength += 5; center_dissent -= 5; labor_dissent += 10; wtb_
 
 
 @support_labor
-subtitle: Eine kreditfinanzierte Investitionsoffensive fordern.
-unavailable-subtitle: Der Gewerkschaftsflügel ist nicht stark genug.
-choose-if: historical_mode == 0 or (labor_strength >= left_strength and labor_strength >= center_strength and labor_strength >= reformist_strength)
-on-arrival: center_dissent += 10; left_dissent += 5; labor_strength += 5; wtb_support += 1;
+subtitle: Eine kreditfinanzierte Investitionsoffensive fordern. [+ rs_w_labor +]
+unavailable-subtitle: [? if resources < rc_w_labor : [+ rs_w_labor +] Dafür fehlen uns die Ressourcen. ?][? if resources >= rc_w_labor : Der Gewerkschaftsflügel ist nicht stark genug. ?]
+choose-if: (historical_mode == 0 or (labor_strength >= left_strength and labor_strength >= center_strength and labor_strength >= reformist_strength)) and resources >= rc_w_labor
+on-arrival: resources -= rc_w_labor; center_dissent += 10; left_dissent += 5; labor_strength += 5; wtb_support += 1;
 go-to: plan_adopted if wtb_support >= 3; plan_support if wtb_support < 3
 
 @plan_support
@@ -54,10 +56,10 @@ on-arrival: wtb_adopted = 1; labor_dissent -= 15; reformist_dissent -= 10; labor
 Nach monatelanger Überzeugungsarbeit beschließt ein Parteitag die Investitionsoffensive! [? if spd_in_government == 1 : Wir können mit der Umsetzung beginnen, sobald wir das Wirtschafts- oder das Finanzministerium kontrollieren. ?][? if spd_in_government = 0 : Im Wahlkampf wird sie unser zentrales Versprechen. ?]
 
 @support_left
-subtitle: Vergesellschaftung von Schlüsselindustrien und eine Vermögensteuer fordern.
-unavailable-subtitle: Die Strömung [+ f_left +] ist nicht stark genug.
-choose-if: historical_mode == 0 or (left_strength >= labor_strength and left_strength >= center_strength and left_strength >= reformist_strength)
-on-arrival: left_strength += 10; reformist_dissent += 5; labor_dissent += 5; nationalization_support += 2
+subtitle: Vergesellschaftung von Schlüsselindustrien und eine Vermögensteuer fordern. [+ rs_w_left +]
+unavailable-subtitle: [? if resources < rc_w_left : [+ rs_w_left +] Dafür fehlen uns die Ressourcen. ?][? if resources >= rc_w_left : Die Strömung [+ f_left +] ist nicht stark genug. ?]
+choose-if: (historical_mode == 0 or (left_strength >= labor_strength and left_strength >= center_strength and left_strength >= reformist_strength)) and resources >= rc_w_left
+on-arrival: resources -= rc_w_left; left_strength += 10; reformist_dissent += 5; labor_dissent += 5; nationalization_support += 2
 go-to: support_left_progress if nationalization_support < 3; adopt_left if nationalization_support >= 3
 
 @support_left_progress
@@ -72,10 +74,10 @@ on-arrival: left_strength += 15; left_dissent -= 10; reformist_dissent += 10; ne
 Ein Parteitag beschließt das linke Krisenprogramm! [? if spd_in_government == 1 : Wir können mit der Umsetzung beginnen, sobald wir das Wirtschafts- oder das Finanzministerium kontrollieren. ?] Wirtschaftsverbände und Union laufen Sturm. [? if spd_in_government == 0 : Unter den gegebenen Umständen wird es schwer, das Programm umzusetzen. ?]
 
 @support_moderate
-subtitle: Gezielte Entlastungen ohne neue Schulden fordern.
-unavailable-subtitle: Die Strömung [+ f_reformist +] ist nicht stark genug.
-choose-if: historical_mode == 0 or (reformist_strength >= left_strength and reformist_strength >= center_strength and reformist_strength >= labor_strength)
-on-arrival: moderate_plan_support += 1; reformist_strength += 8; reformist_dissent -= 5; left_dissent += 6; labor_dissent += 5
+subtitle: Gezielte Entlastungen ohne neue Schulden fordern. [+ rs_w_moderate +]
+unavailable-subtitle: [? if resources < rc_w_moderate : [+ rs_w_moderate +] Dafür fehlen uns die Ressourcen. ?][? if resources >= rc_w_moderate : Die Strömung [+ f_reformist +] ist nicht stark genug. ?]
+choose-if: (historical_mode == 0 or (reformist_strength >= left_strength and reformist_strength >= center_strength and reformist_strength >= labor_strength)) and resources >= rc_w_moderate
+on-arrival: resources -= rc_w_moderate; moderate_plan_support += 1; reformist_strength += 8; reformist_dissent -= 5; left_dissent += 6; labor_dissent += 5
 go-to: adopt_moderate if moderate_plan_support >= 2; support_moderate_progress if moderate_plan_support < 2
 
 @support_moderate_progress

@@ -32,7 +32,7 @@ In den Kreisverbänden zwischen Rügen und Erzgebirge werben wir für den Kurswe
 @support_peoples_party
 choose-if: (neorevisionist_strength + reformist_strength >= left_strength + center_strength) and peoples_party_support >= 4
 unavailable-subtitle: Der Widerstand ist zu groß.
-on-arrival: neorevisionist_strength += 15; reformist_strength += 15; neorevisionist_dissent -= 10; reformist_dissent -= 10; peoples_party = 1; new_middle_spd -= 8; new_middle_gruene += 4; new_middle_linke += 3; rural_spd += 8; workers_spd += 4; old_middle_spd += 4; rentner_spd += 8; workers_bsw -= 2; rentner_bsw -= 2; left_dissent += 25; center_dissent += 20; bsw_relation += 5; linke_relation -= 3
+on-arrival: neorevisionist_strength += 15; reformist_strength += 15; neorevisionist_dissent -= 10; reformist_dissent -= 10; peoples_party = 1; richtung_wahl = "neorevisionist"; new_middle_spd -= 8; new_middle_gruene += 4; new_middle_linke += 3; rural_spd += 8; workers_spd += 4; old_middle_spd += 4; rentner_spd += 8; workers_bsw -= 2; rentner_bsw -= 2; left_dissent += 15; center_dissent += 12; bsw_relation += 5; linke_relation -= 3
 achievement: volkspartei
 
 Ein Parteitag in Leipzig beschließt den Kurswechsel: Die Linke will wieder die Partei sein, die sich im Osten um die Rente, das Krankenhaus und den Bus ins Nachbardorf kümmert. Junge Mitglieder in Berlin und Hamburg sprechen von einem Rückfall, einige treten aus. Aber zwischen Oder und Werra hört man uns wieder zu.
@@ -47,9 +47,11 @@ Sollen wir den neuen Kurs mit einer Kampagne bekannt machen?
 - @campaign_rentner
 
 @support_peoples_party_hard
-subtitle: Das wird den Unmut in der Partei erhöhen.
+subtitle: Das wird den Unmut in der Partei stark erhöhen. [+ rs_neorevisionist +]
+unavailable-subtitle: [+ rs_neorevisionist +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_neorevisionist
 view-if: (neorevisionist_strength + reformist_strength < left_strength + center_strength) or (peoples_party_support < 4)
-on-arrival: neorevisionist_strength += 10; reformist_strength += 8; peoples_party = 1; new_middle_spd -= 10; new_middle_gruene += 5; new_middle_linke += 4; rural_spd += 8; workers_spd += 2; old_middle_spd += 4; rentner_spd += 8; left_dissent += 40; center_dissent += 40; bsw_relation += 5; linke_relation -= 3
+on-arrival: resources -= rc_neorevisionist; neorevisionist_strength += 10; reformist_strength += 8; peoples_party = 1; richtung_wahl = "neorevisionist"; new_middle_spd -= 10; new_middle_gruene += 5; new_middle_linke += 4; rural_spd += 8; workers_spd += 2; old_middle_spd += 4; rentner_spd += 8; left_dissent += 25; center_dissent += 25; bsw_relation += 5; linke_relation -= 3
 achievement: volkspartei
 
 Nach einem erbitterten Parteitag setzen wir den Kurswechsel knapp durch. Bewegungslinke und Sozialistische Linke sprechen von einem Verrat an allem, wofür die Partei 2025 so viele junge Menschen gewonnen hat. Aber die Linke will nun wieder die Partei des Ostens sein.

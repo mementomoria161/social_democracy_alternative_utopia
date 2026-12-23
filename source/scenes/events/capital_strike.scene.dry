@@ -24,8 +24,8 @@ Was können wir tun?
 
 @seize
 title: Den Belegschaften die Übernahme der Werke ermöglichen!
-unavailable-subtitle: [? if left_strength <= reformist_strength + neorevisionist_strength : Die Mehrheit der Partei trägt diesen radikalen Schritt nicht mit. ?] [? if judicial_reform < 3 : Das Bundesverfassungsgericht würde das stoppen. ?] [? if demo_radicalism < 0.25 : Mit einer stärker mobilisierten Demokratiebewegung wäre das vielleicht möglich. ?] [? if works_councils < 1 : Dafür brauchen wir zuerst die Betriebsräte. ?]
-choose-if: left_strength > reformist_strength + neorevisionist_strength and (judicial_reform >= 3 or demo_radicalism >= 0.25) and works_councils >= 1
+unavailable-subtitle: [? if linie_eigentum != 1 and left_strength <= reformist_strength + neorevisionist_strength : Die Mehrheit der Partei trägt diesen radikalen Schritt nicht mit. ?] [? if judicial_reform < 3 : Das Bundesverfassungsgericht würde das stoppen. ?] [? if demo_radicalism < 0.25 : Mit einer stärker mobilisierten Demokratiebewegung wäre das vielleicht möglich. ?] [? if works_councils < 1 : Dafür brauchen wir zuerst die Betriebsräte. ?]
+choose-if: (left_strength > reformist_strength + neorevisionist_strength or linie_eigentum = 1) and (judicial_reform >= 3 or demo_radicalism >= 0.25) and works_councils >= 1
 on-arrival: nationalization_progress += 1; coup_progress += 6; impuls_alq -= 1; impuls_alq -= 0.5 if works_councils >= 3; works_program += 1; workers_spd += 10*(1-dissent); unemployed_spd += 10*(1-dissent); coalition_dissent += 2; fdp_relation -= 4; workers_afd -= 8*(1-dissent); unemployed_afd -= 8*(1-dissent); left_strength += 15; reformist_dissent += 10; left_dissent -= 10; factory_takeovers += 1; impuls_bip += 2;
 
 Wenn die Konzerne uns angreifen, schlagen wir zurück. Belegschaften dürfen stillgelegte Werke übernehmen und in eigener Regie weiterführen. Die Rechte spricht von „Diebstahl“ und „Plünderung“.

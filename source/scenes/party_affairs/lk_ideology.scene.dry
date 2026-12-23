@@ -1,71 +1,79 @@
 title: Grundsatzfragen
+subtitle: Was für eine Partei wollen wir sein?
 new-page: true
 is-card: true
 tags: party_affairs
 view-if: player = "linke" and ideology_timer = 0
 on-arrival: month_actions += 1; ideology_timer = 18
 card-image: img/karl_liebknecht_haus.jpg
-max-visits: 3
+max-visits: 4
 
-# Linke-Fassung von ideology (Durchgang 4.3). Gleiche Werte für ideology ("left", "centrist", "labor", "reformist").
+# Linke-Fassung von ideology, gleiche Werte für ideology; Rückhalt, Kosten und Folgen in richtung_data. Der fünfte Kurs
+# (Kümmererpartei des Ostens) hat eigene Karten (lk_neorevisionism, lk_peoples_party). Real: Erfurter Programm von 2011;
+# neues Grundsatzprogramm bis Herbst 2027 geplant (der Freitag, Nelli Tügel; programm.die-linke.de).
 
 = Grundsatzfragen
 
-Seit dem Erfurter Programm von 2011 hat die Linke kein neues Grundsatzprogramm beschlossen. Mit Zehntausenden neuen Mitgliedern stellt sich die Frage neu: Was für eine Partei wollen wir sein?
+Das Erfurter Programm von 2011 fordert einen Systemwechsel und nennt zugleich die Bedingungen, unter denen man mitregieren würde. Damit konnten alle leben, weil es niemand auflösen musste. Jetzt strömen neue Mitglieder in die Partei, die Antworten wollen: Bereiten wir den Bruch mit dem Kapitalismus vor, organisieren wir Gegenmacht von unten, oder verändern wir das Land aus der Regierung heraus?
 
-[? if ideology != 0 : Wir haben uns zuletzt für eine Ausrichtung entschieden. Ein Kurswechsel hätte wohl seinen Preis. ?]
+[? if ideology != 0 : Unser Kurs ist bisher: [+ kurs_name +]. Ein Wechsel kostet zusätzlich Kraft und verunsichert viele Mitglieder. ?][? if kurs_fest = 1 : Er steht sogar im Grundsatzprogramm. ?]
 
-- @class_struggle: Eine sozialistische Partei: Vergesellschaftung, Bewegung auf der Straße, Mitregieren nur, wenn es wirklich etwas verändert.
-- @centrist: Eine organisierende Klassenpartei: Mieten, Preise, Löhne, an jeder Haustür und in jeder Sozialsprechstunde.
-- @labor: Eine Partei der Beschäftigten: Tarifbindung, Betriebsräte, sichere Renten, Seite an Seite mit den Gewerkschaften.
-- @reform: Eine Gestaltungspartei: regieren, wo es geht, und Rot-Rot-Grün im Bund vorbereiten.
+Wer eine Mehrheit der Strömungen hinter sich hat, setzt seinen Kurs ohne Mühe durch. Wer sie nicht hat, muss Landesverbände bearbeiten, Mehrheiten organisieren und Zusagen machen.
+
+- @class_struggle
+- @centrist
+- @labor
+- @reform
+- @vertagen
 - @easy_discard
 
 @class_struggle
-on-arrival: {!
-if (Q.ideology && Q.ideology != "left") {
-    Q.changed = 1;
-}
-!}
-go-to: changed if changed = 1
-on-departure: ideology = "left"; left_strength += 10; left_dissent -= 5; reformist_dissent += 5; union_relation -= 3; linke_relation -= 3; nationalization_support += 1; klima_strength += 30
+title: Klassenkampf und Systembruch: Der Kapitalismus lässt sich nicht reformieren.
+subtitle: [+ rs_left +]
+unavailable-subtitle: [+ rs_left +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_left
+on-arrival: resources -= rc_left; richtung_wahl = "left"; union_relation -= 3; linke_relation -= 5; gruene_relation -= 3; nationalization_support += 1; klima_strength += 30; socialism += 1; gr_palaestina += 5; gr_bda -= 5
 
-Die Sozialistische Linke setzt sich durch. Die Partei versteht sich wieder als Teil der Bewegungen, gegen Mietenwahnsinn, Aufrüstung und Klimakrise. Die SPD sieht uns als Opposition, nicht als Partnerin.
+Die Sozialistische Linke setzt sich durch. Der Parteitag beschließt, was viele lange vermisst haben: Ziel ist der Bruch mit dem Kapitalismus, der Ort dafür sind Streiks, Blockaden und Versammlungen. Das Parlament sei eine Bühne und kein Hebel.
+
+Die Regierungslinke in den Ländern liest den Text mit versteinerter Miene. Die SPD sieht uns als Gegnerin.
 
 @centrist
-on-arrival: {!
-if (Q.ideology && Q.ideology != "centrist") {
-    Q.changed = 1;
-}
-!}
-go-to: changed if changed = 1
-on-departure: ideology = "centrist"; center_strength += 10; center_dissent -= 10; left_dissent -= 5; reformist_dissent -= 5
+title: Organisierende Klassenpartei: Gegenmacht entsteht an der Haustür, nicht im Papier.
+subtitle: [+ rs_centrist +]
+unavailable-subtitle: [+ rs_centrist +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_centrist
+on-arrival: resources -= rc_centrist; richtung_wahl = "centrist"; center_dissent -= 3; dues += 1; gr_vdk += 4
 
-Die Bewegungslinke um den Parteivorstand setzt sich durch. Die Linke will die Partei sein, die zuhört, hilft und organisiert, auch dort, wo sonst niemand mehr hinkommt.
+Die Bewegungslinke setzt sich durch. Weder Revolutionsrhetorik noch Regierungsträume, heißt es im Beschluss, sondern Aufbauarbeit: Mietervereine, Sozialsprechstunden, Haustürgespräche. Wer gemeinsam eine Nebenkostenabrechnung angefochten hat, glaubt auch an Größeres.
+
+Die Flügel finden das theoriearm. Die neuen Mitglieder tragen sich in Listen ein.
 
 @labor
-on-arrival: {!
-if (Q.ideology && Q.ideology != "labor") {
-    Q.changed = 1;
-}
-!}
-go-to: changed if changed = 1
-on-departure: ideology = "labor"; labor_strength += 10; wtb_support += 1; labor_dissent -= 5; linke_relation += 2
+title: Partei der Beschäftigten: Macht haben die, die den Laden am Laufen halten.
+subtitle: [+ rs_labor +]
+unavailable-subtitle: [+ rs_labor +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_labor
+on-arrival: resources -= rc_labor; richtung_wahl = "labor"; wtb_support += 1; linke_relation += 2; gr_dgb += 10; gr_klima -= 4
 
-Der Gewerkschaftsflügel setzt sich durch. Die Linke will in Betrieben, Krankenhäusern und Paketzentren verankert sein und mit einer Investitionsoffensive Industriearbeitsplätze sichern.
+Der Gewerkschaftsflügel setzt sich durch. Die Linke will die Partei der Krankenhäuser, Paketzentren und Werkhallen sein, mit Betriebsgruppen statt Szenetreffs. Gestritten wird an der Seite der Gewerkschaften und notfalls auch in ihnen.
+
+Einige Aktive aus den Bewegungen fühlen sich an den Rand gedrängt.
 
 @reform
-on-arrival: {!
-if (Q.ideology && Q.ideology != "reformist") {
-    Q.changed = 1;
-}
-!}
-go-to: changed if changed = 1
-on-departure: ideology = "reformist"; reformist_strength += 10; democratization += 1; reformist_dissent -= 5; left_dissent += 5; linke_relation += 8; gruene_relation += 5; communist_coalition += 1; moderate_plan_support += 1
+title: Linkes Regieren: Wer die Welt verändern will, muss Haushalte beschließen.
+subtitle: [+ rs_reformist +]
+unavailable-subtitle: [+ rs_reformist +] Dafür fehlen uns die Ressourcen.
+choose-if: resources >= rc_reformist
+on-arrival: resources -= rc_reformist; richtung_wahl = "reformist"; democratization += 1; linke_relation += 8; gruene_relation += 5; communist_coalition += 1; moderate_plan_support += 1; gr_palaestina -= 5
 
-Die Reformer\*innen setzen sich durch. Die Linke will zeigen, dass sie regieren kann, wie in Bremen und Mecklenburg-Vorpommern, und bietet SPD und Grünen offen Gespräche über ein Bündnis an.
+Die Reformer\*innen setzen sich durch. Sozialismus sei kein Tag, auf den man warte, sondern ein Weg aus vielen Reformen, heißt es nun. In den Ländern habe man oft genug gezeigt, dass man es kann, warum also nicht im Bund? SPD und Grüne bekommen ein offenes Gesprächsangebot.
 
-@changed
-on-arrival: left_dissent += 5; center_dissent += 5; labor_dissent += 5; reformist_dissent += 5
+Die Sozialistische Linke erinnert an Berlin, wo die Partei einst mitregierte und landeseigene Wohnungen verkauft wurden.
 
-Wir haben die Richtung gewechselt. Viele in der Partei fühlen sich orientierungslos.
+@vertagen
+title: Die Kursfrage offenlassen.
+subtitle: Niemand gewinnt, niemand verliert.
+on-arrival: left_dissent += 1; center_dissent += 1; labor_dissent += 1; reformist_dissent += 1
+
+Eine Arbeitsgruppe soll die Debatte „ergebnisoffen begleiten“. Alle wissen, was das heißt.

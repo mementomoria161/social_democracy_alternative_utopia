@@ -829,6 +829,7 @@ body {
 .pol_skala span:last-child { transform: translateX(-100%); text-align: right; }
 .pol_parteien [data-key]:hover, .pol_parteien .sel { background-color: var(--viz-soft); }
 /* Strömungen: oben die ganze Partei als Balken, bündig darunter ihre Teile, maßstäblich breit; darunter die Wege */
+.pol_kurs { margin: 0 0 0.5em; cursor: help; }
 .pol_ganz { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; padding: 0.35em 0.4em; }
 .pol_kraefte .pol_anteil { margin: 0 0 0.15em; font-size: 1.45em; font-weight: 700; line-height: 1; white-space: nowrap; }
 .pol_kraefte .schmal { padding-left: 0; padding-right: 0; text-align: center; }

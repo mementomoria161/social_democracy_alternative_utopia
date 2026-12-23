@@ -111,13 +111,16 @@ Q.dissent_percent = 8;
 Q.factions = ['left', 'center', 'labor', 'reformist', 'neorevisionist'];
 // November 2024: after the end of the Ampel the party closes ranks behind the chancellor,
 // but the Seeheimer and parts of the base would rather campaign with Pistorius.
-Q.left_strength = 25;
+// Stärken (Dez. 2026 neu): SPD-Fraktion der 20. Wahlperiode: Seeheimer Kreis 94, Parlamentarische Linke 90, Netzwerk Berlin rund 50 von
+// 207 Abgeordneten, mit Doppelmitgliedschaften (Wikipedia zu den drei Kreisen). Der Gewerkschaftsflügel ist dort nicht organisiert und
+// die Basis steht links der Fraktion, deshalb geschätzt: Linke knapp vor den Seeheimern, die Mitte (Netzwerk, Parteiapparat) kleiner.
+Q.left_strength = 28;
 Q.left_dissent = 15;
-Q.center_strength = 28;
+Q.center_strength = 20;
 Q.center_dissent = 0;
 Q.labor_strength = 20;
 Q.labor_dissent = 10;
-Q.reformist_strength = 22;
+Q.reformist_strength = 27;
 Q.reformist_dissent = 10;
 Q.neorevisionist_strength = 5;
 Q.neorevisionist_dissent = 10;
@@ -786,6 +789,11 @@ Q.eu_kredite_seen = 0; Q.eu_kredite = 0;
 // bsw_unter5: Monate in Folge mit dem BSW unter 5 % (post_event, löst events/linke_bsw_rueckkehrer aus).
 Q.timers.push('einwanderung', 'mietenkampagne'); Q.einwanderung_timer = 0; Q.mietenkampagne_timer = 0; Q.mietwucher_n = 0;
 Q.lk_kampfjets_seen = 0; Q.bsw_unter5 = 0; Q.mietenstopp_ja = 0; Q.mk_spd = 0;
+// Dez. 2026: Kurs und Richtungsbeschlüsse (richtung_data): ideology, kurs_*, linie_*, rr_/rc_/rs_*, richtung_wahl;
+// init legt auch die Timer der Karten richtungsstreit und lk_richtungsstreit an
+Q.ideology = 0; Q.kurs_time = 0; Q.kurs_fest = 0; Q.programm_2027_seen = 0;
+if (!this.game.RICHTUNG) this._runActions(this.game.scenes.richtung_data.onArrival);
+this.game.RICHTUNG.init(Q);
 // Eventkarten (post_event): 1, wenn am Monatsende noch eine Eventkarte offen ist
 Q.event_card_due = 0;
 !}

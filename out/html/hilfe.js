@@ -245,6 +245,24 @@
                   'Ab 60 tritt die Parteimitte oder der Seeheimer Kreis zurück oder die Gewerkschaften gehen auf Abstand. Bei der Parteilinken kommt ab 45 zuerst eine Warnung, die Abspaltung frühestens drei Monate danach und ab 60.');
       }, code: 'post_event.scene.dry (re-calculate dissent), party_affairs/party_disunity, events/*_resign, left_split, unions_declare_independence, Pendants lk_*'});
 
+  HILFE.add({id: 'richtung', titel: 'Kurs und Richtungsstreit',
+      werte: function(Q) {
+          var R = window.dendryUI.game.RICHTUNG;
+          if (!R) return [];
+          return [['Kurs', Q.kurs_name || 'offen', 'ideology, kurs_time, kurs_fest']].concat(Object.keys(R.KURSE.spd).map(function(k) {
+              return [R.KURSE[R.partei(Q)][k].name, 'Rückhalt ' + num(Q['rr_' + k], 0) + ' %, Kosten ' + num(Q['rc_' + k], 0), 'rr_' + k + ', rc_' + k];
+          }), Object.keys(R.FRAGEN).map(function(k) { var f = R.FRAGEN[k]; return [f.name, Q['linie_' + f.id + '_name'] || 'offen', 'linie_' + f.id]; }));
+      },
+      text: function(Q) {
+          return frage('Wie wird der Rückhalt berechnet?', 'Stärke jeder Strömung mal ihre Haltung: dafür 1, trägt mit 0,5, skeptisch 0,25, dagegen 0. Alle zusammen ergeben höchstens 100 %.') +
+              frage('Was kostet eine Entscheidung?', tabelle(['Rückhalt', 'Parteiressourcen'], [['ab 50 %', '0'], ['ab 40 %', '1'], ['ab 30 %', '2'], ['ab 20 %', '3'], ['darunter', '4']]),
+                  'Ein Kurswechsel kostet 1 mehr, 2 mehr nach dem Programmparteitag 2027. Beschlüsse, die zum Kurs passen, kosten 1 weniger, solche gegen den Kurs 1 mehr. Einen alten Beschluss umzuwerfen kostet 1 mehr. Beim Krisenprogramm zählt nur, ob es zum Kurs passt.') +
+              frage('Was passiert in der Partei?', 'Wer sich durchsetzt, wird stärker (Kurs +8, Beschluss +4,8) und zufriedener (−8 bzw. −4,8 Unmut). Wer dagegen war, bekommt mindestens 7 bzw. 4,2 Unmut dazu, umso mehr, je weiter der Rückhalt unter 50 % lag. Ein Kurswechsel kostet alle weitere 5.') +
+              frage('Wie wirkt der Kurs nach?', '18 Monate lang verschiebt er jeden Monat die Wählergruppen, je Gruppe höchstens 0,15 Punkte. Zugewinne zählen mal (1 − Unmut).') +
+              frage('Was sind Widersprüche?', 'Wenn Beschluss und Regierungsalltag nicht zusammenpassen, wächst der Unmut der betroffenen Strömung um 0,5 im Monat, bis 40.') +
+              frage('Was schalten Beschlüsse frei?', liste('Vergesellschaftung: Verstaatlichungen auf Karten auch ohne linke Mehrheit in der Partei', 'Machtfrage: erlaubt oder verbietet Koalitionen zwischen SPD und Linken nach der Bundestagswahl'));
+      }, code: 'richtung_data.scene.dry (RICHTUNG), Karten party_affairs/ideology, richtungsstreit, peoples_party und Pendants lk_*, events/programmparteitag_2027'});
+
   HILFE.add({id: 'gruppen', titel: 'Interessengruppen',
       werte: function(Q) {
           var G = window.dendryUI.game.GRP;

@@ -1,0 +1,243 @@
+title: Richtungsstreit
+subtitle: Der Parteitag muss sich entscheiden.
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: player = "linke" and lk_richtungsstreit_timer = 0 and richtung_offen > 0
+on-arrival: month_actions += 1; lk_richtungsstreit_timer = 7
+card-image: img/linke_buehne.jpg
+
+# Fünf Richtungsfragen mit je drei Antworten (Dez. 2026). Haltungen der Strömungen, Rückhalt und Kosten: richtung_data.
+# Die Beschlüsse (linie_*) gelten mindestens zwei Jahre, danach kann die Frage neu aufgerufen werden.
+
+= Richtungsstreit
+
+Vor dem Parteitag liegt ein dickes Antragsheft. In den Kreisverbänden treffen Mitglieder, die schon in der PDS waren, auf solche, die vor einem Jahr noch zur Schule gingen. Einig ist man sich über Mieten. Über fast alles andere wird gestritten.
+
+[? if ideology != 0 : Unser Kurs ist: [+ kurs_name +]. Beschlüsse, die dazu passen, sind leichter durchzusetzen, andere schwerer. ?][? if ideology = 0 : Einen gemeinsamen Kurs haben wir nicht festgelegt. Jede Frage wird für sich ausgefochten. ?]
+
+Worüber soll der Parteitag streiten?
+
+- @eigentum
+- @macht
+- @frieden
+- @migration
+- @umbau
+- @vertagen
+
+@eigentum
+title: Eigentum und Verteilung
+subtitle: Wie viel Sozialismus soll es sein? [? if linie_eigentum != 0 : Bisher gilt: [+ linie_eigentum_name +]. ?]
+view-if: offen_eigentum = 1
+
+Mietendeckel und Vermögensteuer sind unumstritten. Aber ist das schon das Programm oder erst der Anfang? In Berlin stimmte 2021 eine Mehrheit dafür, große Wohnungskonzerne zu vergesellschaften. Geschehen ist seitdem wenig.
+
+- @e1
+- @e2
+- @e3
+- @vertagen
+
+@e1
+title: Vergesellschaftung: Banken, Energiekonzerne und große Wohnungsunternehmen in öffentliche Hand.
+subtitle: [+ rs_e1 +]
+unavailable-subtitle: [+ rs_e1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_eigentum != 1
+choose-if: resources >= rc_e1
+on-arrival: resources -= rc_e1; richtung_wahl = "e1"; nationalization_support += 1; socialism += 1; unemployed_spd += 0.7*(1-dissent); new_middle_spd += 0.5*(1-dissent); old_middle_spd -= 0.7; linke_relation -= 3; gr_bda -= 8; capital_strike_progress += 1
+
+Artikel 15 soll endlich angewandt werden, und nicht nur bei Wohnungen. Für die einen ist das der Kern der Partei. Die anderen fragen, wer eine Großbank eigentlich leiten soll.
+
+@e2
+title: Umverteilung: Mietendeckel, Vermögensteuer und billige Lebensmittel, jetzt sofort.
+subtitle: [+ rs_e2 +]
+unavailable-subtitle: [+ rs_e2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_eigentum != 2
+choose-if: resources >= rc_e2
+on-arrival: resources -= rc_e2; richtung_wahl = "e2"; workers_spd += 0.7*(1-dissent); unemployed_spd += 0.7*(1-dissent); gr_vdk += 6; gr_dgb += 3
+
+Der Beschluss passt auf eine Postkarte, und so ist er auch gedacht. Wer das große Ganze will, muss sich mit einer Präambel begnügen.
+
+@e3
+title: Machbare Reformen: ein durchgerechnetes Programm, das SPD und Grüne mittragen könnten.
+subtitle: [+ rs_e3 +]
+unavailable-subtitle: [+ rs_e3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_eigentum != 3
+choose-if: resources >= rc_e3
+on-arrival: resources -= rc_e3; richtung_wahl = "e3"; linke_relation += 6; gruene_relation += 5; rentner_spd += 0.6*(1-dissent); new_middle_spd += 0.4*(1-dissent); unemployed_spd -= 0.7; moderate_plan_support += 1
+
+Hinter jeder Forderung steht nun, was sie kostet und wer sie bezahlt. Fachpolitiker\*innen anderer Parteien loben die Arbeit. In der Sozialistischen Linken nennt man das Papier eine Bewerbung.
+
+@macht
+title: Die Machtfrage
+subtitle: Regieren, dulden oder dagegenhalten? [? if linie_macht != 0 : Bisher gilt: [+ linie_macht_name +]. ?]
+view-if: offen_macht = 1
+
+Keine Frage hat die Partei öfter gespalten. Wer regiert, muss Kompromisse vertreten, die er gestern bekämpft hat. Wer nie regiert, muss erklären, wozu man ihn wählt.
+
+- @m1
+- @m2
+- @m3
+- @vertagen
+
+@m1
+title: Opposition aus Prinzip: keine Regierungsbeteiligung im Bund.
+subtitle: [+ rs_m1 +]
+unavailable-subtitle: [+ rs_m1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_macht != 1
+choose-if: resources >= rc_m1
+on-arrival: resources -= rc_m1; richtung_wahl = "m1"; linke_relation -= 10; gruene_relation -= 6; unemployed_spd += 0.7*(1-dissent); new_middle_spd += 0.3*(1-dissent); rentner_spd -= 0.7; gr_palaestina += 4
+
+Die Linke sagt ab, bevor jemand gefragt hat. Ein Kabinettsposten sei die eleganteste Art, eine Bewegung stillzulegen, ruft eine Rednerin. Eine Koalition ist damit ausgeschlossen, solange dieser Beschluss gilt.
+
+@m2
+title: Rote Haltelinien: mitregieren oder tolerieren nur ohne Sozialabbau und Aufrüstung.
+subtitle: [+ rs_m2 +]
+unavailable-subtitle: [+ rs_m2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_macht != 2
+choose-if: resources >= rc_m2
+on-arrival: resources -= rc_m2; richtung_wahl = "m2"; profil += 1; linke_relation += 2
+
+Die Bedingungen passen auf eine Seite. Erfüllt sie jemand, reden wir, sonst nicht. Auslegen kann das jeder Flügel nach eigenem Geschmack.
+
+@m3
+title: Regieren wollen: ein Mitte-links-Bündnis im Bund aktiv vorbereiten.
+subtitle: [+ rs_m3 +]
+unavailable-subtitle: [+ rs_m3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_macht != 3
+choose-if: resources >= rc_m3
+on-arrival: resources -= rc_m3; richtung_wahl = "m3"; linke_relation += 10; gruene_relation += 7; communist_coalition += 1; rentner_spd += 0.6*(1-dissent); new_middle_spd += 0.6*(1-dissent); unemployed_spd -= 0.6
+
+Die Linke will an den Kabinettstisch und sagt es auch. Mit SPD und Grünen werden Arbeitsgruppen vereinbart. Ein Veto der Sozialistischen Linken nach der Wahl ist damit vom Tisch, der Groll nicht.
+
+@frieden
+title: Frieden und Sicherheit
+subtitle: Was heißt Antimilitarismus, wenn Europa Krieg erlebt? [? if linie_frieden != 0 : Bisher gilt: [+ linie_frieden_name +]. ?]
+view-if: offen_frieden = 1
+
+Gegen Aufrüstung sind hier alle. Danach endet die Einigkeit: Darf ein überfallenes Land Waffen bekommen? Ist die NATO das Problem, oder ist es komplizierter?
+
+- @f1
+- @f2
+- @f3
+- @vertagen
+
+@f1
+title: Raus aus der NATO, keine Waffenlieferungen, nirgendwohin.
+subtitle: [+ rs_f1 +]
+unavailable-subtitle: [+ rs_f1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_frieden != 1
+choose-if: resources >= rc_f1
+on-arrival: resources -= rc_f1; richtung_wahl = "f1"; pacifism += 2; linke_relation -= 6; gruene_relation -= 8; workers_bsw -= 1; rentner_bsw -= 1; rentner_spd += 0.7*(1-dissent); new_middle_spd -= 0.8; gr_palaestina += 8
+
+Der Beschluss ist so klar wie zu PDS-Zeiten. Auf den Ostermärschen wird er verteilt, das BSW verliert ein Alleinstellungsmerkmal. Für SPD und Grüne ist ein Bündnis mit uns in weite Ferne gerückt.
+
+@f2
+title: Völkerrecht ohne Aufrüstung: Diplomatie, Sanktionen gegen Kriegsprofiteure, Hilfe für Zivilist\*innen.
+subtitle: [+ rs_f2 +]
+unavailable-subtitle: [+ rs_f2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_frieden != 2
+choose-if: resources >= rc_f2
+on-arrival: resources -= rc_f2; richtung_wahl = "f2"; pacifism += 1; gr_kirchen += 4
+
+Russlands Angriff wird verurteilt, die Aufrüstung hier ebenso. Der Maßstab sei das Völkerrecht, und zwar überall. Nicht alle Fragen sind damit beantwortet, aber die Partei bleibt zusammen.
+
+@f3
+title: Solidarität heißt auch Waffen: Überfallene dürfen sich verteidigen.
+subtitle: [+ rs_f3 +]
+unavailable-subtitle: [+ rs_f3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_frieden != 3
+choose-if: resources >= rc_f3
+on-arrival: resources -= rc_f3; richtung_wahl = "f3"; pacifism -= 1; linke_relation += 7; gruene_relation += 8; new_middle_spd += 0.8*(1-dissent); rentner_spd -= 0.8; rentner_bsw += 0.5; gr_palaestina -= 10
+
+Ein Tabu fällt. Linke Parteien in Skandinavien sehen das seit Langem so, argumentieren die Antragsteller\*innen. Alte Mitglieder geben ihre Parteibücher zurück, manche nach fünfzig Jahren.
+
+@migration
+title: Migration
+subtitle: Offene Grenzen oder offene Fragen? [? if linie_migration != 0 : Bisher gilt: [+ linie_migration_name +]. ?]
+view-if: offen_migration = 1
+
+2024 hat diese Frage die Partei fast zerstört. Seitdem redet man vorsichtig. Doch viele Kommunen sind am Limit, und die neuen Mitglieder sind gerade wegen einer klaren Haltung gekommen.
+
+- @g1
+- @g2
+- @g3
+- @vertagen
+
+@g1
+title: Offene Grenzen und Bleiberecht für alle.
+subtitle: [+ rs_g1 +]
+unavailable-subtitle: [+ rs_g1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_migration != 1
+choose-if: resources >= rc_g1
+on-arrival: resources -= rc_g1; richtung_wahl = "g1"; mig_dev -= 1; new_middle_spd += 1*(1-dissent); rural_spd -= 1; workers_spd -= 0.6; linke_relation -= 4; bsw_relation -= 5; gr_demo += 8; gr_kirchen += 5
+
+Kein Mensch ist illegal, beschließt der Parteitag, und zwar ohne Fußnote. In Leipzig und Neukölln wird gejubelt. Ein Bürgermeister aus der Altmark fragt, wo er die Turnhalle für den Sportunterricht hernehmen soll.
+
+@g2
+title: Asylrecht verteidigen, Kommunen stark machen: Wohnungen, Schulen, Arbeitserlaubnis vom ersten Tag an.
+subtitle: [+ rs_g2 +]
+unavailable-subtitle: [+ rs_g2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_migration != 2
+choose-if: resources >= rc_g2
+on-arrival: resources -= rc_g2; richtung_wahl = "g2"; workers_spd += 0.4*(1-dissent); new_middle_spd += 0.3*(1-dissent); gr_kirchen += 5; gr_vdk += 3
+
+Nicht die Geflüchteten fehlen im Haushalt, sondern die Milliarden der Reichen: Mit diesem Satz können Großstadt und Kleinstadt leben.
+
+@g3
+title: Begrenzung: offen über Grenzen der Aufnahmefähigkeit reden.
+subtitle: [+ rs_g3 +]
+unavailable-subtitle: [+ rs_g3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_migration != 3
+choose-if: resources >= rc_g3
+on-arrival: resources -= rc_g3; richtung_wahl = "g3"; mig_dev += 2; rural_spd += 1*(1-dissent); rentner_spd += 0.7*(1-dissent); new_middle_spd -= 2; peoples_party_support += 1; bsw_relation += 6; workers_bsw -= 1; gr_demo -= 10; gr_kirchen -= 6
+
+Der Antrag geht nach vier Stunden durch. Junge Delegierte stehen auf und drehen der Bühne den Rücken zu. Beim BSW reibt man sich die Augen.
+
+@umbau
+title: Klima und Industrie
+subtitle: Wer bezahlt den Umbau? [? if linie_umbau != 0 : Bisher gilt: [+ linie_umbau_name +]. ?]
+view-if: offen_umbau = 1
+
+Klimaschutz ist Klassenfrage, darin sind sich die Redner\*innen einig. Weniger einig sind sie, was das für den Pendler in der Lausitz bedeutet.
+
+- @u1
+- @u2
+- @u3
+- @vertagen
+
+@u1
+title: Klimagerechtigkeit: schneller Ausstieg, verbotene Privatjets, kostenlose Busse und Bahnen.
+subtitle: [+ rs_u1 +]
+unavailable-subtitle: [+ rs_u1 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_umbau != 1
+choose-if: resources >= rc_u1
+on-arrival: resources -= rc_u1; richtung_wahl = "u1"; klima_strength += 30; gr_klima += 12; gruene_relation += 4; new_middle_spd += 1*(1-dissent); rural_spd -= 1; workers_spd -= 0.4; gr_dgb -= 4
+
+Die Reichsten sollen zuerst verzichten, und zwar bald. Die Klimabewegung findet in uns eine Verbündete. In den Kohlerevieren sieht man vor allem das Wort „Ausstieg“.
+
+@u2
+title: Umbau mit den Beschäftigten: öffentliche Beteiligung, Jobgarantie, Mitbestimmung.
+subtitle: [+ rs_u2 +]
+unavailable-subtitle: [+ rs_u2 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_umbau != 2
+choose-if: resources >= rc_u2
+on-arrival: resources -= rc_u2; richtung_wahl = "u2"; wtb_support += 1; workers_spd += 0.8*(1-dissent); gr_dgb += 7; gr_klima += 3; gr_bda -= 4
+
+Wer Busse und Wärmepumpen braucht, braucht Menschen, die sie bauen. Betriebsräte und Klimagruppen schreiben zum ersten Mal gemeinsam an einem Antrag.
+
+@u3
+title: Bezahlbar zuerst: kein Klimaschutz auf Kosten der kleinen Leute, auch wenn es länger dauert.
+subtitle: [+ rs_u3 +]
+unavailable-subtitle: [+ rs_u3 +] Dafür fehlen uns die Ressourcen.
+view-if: linie_umbau != 3
+choose-if: resources >= rc_u3
+on-arrival: resources -= rc_u3; richtung_wahl = "u3"; rural_spd += 0.9*(1-dissent); rentner_spd += 0.6*(1-dissent); workers_spd += 0.4*(1-dissent); new_middle_spd -= 1.2; gruene_relation -= 6; gr_klima -= 12; gr_vdk += 5
+
+Heizen, Tanken und Strom sollen erst billiger werden, dann sauberer. Im Osten kommt das an. Aus der Klimabewegung kündigen mehrere bekannte Gesichter ihren Austritt an.
+
+@vertagen
+title: Die Frage vertagen.
+subtitle: Der Antrag wird an den Vorstand überwiesen.
+on-arrival: left_dissent += 1; center_dissent += 1; labor_dissent += 1; reformist_dissent += 1
+
+Die Antragskommission findet eine Formulierung, in der alle etwas wiedererkennen und die nichts entscheidet.
