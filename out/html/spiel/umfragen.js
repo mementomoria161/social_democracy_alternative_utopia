@@ -12,7 +12,7 @@
   // de.wikipedia.org/wiki/Bundestagswahl_2025/Umfragen_und_Prognosen, Tabelle „Monatliche Mittelwerte“/„Ältere Mittelwerte“
   // (Linke April-Oktober 2024 aus den Einzelumfragen gemittelt, BSW ab der Gründung im Januar 2024). Sonstige = Rest auf 100.
   // Erster Punkt September 2021 = amtliches Ergebnis der Bundestagswahl vom 26.09.2021 (Bundeswahlleiterin, wie REAL_ELECTIONS).
-  // Ab November 2024 Spielverlauf (bis November 2026 mit der Umfrageschwerkraft aus post_event). Wählergruppen liegen dafür nicht vor.
+  // Ab November 2024 Spielverlauf aus dem Wahlmodell (wahl_data.scene.dry), ohne reale Umfragewerte. Wählergruppen liegen dafür nicht vor.
   var REAL_POLLS = [
       // Jahr, Monat, Union, AfD, SPD, Grüne, Linke, BSW, FDP
       [2021, 9, 24.1, 10.3, 25.7, 14.8, 4.9, null, 11.5],
@@ -141,7 +141,7 @@
       });
   };
 
-  // Treiber des Umfragetrends im letzten Monat (post_event, Durchgang 4.7): Q.poll_why = [{t: Text, d: [[Partei, Punkte], ...]}]
+  // Ursachen der letzten Bewegung (Wahlmodell, wahl_data.scene.dry): Q.poll_why = [{t: Text, d: [[Partei, Punkte], ...]}]
   var pollWhy = function(Q, names) {
       if (!Q.poll_why || !Q.poll_why.length) return '';
       var num = function(v) { return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2).replace('.', ','); };
@@ -149,7 +149,7 @@
           '<summary>Was die Umfragen im letzten Monat bewegt hat</summary><ul>' +
           Q.poll_why.map(function(x) {
               return '<li>' + x.t + ': ' + x.d.map(function(e) { return (names[e[0]] || e[0]) + ' ' + num(e[1]); }).join(', ') + '</li>';
-          }).join('') + '</ul><span class="poll_note">Prozentpunkte im Monat, dazu kommen unsere Entscheidungen und Ereignisse.</span></details>';
+          }).join('') + '</ul><span class="poll_note">Prozentpunkte im letzten Monat.</span></details>';
   };
 
   var pollNames = function(Q) {
@@ -303,5 +303,5 @@
       });
   };
 
-  Object.assign(SPIEL, {REAL_POLLS: REAL_POLLS, pollSonntag: pollSonntag});
+  Object.assign(SPIEL, {REAL_POLLS: REAL_POLLS, pollSonntag: pollSonntag, pollNames: pollNames, POLL_COLORS: POLL_COLORS});
 }());

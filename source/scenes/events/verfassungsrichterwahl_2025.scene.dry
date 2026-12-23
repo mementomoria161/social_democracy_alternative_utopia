@@ -24,7 +24,7 @@ Für das Bundesverfassungsgericht hat die SPD die Potsdamer Staatsrechtlerin Fra
 - @druck: Gemeinsam mit Grünen und Linken öffentlich Druck machen.
 
 @festhalten
-on-arrival: left_dissent -= 5; coalition_dissent += 1; union_relation -= 5; pro_republic -= 1
+on-arrival: left_dissent -= 5; coalition_dissent += 1; union_relation -= 5; pro_republic -= 1; wf_norm -= 2
 go-to: festhalten_ok if union_relation >= 50; festhalten_fail if union_relation < 50
 
 @festhalten_ok
@@ -38,12 +38,12 @@ on-arrival: left_dissent += 3; coalition_dissent += 1
 Die Union bewegt sich nicht. Im August zieht Brosius-Gersdorf ihre Kandidatur zurück, um weiteren Schaden vom Gericht abzuwenden. Wir haben uns nicht verbogen, aber verloren.
 
 @neu
-on-arrival: left_dissent += 6; union_relation += 1; reformist_dissent -= 2
+on-arrival: left_dissent += 6; union_relation += 1; reformist_dissent -= 2; wf_norm += 1
 
 Brosius-Gersdorf zieht zurück, und wir schlagen die Bundesrichterin Sigrid Emmenegger vor, die im September gewählt wird. Die Koalition ist gerettet. Viele in der Partei fragen, warum wir eine hoch angesehene Juristin einer Kampagne geopfert haben.
 
 @druck
-on-arrival: linke_relation += 4; gruene_relation += 3; union_relation -= 3; coalition_dissent += 1; reformist_dissent += 4; left_dissent -= 3
+on-arrival: linke_relation += 4; gruene_relation += 3; union_relation -= 3; coalition_dissent += 1; reformist_dissent += 4; left_dissent -= 3; wf_norm -= 1
 
 Mit Grünen und Linken erinnern wir die Union daran, dass Verfassungsrichterinnen bisher immer über Parteigrenzen hinweg gewählt wurden. Die Zivilgesellschaft steht hinter uns. In der Koalition sprechen manche von Erpressung.
 
@@ -67,6 +67,6 @@ on-arrival: left_dissent -= 2; union_relation -= 3; reformist_dissent += 2
 Wir verlangen, an der Auswahl künftiger Richter\*innen beteiligt zu werden, wie es unserer Stärke im Bundestag entspricht. Die Union lehnt ab. Die Frage bleibt offen und wird bei jeder Richterwahl wiederkommen.
 
 @lk_hetze
-on-arrival: new_middle_spd += 2*(1-dissent); union_relation -= 3; gruene_relation += 2
+on-arrival: new_middle_spd += 2*(1-dissent); union_relation -= 3; gruene_relation += 2; wf_norm -= 1
 
 Wir nennen die Kampagne beim Namen: Eine angesehene Juristin wurde mit Halbwahrheiten aus dem Amt gedrängt, bevor sie es antreten konnte. Viele Frauen und viele Jurist\*innen sehen das genauso.

@@ -16,7 +16,7 @@ face-image: img/hafen_hamburg.jpg
 # Ehemals Börsenkrach 1929. black_thursday_seen ist seit Spielbeginn 1 (Krise läuft), hier nur der zusätzliche Schock.
 # Zustimmung zur AfD (Nov. 2026 gesenkt, vorher +3 bis +5 in allen Gruppen): Ein Handelskonflikt ist keine Finanzkrise; nach
 # solchen Schocks legen Rechtsaußen-Parteien historisch nicht systematisch zu (Funke/Schularick/Trebesch 2016). Den Unmut über
-# die Regierung bildet der Umfragetrend in post_event ab (Arbeitslosigkeit, Wachstum).
+# die Regierung bildet das Wahlmodell in wahl_data ab (Arbeitslosigkeit, Wachstum).
 
 = Zollkrieg
 

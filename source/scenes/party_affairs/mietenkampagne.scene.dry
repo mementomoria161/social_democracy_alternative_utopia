@@ -32,7 +32,7 @@ Womit gehen wir in die Kampagne?
 title: Den Mietenstopp unterstützen und im Bundestag beantragen.
 subtitle: Kostenlos. Streit, wenn wir mit der Union regieren.
 max-visits: 1
-on-arrival: mietenstopp_ja = 1; mk_spd += 1 if player = "spd"; gr_vdk += 15; gm_vdk += 1; gr_bda -= 5; left_dissent -= 4 if player = "spd"; labor_dissent -= 3 if player = "linke"; center_dissent -= 3 if player = "linke"; reformist_dissent += 3; workers_spd += 0.5*(1-dissent); new_middle_spd += 0.5*(1-dissent); old_middle_spd -= 0.5; coalition_dissent += 1 if spd_in_government and union_in_government; mietenkampagne += 1 if player = "linke"; linke_relation += 1 if player = "linke"
+on-arrival: mietenstopp_ja = 1; mk_spd += 1 if player = "spd"; gr_vdk += 15; gm_vdk += 1; gr_bda -= 5; left_dissent -= 4 if player = "spd"; labor_dissent -= 3 if player = "linke"; center_dissent -= 3 if player = "linke"; reformist_dissent += 3; workers_spd += 0.5*(1-dissent); new_middle_spd += 0.5*(1-dissent); old_middle_spd -= 0.5; coalition_dissent += 1 if spd_in_government and union_in_government; mietenkampagne += 1 if player = "linke"; linke_relation += 1 if player = "linke"; wf_sozial -= 1
 
 Wir bringen den Mietenstopp in den Bundestag ein und stehen mit dem Bündnis auf der Bühne. Die Mieterbewegung feiert uns, Eigentümerverbände sprechen von Enteignung durch die Hintertür.
 
@@ -41,7 +41,7 @@ title: Die Mietpreisbremse verschärfen und Schlupflöcher schließen.
 subtitle: Kostenlos
 view-if: player = "spd"
 max-visits: 1
-on-arrival: mk_spd += 1; gr_vdk += 6; center_dissent -= 2; new_middle_spd += 0.3*(1-dissent)
+on-arrival: mk_spd += 1; gr_vdk += 6; center_dissent -= 2; new_middle_spd += 0.3*(1-dissent); wf_sozial -= 2 if spd_in_government
 
 Wir wollen die Ausnahmen bei möblierten Wohnungen und Kurzzeitvermietung streichen und Verstöße bestrafen. Der Mieterbund nennt das einen Anfang, mehr nicht.
 

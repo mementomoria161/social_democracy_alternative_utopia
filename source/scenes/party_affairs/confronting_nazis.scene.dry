@@ -24,7 +24,7 @@ Viele in der Partei fordern ein entschlossenes Handeln. In allen Strömungen wä
 
 
 @not_a_big_deal
-on-arrival: nazi_urgency -= 1; left_dissent += 5; neorevisionist_dissent += 15
+on-arrival: nazi_urgency -= 1; left_dissent += 5; neorevisionist_dissent += 15; wf_norm += 3
 view-if: grote_advisor = 0 and wiese_advisor = 0 and fiedler_advisor = 0
 
 Wir konzentrieren uns auf Löhne, Mieten und Renten statt auf die AfD. Wer gute Politik macht, entzieht den Rechten den Boden – so zumindest die Hoffnung.
@@ -36,7 +36,7 @@ go-to: crisis_program
 
 @major_crisis
 view-if: nazi_urgency < 5
-on-arrival: nazi_urgency += 1; neorevisionist_dissent -= 5; neorevisionist_strength += 5
+on-arrival: nazi_urgency += 1; neorevisionist_dissent -= 5; neorevisionist_strength += 5; wf_norm -= 4
 
 Die AfD ist eine der größten Gefahren für die Demokratie. Doch über die richtige Strategie wird in der Partei noch gestritten. Wir kommen später darauf zurück.
 
@@ -44,7 +44,7 @@ Die AfD ist eine der größten Gefahren für die Demokratie. Doch über die rich
 title: Das Bündnis für Demokratie gründen!
 subtitle: Ein Bündnis aus [+ pp_name +], DGB-Gewerkschaften und Demokratiebewegung.
 view-if: nazi_urgency >= 3 and iron_front_formed == 0
-on-arrival: iron_front_formed = 1; nazi_urgency += 1; workers_spd += 5*(1-dissent); pro_republic += 5*(1-dissent); left_dissent -= 8; neorevisionist_dissent -= 10; neorevisionist_strength += 5
+on-arrival: iron_front_formed = 1; nazi_urgency += 1; workers_spd += 5*(1-dissent); pro_republic += 5*(1-dissent); left_dissent -= 8; neorevisionist_dissent -= 10; neorevisionist_strength += 5; wf_norm -= 5
 achievement: eiserne_front
 
 Die Gefahr von rechts lässt sich nicht länger ignorieren. Gemeinsam mit den Gewerkschaften und der Demokratiebewegung gründen wir das „Bündnis für Demokratie“. Es soll in Betrieben, Vereinen und auf der Straße präsent sein, wo die AfD bisher ungestört wirbt.

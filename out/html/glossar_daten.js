@@ -168,7 +168,7 @@
       '<b>Interessengruppen</b>: Je größer der Kreis, desto stärker die Gruppe. Dicke Linien zeigen ihr Verhältnis zu uns, dünne das untereinander.')});
   G.add({id: 'sonntagsfrage', title: 'Sonntagsfrage', terms: ['Sonntagsfrage'], text: function(Q) {
       return p('So würde der Bundestag heute gewählt. Der Wert ergibt sich aus der Stimmung in sechs Wählergruppen.',
-          'Ihn bewegen unsere Entscheidungen, Ereignisse, die Wirtschaftslage und die Arbeit der Regierung.' +
+          'Ihn bewegen unsere Karten, die Entscheidungen der anderen Parteien und Ursachen wie die Zufriedenheit mit der Regierung, wirtschaftliche Sorgen oder Migration.' +
           (Q.poll_why && Q.poll_why.length ? ' Die wichtigsten Gründe des letzten Monats stehen unter „Umfrageentwicklung“.' : ''));
   }});
 }());

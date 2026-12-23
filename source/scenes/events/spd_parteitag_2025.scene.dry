@@ -32,6 +32,6 @@ on-arrival: left_dissent -= 5; center_dissent += 3
 Klingbeil erhält nur 64,9 Prozent, eines der schlechtesten Ergebnisse eines SPD-Vorsitzenden. Er nimmt es als „Auftrag“ an. Die Delegierten fühlen sich gehört.
 
 @afd_verbot
-on-arrival: nazi_urgency += 1 if nazi_urgency < 4; demo_strength += 100; left_dissent -= 3; union_relation -= 2; new_middle_spd += 0.5*(1-dissent)
+on-arrival: nazi_urgency += 1 if nazi_urgency < 4; demo_strength += 100; left_dissent -= 3; union_relation -= 2; new_middle_spd += 0.5*(1-dissent); wf_norm -= 2
 
 Mit großer Mehrheit beschließt der Parteitag, ein Verbotsverfahren gegen die AfD vorzubereiten, sobald die Beweislage es trägt. Die Union reagiert zurückhaltend, Bündnisse gegen Rechts begrüßen den Beschluss. Klingbeils Ergebnis geht in den Schlagzeilen unter.

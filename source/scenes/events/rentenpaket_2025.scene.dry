@@ -23,7 +23,7 @@ Das Rentenpaket der Koalition soll das Rentenniveau bis 2031 bei 48 Prozent halt
 - @nachgeben: Der Jungen Gruppe entgegenkommen und die Haltelinie nach 2031 offenlassen.
 
 @hart
-on-arrival: rentner_spd += 1*(1-dissent); labor_dissent -= 5; union_relation -= 3; coalition_dissent += 1
+on-arrival: rentner_spd += 1*(1-dissent); labor_dissent -= 5; union_relation -= 3; coalition_dissent += 1; wf_sozial -= 3
 
 Wir bleiben hart, und die Unionsspitze setzt ihre Abgeordneten unter Druck. Weil sich die Linke enthält, reicht am Ende die Mehrheit. Die Rentnerinnen und Rentner haben Planungssicherheit, die Koalition eine offene Wunde.
 
@@ -33,7 +33,7 @@ on-arrival: union_relation += 1; left_dissent += 2; labor_dissent -= 2
 Ein Begleitbeschluss und eine Rentenkommission, die bis 2027 Vorschläge für die Zeit nach 2031 machen soll, beruhigen die Kritiker. Das Paket wird mit knapper Mehrheit beschlossen. Der Streit ist vertagt, nicht gelöst.
 
 @nachgeben
-on-arrival: rentner_spd -= 1.5; labor_dissent += 8; union_relation += 3; welfare -= 1
+on-arrival: rentner_spd -= 1.5; labor_dissent += 8; union_relation += 3; welfare -= 1; wf_sozial += 4; wf_bruch += 2
 
 Die Haltelinie gilt nur bis 2031, über alles Weitere wird später entschieden. Die Junge Gruppe feiert sich, die Gewerkschaften werfen uns vor, die Rentnerinnen und Rentner von morgen preisgegeben zu haben.
 

@@ -310,23 +310,7 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
     Q.sector_value = Q.sector_value.map(function(v, i) { return Math.round(v * (1 + Q.sector_growth[i] / 1200) * 100) / 100; });
     Q.sector_why = why.map(function(a) { return a.join('; '); });
     Q.sector_records.push({'date': new Date(Q.year, Q.month - 1), 'v': Q.sector_value.map(function(v) { return Math.round(v * 10) / 10; })});
-    // S1 (Weltlage im Ortsverein, Nov. 2026): Die Industrie wirkt auf die Wählergruppen zurück, nicht auf die Gesamtzahl der
-    // Arbeitslosen (die folgt schon dem Wachstum, Okun-Regel weiter unten; ein zweiter Effekt wäre doppelt gezählt). Erst nach der
-    // Kalibrierung auf reale Werte (bis November 2026) und bewusst schwach: Schrumpft die Industrie um mehr als 2 % im Jahr, wandern
-    // Arbeitnehmer*innen in den Industrieregionen zur AfD und, wenn wir regieren, weg von uns; wächst sie um mehr als 2 %, kehrt
-    // sich das langsam um.
-    if (Q.year * 12 + Q.month > 2026 * 12 + 11) {
-        var ind = Q.sector_growth[0];
-        if (ind < -2) {
-            var kk = Math.min(1, (-2 - ind) / 4);
-            Q.workers_afd += 0.03 * kk;
-            if (Q.spd_in_government) Q.workers_spd = Math.max(0, Q.workers_spd - 0.03 * kk);
-        } else if (ind > 2) {
-            var kp = Math.min(1, (ind - 2) / 4);
-            Q.workers_afd = Math.max(0, Q.workers_afd - 0.02 * kp);
-            if (Q.spd_in_government) Q.workers_spd += 0.02 * kp;
-        }
-    }
+    // (Industrie und AfD: Teil des Faktors „Wirtschaftliche Sorgen“ im Wahlmodell, wahl_data.scene.dry)
     // Interessengruppen und Bewegungen (Durchgang 4.5): Stärke, Konjunktur, Verhältnis, Druck auf Strömungen und Wählergruppen.
     // Tabelle, Treiber und Wirkungen: groups_data.scene.dry (GRP.month).
     if (!this.game.GRP) this._runActions(this.game.scenes.groups_data.onArrival);
@@ -500,8 +484,8 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
 
     ///////////////////////////// (bis Nov. 2026: Abwanderung zur AfD, wenn pro_republic < SPD + Union + Grüne − 3)
     // Entfernt (Weimar-Vorlage: Vertrauen in die Republik gegen Stimmenanteil der Weimarer Koalition). Der Vergleich von
-    // Vertrauen mit Stimmenanteilen hat keine empirische Grundlage und wirkte zusätzlich zum Treiber „Vertrauen in die
-    // Demokratie“ im Umfragetrend unten (doppelt gezählt).
+    // Vertrauen mit Stimmenanteilen hat keine empirische Grundlage und wirkte zusätzlich zum Faktor „Vertrauen in die
+    // Demokratie“ im Wahlmodell (doppelt gezählt).
 
     ////////////////////////// Linke game: less attention for a small opposition party (Durchgang 4.3)
     // In opposition, gains of the player slot since the last month change count only with LK_GAIN (losses fully).
@@ -523,49 +507,7 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
         }
     }
 
-    ////////////////////////// historische Schwerkraft, November 2024 - November 2026 (real bis heute)
-    // Real monthly means of all institutes (state after the change into that month), order:
-    // Union, AfD, SPD, Grüne, Linke, BSW, FDP, Sonstige. Sources: de.wikipedia.org/wiki/Bundestagswahl_2025/Umfragen_und_Prognosen
-    // (Nov 2024 - Jan 2025; Linke computed from the single polls), official result of 23 Feb 2025 (Bundeswahlleiterin),
-    // de.wikipedia.org/wiki/Wahl_zum_22._Deutschen_Bundestag/Umfragen_und_Prognosen (Mar 2025 - Nov 2026, tables
-    // "Monatliche Mittelwerte"/"Ältere Mittelwerte", Stand 20.11.2026; November 2026 = 13 polls 2.-17.11.).
-    // 2026: the page lists BSW only under Sonstige and the FDP only from May; estimated: FDP Jan-Apr 3.5,
-    // BSW 3.4 (Jan-Apr) / 3.3 (from May), Sonstige = listed Sonstige minus these.
-    // Each month every party moves by the real change of that month; the player's deviations stay.
-    // From December 2026 on the future is open: Umfragetrend below (Durchgang 4.7).
-    var GRAVITY = {
-        '2024-11': [32.6, 18.1, 15.4, 11.3, 3.5, 6.6, 4.1, 8.4], '2024-12': [31.8, 18.8, 16.2, 12.7, 3.2, 6.2, 4.0, 7.1],
-        '2025-1': [30.2, 20.5, 15.9, 13.5, 3.7, 5.4, 4.1, 6.7], '2025-2': [28.5, 20.8, 16.4, 11.6, 8.8, 5.0, 4.3, 4.6],
-        '2025-3': [27.6, 22.3, 15.4, 11.7, 10.2, 4.3, 3.5, 5.0], '2025-4': [25.3, 24.5, 15.3, 11.4, 10.0, 4.2, 3.5, 5.8],
-        '2025-5': [25.9, 24.1, 15.6, 11.3, 10.1, 3.9, 3.6, 5.5], '2025-6': [27.7, 23.2, 15.3, 11.4, 10.0, 3.9, 3.5, 5.0],
-        '2025-7': [27.2, 24.0, 14.2, 11.4, 10.8, 4.0, 3.3, 5.1], '2025-8': [26.1, 24.9, 14.3, 11.4, 10.4, 4.0, 3.4, 5.5],
-        '2025-9': [25.5, 25.6, 14.6, 11.3, 10.8, 3.8, 3.2, 5.2], '2025-10': [24.9, 25.9, 14.3, 11.4, 11.1, 4.0, 3.4, 5.0],
-        '2025-11': [25.3, 25.9, 14.6, 11.6, 10.6, 3.7, 3.2, 5.1], '2025-12': [25.0, 25.9, 14.1, 11.6, 10.6, 3.7, 3.6, 5.5],
-        '2026-1': [25.2, 25.7, 14.5, 11.9, 10.4, 3.4, 3.5, 5.4], '2026-2': [25.5, 24.8, 15.2, 11.7, 10.5, 3.4, 3.5, 5.4],
-        '2026-3': [26.0, 24.7, 14.3, 12.8, 10.4, 3.4, 3.5, 4.9], '2026-4': [24.4, 26.4, 13.2, 13.4, 10.7, 3.4, 3.5, 5.0],
-        '2026-5': [22.8, 27.6, 12.4, 14.1, 10.9, 3.3, 3.7, 5.3], '2026-6': [22.2, 27.9, 12.4, 14.0, 10.7, 3.3, 4.1, 5.4],
-        '2026-7': [21.7, 27.6, 12.3, 13.9, 11.3, 3.3, 4.2, 5.6], '2026-8': [20.8, 28.1, 12.3, 14.3, 11.6, 3.3, 4.6, 5.1],
-        '2026-9': [19.9, 28.2, 13.0, 14.7, 11.0, 3.3, 4.3, 5.6], '2026-10': [19.4, 28.5, 13.6, 14.9, 10.7, 3.3, 4.1, 5.5],
-        '2026-11': [19.9, 27.7, 13.8, 15.4, 10.2, 3.3, 4.3, 5.4]
-    };
     var prev_key = Q.month == 1 ? (Q.year - 1) + '-12' : Q.year + '-' + (Q.month - 1);
-    var g_new = GRAVITY[Q.year + '-' + Q.month], g_old = GRAVITY[prev_key];
-    // Q.poll_real: real values of this month per slot, shown next to ours in the poll tab (0 = open future)
-    Q.poll_real = 0;
-    if (g_new && g_old) {
-        Q.poll_real = {};
-        // the real Linke values pull slot spd when the Linke is played (and the SPD values slot linke)
-        (Q.player == 'linke' ? ['union', 'afd', 'linke', 'gruene', 'spd', 'bsw', 'fdp', 'other'] : ['union', 'afd', 'spd', 'gruene', 'linke', 'bsw', 'fdp', 'other']).forEach(function(p, k) {
-            Q.poll_real[p] = g_new[k];
-            if (!Q.parties.includes(p)) return;
-            var base = Math.max(0.5, 100 * (Q[p + '_normalized'] || 0));
-            // scale the party in every group so that its total moves by the real change
-            var f = Math.min(3, Math.max(0.3, (base + g_new[k] - g_old[k]) / base));
-            for (var c of Q.classes) {
-                Q[c + '_' + p] *= f;
-            }
-        });
-    }
     ////////////////////////// Reale Wirtschaftsdaten bis November 2026 (Realitätscheck Nov. 2026)
     // [Arbeitslosenquote, Inflation, Wachstum]; Arbeitslosenquote BA, nicht saisonbereinigt (Monatsberichte; 2026 laut
     // Destatis-Tabelle arb210a und BA-Pressemitteilungen, z. B. Oktober 6,3, November 6,2); Inflation Destatis, VPI zum
@@ -573,7 +515,7 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
     // 2,9 2,6 2,3 2,8 2,9 3,3 2,8); Wachstum als Jahresrate (2024 −0,2 erste Schätzung, 2025 +0,2 Destatis PM 017/2026,
     // 2026 +1,3 Gemeinschaftsdiagnose Herbst 2026). Geschätzt, nicht einzeln gegengeprüft: Arbeitslosenquote Januar–Juni und
     // Dezember 2025 (Abweichung höchstens 0,1), Inflation Januar–März 2025, Inflation November 2026 (= Oktober, noch nicht
-    // veröffentlicht). Wie GRAVITY: jeden Monat kommt die reale Veränderung dazu, Abweichungen durch das Spiel bleiben.
+    // veröffentlicht). Vorgabe der Weltlage, nicht der Umfragen: Jeden Monat kommt die reale Veränderung dazu, Abweichungen durch das Spiel bleiben.
     var REAL_ECON_M = {
         '2024-11': [5.8, 2.2, -0.2], '2024-12': [6.0, 2.6, -0.2],
         '2025-1': [6.4, 2.3, 0.2], '2025-2': [6.4, 2.3, 0.2], '2025-3': [6.4, 2.2, 0.2], '2025-4': [6.3, 2.1, 0.2],
@@ -595,194 +537,29 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
     //   etwa Juni 2026 21 % (die Wirtschaft löste die Migration als wichtigstes Problem ab). November 2024 = 33 ist Annahme.
     // mig_asyl: Asylerstanträge aufs Jahr gerechnet in Tausend (BAMF): 2024 229.751, 2025 113.236, Januar–August 2026
     //   47.296 (≈ 71.000 im Jahr); Stützwerte jeweils zur Jahresmitte.
-    // Bis November 2026 der reale Verlauf plus mig_dev (Abweichung durch Ereignisse und Spielzüge, klingt mit 8 % im Monat ab).
-    // Danach: Grundlinie 10 + 0,15 je Tausend Erstanträge (ergibt im November 2026 die realen ~21 %), verdrängt durch hohe
-    // Arbeitslosigkeit (ein Punkt je Prozentpunkt über 7 %); der Zugang kehrt mit 4 % im Monat zu 71.000 zurück.
-    // Wirkung auf die Umfragen: Treiber „Migration“ im Umfragetrend unten.
-    // Kampagneneffekt (15 %) und eigenes Profil als Juniorpartner (4 %) klingen jeden Monat ab (siehe oben und Umfragetrend)
+    // Eine Formel für das ganze Spiel: 13 + 0,105 je Tausend Erstanträge (ergibt 2025 und 2026 etwa die gemessenen Werte),
+    // verdrängt durch hohe Arbeitslosigkeit (ein Punkt je Prozentpunkt über 7 %), plus mig_dev (Ereignisse und Spielzüge, klingt
+    // mit 8 % im Monat ab). Wirkung auf die Umfragen: Faktor „Migration als Thema“ im Wahlmodell (wahl_data.scene.dry).
+    // Kampagneneffekt (15 %) und eigenes Profil als Juniorpartner (4 %) klingen jeden Monat ab (siehe oben und Wahlmodell)
     Q.kampagne = Math.round((Q.kampagne || 0) * 0.85 * 100) / 100;
     Q.profil = Math.round((Q.profil || 0) * 0.96 * 100) / 100;
     var tm = Q.year * 12 + Q.month, MM = function(y, m) { return y * 12 + m; };
-    var lin = function(pts) {
-        if (tm <= pts[0][0]) return pts[0][1];
-        for (var i = 1; i < pts.length; i++) if (tm <= pts[i][0]) return pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * (tm - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]);
-        return pts[pts.length - 1][1];
-    };
-    var mig_base;
-    if (tm <= MM(2026, 11)) {
-        Q.mig_asyl = Math.round(lin([[MM(2024, 7), 230], [MM(2025, 7), 113], [MM(2026, 5), 71]]));
-        mig_base = lin([[MM(2024, 11), 33], [MM(2025, 7), 33], [MM(2025, 11), 32], [MM(2026, 6), 21], [MM(2026, 11), 20.5]]);
-    } else {
-        var asyl = Q.mig_asyl || 71;
-        Q.mig_asyl = Math.round((asyl + 0.04 * (71 - asyl)) * 10) / 10;
-        mig_base = 10 + 0.15 * Q.mig_asyl - Math.max(0, Q.unemployed - 7);
-    }
+    // Asylerstanträge: Weltlage bis Herbst 2026 nach BAMF, danach langsame Rückkehr zu 71.000; Ereignisse zählen dazu.
+    var asyl_welt = function(t) { return [[MM(2024, 7), 230], [MM(2025, 7), 113], [MM(2026, 5), 71]].reduce(function(v, p, i, a) {
+        return i && t > a[i - 1][0] ? a[i - 1][1] + (p[1] - a[i - 1][1]) * Math.min(1, (t - a[i - 1][0]) / (p[0] - a[i - 1][0])) : v; }, 230); };
+    var asyl = Q.mig_asyl || 71;
+    Q.mig_asyl = tm <= MM(2026, 11) ? Math.round((asyl + asyl_welt(tm) - asyl_welt(tm - 1)) * 10) / 10 : Math.round((asyl + 0.04 * (71 - asyl)) * 10) / 10;
+    var mig_base = 13 + 0.105 * Q.mig_asyl - Math.max(0, Q.unemployed - 7);
     // Dänischer Kurs (SPD): Wer dauerhaft über Migration redet, hält das Thema oben (Gleichgewicht etwa +2,5 Punkte)
     if (Q.player != 'linke' && Q.neorevisionism >= 1) Q.mig_dev = (Q.mig_dev || 0) + 0.2;
     Q.mig_dev = Math.round((Q.mig_dev || 0) * 0.92 * 100) / 100;
     Q.mig_sal = Math.round(Math.max(5, Math.min(70, mig_base + Q.mig_dev)));
 
-    ////////////////////////// Umfragetrend ab Dezember 2026 (Durchgang 4.7): die Zukunft ist offen
-    // Instead of a fixed annual drift, explainable drivers move the national share of each party (pp per month).
-    // Each party is then scaled in all voter groups like the gravity above, so the group structure stays.
-    // Drivers: economy (unemployment, inflation, growth/real wages), wear in office, trust in democracy,
-    // climate (gap to the 2030 target, energy prices), groups (right-wing mobilisation, social protest),
-    // slow return to long-term camp strengths (AI parties only) and a little chance. Documented in PORT_2026_ARCHIV.md
-    // and in the debug help (out/html/hilfe.js). Q.poll_why/Q.poll_trend: drivers of the last month for the poll tab.
-    if (Q.year > 2026 || (Q.year == 2026 && Q.month == 12)) {
-        var PT = Q.parties.filter(function(p) { return (Q[p + '_normalized'] || 0) > 0.002; });
-        var sh = {}; PT.forEach(function(p) { sh[p] = 100 * Q[p + '_normalized']; });
-        var has = function(p) { return PT.indexOf(p) >= 0; };
-        var gov = PT.filter(function(p) { return Q[p + '_in_government']; });
-        var CH = {'SPD': 'spd', 'Union': 'union', 'Grüne': 'gruene', 'Linke': 'linke', 'FDP': 'fdp', 'BSW': 'bsw', 'AfD': 'afd'}[Q.chancellor_party];
-        if (CH && has(CH) && gov.indexOf(CH) < 0) gov.push(CH);
-        var opp = PT.filter(function(p) { return gov.indexOf(p) < 0; });
-        var not = function(list) { return PT.filter(function(p) { return list.indexOf(p) < 0; }); };
-        var afd_opp = has('afd') && gov.indexOf('afd') < 0;
-        var de = function(x) { return (+x).toFixed(1).replace('.', ',').replace('-', '−'); };
-        var drv = [];
-        // move `amount` pp from the parties `from` to the parties `to` (by share, or by the weights wto)
-        // (wfrom: factors on the shares of the losing side, e.g. responsibility weights)
-        var shift = function(text, amount, from, to, wto, wfrom) {
-            from = from.filter(has); to = to.filter(has);
-            if (!(amount > 0.002) || !from.length || !to.length) return;
-            var d = {}, sf = 0, st = 0, wf = function(p) { return wfrom ? (wfrom[p] || 0) : 1; };
-            from.forEach(function(p) { sf += sh[p] * wf(p); });
-            to.forEach(function(p) { st += wto ? wto[p] : sh[p]; });
-            if (!sf || !st) return;
-            from.forEach(function(p) { d[p] = (d[p] || 0) - amount * sh[p] * wf(p) / sf; });
-            to.forEach(function(p) { d[p] = (d[p] || 0) + amount * (wto ? wto[p] : sh[p]) / st; });
-            drv.push([text, d]);
-        };
-        // Verantwortung (Nov. 2026): In Koalitionen bekommt die Kanzlerpartei überproportional Lob und Tadel für die Wirtschaft
-        // (Duch/Stevenson, The Economic Vote 2008); die Partei des Finanzressorts teilt ihn, wenn ihre Zuständigkeit sichtbar ist
-        // (Duch/Falcó-Gimeno 2021), im Spiel bei eigenem Investitionsprogramm oder Sondervermögen. Gewichte: Kanzlerpartei 2,
-        // sichtbares Finanzressort 1,5, übrige Regierungsparteien 0,6.
-        var SLOT = {'SPD': 'spd', 'Union': 'union', 'Grüne': 'gruene', 'Linke': 'linke', 'FDP': 'fdp', 'BSW': 'bsw', 'AfD': 'afd'};
-        var FIN = SLOT[Q.finance_minister_party], resp = {}, wresp = {};
-        gov.forEach(function(p) {
-            resp[p] = p == CH ? 2 : (p == FIN && (Q.works_program > 0 || Q.sondervermoegen >= 1) ? 1.5 : 0.6);
-            wresp[p] = sh[p] * resp[p];
-        });
-        // 1. economy: unemployment above 6.5 %, inflation above 2.5 %, growth below 1 % (real wages fall when prices outrun growth)
-        var econ = Math.max(-3, Math.min(4, (Q.unemployed - 6.5) + 0.5 * Math.max(0, Q.inflation - 2.5) - 0.4 * ((Q.economic_growth || 0) - 1)));
-        var etext = 'Wirtschaftslage (Arbeitslosigkeit ' + de(Q.unemployed) + ' %, Inflation ' + de(Q.inflation) + ' %, Wachstum ' + de(Q.economic_growth || 0) + ' %)';
-        if (econ > 0) {
-            // Unmut trifft die Regierung, die Opposition gewinnt nach ihrer Stärke (wirtschaftliches Wählen). Kein Extra für die
-            // AfD (bis Nov. 2026: Faktor 1,5, „Protest wählt rechts“, „Kein Investitionsprogramm“ nur zur AfD): Nach normalen
-            // Rezessionen legen Rechtsaußen-Parteien historisch nicht systematisch zu (Funke/Schularick/Trebesch, „Going to
-            // extremes“, European Economic Review 2016), und die AfD-Sympathie erklärt sich vor allem aus Migrationssorgen,
-            // kaum aus Einkommen, Bildung oder Job (SOEP 2014–2024, Schröder/Rehm/Röcke 2026). Spielannahme: Ohne
-            // Investitionsprogramm wiegt der Unmut in einer tiefen Krise ein Viertel schwerer.
-            shift(etext + ': Unmut über die Regierung', 0.04 * econ * (econ > 2 && !Q.works_program ? 1.25 : 1), gov, opp, undefined, resp);
-        } else if (econ < 0) {
-            shift(etext + ': Rückenwind für die Regierung', 0.04 * -econ, opp, gov, wresp);
-        }
-        // Finanzkrise: Nach systemischen Bankenkrisen gewinnen Rechtsaußen-Parteien in den fünf Jahren danach im Mittel rund
-        // ein Drittel ihres Stimmenanteils hinzu (Funke/Schularick/Trebesch 2016: 20 Länder, über 800 Wahlen 1870–2014).
-        // Im Spiel nach der Bankenkrise (banking_crisis_seen, Monat in sector_done): 60 Monate lang 0,55 % des AfD-Anteils im Monat.
-        var bk = Q.sector_done && Q.sector_done.banking_crisis_seen;
-        if (bk && afd_opp && Q.time - bk < 60) shift('Nach der Bankenkrise: Vertrauensverlust in die etablierten Parteien', 0.0055 * sh.afd, not(['afd']), ['afd']);
-        // 2. Kosten des Regierens (bis Nov. 2026 nur die Kanzlerpartei, 0,02 im Monat): Regierungen verlieren im Mittel rund
-        //    2¼ Punkte je Wahlperiode (Nannestad/Paldam 1999, 282 Wahlen in 19 Demokratien; spätere Schätzungen 1,6–2,5),
-        //    ~0,047 im Monat, verteilt nach Stärke. Juniorpartner verlieren zusätzlich, weil ihr Profil neben der Kanzlerpartei
-        //    verwischt (Klüver/Spoon, Journal of Politics 2020, 219 Wahlen in 28 Ländern: Oppositionsparteien schneiden in der
-        //    Folgewahl rund 3 % besser ab): 0,06 % ihres Anteils im Monat (~3 % je Wahlperiode). Die Spielerpartei schützt sich mit
-        //    eigenem Profil (Q.profil: sichtbare Erfolge bei Sozialstaat, Arbeit, Investitionen, offen ausgetragener Sachstreit;
-        //    klingt mit 4 % im Monat ab, Monatswechsel oben); ab 3 Punkten entfällt der Zusatzverlust. KI-Juniorpartner: halb.
-        if (gov.length) shift('Kosten des Regierens', 0.047, gov, opp);
-        gov.filter(function(p) { return p != CH; }).forEach(function(p) {
-            var prot = p == 'spd' ? Math.min(1, (Q.profil || 0) / 3) : 0.5;
-            if (prot < 1) shift(p == 'spd' ? 'Juniorpartner ohne eigenes Profil' : 'Juniorpartner verliert Profil', 0.0006 * sh[p] * (1 - prot), [p], opp);
-        });
-        // 3. trust in democracy (pro_republic; the stronger effect on the AfD above remains)
-        var dem = ['spd', 'union', 'gruene', 'fdp', 'linke', 'sapd', 'srpd'];
-        if (afd_opp && Q.pro_republic < 45) shift('Geringes Vertrauen in die Demokratie (' + Math.round(Q.pro_republic) + ' %)', Math.min(0.06, 0.01 * (45 - Q.pro_republic) / 5), dem, ['afd']);
-        if (afd_opp && Q.pro_republic > 60) shift('Hohes Vertrauen in die Demokratie (' + Math.round(Q.pro_republic) + ' %)', Math.min(0.04, 0.01 * (Q.pro_republic - 60) / 5), ['afd'], dem);
-        // 4. climate: a large gap to the 2030 target helps the Greens in opposition and costs them in government
-        var gap = Q.cl_gap2030 || 0;
-        if (gap > 30 && has('gruene')) {
-            if (gov.indexOf('gruene') < 0) shift('Klimaziel 2030 in Gefahr (Lücke ' + Math.round(gap) + ' Mio. t)', 0.02 * Math.min(1, (gap - 30) / 40) + (Q.klima_strength > 400 ? 0.01 : 0), not(['gruene']), ['gruene']);
-            else shift('Klimaziel verfehlt trotz grüner Regierungsbeteiligung', 0.01, ['gruene'], opp);
-        }
-        // energy prices (index 2024 = 100): expensive energy feeds the AfD, cheap energy helps the government
-        var epi = Q.energy_price || 100;
-        if (epi > 105 && afd_opp) shift('Hohe Energiepreise (Index ' + Math.round(epi) + ')', Math.min(0.04, 0.01 * (epi - 105) / 5), gov.length ? gov : not(['afd']), ['afd']);
-        if (epi < 95 && gov.length) shift('Günstige Energie (Index ' + Math.round(epi) + ')', 0.01, opp, gov);
-        // Migration: Die Umfragewerte von Rechtsaußen-Parteien folgen eng der Bedeutung des Themas (Dennison/Geddes, „A Rising
-        // Tide?“, Political Quarterly 2019, 15 westeuropäische Länder 2005–2018); Migrationssorgen erklären rund 75 % der
-        // AfD-Sympathie (SOEP 2014–2024). Neutral bei 18–22 % (Niveau 2026). Steigung 0,006 Punkte je Prozentpunkt und Monat,
-        // etwa halb so steil wie 2015/16 (Thema bei zeitweise über 80 %, AfD binnen eines Jahres von gut 4 auf über 10 %).
-        var ms = Q.mig_sal || 22;
-        if (afd_opp && ms > 22) shift('Migration als wichtiges Problem (' + Math.round(ms) + ' %)', Math.min(0.15, 0.006 * (ms - 22)), not(['afd']), ['afd']);
-        if (afd_opp && ms < 18) shift('Migration im Hintergrund (' + Math.round(ms) + ' %)', Math.min(0.03, 0.006 * (18 - ms)), ['afd'], not(['afd']));
-        // 5. groups: right-wing mobilisation (base 35) and social protest
-        var grr = Q.g_rechts || 0;
-        if (grr > 45 && afd_opp) shift('Starke rechte Mobilisierung', Math.min(0.04, 0.01 * (grr - 45) / 10 + 0.005), not(['afd']), ['afd']);
-        if (grr < 25 && afd_opp) shift('Schwache rechte Mobilisierung', Math.min(0.03, 0.01 * (25 - grr) / 10 + 0.005), ['afd'], not(['afd']));
-        if (Q.ga_vdk && Q.g_vdk > 70) shift('Sozialproteste', Math.min(0.03, 0.01 * (Q.g_vdk - 70) / 10), gov, ['spd', 'linke', 'sapd'].filter(function(p) { return gov.indexOf(p) < 0; }));
-        // 6. slow return to long-term camp strengths (about the mean of the elections 2017-2025, scaled to 100),
-        //    only for the AI parties: the player's own result stays the player's achievement.
-        //    AfD 24 (bis Nov. 2026: 19): Mittel aus der Bundestagswahl 2025 (20,8 %) und dem Umfrageniveau seit Frühjahr 2025
-        //    (25–29 %); die Wahlen 2017/2021 liegen vor ihrem Aufstieg zur stärksten Partei in den Umfragen.
-        var LONG = {union: 28, afd: 24, gruene: 12, bsw: 3, fdp: 7, other: 5};
-        LONG[Q.player == 'linke' ? 'linke' : 'spd'] = 19; LONG[Q.player == 'linke' ? 'spd' : 'linke'] = 7;
-        var rev = {};
-        PT.forEach(function(p) { if (p != 'spd' && LONG[p] !== undefined) rev[p] = 0.004 * (LONG[p] - sh[p]); });  // Nov. 2026: 0,008 → 0,004 (Umfragen froren sonst ein)
-        drv.push(['Langfristige Lagerstärken: Ausreißer bilden sich langsam zurück', rev]);
-        // Wählerpotenzial der AfD: Laut Forsa (Güllner, Juni 2026) wollen 20 % der Wahlberechtigten die AfD wählen, weitere 8 %
-        // können es sich vorstellen; das Potenzial sei „nahezu ausgeschöpft“. 28 % der Wahlberechtigten sind bei rund 80 %
-        // Wahlbeteiligung etwa 35 % der Stimmen; nach einer Bankenkrise 38 % (siehe oben). Gewinne der AfD aus den Treibern
-        // werden ab 28 % zunehmend gebremst, über dem Potenzial bröckelt die Zustimmung zurück (auch nach Ereignissen).
-        if (has('afd')) {
-            var pot = 35 + (bk ? 3 : 0), gain = 0;
-            drv.forEach(function(x) { if ((x[1].afd || 0) > 0) gain += x[1].afd; });
-            var brake = gain * Math.min(1, Math.max(0, (sh.afd - 28) / (pot - 28))) + 0.1 * Math.max(0, sh.afd - pot);
-            shift('Wählerpotenzial der AfD weitgehend ausgeschöpft', brake, ['afd'], not(['afd']));
-        }
-        // 7. Stimmungsumschwünge (Realitätscheck Nov. 2026): Im Spiel bewegte sich die Union 2027/28 nur um 0,6 Punkte, real 2026
-        //    um 6,6. Seltene Schocks (6 % je Monat, eine KI-Partei, ±2–3,5 Punkte, abklingend über rund ein halbes Jahr) und
-        //    ein Zufall mit Gedächtnis (Momentum) machen die Kurven lebendiger, ohne die Treiber zu überdecken.
-        if (!Q.poll_shock) Q.poll_shock = {};
-        if (Math.random() < 0.06) {
-            var cand = PT.filter(function(p) { return p != 'spd' && sh[p] >= 3; });
-            var sp = cand[Math.floor(Math.random() * cand.length)], up = Math.random() < 0.5;
-            if (sp) { Q.poll_shock = {p: sp, v: (up ? 1 : -1) * (2 + 1.5 * Math.random()),
-                t: up ? ['Rückenwind nach einem starken Parteitag', 'Ein beliebtes neues Gesicht an der Spitze', 'Gewinnt eine viel beachtete Debatte'][Math.floor(Math.random() * 3)]
-                      : ['Streit an der Parteispitze', 'Eine Affäre um Spenden', 'Ein misslungener Auftritt im Fernsehen'][Math.floor(Math.random() * 3)]}; }
-        }
-        if (Q.poll_shock.p && Math.abs(Q.poll_shock.v) >= 0.1) {
-            var sv = Q.poll_shock.v * 0.25, so = {}, others = PT.filter(function(p) { return p != Q.poll_shock.p; }), osum = 0;
-            others.forEach(function(p) { osum += sh[p]; });
-            so[Q.poll_shock.p] = sv;
-            others.forEach(function(p) { so[p] = -sv * sh[p] / Math.max(1, osum); });
-            drv.push([Q.poll_shock.t + ' (' + ({union: 'Union', afd: 'AfD', gruene: 'Grüne', fdp: 'FDP', bsw: 'BSW', linke: Q.op_name || 'Linke', other: 'Sonstige'}[Q.poll_shock.p] || Q.poll_shock.p) + ')', so]);
-            Q.poll_shock.v = Math.round((Q.poll_shock.v - sv) * 100) / 100;
-        } else Q.poll_shock = {};
-        // 8. a little chance, mit Gedächtnis
-        var rnd = {};
-        if (!Q.poll_mom) Q.poll_mom = {};
-        PT.forEach(function(p) {
-            Q.poll_mom[p] = Math.round((0.6 * (Q.poll_mom[p] || 0) + (Math.random() - 0.5) * 0.24 * Math.sqrt(sh[p] / 10)) * 1000) / 1000;
-            rnd[p] = Q.poll_mom[p];
-        });
-        drv.push(['Zufall', rnd]);
-        var tot = {};
-        drv.forEach(function(x) { for (var p in x[1]) tot[p] = (tot[p] || 0) + x[1][p]; });
-        PT.forEach(function(p) {
-            var dp = Math.max(-0.5, Math.min(0.5, tot[p] || 0));
-            var f = Math.max(0.9, Math.min(1.1, (sh[p] + dp) / Math.max(0.5, sh[p])));
-            for (var c of Q.classes) Q[c + '_' + p] *= f;
-        });
-        // the four strongest drivers (without chance) and the total per party, rounded, for the poll tab
-        var size = function(x) { var s = 0; for (var p in x[1]) s += Math.abs(x[1][p]); return s; };
-        Q.poll_why = drv.filter(function(x) { return x[0] != 'Zufall' && size(x) >= 0.02; }).sort(function(a, b) { return size(b) - size(a); }).slice(0, 4).map(function(x) {
-            var parts = Object.keys(x[1]).filter(function(p) { return Math.abs(x[1][p]) >= 0.005; }).sort(function(a, b) { return x[1][b] - x[1][a]; });
-            return {t: x[0], d: parts.map(function(p) { return [p, Math.round(x[1][p] * 100) / 100]; })};
-        }).filter(function(x) { return x.d.length; });
-        Q.poll_trend = {};
-        PT.forEach(function(p) { Q.poll_trend[p] = Math.round((tot[p] || 0) * 100) / 100; });
-    }
+    ////////////////////////// Umfragen: eine Simulation für das ganze Spiel (Dez. 2026)
+    // Faktoren, Entscheidungen der anderen Parteien, Wirkung auf die Wählergruppen: wahl_data.scene.dry (WAHL.month).
+    // Reale Umfragewerte gehen nirgends ein. Läuft nach Wirtschaft, Klima, Gruppen und Migration.
+    if (!this.game.WAHL) this._runActions(this.game.scenes.wahl_data.onArrival);
+    this.game.WAHL.month(Q);
     if (Q.player == 'linke') {
         Q.lk_prev_support = {};
         for (var c of Q.classes) {
@@ -799,8 +576,8 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
     }
 
     ////////////////////////// annual changes outside the polls
-    // (until Durchgang 4.6 this block also held a fixed annual poll drift 2026-2029; replaced by the real
-    //  monthly means up to November 2026 and the Umfragetrend above. Movements and unemployment stay.)
+    // (until Durchgang 4.6 this block also held a fixed annual poll drift 2026-2029; replaced by the
+    //  election model above, wahl_data.scene.dry. Movements and unemployment stay.)
     if (Q.year == 2026 && Q.month > 1) {
         Q.rechts_strength += 10/12;
         Q.bauern_strength += 10/12;
@@ -814,27 +591,6 @@ if (Q.month_actions >= 1 && !Q.event_card_due) {
     } else if (Q.year == 2028) {
         if (!Q.works_program) {
             Q.rechts_strength += 15/12;
-        }
-    }
-    // prevent forever support if the economy is bad
-    if (Q.year >= 2030 && (Q.inflation >= 5 || Q.unemployed >= 9) && Q.pro_republic <= 45 && Q.spd_in_government) {
-        if (Q.workers_spd_normalized > 30) {
-            Q.workers_spd -= 6/12;
-        }
-        if (Q.unemployed_spd_normalized > 15) {
-            Q.unemployed_spd -= 6/12;
-        }
-        if (Q.new_middle_spd_normalized > 20) {
-            Q.new_middle_spd -= 6/12;
-        }
-        if (Q.old_middle_spd_normalized > 15) {
-            Q.old_middle_spd -= 6/12;
-        }
-        if (Q.rural_spd_normalized > 20) {
-            Q.rural_spd -= 6/12;
-        }
-        if (Q.rentner_spd_normalized > 25) {
-            Q.rentner_spd -= 6/12;
         }
     }
 }

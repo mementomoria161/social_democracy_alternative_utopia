@@ -23,7 +23,7 @@ Das Bündnis für Demokratie bringt [+ pp_name +], DGB-Gewerkschaften und die De
 @defense
 subtitle: -[+ demo_militarization_cost +] Ressourcen
 choose-if: resources >= demo_militarization_cost
-on-arrival: resources -= demo_militarization_cost; demo_strength += 50; demo_radicalism += 0.05; union_relation -= 5 if historical_mode
+on-arrival: resources -= demo_militarization_cost; demo_strength += 50; demo_radicalism += 0.05; union_relation -= 5 if historical_mode; wf_norm -= 2
 
 Kommunalpolitiker werden bedroht, Wahlkampfstände angegriffen, CSD-Paraden gestört. Das Bündnis organisiert Schutzbegleitung, Mahnwachen und schnelle Gegenproteste. Die Demokratiebewegung wird entschlossener.
 
@@ -36,7 +36,7 @@ on-arrival: pacifism += 1; nationalism -= 5 if pacifism >= 3; workers_spd += 5*(
 Das Bündnis ruft zu Friedenskundgebungen gegen Nationalismus und Hetze auf.
 
 @republic
-on-arrival: pro_republic += 5*(1-dissent); democratization += 1; workers_spd += 5*(1-dissent) if democratization >= 4; unemployed_spd += 4*(1-dissent) if democratization >= 4; new_middle_spd += 4*(1-dissent) if democratization >= 4
+on-arrival: pro_republic += 5*(1-dissent); democratization += 1; workers_spd += 5*(1-dissent) if democratization >= 4; unemployed_spd += 4*(1-dissent) if democratization >= 4; new_middle_spd += 4*(1-dissent) if democratization >= 4; wf_norm -= 3
 
 Am Verfassungstag gehen Zehntausende für das Grundgesetz auf die Straße.
 
@@ -51,6 +51,6 @@ Gewerkschaften und [+ pp_name +] werben gemeinsam für die Investitionsoffensive
 @antisemitism
 title: Gegen Antisemitismus und für jüdisches Leben in Deutschland.
 view-if: confronting_antisemitism > 1
-on-arrival: nationalism -= 4*(1-dissent); pro_republic += 3*(1-dissent); confronting_antisemitism += 1; workers_afd -= 4*(1-dissent); unemployed_afd -= 4*(1-dissent);
+on-arrival: nationalism -= 4*(1-dissent); pro_republic += 3*(1-dissent); confronting_antisemitism += 1; workers_afd -= 4*(1-dissent); unemployed_afd -= 4*(1-dissent); wf_norm -= 2
 
 Seit dem 7. Oktober 2023 haben antisemitische Straftaten in Deutschland stark zugenommen, von rechts, von links und aus islamistischen Milieus. Das Bündnis stellt sich schützend vor Synagogen, jüdische Schulen und Gemeinden.

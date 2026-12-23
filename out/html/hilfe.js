@@ -1,14 +1,17 @@
-// Hilfe „So funktioniert das Spiel“ (Dez. 2026): Fach der Kopfleiste (#hilfe, Fragezeichen links neben Speichern/Laden), nur im
-// Debug-Modus (Q.debug aus root.debug_start, body.debug aus decorateContent). Erklärt uns beim Entwickeln, wie Werte berechnet
-// werden, was sie beeinflusst und wo das im Code steht; oben in jedem Thema die aktuellen Werte des laufenden Spiels.
+// Hilfe „So funktioniert das Spiel“ (Dez. 2026): Fach der Kopfleiste (#hilfe, Fragezeichen links neben Speichern/Laden), füllt den
+// ganzen Bildschirm unter der Kopfleiste. Nur im Debug-Modus (Q.debug aus root.debug_start, body.debug aus decorateContent).
+// Jedes Thema: ein Satz (kern), eine Grafik mit den Werten des laufenden Spiels (bild), darunter zugeklappte Fragen (text);
+// ganz unten, ebenfalls zugeklappt, die Rohwerte mit Quality-Namen und die Fundstellen im Code.
 // Das normale Spiel zeigt davon nichts, dort gibt es nur die kurzen Tooltips (glossar_daten.js).
 //
 // WICHTIG: Die Zahlen hier sind von Hand aus dem Code übernommen. Wer eine Formel ändert, ändert auch den Text hier.
 //
-// Neues Thema: HILFE.add({id, titel, werte(Q), text(Q), code})
-//   werte  Liste [Name, Wert, Quality-Name] der aktuellen Werte (optional)
-//   text   HTML; Abschnitte mit frage(…), Formeln mit <code>
-//   code   Fundstellen im Code (Dateien, Funktionen)
+// Neues Thema: HILFE.add({id, titel, kern, bild(Q), nachher(Q, el, zeige), werte(Q), text(Q), code}) und die id in GRUPPEN eintragen.
+//   kern     ein Satz: das Wichtigste
+//   bild     HTML der Grafik (HILFE.balken, HILFE.zahlen oder eigenes); nachher bindet Klicks oder zeichnet mit VIZ
+//   text     Fragen mit frage(…), jede ein Absatz zum Aufklappen
+//   werte    Liste [Name, Wert, Quality-Name]; code: Fundstellen
+// Die Themen rund um die Umfragen (Wahlmodell) stehen in hilfe_wahl.js.
 (function() {
   'use strict';
   var themen = [], offen = null;
@@ -20,7 +23,7 @@
   };
   var plus = function(v, d) { return (v > 0 ? '+' : '') + num(v, d); };
   var pct = function(v, d) { return num(v, d) + ' %'; };
-  var frage = function(f) { return '<h4>' + f + '</h4>' + [].slice.call(arguments, 1).map(function(t) { return /^</.test(t) && !/^<(b|code)>/.test(t) ? t : '<p>' + t + '</p>'; }).join(''); };
+  var frage = function(f) { return '<details class="hilfe_frage"><summary>' + f + '</summary><div>' + [].slice.call(arguments, 1).map(function(t) { return /^</.test(t) && !/^<(b|code)>/.test(t) ? t : '<p>' + t + '</p>'; }).join('') + '</div></details>'; };
   var liste = function() { return '<ul>' + [].slice.call(arguments).map(function(t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; };
   var tabelle = function(kopf, zeilen) {
       return '<div class="hilfe_tab"><table><thead><tr>' + kopf.map(function(k) { return '<th>' + k + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -30,35 +33,57 @@
                  rural: 'Ländlicher Raum', unemployed: 'Arbeitslose & Grundsicherung', rentner: 'Rentner*innen'};
   var STROEMUNGEN = [['left', 'f_left'], ['center', 'f_center'], ['labor', 'f_labor'], ['reformist', 'f_reformist'], ['neorevisionist', 'f_neorev']];
 
+  // Balken mit gemeinsamer Nulllinie: [{name, wert, text, farbe, marke, hinweis}], o: {min, max, breit}
+  var balken = function(zeilen, o) {
+      o = o || {};
+      var w = zeilen.reduce(function(a, z) { return a.concat([z.wert || 0], z.marke === undefined ? [] : [z.marke]); }, [0]);
+      var min = o.min === undefined ? Math.min.apply(null, w) : o.min, max = o.max === undefined ? Math.max.apply(null, w) || 1 : o.max;
+      var pos = function(v) { return 100 * (Math.max(min, Math.min(max, v)) - min) / ((max - min) || 1); };
+      return '<div class="hb">' + zeilen.map(function(z) {
+          var a = pos(Math.min(0, z.wert)), b = pos(Math.max(0, z.wert));
+          return '<div class="hb_z"><span class="hb_n">' + z.name + '</span><span class="hb_b">' + (min < 0 ? '<i class="hb_null" style="left:' + pos(0) + '%"></i>' : '') +
+              '<i class="hb_f" style="left:' + a + '%;width:' + (b - a) + '%;background:' + (z.farbe || 'var(--viz-s1)') + '"></i>' +
+              (z.marke === undefined ? '' : '<i class="hb_m" style="left:' + pos(z.marke) + '%"></i>') + '</span><span class="hb_w">' + (z.text === undefined ? num(z.wert) : z.text) + '</span></div>';
+      }).join('') + (o.marke ? '<p class="hb_leg"><i class="hb_m"></i>' + o.marke + '</p>' : '') + '</div>';
+  };
+  var zahlen = function(z) { return '<div class="hz">' + z.map(function(x) { return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>'; };
+  Object.assign(HILFE, {num: num, plus: plus, pct: pct, frage: frage, liste: liste, tabelle: tabelle, balken: balken, zahlen: zahlen, GRUPPEN_NAMEN: GRUPPEN});
+  // Reihenfolge und Gliederung der Themen links
+  var REIHE = [['Überblick', ['ueberblick', 'monat']], ['Umfragen', ['warum', 'ursachen', 'afd', 'wenn', 'parteien', 'wirklichkeit', 'umfragen', 'kampagnen']],
+      ['Wahl und Regierung', ['wahl', 'konflikte', 'ressourcen']], ['Das Land', ['wirtschaft', 'branchen', 'migration', 'klima']],
+      ['Die Partei', ['stroemungen', 'richtung', 'gruppen']], ['Entwicklung', ['entwicklung']]];
+  var gruenrot = function(v) { return v >= 0 ? 'var(--viz-pos)' : 'var(--viz-neg)'; };
+
   // ---------- Themen ----------
-  HILFE.add({id: 'ueberblick', titel: 'Was beeinflusst was?',
+  HILFE.add({id: 'ueberblick', titel: 'Das Spiel auf einen Blick',
+      kern: 'Unsere Karten verändern das Land und die Partei. Daraus entstehen Ursachen, die Umfragen bewegen, und am Ende entscheidet die Wahl, wer regiert.',
+      bild: function(Q) {
+          var k = function(id, titel, text) { return '<button type="button" data-thema="' + id + '"><b>' + titel + '</b><span>' + text + '</span></button>'; };
+          return '<div class="hk"><div class="hk_s">' + k('monat', 'Karten', 'ein Zug, ein Monat') + '</div><div class="hk_s">' +
+              k('wirtschaft', 'Wirtschaft', pct(Q.unemployed) + ' arbeitslos') + k('klima', 'Klima', num(Q.cl_total, 0) + ' Mio. t im Jahr') + k('migration', 'Migration', 'Problem für ' + pct(Q.mig_sal, 0)) +
+              k('stroemungen', 'Partei', pct(100 * (Q.dissent || 0), 0) + ' Unmut') + '</div><div class="hk_s">' + k('ursachen', 'Ursachen', 'zehn Kräfte ziehen an den Parteien') +
+              k('parteien', 'Andere Parteien', 'handeln nach eigenen Regeln') + '</div><div class="hk_s">' + k('warum', 'Umfragen', Q.pp_name + ' ' + pct(window.pollNow(Q).spd)) + '</div><div class="hk_s">' +
+              k('wahl', 'Bundestagswahl', 'in ' + num((Q.next_election_time || 0) - (Q.time || 0), 0) + ' Monaten') + '</div></div>';
+      },
+      nachher: function(Q, el, zeige) { el.querySelectorAll('.hk [data-thema]').forEach(function(b) { b.onclick = function() { zeige(b.dataset.thema); }; }); },
       text: function() {
-          return frage('Die wichtigsten Zusammenhänge', 'Jede Zeile wirkt einmal im Monat, sofern nichts anderes dabeisteht. Einzelheiten stehen in den Themen links.', tabelle(['Ursache', 'wirkt auf', 'wie'], [
-              ['Entscheidung auf einer Karte', 'Wählergruppen, Unmut, Verhältnisse, Kosten', 'sofort; Zugewinne für uns mal (1 − Unmut der Partei)'],
-              ['Unmut in den Strömungen', 'Zugewinne in den Umfragen', 'dämpft sie; ab 60 brechen Teile der Partei weg'],
-              ['Stimmung in den sechs Wählergruppen', 'Sonntagsfrage, Bundestagswahl', 'gewichtet mit der Größe der Gruppe'],
-              ['Arbeitslosigkeit, Inflation, Wachstum', 'Umfragen der Regierungsparteien', 'ab Dezember 2026'],
-              ['Wachstum', 'Arbeitslosigkeit, Branchen', 'Arbeitslosigkeit erst ab Dezember 2026'],
-              ['Politisches Kapital bei 0 oder weniger', 'Inflation, Investitionsstreik', 'die Inflation steigt, ab −5 kommt der Investitionsstreik'],
-              ['Klimapolitik, Gas- und Ölpreis', 'Energiepreis', 'über Strommix, CO2-Preis und Netze'],
-              ['Energiepreis', 'Industrie, Inflation, Umfragen von AfD und Regierung', 'als Index, 2024 = 100'],
-              ['Lücke zum Klimaziel 2030', 'Umfragen der Grünen, Stärke der Klimabewegung', 'ab 30 Mio. t'],
-              ['Industrie', 'Stärke von Gewerkschaften und Wirtschaftsverbänden, Emissionen, Arbeitnehmer*innen', 'schrumpft sie um mehr als 2 %, gewinnt die AfD'],
-              ['Stärke der Interessengruppen', 'Stärke und Unmut unserer Strömungen', 'nur die Abweichung von der normalen Stärke'],
-              ['Verhältnis zu den Interessengruppen', 'nahestehende Wählergruppen', 'nur die Abweichung vom Grundverhältnis'],
-              ['Migration als Thema', 'Umfragen der AfD', 'über 22 % gewinnt sie, unter 18 % verliert sie'],
-              ['Vertrauen in die Demokratie', 'Umfragen der AfD', 'unter 45 % gewinnt sie, über 60 % verliert sie'],
-              ['Koalitionskonflikte', 'Bestand der Regierung', 'ab 5 zerbricht sie (Rot-Grün, Ampel und Kenia ab 6), frühestens 2027']
-          ]));
-      }, code: 'fast alles in source/scenes/post_event.scene.dry; Interessengruppen in groups_data, Klima in climate_data'});
+          return frage('Was kann ich mit einer Karte erreichen?', 'Eine Karte wirkt auf zwei Wegen. Sofort: Sie bringt oder kostet Stimmen in einzelnen Wählergruppen. Und langsam: Sie verändert eine Ursache, etwa die Mieten, den Streit in der Koalition oder wie normal die AfD wirkt. Der zweite Weg hält länger.') +
+              frage('Was passiert, wenn die eigene Partei zerstritten ist?', 'Der Unmut dämpft fast jeden Zugewinn: Bei 30 % Unmut kommen nur 70 % an. Ab 60 in einer Strömung brechen Teile der Partei weg.') +
+              frage('Wie wirkt die Wirtschaft?', 'Arbeitslosigkeit, Inflation, Energiepreise und die Lage der Industrie ergeben zusammen die wirtschaftlichen Sorgen. Sie machen unzufrieden mit der Regierung und stärken Protestparteien.') +
+              frage('Wann zerbricht eine Regierung?', 'Ab fünf Koalitionskonflikten, bei Rot-Grün, Ampel und Kenia ab sechs, frühestens 2027.');
+      }, code: 'fast alles in source/scenes/post_event.scene.dry; Umfragen in wahl_data, Interessengruppen in groups_data, Klima in climate_data'});
 
   HILFE.add({id: 'monat', titel: 'Ablauf eines Monats',
+      kern: 'Eine Partei- oder Regierungskarte beendet den Monat. Danach rechnet das Spiel das Land einmal durch.',
+      bild: function(Q) {
+          return '<ol class="hs">' + ['Karte spielen', 'Wirtschaft und Klima', 'Gruppen und Bewegungen', 'andere Parteien handeln', 'Ursachen und Umfragen', 'neue Ereignisse'].map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+      },
       werte: function(Q) { return [['Monat seit Spielstart', num(Q.time, 0), 'time'], ['Aktionen in diesem Monat', num(Q.month_actions, 0), 'month_actions'], ['Karten auf der Hand, höchstens', num(Q.hand_size, 0), 'hand_size']]; },
       text: function() {
           return frage('Wann endet ein Monat?', 'Eine Partei- oder Regierungskarte zählt als Aktion (<code>month_actions += 1</code>). Danach endet der Monat. Eventkarten und Berater*innen kosten keinen Monat. Liegen noch Eventkarten offen, müssen sie zuerst gespielt werden.') +
               frage('Was passiert beim Monatswechsel, in dieser Reihenfolge?', '<ol>' + ['Datum weiter, im Januar die jährlichen Einnahmen (nur falls eingestellt)', 'alle Wartezeiten von Karten sinken um 1',
                   'Umfragen und Wirtschaftsdaten werden für die Verläufe gespeichert', 'Branchen', 'Interessengruppen', 'Klima und Energie', 'Inflation, Arbeitslosigkeit, Wachstum',
-                  'Vertrauen in die Demokratie', 'bis November 2026: reale Umfragen und reale Wirtschaftsdaten', 'Migration', 'ab Dezember 2026: Umfragetrend',
+                  'Vertrauen in die Demokratie', 'Migration', 'Wahlmodell: Entscheidungen der anderen Parteien, dann alle Ursachen und ihre Wirkung auf die Umfragen',
                   'danach fällige Ereignisse'].map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ol>') +
               frage('Welche Karte wird gezogen?', 'Eine Karte liegt im Stapel, wenn ihre Bedingung (<code>view-if</code>) erfüllt und ihre Wartezeit abgelaufen ist, meist sechs Monate. Die Chance steigt mit <code>frequency</code> (Standard 100; Parteifinanzen 300, Frauenrechte 50).') +
               frage('Wie oft kann ich Berater*innen einsetzen?', 'Nach einer Beratungsaktion sind alle sechs Monate lang gesperrt (<code>advisor_action_timer</code>).') +
@@ -68,7 +93,12 @@
                   'Dazu kommen bei Schwer und Historisch mehr Unmut und schlechtere Verhältnisse. Die Linke startet mit einer Parteiressource weniger. Der Debug-Start nutzt Normal und spielt bis Januar 2025 zufällig.');
       }, code: 'post_event.scene.dry (Monatswechsel), main.scene.dry (Stapel), root.scene.dry (Schwierigkeit)'});
 
-  HILFE.add({id: 'umfragen', titel: 'Sonntagsfrage',
+  HILFE.add({id: 'umfragen', titel: 'Wählergruppen',
+      kern: 'Sechs Wählergruppen ergeben zusammen die Umfrage. Große Gruppen zählen mehr.',
+      bild: function(Q) {
+          var j = window.pollNow(Q), s = Q.classes.reduce(function(a, c) { return a + (Q[c] || 0); }, 0);
+          return balken(Q.classes.map(function(c) { return {name: GRUPPEN[c] + ' <small>' + pct(100 * Q[c] / s, 0) + ' der Stimmen</small>', wert: j[c + '_spd'], text: pct(j[c + '_spd'], 0), farbe: Q.pp_color}; })) + '<p class="hilfe_leg">Unser Anteil in jeder Gruppe</p>';
+      },
       werte: function(Q) { return [['Unser Wert', pct(window.pollNow(Q).spd), 'spd_normalized'], ['Unmut der Partei', pct(100 * (Q.dissent || 0)), 'dissent']]; },
       text: function(Q) {
           var jetzt = window.pollNow(Q), groesse = Q.classes.reduce(function(s, c) { return s + (Q[c] || 0); }, 0);
@@ -83,43 +113,14 @@
               frage('Was bringt ein Punkt in einer Gruppe gerade?', tabelle(['Wählergruppe', 'Gewicht', 'Wir dort', '+1 Punkt bringt insgesamt'], zeilen),
                   'Die Größe der Gruppe „Arbeitslose“ ist die Arbeitslosenquote selbst. Steigt sie, zählt die Gruppe mehr.') +
               frage('Was machen Karten damit?', 'Sie zählen Punkte dazu oder ab. Zugewinne stehen fast immer als <code>workers_spd += 4*(1-dissent)</code> im Code: Bei 20 % Unmut kommen nur 80 % an. Verluste wirken voll.') +
-              frage('Und bis November 2026?', 'Jeden Monat bewegt sich jede Partei zusätzlich um die reale Veränderung im Mittel aller Institute. Beispiel: Die Union verliert real einen Punkt, dann verliert sie ihn auch im Spiel, egal wo sie steht. Unsere Abweichung vom realen Verlauf bleibt so erhalten.',
-                  'Ab Dezember 2026 gilt der Umfragetrend (eigenes Thema).');
-      }, code: 'post_event.scene.dry (Normalisierung, GRAVITY), election_algorithm.scene.dry, window.pollNow in spiel/umfragen.js, Startwerte in root.start'});
-
-  HILFE.add({id: 'trend', titel: 'Umfragetrend ab Dezember 2026',
-      werte: function(Q) {
-          var w = [];
-          Object.keys(Q.poll_trend || {}).forEach(function(p) { if (p == 'spd' || p == 'union' || p == 'afd') w.push([{spd: Q.pp_name, union: 'Union', afd: 'AfD'}[p] + ', letzter Monat', plus(Q.poll_trend[p], 2) + ' Punkte', 'poll_trend.' + p]); });
-          return w.concat([['Vertrauen in die Demokratie', pct(Q.pro_republic, 0), 'pro_republic'], ['Eigenes Profil', num(Q.profil), 'profil']]);
-      },
-      text: function(Q) {
-          return frage('Wie funktioniert der Trend?', 'Mehrere Treiber verschieben jeden Monat Prozentpunkte zwischen den Parteien. Die Summe ist je Partei auf 0,5 Punkte im Monat begrenzt. Sie gilt in allen Wählergruppen gleich stark, die Struktur einer Partei bleibt also erhalten. Unter der Umfrageentwicklung stehen die vier stärksten Treiber des letzten Monats.') +
-              frage('Welche Treiber gibt es?', tabelle(['Treiber', 'Bedingung', 'Punkte im Monat', 'von → zu'], [
-                  ['Wirtschaftslage', 'Wert siehe unten', '0,04 × Wert', 'Regierung → Opposition, bei guter Lage umgekehrt'],
-                  ['Kosten des Regierens', 'immer', '0,047', 'Regierung → Opposition'],
-                  ['Juniorpartner', 'in der Regierung ohne Kanzleramt', '0,06 % des eigenen Anteils', 'Juniorpartner → Opposition'],
-                  ['Geringes Vertrauen', 'unter 45 %', '0,01 je 5 Punkte, höchstens 0,06', 'demokratische Parteien → AfD'],
-                  ['Hohes Vertrauen', 'über 60 %', '0,01 je 5 Punkte, höchstens 0,04', 'AfD → demokratische Parteien'],
-                  ['Klimaziel 2030', 'Lücke über 30 Mio. t', 'bis 0,03', 'zu den Grünen; regieren sie mit, verlieren sie 0,01'],
-                  ['Teure Energie', 'Index über 105', 'bis 0,04', 'Regierung → AfD'],
-                  ['Günstige Energie', 'Index unter 95', '0,01', 'Opposition → Regierung'],
-                  ['Migration', 'über 22 % oder unter 18 %', '0,006 je Punkt, höchstens 0,15 bzw. 0,03', 'zur AfD bzw. von der AfD weg'],
-                  ['Rechte Mobilisierung', 'über 45 oder unter 25', 'bis 0,04 bzw. 0,03', 'zur AfD bzw. von der AfD weg'],
-                  ['Sozialproteste', 'Sozialverbände über 70', 'bis 0,03', 'Regierung → linke Opposition'],
-                  ['Bankenkrise', '60 Monate lang danach', '0,55 % des AfD-Anteils', 'alle → AfD'],
-                  ['Langfristige Stärke', 'immer, nicht für uns', '0,4 % des Abstands', 'zurück zu Union 28, AfD 24, ' + (Q.player == 'linke' ? 'SPD 19' : 'Linke 7') + ', Grüne 12, FDP 7, BSW 3'],
-                  ['Potenzial der AfD', 'ab 28 %', 'bremst Gewinne, bei 35 % ganz (nach einer Bankenkrise 38 %)', 'AfD → alle'],
-                  ['Stimmungsumschwung', '6 % Chance im Monat, nicht für uns', '2 bis 3,5 Punkte, jeden Monat ein Viertel des Rests', 'eine zufällige Partei'],
-                  ['Zufall', 'immer', 'klein, 60 % wirken im nächsten Monat nach', 'jede Partei']])) +
-              frage('Wie wird die Wirtschaftslage bewertet?', '<p><code>(Arbeitslosigkeit − 6,5) + 0,5 × (Inflation − 2,5, mindestens 0) − 0,4 × (Wachstum − 1)</code></p>',
-                  'Das Ergebnis liegt zwischen −3 und 4. Über 0 verliert die Regierung, unter 0 gewinnt sie. Über 2 ohne Investitionsprogramm wiegt der Unmut ein Viertel schwerer. Lob und Tadel zählen für die Kanzlerpartei mit Gewicht 2, für das Finanzministerium 1,5 (bei Investitionsprogramm oder Sondervermögen), sonst 0,6.') +
-              frage('Wie schützen wir uns als Juniorpartner?', 'Mit eigenem Profil (<code>profil</code>). Ab 3 entfällt der Zusatzverlust ganz, darunter anteilig. Es wächst um 0,5 bis 2 durch Erfolge bei Sozialstaat, Arbeit und Investitionen und durch offen ausgetragenen Streit und sinkt jeden Monat um 4 %.') +
-              frage('Was verändert das Vertrauen in die Demokratie?', 'Vor allem Karten und Ereignisse. Dazu jeden Monat: −0,5 bei Arbeitslosigkeit über 8 %, noch einmal −1 über 11 %, −1 bei Inflation ab 5 %. Demokratiebildung im Lehrplan hebt es bis 65 %.') +
-              frage('Worauf stützt sich das?', 'Die Größenordnungen kommen aus der Wahlforschung: Kosten des Regierens (Nannestad und Paldam 1999), Juniorpartner (Klüver und Spoon 2020), Verantwortung in Koalitionen (Duch und Stevenson 2008; Duch und Falcó-Gimeno 2021), Finanzkrisen (Funke, Schularick und Trebesch 2016), Migration (Dennison und Geddes 2019; Krause, Cohen und Abou-Chadi 2023). Das AfD-Potenzial folgt Forsa (Juni 2026). Die genauen Faktoren sind Spielannahmen.');
-      }, code: 'post_event.scene.dry, Abschnitt „Umfragetrend ab Dezember 2026“; Anzeige: pollWhy in spiel/umfragen.js'});
+              frage('Und die Ursachen?', 'Sie multiplizieren die Punkte einer Partei in allen Gruppen, in manchen stärker: Wirtschaftliche Sorgen treffen Arbeitslose mit 1,3, Rentner*innen mit 0,8. Die Summe der Punkte einer Gruppe bleibt gleich.');
+      }, code: 'post_event.scene.dry (Normalisierung), wahl_data.scene.dry (WAHL.anwenden), election_algorithm.scene.dry, window.pollNow in spiel/umfragen.js, Startwerte in root.start'});
 
   HILFE.add({id: 'kampagnen', titel: 'Wahlkampf und Kampagnen',
+      kern: 'Kampagnen wirken schnell und verfliegen schnell. Was bleibt, sind Taten.',
+      bild: function(Q) {
+          return balken([0, 1, 2, 3, 4, 6, 8, 12].map(function(m) { return {name: m ? 'nach ' + m + (m == 1 ? ' Monat' : ' Monaten') : 'sofort', wert: 10 + 45 * Math.pow(0.85, m), text: num(10 + 45 * Math.pow(0.85, m), 0) + ' %'}; }), {max: 60}) + '<p class="hilfe_leg">Was von einer Kundgebung oder einem Medienauftritt übrig ist, in Prozent des Zugewinns auf der Karte</p>';
+      },
       werte: function(Q) {
           var w = [['Kampagneneffekt', plus(Q.kampagne || 0, 2) + ' Punkte', 'kampagne']];
           if (Q.player == 'linke') w.push(['Aufmerksamkeit', pct(100 * Math.min(0.55, 0.35 + 0.04 * (Q.lk_orga || 0)), 0), 'lk_orga']);
@@ -134,6 +135,11 @@
       }, code: 'post_event.scene.dry (kampagne_card, LK_GAIN); Karten in party_affairs setzen kampagne_card = 1 oder 2'});
 
   HILFE.add({id: 'wahl', titel: 'Bundestagswahl und Koalition',
+      kern: 'Die Wahl rechnet wie die Sonntagsfrage. Wer unter fünf Prozent bleibt, fliegt raus.',
+      bild: function(Q) {
+          var j = window.pollNow(Q), S = window.SPIEL, n = S.pollNames(Q), C = Object.assign({}, S.POLL_COLORS, {spd: Q.pp_color, linke: Q.op_color, union: 'var(--party-union)'});
+          return balken(Q.parties.filter(function(p) { return p != 'other' && j[p] >= 0.05; }).sort(function(a, b) { return j[b] - j[a]; }).map(function(p) { return {name: n[p], wert: j[p], text: pct(j[p]), farbe: j[p] >= 5 ? C[p] : 'var(--viz-other)', marke: 5}; }), {marke: 'Fünf-Prozent-Hürde'});
+      },
       werte: function(Q) { return [['Nächste Wahl in Monaten', num((Q.next_election_time || 0) - (Q.time || 0), 0), 'next_election_time'], ['Sitzanteil', pct(Q.spd_r), 'spd_r'], ['Sperrklausel', pct(Q.electoral_threshold, 0), 'electoral_threshold']]; },
       text: function() {
           return frage('Wie wird das Ergebnis berechnet?', 'Genau wie die Sonntagsfrage, ohne Zufall am Wahltag. Parteien unter 5 % fallen weg, die übrigen Stimmen werden auf 100 % hochgerechnet: Das ist der Sitzanteil. Er gilt bis zur nächsten Wahl, vier Jahre später oder nach vorgezogener Neuwahl.') +
@@ -145,6 +151,11 @@
       }, code: 'election_algorithm.scene.dry, events/bundestagswahl.scene.dry (post_election, coalition_menu, ministries_menu), events/landtagswahlen_*'});
 
   HILFE.add({id: 'konflikte', titel: 'Koalitionsstreit und Krisen',
+      kern: 'Ein paar Zähler wachsen im Hintergrund. Erreichen sie die Marke, kracht es.',
+      bild: function(Q) {
+          return balken([['Koalitionskonflikte', Q.coalition_dissent, 5], ['Konflikte mit ' + Q.op_dat, Q.linke_coalition_dissent, 5], ['Investitionsstreik', Q.capital_strike_progress, 10], ['Umsturzgefahr', Q.coup_progress, 10]].map(function(x) {
+              return {name: x[0], wert: Math.max(0, x[1] || 0), text: num(x[1] || 0, 0) + ' von ' + x[2], marke: x[2], farbe: (x[1] || 0) >= 0.6 * x[2] ? 'var(--viz-neg)' : 'var(--viz-s1)'}; }), {min: 0, max: 10, marke: 'ab hier passiert etwas'});
+      },
       werte: function(Q) { return [['Koalitionskonflikte', num(Q.coalition_dissent || 0, 0), 'coalition_dissent'], ['Konflikte mit ' + Q.op_dat, num(Q.linke_coalition_dissent || 0, 0), 'linke_coalition_dissent'],
           ['Investitionsstreik', num(Q.capital_strike_progress || 0, 0) + ' von 10', 'capital_strike_progress'], ['Umsturzgefahr', num(Q.coup_progress || 0, 0) + ' von 10', 'coup_progress'], ['Brandmauer', Q.brandmauer ? 'hält' : 'gefallen', 'brandmauer']]; },
       text: function() {
@@ -162,6 +173,10 @@
       }, code: 'view-if der Ereignisse vote_of_no_confidence, linke_vote_of_no_confidence, lk_spd_koalitionsbruch, businesses_lose_confidence, capital_strike, brandmauer_wackelt, umsturzplaene, high_inflation'});
 
   HILFE.add({id: 'ressourcen', titel: 'Ressourcen und Haushalt',
+      kern: 'Es gibt drei Töpfe: Geld der Partei, Einfluss in der Regierung und Geld im Bundeshaushalt.',
+      bild: function(Q) {
+          return zahlen([['Parteiressourcen', num(Q.resources || 0, 0)], ['politisches Kapital', num(Q.budget || 0, 0)], ['Haushaltsspielraum', num(Q.hh_spielraum || 0, 0) + ' Mrd. €']]);
+      },
       werte: function(Q) { return [['Parteiressourcen', num(Q.resources || 0, 0), 'resources'], ['Ertrag Parteifinanzen', num(Q.dues || 0, 0), 'dues'], ['Politisches Kapital', num(Q.budget || 0, 0), 'budget'], ['Haushaltsspielraum', num(Q.hh_spielraum || 0, 0) + ' Mrd. €', 'hh_spielraum']]; },
       text: function() {
           return frage('Woher kommen Parteiressourcen?', 'Es gibt kein monatliches Einkommen. Die Karte „Parteifinanzen“ bringt so viel wie <code>dues</code>, höchstens alle sechs Monate. Höhere Beiträge heben <code>dues</code>, kosten aber Stimmen; niedrigere senken den Unmut. Manche Berater*innen bringen denselben Betrag.') +
@@ -173,11 +188,20 @@
       }, code: 'party_affairs/fundraising, government_affairs/bundeshaushalt und fiscal_policy, spiel/haushalt.js (HH_REAL), cardCost in spiel/karten.js'});
 
   HILFE.add({id: 'wirtschaft', titel: 'Wirtschaft',
+      kern: 'Programme wirken langsam, aber lange. Nach einem Jahr sind knapp zwei Drittel angekommen.',
+      bild: function(Q) {
+          return '<div class="hilfe_linie"></div>';
+      },
+      nachher: function(Q, el) {
+          var r = (Q.economic_records || []), p = function(k) { return r.map(function(x) { return [new Date(x.date).getTime(), x[k]]; }); };
+          if (r.length > 1) window.VIZ.line(el.querySelector('.hilfe_linie'), {time: true, height: 220, label: 'Wirtschaft im Spiel', xFormat: function(x) { return window.SPIEL.econDate(x); }, title: function(x) { return window.SPIEL.econDate(x); },
+              value: function(v) { return pct(v); }, series: [{key: 'a', name: 'Arbeitslosigkeit', color: 'var(--viz-s1)', points: p('unemployment')}, {key: 'i', name: 'Inflation', color: 'var(--viz-s2)', points: p('inflation')}, {key: 'w', name: 'Wachstum', color: 'var(--viz-s3)', points: p('growth')}]});
+      },
       werte: function(Q) { return [['Arbeitslosigkeit', pct(Q.unemployed), 'unemployed'], ['Inflation', pct(Q.inflation), 'inflation'], ['Wachstum', pct(Q.economic_growth), 'economic_growth'],
           ['Noch ausstehender Impuls', 'Arbeitslosigkeit ' + plus(Q.impuls_alq || 0) + ', Inflation ' + plus(Q.impuls_infl || 0) + ', Wachstum ' + plus(Q.impuls_bip || 0), 'impuls_*'],
           ['Investitionsprogramm, Stufe', num(Q.works_program || 0, 0), 'works_program'], ['Forschungsbonus', num(Q.science_bonus || 0), 'science_bonus']]; },
       text: function() {
-          return frage('Was gilt bis November 2026?', 'Arbeitslosigkeit, Inflation und Wachstum folgen den realen Monatswerten (Bundesagentur für Arbeit, Destatis). Es kommt immer die reale Veränderung dazu, unsere Abweichung bleibt.') +
+          return frage('Was gilt bis November 2026?', 'Die Weltlage ist vorgegeben: Arbeitslosigkeit, Inflation und Wachstum bewegen sich jeden Monat so viel wie in Wirklichkeit (Bundesagentur für Arbeit, Destatis). Was wir durch Karten verändern, kommt dazu und bleibt. Für die Umfragen gibt es keine solche Vorgabe.') +
               frage('Wie wirken Programme?', 'Nicht sofort. Karten legen einen Impuls an (<code>impuls_alq</code>, <code>impuls_infl</code>, <code>impuls_bip</code>), davon wirken jeden Monat 8 % des Rests. Nach einem Jahr sind rund 63 % angekommen, nach anderthalb Jahren rund 78 %.') +
               frage('Wohin bewegt sich das Wachstum ab Dezember 2026?', 'Jeden Monat schließt es 4 % der Lücke zum Trend:', tabelle(['Baustein', 'Prozentpunkte'], [
                   ['Grundtrend', '2027: 1,1; 2028: 0,4; sonst 0,6'], ['Investitionsprogramm', '+0,4 je Stufe, höchstens drei'], ['Forschungsbonus', '+0,25 je Punkt, höchstens sechs'],
@@ -191,6 +215,11 @@
       }, code: 'post_event.scene.dry (REAL_ECON_M, Impulse, Konjunktur und Trend), Anzeige: spiel/wirtschaft.js'});
 
   HILFE.add({id: 'branchen', titel: 'Branchen',
+      kern: 'Jede Branche schwankt anders um das Gesamtwachstum. Am empfindlichsten ist die Industrie.',
+      bild: function(Q) {
+          var N = ['Industrie', 'Energie, Bergbau', 'Bau', 'Handel, Verkehr', 'Information', 'Finanzen', 'Wohnungswesen', 'Unternehmensdienste', 'Öffentliche Dienste', 'Sonstige Dienste', 'Landwirtschaft'];
+          return (Q.sector_growth || []).length ? balken(Q.sector_growth.map(function(g, i) { return {name: N[i], wert: g, text: plus(g) + ' %', farbe: gruenrot(g)}; })) : '';
+      },
       werte: function(Q) { return Q.sector_growth && Q.sector_growth.length ? [['Industrie', pct(Q.sector_growth[0]), 'sector_growth[0]'], ['Bau', pct(Q.sector_growth[2]), 'sector_growth[2]'], ['Gesamtwirtschaft', pct(Q.economic_growth), 'economic_growth']] : []; },
       text: function() {
           return frage('Wie entsteht das Wachstum einer Branche?', '<p><code>Ziel = Gesamtwachstum + eigener Trend + (Empfindlichkeit − 1) × (Gesamtwachstum − 1) + Politik + Schock</code></p>',
@@ -200,21 +229,28 @@
                   ['Bau-Offensive', 'Bau +0,6 je Stufe, Wohnen +0,2'], ['Ausbau des Sozialstaats', 'öffentlicher Dienst +0,25 je Stufe'], ['Forschungsbonus', 'IT +0,2 je Punkt, Dienste +0,05'],
                   ['Energiepreis', 'Industrie −0,03 je Indexpunkt über 100, ab 5 Punkten Abstand'], ['Inflation über 4 %', 'Handel −0,5']]),
                   'Krisen wirken als Schock, zum Beispiel die Industriekrise mit −2,5 oder die Bankenkrise mit −4 bei den Finanzen. Schocks klingen mit 8 % im Monat ab.') +
-              frage('Wirken Branchen zurück?', 'Auf Wachstum und Arbeitslosigkeit nicht. Die Industrie beeinflusst Emissionen, Gewerkschaften und Wirtschaftsverbände. Ab Dezember 2026 wechseln bei mehr als 2 % Rückgang einige Arbeitnehmer*innen zur AfD und, wenn wir regieren, weg von uns; bei mehr als 2 % Wachstum umgekehrt.');
+              frage('Wirken Branchen zurück?', 'Auf Wachstum und Arbeitslosigkeit nicht. Die Industrie beeinflusst Emissionen, Gewerkschaften und Wirtschaftsverbände. Schrumpft sie, steigen die wirtschaftlichen Sorgen, und das stärkt vor allem die AfD.');
       }, code: 'post_event.scene.dry (SECTORS, TREND, BETA, ONE_TIME), Namen in spiel/wirtschaft.js (ECON_SECTORS)'});
 
   HILFE.add({id: 'migration', titel: 'Migration',
+      kern: 'Entscheidend ist nicht nur, wie viele Menschen kommen, sondern auch, wie viel darüber gestritten wird.',
+      bild: function(Q) {
+          return balken([{name: 'Aufnahmelage', wert: (Q.mig_sal || 0) - (Q.mig_dev || 0), text: pct((Q.mig_sal || 0) - (Q.mig_dev || 0), 0)}, {name: 'Debatte und Ereignisse', wert: Q.mig_dev || 0, text: plus(Q.mig_dev || 0) + ' %', farbe: 'var(--viz-s2)'}, {name: '<b>Wichtiges Problem für</b>', wert: Q.mig_sal, text: '<b>' + pct(Q.mig_sal, 0) + '</b>', farbe: 'var(--viz-s3)'}]);
+      },
       werte: function(Q) { return [['Wichtiges Problem für', pct(Q.mig_sal, 0), 'mig_sal'], ['Abweichung durch unser Spiel', plus(Q.mig_dev || 0), 'mig_dev'], ['Asylerstanträge im Jahr', num(Q.mig_asyl, 0) + ' Tsd.', 'mig_asyl']]; },
       text: function() {
-          return frage('Wie wird die Bedeutung des Themas berechnet?', 'Bis November 2026 folgt sie realen Umfragen (ARD-DeutschlandTrend). Danach:',
-                  '<p><code>10 + 0,15 × Asylerstanträge (Tsd.) − Arbeitslosigkeit über 7 % + Abweichung</code></p>',
-                  'Die Abweichung kommt aus Karten und Ereignissen und sinkt um 8 % im Monat. Die Anträge kehren langsam zu 71 000 im Jahr zurück.') +
-              frage('Was bewirkt sie?', 'Nur eines: Über 22 % gewinnt die AfD, unter 18 % verliert sie, solange sie nicht regiert.') +
-              frage('Hilft ein härterer Kurs?', 'Beim Thema selbst nicht. Der Dänische Kurs der SPD hält es dauerhaft um etwa 2,5 Punkte höher.') +
+          return frage('Wie wird die Bedeutung des Themas berechnet?', '<p><code>13 + 0,105 × Asylerstanträge (Tsd. im Jahr) − Arbeitslosigkeit über 7 % + Debatte</code></p>',
+                  'Das gilt im ganzen Spiel. Die Zahl der Anträge folgt bis Herbst 2026 der Weltlage (BAMF) und pendelt sich dann bei 71 000 im Jahr ein. Die Debatte kommt aus Karten, Ereignissen und Vorstößen anderer Parteien und klingt um 8 % im Monat ab.') +
+              frage('Was bewirkt sie?', 'Je wichtiger das Thema, desto stärker die AfD, desto schwächer Grüne und Linke. Lässt es nach, geht auch die Wirkung zurück. Den Unterschied kannst du unter „Was wäre, wenn?“ ausprobieren.') +
+              frage('Hilft ein härterer Kurs?', 'Beim Thema selbst nicht: Wer ständig darüber redet, hält es oben. Der Dänische Kurs der SPD hebt es dauerhaft um etwa 2,5 Punkte.') +
               frage('Kann eine neue Fluchtbewegung kommen?', 'In 45 % der Spiele, zwischen 2027 und 2029. Das Jahr wird beim Spielstart ausgewürfelt (<code>mig_crisis_year</code>).');
       }, code: 'post_event.scene.dry (Abschnitt „Migration“), events/fluchtbewegung.scene.dry'});
 
   HILFE.add({id: 'klima', titel: 'Klima und Energie',
+      kern: 'Mehr erneuerbarer Strom senkt Emissionen und auf Dauer auch die Preise.',
+      bild: function(Q) {
+          return balken([{name: 'Emissionen heute', wert: Q.cl_total, text: num(Q.cl_total, 0) + ' Mio. t', marke: 438}, {name: 'Prognose für 2030', wert: Q.cl_p2030, text: num(Q.cl_p2030, 0) + ' Mio. t', marke: 438, farbe: 'var(--viz-s2)'}], {min: 0, marke: 'Klimaziel 2030: 438 Mio. t'});
+      },
       werte: function(Q) { return [['Emissionen', num(Q.cl_total, 0) + ' Mio. t', 'cl_total'], ['Prognose 2030', num(Q.cl_p2030, 0) + ' Mio. t (Ziel 438)', 'cl_p2030'], ['Lücke zum Ziel', num(Q.cl_gap2030, 0) + ' Mio. t', 'cl_gap2030'],
           ['Erneuerbare', pct(Q.cl_ee), 'cl_ee'], ['Energiepreis', num(Q.energy_price) + ' (2024 = 100)', 'energy_price']]; },
       text: function() {
@@ -231,6 +267,10 @@
       }, code: 'climate_data.scene.dry (CLIM.step, CLIM.project, CLIM.month), Karte government_affairs/klimapolitik, Anzeige: spiel/klima.js'});
 
   HILFE.add({id: 'stroemungen', titel: 'Strömungen und Unmut',
+      kern: 'Je unzufriedener die Strömungen, desto weniger kommt von unseren Zugewinnen an.',
+      bild: function(Q) {
+          return balken(STROEMUNGEN.filter(function(s) { return Q[s[0] + '_strength'] > 0; }).map(function(s) { var d = Q[s[0] + '_dissent'] || 0; return {name: Q[s[1]], wert: d, text: num(d, 0), marke: 60, farbe: d >= 45 ? 'var(--viz-neg)' : d >= 25 ? 'var(--viz-s4)' : 'var(--viz-pos)'}; }), {min: 0, max: 100, marke: 'Unmut, ab dem eine Strömung wegbricht'});
+      },
       werte: function(Q) {
           return [['Unmut der Partei', pct(100 * (Q.dissent || 0)), 'dissent']].concat(STROEMUNGEN.filter(function(s) { return s[0] != 'neorevisionist' || Q.neorevisionism > 0; }).map(function(s) {
               return [Q[s[1]], 'Stärke ' + num(Q[s[0] + '_strength'], 0) + ', Unmut ' + num(Q[s[0] + '_dissent'], 0), s[0] + '_strength, ' + s[0] + '_dissent'];
@@ -246,6 +286,11 @@
       }, code: 'post_event.scene.dry (re-calculate dissent), party_affairs/party_disunity, events/*_resign, left_split, unions_declare_independence, Pendants lk_*'});
 
   HILFE.add({id: 'richtung', titel: 'Kurs und Richtungsstreit',
+      kern: 'Ein Kurs ist umso billiger, je mehr Strömungen ihn mittragen.',
+      bild: function(Q) {
+          var R = window.dendryUI.game.RICHTUNG; if (!R) return '';
+          return balken(Object.keys(R.KURSE.spd).map(function(k) { return {name: R.KURSE[R.partei(Q)][k].name, wert: Q['rr_' + k] || 0, text: num(Q['rr_' + k] || 0, 0) + ' %', marke: 50}; }), {min: 0, max: 100, marke: 'Rückhalt in der Partei, ab dem ein Kurs nichts kostet'});
+      },
       werte: function(Q) {
           var R = window.dendryUI.game.RICHTUNG;
           if (!R) return [];
@@ -264,6 +309,11 @@
       }, code: 'richtung_data.scene.dry (RICHTUNG), Karten party_affairs/ideology, richtungsstreit, peoples_party und Pendants lk_*, events/programmparteitag_2027'});
 
   HILFE.add({id: 'gruppen', titel: 'Interessengruppen',
+      kern: 'Starke Verbände und Bewegungen stärken die Strömungen, die ihnen nahestehen.',
+      bild: function(Q) {
+          var G = window.dendryUI.game.GRP; if (!G) return '';
+          return balken(G.groups.map(function(g) { return {name: g.short, wert: Q['g_' + g.id] || 0, text: num(Q['g_' + g.id], 0), marke: g.base, farbe: g.color}; }), {min: 0, max: 100, marke: 'normale Stärke'});
+      },
       werte: function(Q) {
           var G = window.dendryUI.game.GRP;
           return G ? G.groups.map(function(g) { return [g.short, 'Stärke ' + num(Q['g_' + g.id], 0) + ' (' + plus(Q['gm_' + g.id] || 0) + '), Verhältnis ' + num(Q['gr_' + g.id], 0), 'g_' + g.id + ', gr_' + g.id]; }) : [];
@@ -288,6 +338,7 @@
       }, code: 'groups_data.scene.dry (GRP.month, GRP.act, Tabelle groups), Karte party_affairs/buendnisarbeit, Anzeige: spiel/politik.js'});
 
   HILFE.add({id: 'entwicklung', titel: 'Werte selbst nachsehen',
+      kern: 'Alles, was das Spiel weiß, steht in einer einzigen Liste von Werten.',
       werte: function(Q) { return [['Spielerpartei', Q.pp_name, 'player'], ['Werte im Spielstand', num(Object.keys(Q).length, 0), 'Q']]; },
       text: function() {
           return frage('Wo sehe ich alle Werte?', 'In der Konsole des Browsers (F12): <code>dendryUI.dendryEngine.state.qualities</code>. Die Namen hinter den Werten oben in jedem Thema sind die Namen dort.') +
@@ -306,35 +357,46 @@
   };
   // seite(id, titel) aus menue.js legt Überschrift und Rahmen an
   HILFE.baue = function(seite) {
-      var Q = window.dendryUI.dendryEngine.state.qualities, s = seite('hilfe', 'So funktioniert das Spiel').seite;
-      if (!themen.some(function(t) { return t.id == offen; })) offen = themen[0].id;
+      var Q = window.dendryUI.dendryEngine.state.qualities, s = seite('hilfe', 'So funktioniert das Spiel').seite, fach = document.getElementById('hilfe');
+      if (!this.gemessen) {
+          // Das Fach beginnt unter der Kopfleiste und reicht bis zum unteren Rand
+          var miss = function() { document.body.style.setProperty('--kopf-hoehe', document.querySelector('header').getBoundingClientRect().bottom + 'px'); };
+          miss(); window.addEventListener('resize', miss); this.gemessen = true;
+      }
       var raum = document.createElement('div'), nav = document.createElement('nav'), text = document.createElement('article');
-      raum.className = 'hilfe';
-      nav.className = 'hilfe_themen';
+      raum.className = 'hilfe'; nav.className = 'hilfe_themen'; text.className = 'hilfe_text';
       nav.setAttribute('aria-label', 'Themen');
-      text.className = 'hilfe_text';
-      var zeige = function(t) {
+      var finde = function(id) { return themen.filter(function(t) { return t.id == id; })[0]; };
+      var zeige = function(id) {
+          var t = finde(id) || themen[0], werte = t.werte ? t.werte(Q) : [];
           offen = t.id;
           nav.querySelectorAll('button').forEach(function(b) {
               if (b.dataset.thema == t.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
           });
-          var werte = t.werte ? t.werte(Q) : [];
-          text.innerHTML = '<h3>' + t.titel + '</h3>' +
+          text.innerHTML = '<h3>' + t.titel + '</h3><p class="hilfe_kern">' + t.kern + '</p>' + (t.bild ? '<div class="hilfe_bild">' + t.bild(Q) + '</div>' : '') +
+              '<div class="hilfe_fragen">' + (t.text ? t.text(Q) : '') + '<details class="hilfe_frage technik"><summary>Werte und Fundstellen im Code</summary><div>' +
               (werte.length ? '<dl class="hilfe_werte">' + werte.map(function(w) { return '<div><dt>' + esc(w[0]) + '</dt><dd>' + esc(w[1]) + '</dd><code>' + esc(w[2]) + '</code></div>'; }).join('') + '</dl>' : '') +
-              t.text(Q) + '<p class="hilfe_code">Im Code: ' + t.code + '</p>';
+              '<p class="hilfe_code">' + t.code + '</p></div></details></div>';
+          if (t.nachher) t.nachher(Q, text, zeige);
+          fach.scrollTop = 0;
       };
-      themen.forEach(function(t) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.textContent = t.titel;
-          b.dataset.thema = t.id;
-          b.onclick = function() { zeige(t); document.getElementById('hilfe').scrollTop = 0; };
-          nav.appendChild(b);
+      REIHE.forEach(function(r) {
+          var h = document.createElement('h4');
+          h.textContent = r[0];
+          nav.appendChild(h);
+          r[1].map(finde).filter(Boolean).forEach(function(t) {
+              var b = document.createElement('button');
+              b.type = 'button'; b.textContent = t.titel; b.dataset.thema = t.id;
+              b.onclick = function() { zeige(t.id); };
+              nav.appendChild(b);
+          });
       });
       raum.appendChild(nav);
       raum.appendChild(text);
       s.classList.add('breit');
       s.appendChild(raum);
-      zeige(themen.filter(function(t) { return t.id == offen; })[0]);
+      // Diagramme brauchen die Breite des sichtbaren Fachs
+      fach.style.display = 'block';
+      zeige(offen || 'ueberblick');
   };
 }());

@@ -25,7 +25,7 @@ In Sachsen-Anhalt wird die AfD mit über 40 Prozent mit großem Abstand stärkst
 - @weiter: Die Ergebnisse zur Kenntnis nehmen.
 
 @brandmauer
-on-arrival: union_relation -= 3; pro_republic += 3*(1-dissent); new_middle_spd += 2*(1-dissent)
+on-arrival: union_relation -= 3; pro_republic += 3*(1-dissent); new_middle_spd += 2*(1-dissent); wf_norm -= 5
 
 Wir fordern die Union auf, jede Zusammenarbeit mit der AfD auszuschließen, auch in den Ländern. Die CDU-Spitze bekennt sich zur Brandmauer, ist aber verärgert über unseren öffentlichen Druck.
 
@@ -33,7 +33,7 @@ Wir fordern die Union auf, jede Zusammenarbeit mit der AfD auszuschließen, auch
 subtitle: -1 politisches Kapital
 choose-if: budget >= 1
 unavailable-subtitle: Dafür fehlt uns das politische Kapital.
-on-arrival: budget -= 1; workers_spd += 3*(1-dissent); rural_spd += 3*(1-dissent); rentner_spd += 2*(1-dissent); workers_afd -= 2; rural_afd -= 2
+on-arrival: budget -= 1; workers_spd += 3*(1-dissent); rural_spd += 3*(1-dissent); rentner_spd += 2*(1-dissent); workers_afd -= 2; rural_afd -= 2; wf_sozial -= 5; wf_norm -= 2
 
 Ein Programm für gleichwertige Lebensverhältnisse: Tarifbindung bei öffentlichen Aufträgen, Geld für Bahnstrecken, Ärzte und Schulen auf dem Land und ein Zuschlag für kleine Renten. Im Osten wird es aufmerksam registriert.
 

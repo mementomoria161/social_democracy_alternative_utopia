@@ -26,11 +26,11 @@ on-arrival: rural_spd += 1*(1-dissent); workers_spd += 0.5*(1-dissent); new_midd
 Der Rabatt kommt, und an der Tankstelle sieht man ihn auch, wenn auch nicht ganz. Die Klimabewegung ist enttäuscht.
 
 @gezielt
-on-arrival: new_middle_spd += 1*(1-dissent); unemployed_spd += 0.5*(1-dissent); rural_spd -= 0.5; gr_klima += 3; coalition_dissent += 1 if spd_in_government and union_in_government; profil += 0.5 if spd_in_government
+on-arrival: new_middle_spd += 1*(1-dissent); unemployed_spd += 0.5*(1-dissent); rural_spd -= 0.5; gr_klima += 3; coalition_dissent += 1 if spd_in_government and union_in_government; profil += 0.5 if spd_in_government; wf_sozial -= 3 if spd_in_government
 
 Wir rechnen vor, dass ein Mobilitätsgeld bei Geringverdienenden mehr ankommt als ein Rabatt für alle. Die Union bleibt beim Tankrabatt, aber die Debatte hat unser Profil geschärft.
 
 @kontrolle
-on-arrival: workers_spd += 0.5*(1-dissent); rural_spd += 0.5*(1-dissent); gr_vdk += 2
+on-arrival: workers_spd += 0.5*(1-dissent); rural_spd += 0.5*(1-dissent); gr_vdk += 2; wf_sozial -= 1 if spd_in_government
 
 Das Kartellamt beobachtet die Preise, und als sich zeigt, dass Raffinerien einen Teil einbehalten, ist der Ärger groß. Wir haben es kommen sehen und können das sagen.

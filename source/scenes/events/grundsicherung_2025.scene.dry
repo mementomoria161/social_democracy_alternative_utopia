@@ -24,17 +24,17 @@ Im Koalitionsausschuss setzt die Union durch, was sie im Wahlkampf versprochen h
 - @blockieren: Die Verschärfungen blockieren.
 
 @mittragen
-on-arrival: welfare -= 1; union_relation += 3; left_dissent += 8; unemployed_spd -= 2; old_middle_spd += 0.5*(1-dissent); rural_spd += 0.5*(1-dissent); coalition_dissent -= 1 if coalition_dissent > 0
+on-arrival: welfare -= 1; union_relation += 3; left_dissent += 8; unemployed_spd -= 2; old_middle_spd += 0.5*(1-dissent); rural_spd += 0.5*(1-dissent); coalition_dissent -= 1 if coalition_dissent > 0; wf_sozial += 2
 
 Die SPD stimmt zu. Wer arbeiten kann, soll arbeiten, sagt die Parteiführung. In der Partei sammeln Kritikerinnen und Kritiker Unterschriften für ein Mitgliederbegehren gegen die Reform.
 
 @entschaerfen
-on-arrival: left_dissent += 2; union_relation -= 2; coalition_dissent += 1; unemployed_spd -= 0.5
+on-arrival: left_dissent += 2; union_relation -= 2; coalition_dissent += 1; unemployed_spd -= 0.5; wf_sozial -= 2
 
 In zähen Verhandlungen setzen wir Schutzklauseln durch: Wohnkosten werden nicht gestrichen, Familien mit Kindern und psychisch Kranke sind ausgenommen. Die Union ist verärgert, die Kritik in der Partei bleibt leiser als befürchtet.
 
 @blockieren
-on-arrival: left_dissent -= 5; union_relation -= 6; coalition_dissent += 2; unemployed_spd += 1*(1-dissent); old_middle_spd -= 1; rural_spd -= 0.5
+on-arrival: left_dissent -= 5; union_relation -= 6; coalition_dissent += 2; unemployed_spd += 1*(1-dissent); old_middle_spd -= 1; rural_spd -= 0.5; wf_sozial -= 4
 
 Wir sagen Nein. Die Union spricht von Vertragsbruch, die Boulevardpresse von der „Partei der Arbeitsverweigerer“. Sozialverbände und Gewerkschaften stellen sich hinter uns.
 

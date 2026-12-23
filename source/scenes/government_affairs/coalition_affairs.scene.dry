@@ -20,7 +20,7 @@ Wie entschärfen wir die Lage?
 
 
 @promise_cuts
-on-arrival: workers_spd -= 5; unemployed_spd -= 6; workers_linke += 5; unemployed_linke += 3; unemployed_afd += 3; left_dissent += 10; labor_dissent += 5; welfare -= 1; budget += 1; coalition_dissent = 0
+on-arrival: workers_spd -= 5; unemployed_spd -= 6; workers_linke += 5; unemployed_linke += 3; unemployed_afd += 3; left_dissent += 10; labor_dissent += 5; welfare -= 1; budget += 1; coalition_dissent = 0; wf_sozial += 6; wf_bruch += 2
 
 Na gut. Mit Kürzungen und schärferen Sanktionen in der Grundsicherung haben wir den Koalitionsfrieden erkauft. Die Sozialverbände sind entsetzt.
 

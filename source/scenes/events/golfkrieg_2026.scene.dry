@@ -33,11 +33,11 @@ Wir fordern eine europäische Initiative für eine Waffenruhe und freie Seewege 
 
 @entlastung
 subtitle: -1 politisches Kapital, wenn wir regieren.
-on-arrival: budget -= 1 if spd_in_government and budget > 0; workers_spd += 1*(1-dissent); rural_spd += 1*(1-dissent); profil += 0.5 if spd_in_government
+on-arrival: budget -= 1 if spd_in_government and budget > 0; workers_spd += 1*(1-dissent); rural_spd += 1*(1-dissent); profil += 0.5 if spd_in_government; wf_sozial -= 3 if spd_in_government
 
 [? if spd_in_government : Wir setzen in der Koalition ein Entlastungspaket auf die Tagesordnung: höhere Pendlerpauschale für kleine Einkommen, Heizkostenzuschuss für Wohngeldhaushalte. ?][? if not spd_in_government : Wir legen im Bundestag ein Entlastungspaket für Pendler\*innen und Haushalte mit kleinen Einkommen vor. ?] Wirtschaftsforscher\*innen loben, dass es gezielt ist und nicht mit der Gießkanne verteilt.
 
 @uebergewinne
-on-arrival: left_dissent -= 3; reformist_dissent += 2; workers_spd += 1*(1-dissent); unemployed_spd += 0.5*(1-dissent); old_middle_spd -= 0.5; union_relation -= 2; gr_bda -= 3
+on-arrival: left_dissent -= 3; reformist_dissent += 2; workers_spd += 1*(1-dissent); unemployed_spd += 0.5*(1-dissent); old_middle_spd -= 0.5; union_relation -= 2; gr_bda -= 3; wf_sozial -= 1 if spd_in_government
 
 Wir fordern, die Krisengewinne der Ölkonzerne abzuschöpfen, wie es Spanien und Großbritannien 2022 getan haben. Die Arbeitgeberverbände sprechen von Enteignung, an der Basis kommt die Forderung gut an.

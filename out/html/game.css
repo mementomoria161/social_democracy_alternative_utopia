@@ -689,13 +689,13 @@ body {
   --viz-pos: #008a6a; --viz-neg: #c8304a; --viz-good: #00704f; --viz-bad: #a8243c;
   --party-union: #151518;
 }
-body.dark-mode {
+body.dark-mode, #hilfe {
   --viz-s1: #5f86d0; --viz-s2: #cf6626; --viz-s3: #16a07e; --viz-s4: #b38a14;
   --viz-s5: #9a6fd0; --viz-s6: #d94f68; --viz-s7: #8a99a6; --viz-other: #77756f;
   --viz-pos: #16a07e; --viz-neg: #d94f68; --viz-good: #4cc79f; --viz-bad: #f0849a;
   --party-union: #a5a8b0;
 }
-body {
+body, #hilfe {
   --viz-surface: var(--content-bg-color);
   --viz-ink: var(--text-color);
   --viz-muted: color-mix(in srgb, var(--text-color) 64%, transparent);
@@ -1435,21 +1435,44 @@ body.dark-mode #content h1, body.dark-mode #qualities h1 { text-shadow: none; } 
 .wahl label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
 .wahl input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 
-/* Hilfe im Debug-Modus (hilfe.js): links die Themen, rechts der Text; Werte des laufenden Spiels oben */
+/* Hilfe im Debug-Modus (hilfe.js, hilfe_wahl.js): füllt den Bildschirm unter der Kopfleiste (--kopf-hoehe aus HILFE.baue).
+   Links die Themen, rechts ein Satz, eine Grafik und Fragen zum Aufklappen. Der Grund ist immer schwarz, deshalb gelten die Diagrammfarben
+   des Dunkelmodus (Abschnitt „Diagramme“). */
 body:not(.debug) #hilfe-link { display: none !important; }
-.fach_seite.breit { max-width: 1120px; }
-.hilfe { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 0 40px; align-items: start; }
-.hilfe_themen { position: sticky; top: 0; display: flex; flex-direction: column; }
-.hilfe_themen button { padding: 8px 12px; border: 0; background: none; color: #fff; text-align: left; font-size: 14px; }
+header > #hilfe.overlay { height: calc(100dvh - var(--kopf-hoehe, 60px)); max-height: none; box-shadow: none; scrollbar-gutter: stable; color-scheme: dark; scrollbar-width: thin; }
+body:has(#hilfe[style*="block"]) #view_toggle { display: none; } /* am Handy: die Hilfe reicht bis ganz unten */
+.fach_seite.breit { max-width: 1200px; }
+.hilfe { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 0 56px; align-items: start; }
+.hilfe_themen { position: sticky; top: 0; display: flex; flex-direction: column; max-height: calc(100dvh - var(--kopf-hoehe, 60px) - 24px); overflow-y: auto; scrollbar-width: thin; }
+.hilfe_themen h4 { margin: 16px 0 4px; padding: 0 12px; font: 600 12px/1.3 var(--sans); opacity: 0.7; text-align: left; }
+.hilfe_themen h4:first-child { margin-top: 0; }
+.hilfe_themen button { padding: 6px 12px; border: 0; background: none; color: #fff; text-align: left; font-size: 14px; }
 .hilfe_themen button:hover { background: rgba(255, 255, 255, 0.14); }
 .hilfe_themen button[aria-current] { background: var(--de-gold); color: var(--de-schwarz); }
-.hilfe_text { min-width: 0; font-size: 15px; line-height: 1.55; }
-.hilfe_text h3 { margin: 4px 0 14px; font: 700 22px/1.2 var(--sans); }
-.hilfe_text h4 { margin: 26px 0 6px; font: 700 16px/1.3 var(--sans); }
+.hilfe_text { min-width: 0; max-width: 860px; padding-bottom: 60px; font-size: 15px; line-height: 1.55; }
+.hilfe_text h3 { margin: 0 0 8px; font: 700 26px/1.2 var(--sans); }
+.hilfe_text h5 { margin: 22px 0 8px; font: 600 14px/1.3 var(--sans); text-align: left; }
+.hilfe_text .hilfe_kern { max-width: 62ch; margin: 0 0 24px; font-size: 17px; line-height: 1.5; }
 .hilfe_text p, .hilfe_text ul, .hilfe_text ol { max-width: 68ch; margin: 0 0 8px; text-indent: 0; }
 .hilfe_text ul, .hilfe_text ol { padding-left: 1.4em; }
+.hilfe_text a { color: var(--de-gold); }
 .hilfe_text code { font: 0.88em/1.4 ui-monospace, Menlo, Consolas, monospace; background: rgba(255, 255, 255, 0.13); padding: 1px 5px; overflow-wrap: anywhere; }
-.hilfe_werte { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 24px; margin: 0; padding: 12px 0; border: solid rgba(255, 255, 255, 0.2); border-width: 1px 0; }
+.hilfe_text small { font-size: 0.85em; opacity: 0.75; }
+.hilfe_bild { margin: 0 0 32px; }
+.hilfe_bild > h5:first-child { margin-top: 0; }
+.hilfe_text .hilfe_leg { margin: 10px 0 0; font-size: 13px; opacity: 0.8; max-width: none; }
+/* Fragen: eine Zeile je Frage, Plus und Minus rechts */
+.hilfe_fragen, .hu { border-top: 1px solid rgba(255, 255, 255, 0.25); }
+.hilfe_frage { border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+.hilfe_frage > summary { display: flex; align-items: center; gap: 16px; padding: 12px 4px; cursor: pointer; list-style: none; font: 600 16px/1.3 var(--sans); }
+.hilfe_frage > summary::-webkit-details-marker { display: none; }
+.hilfe_frage > summary::after { content: '+'; margin-left: auto; flex: none; width: 20px; text-align: center; font: 400 24px/1 var(--sans); color: var(--de-gold); }
+.hilfe_frage[open] > summary::after { content: '−'; }
+.hilfe_frage > summary:hover { background: rgba(255, 255, 255, 0.08); }
+.hilfe_frage > summary:focus-visible, .hp button:focus-visible, .hk button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.hilfe_frage > div { padding: 2px 4px 16px; }
+.hilfe_frage.technik > summary { font-weight: 400; font-size: 14px; opacity: 0.8; }
+.hilfe_werte { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 24px; margin: 0 0 14px; }
 .hilfe_werte dt { font-size: 13px; opacity: 0.8; }
 .hilfe_werte dd { margin: 0 0 2px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hilfe_werte code { font-size: 11.5px; background: none; padding: 0; opacity: 0.7; }
@@ -1457,11 +1480,84 @@ body:not(.debug) #hilfe-link { display: none !important; }
 .hilfe_tab table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; color: inherit; }
 .hilfe_tab th, .hilfe_tab td { padding: 6px 16px 6px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); text-align: left; vertical-align: top; }
 .hilfe_tab th { border-top: 0; font-weight: 600; opacity: 0.8; }
-.hilfe_text .hilfe_code { margin-top: 28px; font-size: 13px; opacity: 0.75; max-width: none; }
+.hilfe_text .hilfe_code { margin: 0; font-size: 13px; opacity: 0.75; max-width: none; }
+/* Balken (HILFE.balken, Treppe in hilfe_wahl.js): Name, Balken, Wert; heller Strich = Marke */
+.hb_z { display: grid; grid-template-columns: minmax(110px, 250px) minmax(0, 1fr) 84px; gap: 0 14px; align-items: center; min-height: 30px; }
+.hb_n { font-size: 14px; line-height: 1.25; }
+.hb_b { position: relative; height: 16px; }
+.hb_f, .hb_null, .hb_b .hb_m { position: absolute; top: 0; bottom: 0; }
+.hb_null { width: 1px; top: -7px; bottom: -7px; background: rgba(255, 255, 255, 0.5); }
+.hb_m { width: 3px; background: #fff; }
+.hb_b .hb_m { top: -4px; bottom: -4px; margin-left: -1px; }
+.hb_w { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.hilfe_text .hb_leg { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 13px; opacity: 0.8; }
+.hb_leg .hb_m { height: 14px; }
+.treppe .summe { font-weight: 700; }
+.treppe .summe .hb_n { font-weight: 700; }
+.hz { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+.hz b { display: block; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hz span { font-size: 14px; }
+/* Auswahl als Pillen */
+.hp { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
+.hp button, .hw_z { min-height: 34px; padding: 5px 13px; border: 0; background: rgba(255, 255, 255, 0.1); color: #fff; font: 500 14px/1.2 var(--sans); cursor: pointer; }
+.hp button:hover, .hw_z:hover { background: rgba(255, 255, 255, 0.2); }
+.hp button[aria-pressed="true"] { background: var(--de-gold); color: var(--de-schwarz); font-weight: 600; }
+/* Überblick: Kette von links nach rechts; jeder Kasten führt zu seinem Thema */
+.hk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 26px; }
+.hk_s { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.hk_s + .hk_s::before { content: '→'; position: absolute; left: -23px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--de-gold); }
+.hk button { padding: 10px; border: 1px solid rgba(255, 255, 255, 0.35); background: none; color: #fff; text-align: left; font: 400 13px/1.3 var(--sans); cursor: pointer; overflow-wrap: break-word; hyphens: auto; }
+.hk button:hover { background: rgba(255, 255, 255, 0.14); }
+.hk b { display: block; font-size: 15px; }
+.hilfe_text .hs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; max-width: none; margin: 0; padding: 0; list-style: none; counter-reset: hs; }
+.hs li { counter-increment: hs; padding-top: 8px; border-top: 4px solid var(--de-gold); font-size: 14px; line-height: 1.3; }
+.hs li::before { content: counter(hs); display: block; font-weight: 700; font-size: 22px; }
+/* Ursache und Partei: Bänder */
+.hn { overflow-x: auto; }
+.hn svg { display: block; width: 100%; min-width: 560px; }
+.hn path { fill: none; opacity: 0.75; transition: opacity 0.15s; }
+.hn path:hover { opacity: 1; }
+.hn path.blass { opacity: 0.08; }
+.hn text { fill: #fff; font: 500 14px var(--sans); cursor: default; }
+.hl { display: inline-block; width: 22px; height: 5px; margin: 0 6px 0 0; vertical-align: 0.2em; background: var(--viz-pos); }
+.hl.neg { margin-left: 14px; background: var(--viz-neg); }
+/* Ursachen: Name, Verlauf, Stand */
+.hu summary { display: grid; grid-template-columns: minmax(0, 1fr) 160px 56px 110px 20px; }
+.hu_f { width: 100%; height: 34px; }
+.hu summary b { text-align: right; font-size: 20px; font-variant-numeric: tabular-nums; }
+.hu summary small { font-weight: 400; font-size: 13px; }
+.hu_t { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.hu_t h5 { margin-top: 10px; }
+.hu_t .hb_z { grid-template-columns: minmax(90px, 1.3fr) minmax(0, 1fr) 40px; }
+/* Was wäre, wenn */
+.hw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; align-items: start; }
+.hw_s label { display: grid; grid-template-columns: 1fr auto; margin: 0 0 12px; font-size: 14px; }
+.hw_s output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hw_s input { grid-column: 1 / -1; width: 100%; margin: 6px 0 0; accent-color: var(--de-gold); }
+.hw_e .hb_z { grid-template-columns: 80px minmax(0, 1fr) 92px; min-height: 36px; }
+/* Entscheidungen der Parteien */
+.hilfe_text .hv { max-width: none; margin: 0; padding: 0; list-style: none; }
+.hv li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 16px; }
+.hv time { padding-top: 6px; font-size: 13px; opacity: 0.8; }
+.hv li > div { padding: 6px 0 10px 14px; border-left: 6px solid var(--p); }
+.hv li p { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 2px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.hv .pos { color: var(--viz-good); }
+.hv .neg { color: var(--viz-bad); }
 @media screen and (max-width: 820px) {
   .hilfe { grid-template-columns: minmax(0, 1fr); }
-  .hilfe_themen { position: static; flex-direction: row; flex-wrap: wrap; gap: 2px; margin-bottom: 14px; }
+  .hilfe_themen { position: static; max-height: none; flex-direction: row; flex-wrap: wrap; gap: 2px; margin-bottom: 20px; }
+  .hilfe_themen h4 { width: 100%; margin: 6px 0 0; }
   .hilfe_tab table { min-width: 460px; }
+  .hk { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .hk_s { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+  .hk_s button { flex: 1 1 130px; }
+  .hk_s + .hk_s::before { content: '↓'; left: 50%; top: -14px; }
+  .hilfe_text .hs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hb_z { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 68px; gap: 0 10px; }
+  .hu summary { grid-template-columns: minmax(0, 1fr) 44px 20px; }
+  .hu summary .hu_f, .hu summary small { display: none; }
+  .hu_t, .hw { grid-template-columns: minmax(0, 1fr); }
+  .hv li { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Spielstände: eine Zeile je Stand, links ein Streifen in der Farbe der Partei; automatische mit Marke und gestrichelter Kante */

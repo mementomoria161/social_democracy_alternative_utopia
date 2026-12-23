@@ -1,0 +1,409 @@
+title: Wahlmodell (Daten)
+is-special: true
+on-arrival: {!
+// Wahlmodell (Dez. 2026): EINE Simulation von November 2024 bis zum Spielende. Ersetzt die historische Schwerkraft (reale
+// Umfragen bis November 2026) und den Umfragetrend (ab Dezember 2026). Reale Umfragewerte kommen hier nicht vor; sie stehen
+// nur zum Vergleich in out/html/umfragen_real.js (Hilfe, tools/realverlauf.js).
+// Geladen in post_event: if (!this.game.WAHL) this._runActions(this.game.scenes.wahl_data.onArrival);
+//
+// Aufbau: multinomiales Logit-Modell. Jede Partei hat einen Nutzen (Anziehungskraft) als Summe über Faktoren; die Stimmenanteile
+// folgen exp(Nutzen). Jeder Faktor hat einen Stand (x), der aus dem Spielzustand berechnet wird, und wirkt über seine HÖHE:
+// Lässt die Ursache nach, geht auch die Wirkung zurück. Verändert wird jeden Monat nur um die Änderung des Nutzens, in jeder
+// Wählergruppe mit eigenem Gewicht (g). Karten und Ereignisse zählen weiter Punkte in den Wählergruppen dazu.
+// Dazu kommen Entscheidungen der anderen Parteien (ENT): dokumentierte bis November 2026, danach je nach Lage (LAGE).
+//
+// Q.wm: x Stand je Faktor, x0 Stand zu Beginn, u Nutzen je Faktor und Partei, b Beitrag in Punkten je Faktor und Partei,
+//   s0 Startwerte, s letzter Stand, ent getroffene Entscheidungen [id, Monat], zuf Zufriedenheit mit der Regierung,
+//   last Regierungslast je Partei, protest, norm Normalisierung der AfD, soz Sozialstaatsdebatte, ntt Enttäuschung,
+//   w Zusammensetzung je Faktor, h Verlauf der Stände. Parteischlüssel in Q.wm sind Slots (spd = Spielerpartei).
+//
+// Quellen der Zusammenhänge (Richtung belegt, Stärken am realen Verlauf kalibriert mit tools/realverlauf.js):
+//  - Regierung/Protest: 85 % führen das Erstarken der AfD eher auf Unzufriedenheit mit anderen Parteien zurück, 12 % auf ihre
+//    Politik (ZDF, April 2025, statista.com/statistik/daten/studie/1399943). ARD-DeutschlandTrend, zufrieden mit der
+//    Bundesregierung: Oktober 2024 14 %, Juni 2025 40 %, Dezember 2026 11 %. Kosten des Regierens: Nannestad/Paldam 1999;
+//    Verantwortung in Koalitionen: Duch/Stevenson 2008; Juniorpartner: Klüver/Spoon 2020.
+//  - Wirtschaft: AfD 39 % unter Menschen mit schlechter eigener wirtschaftlicher Lage (bpb, Bundestagswahl 2025); Sorgen um
+//    Arbeitsplatz und Wohlstand, Inflation, gefühlte Benachteiligung (WSI Study 42, Hövermann/Kohlrausch, August 2025).
+//  - Migration: Dennison/Geddes 2019; WSI Study 42 (Thema Nummer eins der AfD-Wählenden). Übernahme der Positionen: Krause/
+//    Cohen/Abou-Chadi 2023 (hilft im Mittel nicht; umstritten, neuere Nachrechnungen finden teils das Gegenteil).
+//  - Vertrauen: WSI Study 42 (Misstrauen gegenüber Institutionen). Linke: soziale Sicherheit wichtigstes Thema (51 %), Rede von
+//    Reichinnek zur Brandmauer, Mitgliederzuwachs (ZDF, echo24 nach infratest dimap, Februar 2025).
+var TEILE = ['regierung', 'wirtschaft', 'migration', 'soziales', 'vertrauen', 'normal', 'klima', 'frieden', 'sicht', 'partei'];
+var REAL = ['spd', 'linke', 'union', 'gruene', 'fdp', 'bsw', 'afd', 'other'];
+var NAMEN = {SPD: 'spd', Union: 'union', 'Grüne': 'gruene', Linke: 'linke', FDP: 'fdp', BSW: 'bsw', AfD: 'afd'};
+var clamp = function(x, a, b) { return Math.max(a, Math.min(b, x)); };
+var rnd = function(x, n) { var k = Math.pow(10, n === undefined ? 4 : n); return Math.round(x * k) / k; };
+// reale Partei -> Slot (im Linke-Spiel sind spd und linke vertauscht)
+var slot = function(Q, p) { return Q.player == 'linke' ? (p == 'spd' ? 'linke' : p == 'linke' ? 'spd' : p) : p; };
+var reg = function(Q, p) { return !!Q[slot(Q, p) + '_in_government']; };
+var kanzler = function(Q) { return slot(Q, NAMEN[Q.chancellor_party] || 'spd'); }; // reale Partei
+var de = function(x, n) { return Number(x).toFixed(n === undefined ? 1 : n).replace('.', ',').replace('-', '−'); };
+var summe = function(teile) { return teile.reduce(function(s, t) { return s + t[1]; }, 0); };
+
+// Stärken der Wirkung (Nutzen je Einheit), kalibriert mit tools/realverlauf.js
+var K = {
+    last: 0.301, junior: 1.254,                       // Regierungslast der Kanzlerpartei, Anteil der Partner
+    protest: {afd: 0.318, linke: 0.073, gruene: 0.079, other: -0.0247, fdp: 0.057},
+    wirtschaft: {afd: 0.0052, linke: 0.0016, union: 0.0027},
+    migration: {afd: 0.0237, union: 0.0007, gruene: -0.0072, linke: -0.0028, spd: -0.001, bsw: 0.0029},
+    soziales: {linke: 0.0118, afd: 0.0036, bsw: 0.0071},
+    vertrauen: {afd: -0.012, union: 0.0028, spd: 0.0006},
+    normal: {afd: 0.0174, union: -0.0013, linke: 0.01, gruene: 0.0007},
+    klima: 0.0065,
+    frieden: {bsw: 0.0283, linke: 0.0012, afd: 0.0009, spd: -0.0005},
+    sicht: 0.21, kleine: 0.549,                      // Parteien ohne Fraktion; Kleinparteien rund um und nach Bundestagswahlen
+    umlenkung: 0.75,                                  // Protest zur AfD, wenn auch die Union regiert
+    enttaeuscht: 0.0241,                             // je Punkt gebrochener Versprechen, zur AfD
+    potenzial: 35
+};
+
+// Faktoren: teile(Q, W) = Zusammensetzung [[Text, Punkte], …], die Summe ist der Stand; nutzen(Q, W, x, d) mit d = x − x0
+var FAKTOREN = {
+    regierung: {name: 'Unzufriedenheit mit der Regierung', kurz: 'Regierung', einheit: '%', farbe: '--viz-s1',
+        g: {workers: 1.05, unemployed: 1.1, rentner: 0.9},
+        teile: function(Q, W) { return [['unzufrieden mit der Bundesregierung', 100 - W.zuf]]; },
+        nutzen: function(Q, W) {
+            var o = {};
+            REAL.forEach(function(p) {
+                o[p] = -K.last * (W.last[slot(Q, p)] || 0);
+                if (K.protest[p] && !reg(Q, p)) o[p] += K.protest[p] * W.protest;
+            });
+            // Regiert die Union, verlieren Enttäuschte rechts der Mitte ihre Alternative im demokratischen Lager und gehen zur AfD
+            // (Wählerwanderung 2025 und Umfragen 2025/26: Die Union verliert vor allem an die AfD)
+            if (!reg(Q, 'afd')) o.afd += K.enttaeuscht * W.ntts + K.umlenkung * (W.umlenk || 0);
+            return o;
+        }},
+    wirtschaft: {name: 'Wirtschaftliche Sorgen', kurz: 'Wirtschaft', einheit: '', farbe: '--viz-s2',
+        g: {workers: 1.2, unemployed: 1.3, old_middle: 1.1, rentner: 0.8, new_middle: 0.8},
+        teile: function(Q) {
+            var t = [['Grundsorge', 40], ['Arbeitslosigkeit ' + de(Q.unemployed) + ' %', 7 * (Q.unemployed - 5.5)], ['Inflation ' + de(Q.inflation) + ' %', 9 * (Q.inflation - 2)],
+                ['Wachstum ' + de(Q.economic_growth || 0) + ' %', -4 * ((Q.economic_growth || 0) - 1)], ['Energiepreise', 0.6 * ((Q.energy_price || 100) - 100)]];
+            var ind = (Q.sector_growth || [])[0] || 0;
+            t.push(['Industrie ' + de(ind) + ' %', clamp(-1.5 * ind, -5, 8)]);
+            if (Q.works_program) t.push(['Investitionsprogramm', -3 * Math.min(3, Q.works_program)]);
+            return t;
+        },
+        nutzen: function(Q, W, x, d) {
+            var o = {}; for (var p in K.wirtschaft) o[p] = K.wirtschaft[p] * d;
+            if (reg(Q, 'union')) o.union = -0.004 * d;
+            return o;
+        }},
+    migration: {name: 'Migration als Thema', kurz: 'Migration', einheit: '%', farbe: '--viz-s3',
+        g: {rural: 1.15, workers: 1.1, new_middle: 0.8},
+        teile: function(Q) { return [['Aufnahmelage (' + de(Q.mig_asyl, 0) + ' Tsd. Asylerstanträge im Jahr)', (Q.mig_sal || 0) - (Q.mig_dev || 0)], ['Debatte und Ereignisse', Q.mig_dev || 0]]; },
+        nutzen: function(Q, W, x, d) { var o = {}; for (var p in K.migration) o[p] = K.migration[p] * d; return o; }},
+    soziales: {name: 'Soziale Sorgen: Mieten, Preise, Rente', kurz: 'Soziales', einheit: '', farbe: '--viz-s4',
+        g: {unemployed: 1.3, workers: 1.1, new_middle: 1.1, old_middle: 0.7},
+        teile: function(Q, W) {
+            return [['Mieten, Preise und Rente', 45], ['Inflation', 4 * (Q.inflation - 2)], ['Arbeitslosigkeit', 3 * (Q.unemployed - 5.5)], ['Debatte über Kürzungen', W.soz],
+                ['Sozialstaat unter uns', -4 * clamp(Q.welfare || 0, -3, 4)], ['Mietenpolitik und Wohnungsbau', -5 * (Q.mietenstopp_ja || 0) - 3 * Math.min(2, Q.bau_offensive || 0)],
+                ['Entlastung bei Stromsteuer oder Klimageld', (Q.stromsteuer_alle || Q.kp_klimageld) ? -3 : 0]].filter(function(t) { return Math.abs(t[1]) >= 0.05; });
+        },
+        nutzen: function(Q, W, x, d) {
+            var o = {}; for (var p in K.soziales) o[p] = K.soziales[p] * d;
+            o.spd = (reg(Q, 'spd') ? -0.006 : 0.004) * d;
+            if (reg(Q, 'linke')) o.linke = -0.006 * d;
+            return o;
+        }},
+    vertrauen: {name: 'Vertrauen in die Demokratie', kurz: 'Vertrauen', einheit: '%', farbe: '--viz-s5',
+        g: {},
+        teile: function(Q) { return [['Vertrauen in die Demokratie', Q.pro_republic]]; },
+        nutzen: function(Q, W, x, d) { var o = {}; for (var p in K.vertrauen) o[p] = K.vertrauen[p] * d; if (reg(Q, 'afd')) o.afd = 0; return o; }},
+    normal: {name: 'Normalisierung der AfD', kurz: 'Normalisierung', einheit: '', farbe: '--viz-s6',
+        g: {rural: 1.15, workers: 1.1, new_middle: 0.9},
+        teile: function(Q, W) { return [['Wie normal die AfD wirkt', W.norm]]; },
+        nutzen: function(Q, W, x, d) { var o = {}; for (var p in K.normal) o[p] = K.normal[p] * d; return o; }},
+    klima: {name: 'Klimapolitik', kurz: 'Klima', einheit: '', farbe: '--viz-s4',
+        g: {new_middle: 1.2, rural: 0.8},
+        teile: function(Q) {
+            return [['Lücke zum Klimaziel 2030 (' + de(Q.cl_gap2030 || 0, 0) + ' Mio. t)', 20 + 0.4 * clamp(Q.cl_gap2030 || 0, -20, 120)], ['Heizungsgesetz zurückgedreht', Q.kp_waerme < 0 ? 12 : 0],
+                ['Klimabewegung', 0.2 * ((Q.g_klima || 0) - 40)]].filter(function(t) { return Math.abs(t[1]) >= 0.05; });
+        },
+        nutzen: function(Q, W, x, d) { return {gruene: (reg(Q, 'gruene') ? -0.5 : 1) * K.klima * d}; }},
+    frieden: {name: 'Krieg, Frieden und Wehrpflicht', kurz: 'Frieden', einheit: '', farbe: '--viz-s2',
+        g: {rentner: 1.1},
+        teile: function(Q, W) {
+            return [['Krieg in der Ukraine', Q.ukraine_ceasefire_seen ? 15 : 40 - Math.min(20, 1.2 * (Q.time || 0))], ['Krieg am Golf', 0.5 * (Q.oil_shock || 0)],
+                ['Wehrpflicht', [0, 12, 4, 6][Q.wehrdienst_choice || 0] || 0]].filter(function(t) { return Math.abs(t[1]) >= 0.05; });
+        },
+        nutzen: function(Q, W, x, d) { var o = {}; for (var p in K.frieden) o[p] = K.frieden[p] * d; return o; }},
+    sicht: {name: 'Fünf-Prozent-Hürde', kurz: 'Hürde', einheit: '', farbe: '--viz-s5', ohneStand: true,
+        g: {},
+        teile: function() { return [['Parteien ohne Bundestagsfraktion', 0]]; },
+        nutzen: function(Q, W) { var o = {}; REAL.forEach(function(p) { o[p] = -(p == 'other' ? K.kleine : K.sicht) * (W.unsicht[slot(Q, p)] || 0); }); return o; }},
+    partei: {name: 'Entscheidungen der Parteien', kurz: 'Parteien', einheit: '', farbe: '--viz-s1', ohneStand: true,
+        g: {},
+        teile: function() { return [['laufende Wirkungen', 0]]; },
+        nutzen: function(Q, W) {
+            var o = {};
+            W.ent.forEach(function(e) {
+                var d = WAHL.entscheidung(e[0]); if (!d || !d.u) return;
+                var rest = d.bleibt === undefined ? 0.3 : d.bleibt, v = rest + (1 - rest) * Math.pow(1 - (d.kl || 0.12), Q.time - e[1]);
+                for (var p in d.u) o[p] = (o[p] || 0) + d.u[p] * v;
+            });
+            return o;
+        }}
+};
+
+// Entscheidungen der Parteien. wer: wer entscheidet; ab: Monat [Jahr, Monat] (fehlt: sobald die Bedingung gilt); wenn: Bedingung;
+// u: Nutzen je reale Partei; bleibt: dauerhafter Anteil; kl: Abklingen im Monat; q: Werte im Spiel; w: Werte in Q.wm.
+// ki: nur, wenn diese Partei nicht gespielt wird (die Spielerpartei entscheidet selbst über Karten).
+var unionRegiert = function(Q) { return !!Q.union_in_government; };
+var schwarzRot = function(Q) { return !!Q.union_in_government && reg(Q, 'spd') && kanzler(Q) == 'union'; };
+var ENT = [
+    {id: 'fdp_dday', wer: 'fdp', ab: [2024, 12], t: 'Papier zum „D-Day“: Der geplante Bruch der Ampel wird öffentlich', u: {fdp: -0.0472}, bleibt: 0.5},
+    {id: 'gr_habeck', wer: 'gruene', ab: [2024, 12], wenn: function(Q) { return !Q.n_elections; }, t: 'Kanzlerkandidatur von Robert Habeck mit Gesprächen am Küchentisch', u: {gruene: 0.331}, bleibt: 0, kl: 0.22},
+    {id: 'bsw_laender', wer: 'bsw', ab: [2024, 12], t: 'Regierungsbeteiligung in Thüringen und Brandenburg: Die Protestpartei regiert mit', u: {bsw: -0.181}, bleibt: 0.9},
+    {id: 'li_basis', wer: 'linke', ki: 1, ab: [2025, 1], t: 'Hunderttausende Haustürgespräche, Mietwucher-Rechner und die „Mission Silberlocke“', u: {linke: 0.058}, bleibt: 0.9},
+    {id: 'un_abstimmung', wer: 'union', ab: [2025, 1], wenn: function(Q) { return !Q.n_elections && !Q.union_in_government; }, t: 'Friedrich Merz bringt einen Migrationsantrag mit Stimmen der AfD durch den Bundestag', u: {union: -0.062, linke: 0.394, fdp: -0.014}, bleibt: 0.8, w: {nschub: 8}},
+    {id: 'li_rede', wer: 'linke', ki: 1, ab: [2025, 2], t: 'Heidi Reichinneks Brandmauer-Rede geht viral, über 20 000 Menschen treten ein', u: {linke: 0.325}, bleibt: 0.85},
+    {id: 'gr_kurs', wer: 'gruene', ab: [2025, 2], wenn: function(Q) { return Q.n_elections <= 1; }, t: 'Offen für ein Bündnis mit der Union: Junge Wähler*innen wechseln zur Linken', u: {gruene: -0.0169, linke: 0.312}, bleibt: 0.4},
+    {id: 'afd_weidel', wer: 'afd', ab: [2025, 1], wenn: function(Q) { return !Q.n_elections; }, t: 'Alice Weidel als Kanzlerkandidatin, hohe Reichweite in sozialen Medien', u: {afd: 0.168}, bleibt: 0.5},
+    {id: 'bsw_streit', wer: 'bsw', ab: [2025, 2], t: 'Streit über die Migrationsabstimmung, Austritte im Wahlkampf', u: {bsw: -0.234}, bleibt: 0.9},
+    {id: 'spd_wahl', wer: 'spd', ki: 1, ab: [2025, 1], t: 'Wahlkampf mit Olaf Scholz: Mindestlohn, Mieten, Deutschlandfonds', u: {spd: 0.077}, bleibt: 0.5},
+    {id: 'un_schulden', wer: 'union', wenn: function(Q) { return Q.sondervermoegen >= 1 && kanzler(Q) == 'union'; }, t: 'Kehrtwende bei der Schuldenbremse, kurz nach dem Wahlversprechen', u: {union: -0.131}, bleibt: 0.75, w: {ntt: 7}},
+    {id: 'gr_opposition', wer: 'gruene', wenn: function(Q) { return Q.n_elections >= 1 && !Q.gruene_in_government; }, t: 'Neuaufstellung in der Opposition mit Franziska Brantner und Felix Banaszak', u: {gruene: 0.0446}, bleibt: 1},
+    {id: 'un_grenze', wer: 'union', ab: [2025, 5], wenn: unionRegiert, t: 'Innenminister Dobrindt lässt Asylsuchende an der Grenze zurückweisen', u: {union: 0.034}, bleibt: 0, q: {mig_dev: 5}, w: {nschub: 3}},
+    {id: 'afd_einstufung', wer: 'afd', ab: [2025, 5], t: 'Der Verfassungsschutz stuft die AfD als gesichert rechtsextremistisch ein', u: {afd: -0.0037}, bleibt: 0, kl: 0.2, w: {nschub: -4}},
+    {id: 'fdp_duerr', wer: 'fdp', ab: [2025, 5], t: 'Neuanfang außerhalb des Bundestags mit Christian Dürr, kaum beachtet', u: {fdp: -0.0247}, bleibt: 0.5},
+    {id: 'un_richterin', wer: 'union', ab: [2025, 7], wenn: schwarzRot, t: 'Die Unionsfraktion lässt eine vereinbarte Richterwahl platzen', u: {union: -0.0043, linke: 0.173}, bleibt: 0.5, w: {ntt: 2, nschub: 2}},
+    {id: 'un_strom', wer: 'union', ab: [2025, 7], wenn: function(Q) { return schwarzRot(Q) && !Q.stromsteuer_alle; }, t: 'Die Stromsteuer sinkt nicht für alle, anders als versprochen', w: {ntt: 2, soz: 2}},
+    {id: 'un_herbst', wer: 'union', ab: [2025, 9], wenn: function(Q) { return kanzler(Q) == 'union'; }, t: '„Herbst der Reformen“: Der Sozialstaat sei nicht mehr finanzierbar', u: {union: -0.0025}, w: {soz: 8, ntt: 1}},
+    {id: 'un_stadtbild', wer: 'union', ab: [2025, 10], wenn: function(Q) { return kanzler(Q) == 'union'; }, t: 'Friedrich Merz und die „Stadtbild“-Äußerung', u: {union: -0.0022}, q: {mig_dev: 5}, w: {nschub: 3}},
+    {id: 'bsw_spitze', wer: 'bsw', ab: [2025, 12], t: 'Sahra Wagenknecht gibt den Vorsitz ab', u: {bsw: -0.064}, bleibt: 1},
+    {id: 'gr_oezdemir', wer: 'gruene', ab: [2026, 3], t: 'Cem Özdemir gewinnt die Landtagswahl in Baden-Württemberg', u: {gruene: 0.111}, bleibt: 0.7, kl: 0.1},
+    {id: 'un_reformen', wer: 'union', ab: [2026, 4], wenn: function(Q) { return kanzler(Q) == 'union'; }, t: 'Offener Streit über das Reformpaket, während Tanken und Heizen teurer werden', u: {union: -0.0143}, bleibt: 0.8, w: {ntt: 5, soz: 4}},
+    {id: 'fdp_kubicki', wer: 'fdp', ab: [2026, 5], t: 'Wolfgang Kubicki gewinnt die Kampfabstimmung um den Vorsitz', u: {fdp: 0.368}, bleibt: 0.75, kl: 0.1},
+    {id: 'un_osten', wer: 'union', ab: [2026, 9], wenn: function(Q) { return Q.brandmauer; }, t: 'Debakel in Sachsen-Anhalt (17,2 %), Streit über den Umgang mit der AfD', u: {union: -0.052}, bleibt: 0.5, w: {ntt: 3, nschub: 4}},
+    {id: 'li_streit', wer: 'linke', ki: 1, ab: [2026, 9], t: 'Wahlsieg in Berlin, danach Ringen um die Regierungsbildung', u: {linke: -0.057}, bleibt: 0.5},
+    {id: 'spd_schwesig', wer: 'spd', ab: [2026, 9], wenn: function(Q) { return !Q.mv_lost; }, t: 'Manuela Schwesig behauptet Mecklenburg-Vorpommern mit 35,5 %', u: {spd: 0.068}, bleibt: 0.6, kl: 0.1}
+];
+// Nach den dokumentierten Entscheidungen (ab Dezember 2026) entscheiden die anderen Parteien nach Lage. Je Monat und Partei eine
+// kleine Chance; passen mehrere, wählt der Zufall. Wirkung klingt ganz ab. Das ist der einzige Zufall im Modell.
+var LAGE = [
+    {id: 'l_un_migration', wer: 'union', wenn: function(Q, W) { return W.s.afd > W.s.union && Q.brandmauer; }, t: 'Die Union verschärft ihren Ton in der Migrationspolitik', u: {union: 0.03}, q: {mig_dev: 4}, w: {nschub: 3}},
+    {id: 'l_un_streit', wer: 'union', wenn: function(Q, W) { return W.zuf < 25; }, t: 'Offener Machtkampf in der Union', u: {union: -0.12}, w: {ntt: 2}},
+    {id: 'l_un_ruhe', wer: 'union', wenn: function(Q, W) { return W.zuf >= 18; }, t: 'Die Union schließt nach einem Parteitag die Reihen', u: {union: 0.11}},
+    {id: 'l_un_sozial', wer: 'union', wenn: function(Q) { return (Q.budget || 0) <= 2; }, t: 'Die Union verlangt Kürzungen im Sozialstaat', u: {union: -0.02}, w: {soz: 6}},
+    {id: 'l_afd_affaere', wer: 'afd', t: 'Ermittlungen wegen Spenden an die AfD', u: {afd: -0.1}, w: {nschub: -4}},
+    {id: 'l_afd_streit', wer: 'afd', t: 'Flügelkampf in der AfD', u: {afd: -0.08}},
+    {id: 'l_afd_ton', wer: 'afd', wenn: function(Q) { return !Q.afd_in_government; }, t: 'Die AfD gibt sich im Ton gemäßigt', u: {afd: 0.04}, w: {nschub: 4}},
+    {id: 'l_gr_klima', wer: 'gruene', wenn: function(Q) { return (Q.cl_gap2030 || 0) > 30 && !Q.gruene_in_government; }, t: 'Kampagne der Grünen gegen die Klimalücke', u: {gruene: 0.11}},
+    {id: 'l_gr_streit', wer: 'gruene', t: 'Die Grünen streiten über Wirtschafts- und Migrationskurs', u: {gruene: -0.1}},
+    {id: 'l_li_miete', wer: 'linke', ki: 1, wenn: function(Q, W) { return W.x.soziales > 48; }, t: 'Mietenkampagne der Linken in den Großstädten', u: {linke: 0.12}},
+    {id: 'l_li_streit', wer: 'linke', ki: 1, t: 'Streit in der Linken über Außenpolitik', u: {linke: -0.12}},
+    {id: 'l_spd_profil', wer: 'spd', ki: 1, t: 'Die SPD setzt sich mit einem Sozialthema durch', u: {spd: 0.1}},
+    {id: 'l_spd_streit', wer: 'spd', ki: 1, wenn: function(Q) { return reg(Q, 'spd'); }, t: 'Die SPD streitet über ihren Regierungskurs', u: {spd: -0.1}},
+    {id: 'l_fdp_plus', wer: 'fdp', wenn: function(Q, W) { return W.x.wirtschaft > 45; }, t: 'Die FDP punktet mit Entlastungen für Betriebe', u: {fdp: 0.12}},
+    {id: 'l_fdp_minus', wer: 'fdp', t: 'Führungsstreit in der FDP', u: {fdp: -0.12}},
+    {id: 'l_bsw_minus', wer: 'bsw', t: 'Austritte beim BSW', u: {bsw: -0.12}}
+];
+LAGE.forEach(function(d) { d.bleibt = 0; d.kl = d.kl || 0.13; });
+var NACH_ID = {}; ENT.concat(LAGE).forEach(function(d) { NACH_ID[d.id] = d; });
+
+var WAHL = {
+    TEILE: TEILE, FAKTOREN: FAKTOREN, ENT: ENT, LAGE: LAGE, K: K, slot: slot,
+    entscheidung: function(id) { return NACH_ID[id]; },
+    // Stimmenanteile in % aus den Wählergruppen (wie post_event und window.pollNow)
+    anteile: function(Q) {
+        var s = {}, den = 0;
+        Q.parties.forEach(function(p) { s[p] = 0; });
+        Q.classes.forEach(function(c) {
+            var t = 0;
+            Q.parties.forEach(function(p) { t += Math.max(0, Q[c + '_' + p] || 0); });
+            if (!t) return;
+            Q.parties.forEach(function(p) { s[p] += Q[c] * Math.max(0, Q[c + '_' + p] || 0) / t; });
+            den += Q[c];
+        });
+        for (var p in s) s[p] = den ? 100 * s[p] / den : 0;
+        return s;
+    },
+    // Spielbeginn oder alter Spielstand: der heutige Stand ist der Nullpunkt, nichts springt
+    init: function(Q) {
+        var neu = (Q.time || 0) <= 1, W = Q.wm = {x: {}, x0: {}, u: {}, b: {eigen: {}}, w: {}, h: [], ent: [], seit: Q.time || 0,
+            zuf: neu ? 14 : 20, norm: 30, nschub: 0, soz: 0, ntt: 0, ntts: 0, reg: '', reg_seit: Q.time || 0, last: {}, unsicht: {}};
+        W.s0 = WAHL.anteile(Q);
+        W.s = Object.assign({}, W.s0);
+        W.protest = (100 - W.zuf - 45) / 45;
+        W.umlenk = reg(Q, 'union') ? W.protest : 0;
+        W.reg = WAHL.regierung(Q);
+        REAL.forEach(function(p) {
+            var s = slot(Q, p);
+            W.last[s] = WAHL.lastZiel(Q, W, p);
+            W.unsicht[s] = WAHL.unsichtZiel(Q, W, p);
+        });
+        if (neu) { W.last.fdp = 0.6; W.unsicht.other = 0; W.unsicht[slot(Q, 'linke')] = 0.5; } // FDP eben aus der Ampel entlassen; die Linke nur als Gruppe im Bundestag
+        // dokumentierte Entscheidungen, die vor dem Beginn dieser Rechnung liegen, sind im Stand schon enthalten
+        W.weg = ENT.filter(function(d) { return !neu && (!d.ab || d.ab[0] * 12 + d.ab[1] <= Q.year * 12 + Q.month); }).map(function(d) { return d.id; });
+        TEILE.forEach(function(f) {
+            var F = FAKTOREN[f];
+            W.w[f] = F.teile(Q, W);
+            W.x[f] = W.x0[f] = rnd(summe(W.w[f]), 2);
+            W.u[f] = {}; W.b[f] = {};
+            var u = F.nutzen(Q, W, W.x[f], 0);
+            for (var p in u) W.u[f][slot(Q, p)] = rnd(u[p]);
+        });
+    },
+    regierung: function(Q) {
+        return Q.chancellor_party + ':' + ['spd', 'linke', 'union', 'gruene', 'fdp', 'bsw', 'afd'].filter(function(p) { return Q[p + '_in_government']; }).join('+');
+    },
+    lastZiel: function(Q, W, p) {
+        if (!reg(Q, p) && kanzler(Q) != p) return 0;
+        var v = clamp((100 - W.zuf - 45) / 45, 0, 1.1) * (kanzler(Q) == p ? 1 : K.junior);
+        // eigenes Profil schützt die Spielerpartei als Juniorpartner (Q.profil, sichtbare Erfolge)
+        if (slot(Q, p) == 'spd' && kanzler(Q) != p) v *= 1 - 0.35 * Math.min(1, (Q.profil || 0) / 3);
+        return v;
+    },
+    // 0 = Fraktion im Bundestag, 1 = draußen und unter der Hürde
+    unsichtZiel: function(Q, W, p) {
+        var s = slot(Q, p);
+        // Kleinparteien: Vor der Wahl und danach zählt für viele, wer im Bundestag sitzt
+        if (p == 'other') return Q.n_elections || (Q.next_election_time && Q.next_election_time - Q.time <= 2) ? 1 : 0;
+        if (!Q.n_elections) return p == 'linke' ? 0.5 : 0;
+        return (Q[s + '_r'] || 0) > 0 ? 0 : 1;
+    },
+    // Woraus sich die Zufriedenheit mit der Regierung ergibt (Zielwert, dem sie sich mit 16 % im Monat nähert)
+    zufTeile: function(Q, W) {
+        return [['Grundwert', 38], ['wirtschaftliche Sorgen', -0.45 * ((W.x.wirtschaft || 45) - 40)], ['Streit in der Koalition', -2 * Math.min(6, Q.coalition_dissent || 0)],
+            ['gebrochene Versprechen und Pannen', -W.ntt], ['Abnutzung im Amt', -Math.min(9, 0.45 * Math.max(0, (Q.time || 0) - W.reg_seit))],
+            ['spürbare Erfolge', Math.min(10, 2 * (Q.works_program || 0) + 1.5 * Math.max(0, Q.welfare || 0) + 1.5 * (Q.bau_offensive || 0) + (Q.stromsteuer_alle ? 2 : 0))]];
+    },
+    normTeile: function(Q, W) {
+        return [['Grundwert', 26], ['Stärke der AfD', 0.8 * ((W.s.afd || 18) - 18)], ['größte Oppositionspartei im Bundestag', WAHL.groessteOpposition(Q) ? 14 : 0], ['Abstimmungen, Ton und Tabubrüche', W.nschub], ['Brandmauer gefallen', Q.brandmauer ? 0 : 20],
+            ['AfD regiert in einem Land', Q.sa_mp == 1 ? 6 : 0], ['Gegenwehr: Demokratiebewegung', -0.12 * ((Q.g_demo || 50) - 50)], ['Wachsamkeit unserer Partei', -1.5 * ((Q.nazi_urgency || 0) - 2)]];
+    },
+    groessteOpposition: function(Q) {
+        if (!Q.n_elections || Q.afd_in_government || !(Q.afd_r > 0)) return false;
+        return Q.parties.every(function(p) { return p == 'afd' || Q[p + '_in_government'] || !(Q[p + '_r'] > Q.afd_r); });
+    },
+    // eine Änderung des Nutzens (je Slot) in allen Wählergruppen anwenden; die Punktsumme jeder Gruppe bleibt gleich
+    anwenden: function(Q, du, g) {
+        Q.classes.forEach(function(c) {
+            var alt = 0, neu = 0, k = (g && g[c]) || 1;
+            Q.parties.forEach(function(p) { alt += Q[c + '_' + p] || 0; });
+            Q.parties.forEach(function(p) { if (du[p]) Q[c + '_' + p] *= Math.exp(du[p] * k); neu += Q[c + '_' + p] || 0; });
+            if (neu > 0) Q.parties.forEach(function(p) { Q[c + '_' + p] *= alt / neu; });
+        });
+    },
+    treffen: function(Q, W, d) {
+        W.ent.push([d.id, Q.time]);
+        for (var k in d.q || {}) Q[k] = rnd((Q[k] || 0) + d.q[k], 2);
+        for (var k in d.w || {}) W[k] = rnd((W[k] || 0) + d.w[k], 2);
+        W.neu.push(d.id);
+    },
+    entscheidungen: function(Q, W) {
+        var jetzt = Q.year * 12 + Q.month;
+        W.neu = [];
+        var spielt = function(d) { return d.ki && slot(Q, d.wer) == 'spd'; };
+        ENT.forEach(function(d) {
+            if (W.weg.indexOf(d.id) >= 0) return;
+            if (d.ab && jetzt < d.ab[0] * 12 + d.ab[1]) return;
+            var ok = !spielt(d) && (!d.wenn || d.wenn(Q, W));
+            // mit Datum: nur in diesem Monat möglich, sonst findet es in diesem Spiel nicht statt
+            if (ok) WAHL.treffen(Q, W, d);
+            if (ok || d.ab) W.weg.push(d.id);
+        });
+        if (jetzt > 2026 * 12 + 11) ['union', 'afd', 'gruene', 'linke', 'spd', 'fdp', 'bsw'].forEach(function(p) {
+            if ((W.s[slot(Q, p)] || 0) < 2.5 || Math.random() >= 0.06) return;
+            var m = LAGE.filter(function(d) {
+                return d.wer == p && !spielt(d) && (!d.wenn || d.wenn(Q, W)) && !W.ent.some(function(e) { return e[0] == d.id && Q.time - e[1] < 14; });
+            });
+            if (m.length) WAHL.treffen(Q, W, m[Math.floor(Math.random() * m.length)]);
+        });
+        // ganz abgeklungene Lageentscheidungen vergessen
+        W.ent = W.ent.filter(function(e) { return e[0].slice(0, 2) != 'l_' || Q.time - e[1] < 36; });
+    },
+    // Was wäre, wenn (Hilfe): Anteile, die sich auf Dauer ergäben, wenn die Ursachen in X {Faktor: Stand} andere Stände hätten
+    probe: function(Q, X) {
+        var P = Object.assign({}, Q), W = Q.wm;
+        var nutzen = function(f, x) {
+            var V = W;
+            if (f == 'regierung') {
+                V = Object.assign({}, W, {zuf: 100 - x, last: {}, protest: (x - 45) / 45, umlenk: reg(Q, 'union') ? Math.max(0, (x - 45) / 45) : 0});
+                REAL.forEach(function(p) { V.last[slot(Q, p)] = WAHL.lastZiel(Q, V, p); });
+            }
+            return FAKTOREN[f].nutzen(Q, V, x, x - W.x0[f]);
+        };
+        Object.keys(X).forEach(function(f) {
+            var a = nutzen(f, W.x[f]), b = nutzen(f, X[f]), du = {};
+            REAL.forEach(function(p) { du[slot(Q, p)] = (b[p] || 0) - (a[p] || 0); });
+            // in kleinen Schritten, damit das Potenzial der AfD wie im Monatslauf bremst
+            for (var i = 0; i < 10; i++) {
+                var teil = {}, afd = WAHL.anteile(P).afd;
+                for (var p in du) teil[p] = du[p] / 10;
+                teil.afd *= WAHL.daempfung(afd);
+                WAHL.anwenden(P, teil, FAKTOREN[f].g);
+            }
+        });
+        return WAHL.anteile(P);
+    },
+    daempfung: function(afd) { return clamp((1 - afd / K.potenzial) / (1 - 18 / K.potenzial), 0.05, 1.6); },
+    month: function(Q) {
+        if (!Q.wm) WAHL.init(Q);
+        var W = Q.wm, vor = WAHL.anteile(Q);
+        // seit dem letzten Monat durch Karten und Ereignisse entstanden
+        Q.parties.forEach(function(p) { W.b.eigen[p] = rnd((W.b.eigen[p] || 0) + vor[p] - (W.s[p] === undefined ? vor[p] : W.s[p])); if (W.s0[p] === undefined) W.s0[p] = 0; });
+        var karten = {}; Q.parties.forEach(function(p) { karten[p] = vor[p] - (W.s[p] || 0); });
+        W.s = vor;
+        // 1. Zustände der Welt
+        var r = WAHL.regierung(Q);
+        if (r != W.reg) {
+            // neue Regierung: Vertrauensvorschuss; dieselbe Kanzlerpartei bekommt weniger
+            W.zuf = Math.max(W.zuf, r.split(':')[0] == W.reg.split(':')[0] ? 26 : 40);
+            W.reg = r; W.reg_seit = Q.time; W.ntt = rnd(W.ntt * 0.5, 2);
+        }
+        // eigene Entscheidungen, die direkt auf Ursachen wirken (Karten setzen wf_*)
+        W.nschub = rnd(W.nschub + (Q.wf_norm || 0), 2); W.soz = rnd(W.soz + (Q.wf_sozial || 0), 2); W.ntt = rnd(W.ntt + (Q.wf_bruch || 0), 2);
+        Q.wf_norm = Q.wf_sozial = Q.wf_bruch = 0;
+        WAHL.entscheidungen(Q, W);
+        W.zufw = WAHL.zufTeile(Q, W).map(function(t) { return [t[0], rnd(t[1], 1)]; });
+        W.zuf = rnd(W.zuf + 0.16 * (clamp(summe(W.zufw), 4, 65) - W.zuf), 2);
+        W.normw = WAHL.normTeile(Q, W).map(function(t) { return [t[0], rnd(t[1], 1)]; });
+        W.norm = rnd(W.norm + 0.15 * (clamp(summe(W.normw), 5, 90) - W.norm), 2);
+        W.soz = rnd(W.soz * 0.95, 2); W.ntt = rnd(Math.max(0, W.ntt * 0.97), 2); W.nschub = rnd(W.nschub * 0.985, 2);
+        W.ntts = rnd(W.ntts + 0.25 * (W.ntt - W.ntts));
+        W.protest = rnd(W.protest + 0.05 * ((100 - W.zuf - 45) / 45 - W.protest));
+        W.umlenk = rnd((W.umlenk || 0) + 0.08 * ((reg(Q, 'union') ? Math.max(0, W.protest) : 0) - (W.umlenk || 0)));
+        REAL.forEach(function(p) {
+            var s = slot(Q, p), z = WAHL.lastZiel(Q, W, p), a = W.last[s] || 0;
+            W.last[s] = rnd(a + (z > a ? 0.18 : 0.06) * (z - a)); // Unmut kommt schnell, vergessen wird langsam
+            var y = WAHL.unsichtZiel(Q, W, p), b = W.unsicht[s] || 0;
+            W.unsicht[s] = rnd(b + 0.15 * (y - b));
+        });
+        // 2. jeder Faktor: neuer Stand, neuer Nutzen, Wirkung in Punkten
+        var stand = vor, warum = [];
+        TEILE.forEach(function(f) {
+            var F = FAKTOREN[f], t = F.teile(Q, W);
+            W.w[f] = t.map(function(x) { return [x[0], rnd(x[1], 1)]; });
+            // Wähler*innen reagieren verzögert: ein Drittel des Abstands im Monat (Regierung, Normalisierung sind schon geglättet)
+            var ziel = summe(t), x = f == 'regierung' || f == 'normal' ? ziel : W.x[f] + 0.35 * (ziel - W.x[f]);
+            W.x[f] = rnd(x, 2);
+            var u = F.nutzen(Q, W, W.x[f], W.x[f] - W.x0[f]), du = {};
+            REAL.forEach(function(p) {
+                var s = slot(Q, p), n = u[p] || 0, a = W.u[f][s] || 0;
+                if (Math.abs(n - a) < 0.00005) return;
+                du[s] = n - a; W.u[f][s] = rnd(n);
+            });
+            // Wählerpotenzial der AfD (Forsa, Juni 2026: „nahezu ausgeschöpft“): je näher daran, desto weniger bewirkt dieselbe Ursache
+            if (du.afd) du.afd *= WAHL.daempfung(stand.afd);
+            WAHL.anwenden(Q, du, F.g);
+            var danach = WAHL.anteile(Q), d = {};
+            Q.parties.forEach(function(p) { d[p] = danach[p] - stand[p]; W.b[f][p] = rnd((W.b[f][p] || 0) + d[p]); });
+            stand = danach;
+            warum.push({f: f, t: F.name, d: d});
+        });
+        W.s = {}; Q.parties.forEach(function(p) { W.s[p] = rnd(stand[p]); });
+        W.h.push([Q.time].concat(TEILE.filter(function(f) { return !FAKTOREN[f].ohneStand; }).map(function(f) { return rnd(W.x[f], 1); })));
+        // 3. Anzeige: die stärksten Bewegungen des Monats (Reiter Umfragen)
+        warum.push({f: 'eigen', t: 'Unsere Karten und die Ereignisse', d: karten});
+        var gr = function(x) { var s = 0; for (var p in x.d) s += Math.abs(x.d[p]); return s; };
+        Q.poll_why = warum.filter(function(x) { return gr(x) >= 0.1; }).sort(function(a, b) { return gr(b) - gr(a); }).slice(0, 5).map(function(x) {
+            return {t: x.t + (x.f == 'partei' && W.neu.length ? ': ' + W.neu.map(function(id) { return WAHL.entscheidung(id).t; }).join('; ') : ''),
+                d: Object.keys(x.d).filter(function(p) { return Math.abs(x.d[p]) >= 0.05; }).sort(function(a, b) { return x.d[b] - x.d[a]; }).map(function(p) { return [p, rnd(x.d[p], 2)]; })};
+        }).filter(function(x) { return x.d.length; });
+    }
+};
+this.game.WAHL = WAHL;
+!}
+
+# Datenszene ohne Inhalt; wird nie angezeigt.
