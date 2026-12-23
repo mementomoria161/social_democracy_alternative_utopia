@@ -44,6 +44,8 @@ for (let run = 0; run < runs; run++) {
       try { all = e.getCurrentChoices() || []; } catch (x) { (errs[String(x).slice(0, 120)] ||= []).push(e.state.sceneId); break; }
       let ch = all.filter(c => c.canChoose !== false && !SKIP.test(c.id));
       if (e.state.sceneId.startsWith('game_over')) ch = ch.filter(c => /end_game/.test(c.id)).concat([]);
+      // wie im Browser (spiel/karten.js): nach der Aktion des Monats sind nur noch Eventkarten spielbar
+      if (/^main/.test(e.state.sceneId) && e.state.qualities.month_actions >= 1) ch = ch.filter(c => (e.game.scenes[c.id].tags || []).includes('eventkarte'));
       if (ch.some(c => /^root\.choose_/.test(c.id))) ch = ch.filter(c => c.id === 'root.choose_' + player);
       if (smart) { const g = ch.filter(c => !BAD.test(c.id)); if (g.length) ch = g; }
       if (!ch.length) ch = all.filter(c => c.canChoose !== false);

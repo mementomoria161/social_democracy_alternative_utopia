@@ -8,11 +8,11 @@ tags: govt_affairs, cabinet
 
 = Rechtsstaat absichern
 
-Die Justiz ist die letzte Verteidigungslinie der Demokratie. Ende 2024 wurde das Bundesverfassungsgericht im Grundgesetz abgesichert, doch die Landesverfassungsgerichte hängen weiter an einfachen Gesetzen, und in Ländern, in denen die AfD eine Sperrminorität hat, lassen sich Richterwahlen blockieren. Wie schnell Gerichte unter Druck geraten, haben Polen und Ungarn gezeigt. Die gescheiterte Richterwahl im Sommer 2025 hat außerdem gezeigt, wie leicht sich Wahlen nach Karlsruhe durch Kampagnen torpedieren lassen. Hinzu kommen überlastete Gerichte, Personalmangel in der Justiz und Richter\*innen mit Verbindungen ins extrem rechte Milieu.
+Die Justiz ist die letzte Verteidigungslinie der Demokratie. Das Bundesverfassungsgericht ist seit Ende 2024 im Grundgesetz abgesichert, die Landesverfassungsgerichte sind es nicht. Wo die AfD eine Sperrminorität hat, kann sie Richterwahlen blockieren. Dazu kommen überlastete Gerichte und Personalmangel.
 
 [? if judicial_reform <= 0 : In der Partei und bei den Verbänden ist der Ruf nach einer Absicherung der Justiz laut, auch wenn das Konflikte mit unseren Koalitionspartnern bedeutet. ?]
-[? if judicial_reform == 1 : Wir haben erste Schritte unternommen. Der Pakt für den Rechtsstaat ist beschlossen, doch die Gerichte in den Ländern sind noch nicht krisenfest. ?]
-[? if judicial_reform >= 2 : Bundes- und Landesverfassungsgerichte sind gegen Blockaden abgesichert, und die Justiz ist besser ausgestattet. Zumindest werden die Gerichte unsere Maßnahmen gegen Verfassungsfeinde nicht ausbremsen. ?]
+[? if judicial_reform == 1 : Wir haben erste Schritte unternommen. Doch die Gerichte in den Ländern sind noch nicht krisenfest. ?]
+[? if judicial_reform >= 2 : Bundes- und Landesverfassungsgerichte sind gegen Blockaden abgesichert, und die Justiz ist besser ausgestattet. ?]
 
 - @reform: Die Justiz umfassend krisenfest machen.
 - @minor_reforms: Kleinere Reformen: Pakt für den Rechtsstaat, mehr Personal.
@@ -26,7 +26,7 @@ unavailable-subtitle: Nicht genug politisches Kapital.
 choose-if: budget >= 1
 on-arrival: budget -= 1; democratization += 2; coalition_dissent += 1 if in_grand_coalition == 1; workers_spd += 5*(1-dissent) if democratization >= 3; judicial_reform += 2; pro_republic += 5*(1-dissent); coup_progress += 1; coalition_dissent += 1 if historical_mode
 
-Gemeinsam mit den Ländern schaffen wir einen Mustervertrag, mit dem die Landesverfassungsgerichte nach dem Vorbild Karlsruhes abgesichert werden: Blockiert eine Sperrminorität die Richterwahl, geht das Wahlrecht an ein anderes Gremium über. Dazu kommen Disziplinarverfahren gegen Richter\*innen, die sich offen extremistisch betätigen, und tausende neue Stellen in Justiz und Staatsanwaltschaften. Die AfD tobt, und auch in der Union murren manche, wir hätten das Thema zu weit getrieben.
+Gemeinsam mit den Ländern sichern wir die Landesverfassungsgerichte ab: Blockiert eine Sperrminorität die Richterwahl, entscheidet ein anderes Gremium. Dazu kommen Disziplinarverfahren gegen extremistische Richter\*innen und Tausende neue Stellen. Die AfD tobt, und auch in der Union murren manche.
 
 @minor_reforms
 on-arrival: democratization += 1; workers_spd += 3*(1-dissent) if democratization >= 3; judicial_reform += 1; pro_republic += 3*(1-dissent); judiciary_timer += 6

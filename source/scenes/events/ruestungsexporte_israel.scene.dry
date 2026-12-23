@@ -16,7 +16,7 @@ face-image: img/merkava.jpg
 
 = Rüstungsexporte nach Israel
 
-Am 8. August verkündet Friedrich Merz eine Kehrtwende: Bis auf Weiteres genehmigt die Bundesregierung keine Ausfuhren von Rüstungsgütern mehr, die im Gazastreifen eingesetzt werden können. Anlass ist der Beschluss der israelischen Regierung, die Offensive auf Gaza-Stadt auszuweiten, während Hilfsorganisationen vor einer Hungersnot warnen. In der CSU und in Teilen der Unionsfraktion gibt es offenen Widerspruch. Israel-solidarische Gruppen sprechen von einem fatalen Signal, der Palästina-Bewegung geht der Schritt nicht weit genug.
+Am 8. August verkündet Friedrich Merz eine Kehrtwende: Bis auf Weiteres genehmigt die Bundesregierung keine Ausfuhren von Rüstungsgütern mehr, die im Gazastreifen eingesetzt werden können. Anlass ist der Beschluss der israelischen Regierung, die Offensive auf Gaza-Stadt auszuweiten. In der Unionsfraktion gibt es offenen Widerspruch, der Palästina-Bewegung geht der Schritt nicht weit genug.
 
 [? if player = "spd" and spd_in_government : Als Koalitionspartner muss die SPD Farbe bekennen. ?][? if player = "linke" : Die Linke fordert seit Monaten einen vollständigen Exportstopp. Wie reagieren wir? ?]
 

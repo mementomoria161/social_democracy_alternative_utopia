@@ -14,7 +14,7 @@ on-arrival: br_wahl_2030_seen = 1
 
 = Betriebsratswahlen 2030
 
-In Zehntausenden Betrieben werden die Betriebsräte neu gewählt. Die Gewerkschaften wollen zeigen, dass sie die Beschäftigten vertreten. In einigen Autowerken und Logistikzentren treten Listen aus dem Umfeld der AfD an, die mit Parolen gegen „Gewerkschaftsbonzen“ und die Klimapolitik werben. [? if player = "spd" : Für den Gewerkschaftsflügel unserer Partei ist das ein Test, ob die Partei der Arbeit in den Betrieben noch verankert ist. ?][? if player = "linke" : Für unsere Gewerkschafter\*innen ist das ein Test, ob linke Politik in den Betrieben ankommt. ?]
+In Zehntausenden Betrieben werden die Betriebsräte neu gewählt. In einigen Autowerken und Logistikzentren treten Listen aus dem Umfeld der AfD gegen die Gewerkschaften an. [? if player = "spd" : Ein Test, ob die Partei der Arbeit in den Betrieben noch verankert ist. ?][? if player = "linke" : Ein Test, ob linke Politik in den Betrieben ankommt. ?]
 
 - @kampagne: Mit den Gewerkschaften für hohe Beteiligung und starke Listen werben.
 - @schutz: Die Behinderung von Betriebsratswahlen konsequenter verfolgen lassen.
@@ -51,4 +51,4 @@ else if (s > -2) { Q.br_wahl_result = 2; }
 else { Q.br_wahl_result = 3; Q.workers_afd += 1; Q.labor_dissent += 4; Q.nazi_urgency = (Q.nazi_urgency || 0) + 1; }
 !}
 
-[? if br_wahl_result = 1 : Die DGB-Gewerkschaften behaupten sich klar, die Wahlbeteiligung steigt. Die rechten Listen bleiben bis auf wenige Werke bedeutungslos. ?][? if br_wahl_result = 2 : Die Gewerkschaften halten die meisten Betriebsräte. In einigen Werken im Süden und Osten ziehen rechte Listen aber mit mehreren Sitzen ein. ?][? if br_wahl_result = 3 : In mehreren großen Werken gewinnen rechte Listen ein Drittel der Sitze oder mehr. Die Gewerkschaften sprechen von einem Alarmsignal, und die Frage, wer die Arbeiter\*innen noch erreicht, beherrscht die Debatte. ?]
+[? if br_wahl_result = 1 : Die DGB-Gewerkschaften behaupten sich klar, die Wahlbeteiligung steigt. Die rechten Listen bleiben bis auf wenige Werke bedeutungslos. ?][? if br_wahl_result = 2 : Die Gewerkschaften halten die meisten Betriebsräte. In einigen Werken im Süden und Osten ziehen rechte Listen aber mit mehreren Sitzen ein. ?][? if br_wahl_result = 3 : In mehreren großen Werken gewinnen rechte Listen ein Drittel der Sitze oder mehr. Die Gewerkschaften sprechen von einem Alarmsignal. ?]

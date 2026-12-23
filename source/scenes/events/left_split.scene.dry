@@ -14,7 +14,7 @@ max-visits: 1
 
 = Die Parteilinke spaltet sich ab
 
-Unsere Politik hat die Parteilinke zutiefst verärgert. Viele ihrer bekanntesten Köpfe verlassen die SPD und gründen eine neue Partei, die Soziale Linke. Sie vertreten keinen großen Teil unserer Mitgliedschaft, das sollten wir überstehen.
+Unsere Politik hat die Parteilinke zutiefst verärgert. Viele ihrer bekanntesten Köpfe verlassen die SPD und gründen eine neue Partei, die Soziale Linke.
 
-[? if centrists_resign = 1 : Viele frühere Funktionär\*innen der Parteimitte haben sich der Sozialen Linken angeschlossen, der Partei der abtrünnigen Linken. Sie bringen Erfahrung, Netzwerke und Wählerschaft mit, und die Soziale Linke wächst zur ernsthaften Konkurrenz der SPD um die Stimmen der Beschäftigten heran. ?]
+[? if centrists_resign = 1 : Viele frühere Funktionär\*innen der Parteimitte haben sich der Sozialen Linken angeschlossen. So wächst sie zur ernsthaften Konkurrenz um die Stimmen der Beschäftigten heran. ?]
 

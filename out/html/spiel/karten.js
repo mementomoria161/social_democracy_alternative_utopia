@@ -1,8 +1,7 @@
-// Spielfläche: Karten, Hand, Flug-Animationen, Zurück-Knopf, Kostenmarken, Bilder je Partei
+// Spielfläche: Karten, Hand, Flug-Animationen, Zurück-Knopf, Bilder je Partei
 (function() {
   var SPIEL = window.SPIEL;
   var reducedMotion = SPIEL.reducedMotion, AKTUELL_MONTHS = SPIEL.AKTUELL_MONTHS; // gemeinsam.js
-  var LAGE_ICON = SPIEL.LAGE_ICON, LAGE_NAME = SPIEL.LAGE_NAME; // lage.js
 
   // Einstellungen und Speichern/Laden: menue.js
 
@@ -23,8 +22,11 @@
   document.addEventListener('click', function(e) {
       // Capture-Phase: läuft vor dem Klick-Handler der Engine, die danach den Inhalt ersetzt
       if (e.target.closest && e.target.closest('#content ul.choices a')) { backState = null; return; } // gewählt: kein Zurück mehr
-      var a = e.target.closest && e.target.closest('#content ul.hand a.card, #content ul.pinned-cards a.card');
-      if (!a || a.parentNode.classList.contains('unavailable-card')) return;
+      var a = e.target.closest && e.target.closest('#content ul.hand a.card, #content ul.pinned-cards a.card, #content .deck.gesperrt a.card');
+      if (!a) return;
+      // Aktion des Monats schon gespielt: Stapel, Aktionskarten und Berater*innen liegen bis zum Monatswechsel still
+      if (a.parentNode.classList.contains('gesperrt')) { e.preventDefault(); e.stopPropagation(); return; }
+      if (a.parentNode.classList.contains('unavailable-card')) return;
       var img = a.querySelector('.card-img'), kat = a.parentNode.getAttribute('data-kat');
       playedCard = {id: a.getAttribute('card-id') || '', title: a.getAttribute('title') || '', img: img ? img.getAttribute('src') : '',
           // Startpunkt, Drehung und Rahmenfarbe für die Ausspiel-Animation (Ende von decorateContent)
@@ -68,6 +70,8 @@
       if (!(Q.debug_autoplay > (Q.time || 0))) return;
       var all = e.getCurrentChoices() || [];
       var ch = all.filter(function(c) { return c.canChoose !== false && !/debug_start|credits|backSpecialScene|cancel_advisor|easy_discard/.test(c.id); });
+      // nach der Aktion des Monats nur noch Eventkarten (wie die Sperre beim Klicken)
+      if (/^main/.test(e.state.sceneId) && Q.month_actions >= 1) ch = ch.filter(function(c) { return kartenArt(c.id) == 'event'; });
       if (!ch.length || ++debugSteps > 500) { Q.debug_autoplay = 0; return; }
       e.choose(all.indexOf(ch[Math.floor(Math.random() * ch.length)]));
   };
@@ -110,16 +114,26 @@
       var hand = !!content.querySelector('ul.hand');
       document.body.classList.toggle('hand-view', hand);
       var engine = window.dendryUI && window.dendryUI.dendryEngine;
-      var resting = [];
+      var resting = [], gesperrt = false;
       if (hand) {
           playedCard = null;
           var lis = [].filter.call(content.querySelectorAll('ul.hand > li, ul.pinned-cards > li'), function(li) { return !li.querySelector('.blank-card'); });
-          // Berater*innen in der Wartezeit sinken aus dem Fächer an den unteren Rand (Kabinett bleibt oben)
+          // Ist die Aktion des Monats gespielt (month_actions), bleiben nur die offenen Eventkarten im Fächer: Aktionskarten und
+          // Berater*innen (samt Kabinett) liegen ausgegraut unten rechts, die Stapel sind grau. Nach der letzten Eventkarte
+          // wechselt der Monat (post_event). Sonst sinken nur Berater*innen in der Wartezeit nach unten (Kabinett bleibt oben).
+          gesperrt = !!(engine && engine.state && engine.state.qualities.month_actions >= 1) &&
+              lis.some(function(li) { return li.getAttribute('data-kat') == 'event'; });
+          content.querySelectorAll('ul.decks > .deck').forEach(function(li) {
+              li.classList.toggle('gesperrt', gesperrt);
+              if (gesperrt) li.classList.add('unavailable-card');
+          });
           var waiting = !!(engine && engine.state && engine.state.qualities.advisor_action_timer > 0);
           var fan = lis.filter(function(li) {
               var a = li.querySelector('a.card'), id = a && a.getAttribute('card-id');
               var scene = id && window.dendryUI.game.scenes[id];
-              var rests = waiting && id != 'cabinet' && !!(scene && scene.tags && scene.tags.indexOf('advisor') >= 0);
+              var locked = gesperrt && li.getAttribute('data-kat') != 'event';
+              var rests = locked || (waiting && id != 'cabinet' && !!(scene && scene.tags && scene.tags.indexOf('advisor') >= 0));
+              li.classList.toggle('gesperrt', locked);
               li.classList.toggle('resting', rests);
               if (rests) resting.push(li);
               return !rests;
@@ -127,16 +141,19 @@
           // Reihenfolge im Fächer: Eventkarten links, dann Aktionskarten der Hand, dann Berater*innen
           var rank = function(li) { var k = li.getAttribute('data-kat'); return k == 'event' ? 0 : li.classList.contains('card-in-hand') ? 1 : 2; };
           fan.sort(function(a, b) { return rank(a) - rank(b) || lis.indexOf(a) - lis.indexOf(b); });
-          // Zeile unter der Hand: Aktionskarten und Wartezeit der Berater*innen
+          resting.sort(function(a, b) { return rank(a) - rank(b) || lis.indexOf(a) - lis.indexOf(b); });
           var desc = content.querySelector('.pinned-text-description'), cur = engine && engine.state, scene = cur && window.dendryUI.game.scenes[cur.sceneId];
-          // zwei Leisten (game.css): Aktionskarten unter den Stapeln, Wartezeit der Berater*innen nur, solange sie warten (unten rechts)
+          // zwei Leisten (game.css): Aktionskarten unter den Stapeln, unten rechts, wann die wartenden Karten wieder spielbar sind
           if (desc && scene) {
               var timer = cur.qualities.advisor_action_timer || 0, decks = content.querySelector('ul.decks');
-              desc.textContent = timer > 0 ? 'Berater in ' + timer + (timer == 1 ? ' Monat' : ' Monaten') : '';
+              var berater = timer > 0 ? 'Berater in ' + timer + (timer == 1 ? ' Monat' : ' Monaten') : '';
+              if (gesperrt) berater = timer > 1 ? 'Aktionskarten nächsten Monat · ' + berater :
+                  resting.some(function(li) { return li.getAttribute('data-kat') == 'berater'; }) ? 'Aktionskarten und Berater nächsten Monat' : 'Aktionskarten nächsten Monat';
+              desc.textContent = berater;
               if (decks) {
                   var info = decks.querySelector('.deck-info') || decks.appendChild(document.createElement('li'));
                   info.className = 'deck-info';
-                  info.setAttribute('data-tip', '<p>Jede Aktionskarte kostet einen Monat. Eventkarten kosten keinen, müssen aber vor dem Monatswechsel gespielt werden.</p>');
+                  info.setAttribute('data-tip', '<p>Jede Aktionskarte kostet einen Monat. Eventkarten kosten keinen, der Monat endet aber erst, wenn alle gespielt sind.</p>');
                   info.textContent = ((cur.currentHands[cur.sceneId] || []).length) + ' von ' + scene.maxCards + ' Aktionskarten';
               }
           }
@@ -147,9 +164,12 @@
               });
           });
       }
-      if (hand && engine && engine.state) window.markCardCosts(content); // Kostenmarken auf den Handkarten (Lageleiste)
-      document.body.classList.toggle('has-resting', resting.length > 0);
-      document.body.style.setProperty('--rest-n', resting.length);
+      document.body.classList.toggle('has-resting', resting.length > 0 || gesperrt);
+      document.body.classList.toggle('aktion-gespielt', gesperrt);
+      // viele wartende Karten rücken enger zusammen, damit neben ihnen Platz für den Fächer bleibt
+      var restN = Math.max(1, resting.length);
+      document.body.style.setProperty('--rest-n', restN);
+      document.body.style.setProperty('--rest-step', Math.min(0.72, 2.2 / Math.max(1, restN - 1)));
       if (hand) flyBack(content); // erst hier: has-resting verschiebt die Hand
       var sceneId = engine && engine.state && engine.state.sceneId ? String(engine.state.sceneId) : '';
       // Hauptmenü und Vorspiel (Einleitung, Parteiwahl, Chronik, Ende der Ampel) im Vollbild ohne Seitenleiste (game.css „Hauptmenü“)
@@ -159,7 +179,7 @@
           (!engine.state.qualities.started || !engine.state.qualities.ampel_aus_seen || /^ampel_aus/.test(sceneId))));
       document.body.classList.toggle('debug', window.HILFE.an()); // Fragezeichen in der Kopfleiste (hilfe.js)
       if (playedCard && sceneId.split('.')[0] != playedCard.id.split('.')[0]) playedCard = null;
-      // Eventkarten, die das Monatsende erzwingt (post_event.cards_choice), liegen genauso links wie ausgespielte
+      // Eventkarten, die nicht von der Hand kommen (geladener Spielstand), liegen genauso links wie ausgespielte
       var topId = sceneId.split('.')[0], top = scenes && scenes[topId];
       if (!playedCard && top && top.tags && top.tags.indexOf('eventkarte') >= 0)
           playedCard = {id: topId, title: top.title || '', img: top.cardImage || ''};
@@ -263,71 +283,5 @@
               scenes[id][k] = player == 'linke' ? window.PARTY_IMAGES[img] : img;
           });
       }
-  };
-
-  // Kosten einer Karte (Dez. 2026) für die Marke auf der Handkarte: billigster und teuerster Weg durch die Karte in Parteiressourcen
-  // und politischem Kapital, gelesen aus on-arrival (resources -= n, budget -= n) aller Szenen auf dem Weg: sichtbare Optionen,
-  // Unterszenen und go-to, auch in eine andere Karte (Parteiorganisationen -> Medien). Zurück-Optionen und root zählen nicht.
-  // Kosten als Zahl (resources -= 2) oder als Wert einer anderen Quality (budget -= nationalize_budget, aktueller Stand)
-  var COST_RE = /Q\['(resources|budget)'\] = \(Q\['\1'\] \|\| 0\) - (?:(\d+(?:\.\d+)?)|\(Q\['(\w+)'\] \|\| 0\))/g;
-  var COST_SKIP = /^(easy_discard|cancel_advisor_action|return|root|main)$/;
-  function sceneCost(sc) {
-      var c = {resources: 0, budget: 0};
-      var Q = dendryUI.dendryEngine.state.qualities;
-      (sc.onArrival || []).forEach(function(f) {
-          String(f).replace(COST_RE, function(_, q, n, v) { c[q] += n !== undefined ? +n : Math.max(0, +Q[v] || 0); });
-      });
-      return c;
-  }
-  function cardCost(id, seen) {
-      var scenes = dendryUI.game.scenes, sc = scenes[id], c = sc ? sceneCost(sc) : {resources: 0, budget: 0};
-      var out = {resources: [c.resources, c.resources], budget: [c.budget, c.budget]};
-      seen = seen || {};
-      if (!sc || seen[id] || Object.keys(seen).length > 40) return out;
-      seen[id] = true;
-      // go-to springt sofort weiter (Alternativen je nach Bedingung), sonst die sichtbaren Optionen
-      var next = [];
-      if (sc.goTo && sc.goTo.length) next = sc.goTo.map(function(g) { return g.id; });
-      else {
-          var ids = {};
-          (sc.options || []).forEach(function(o) { if (o.id && o.id.charAt(0) == '@') ids[o.id.slice(1)] = true; });
-          next = Object.keys(dendryUI.dendryEngine.__filterViewable(ids));
-      }
-      next = next.filter(function(n) { return n && scenes[n] && !COST_SKIP.test(n) && !seen[n]; });
-      next.forEach(function(n, i) {
-          var sub = cardCost(n, Object.assign({}, seen));
-          ['resources', 'budget'].forEach(function(q) {
-              out[q][0] = i ? Math.min(out[q][0], c[q] + sub[q][0]) : c[q] + sub[q][0];
-              out[q][1] = i ? Math.max(out[q][1], c[q] + sub[q][1]) : c[q] + sub[q][1];
-          });
-      });
-      // Optionen, die zurück auf die Hand führen, sind ein kostenloser Weg
-      if (!(sc.goTo && sc.goTo.length) && (sc.options || []).some(function(o) { return COST_SKIP.test(String(o.id).slice(1)); }) && next.length)
-          ['resources', 'budget'].forEach(function(q) { out[q][0] = Math.min(out[q][0], c[q]); });
-      return out;
-  }
-  // Marke oben rechts auf der Handkarte: höchste Kosten je Ressource; rot, wenn die Ressource dafür nicht reicht
-  window.markCardCosts = function(content) {
-      var Q = dendryUI.dendryEngine.state.qualities;
-      content.querySelectorAll('ul.hand > li > a.card[card-id], ul.pinned-cards > li > a.card[card-id]').forEach(function(a) {
-          var li = a.parentNode;
-          if (li.getAttribute('data-kat') == 'event' || a.hasAttribute('data-cost')) return;
-          a.setAttribute('data-cost', '');
-          var cost = cardCost(a.getAttribute('card-id')), parts = [], knapp = false, tip = [];
-          ['resources', 'budget'].forEach(function(q) {
-              var lo = cost[q][0], hi = cost[q][1];
-              if (hi <= 0) return;
-              var miss = (Q[q] || 0) < hi;
-              knapp = knapp || miss;
-              parts.push('<span class="cc_teil' + (miss ? ' knapp' : '') + '">' + LAGE_ICON[q] + hi + '</span>');
-              tip.push(LAGE_NAME[q] + ': ' + (lo == hi ? hi : lo + ' bis ' + hi) + (miss ? ' (du hast ' + (Q[q] || 0) + ')' : ''));
-          });
-          if (!parts.length) return;
-          var chip = document.createElement('span');
-          chip.className = 'card-cost' + (knapp ? ' knapp' : '');
-          chip.setAttribute('aria-label', 'Kosten: ' + tip.join('; '));
-          chip.innerHTML = parts.join('');
-          a.appendChild(chip);
-      });
   };
 }());

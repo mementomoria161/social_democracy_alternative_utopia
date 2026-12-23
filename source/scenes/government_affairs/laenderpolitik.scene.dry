@@ -76,7 +76,7 @@ Die Auflagen für die Bauern- und Mittelstandsproteste sind aufgehoben.
 view-if: communist_coalition < 3 and klima_banned = 0
 on-arrival: linke_relation -= 15; klima_strength -= 50; klima_banned = 1; communist_coalition -= 1; union_relation += 5; fdp_relation += 5; prussian_police_loyalty += 0.1
 
-Die Staatsanwaltschaften ermitteln gegen radikale Klimagruppen wegen Bildung einer kriminellen Vereinigung, die Polizei durchsucht Wohnungen und Büros. Sie tut das mit großem, vielleicht zu großem Eifer. [? if player = "spd" : Für die Linke ist das ein weiterer Beweis, dass die SPD die soziale und ökologische Bewegung verraten hat. ?][? if player = "linke" : Viele unserer eigenen Mitglieder sind empört: Seit wann verfolgt die Linke die Bewegungen, aus denen sie kommt? ?] Union und FDP applaudieren, ebenso die Polizei.
+Die Staatsanwaltschaften ermitteln gegen radikale Klimagruppen wegen Bildung einer kriminellen Vereinigung, die Polizei durchsucht Wohnungen und Büros. [? if player = "spd" : Für die Linke ist das ein weiterer Beweis, dass die SPD die soziale und ökologische Bewegung verraten hat. ?][? if player = "linke" : Viele unserer eigenen Mitglieder sind empört: Seit wann verfolgt die Linke die Bewegungen, aus denen sie kommt? ?] Union und FDP applaudieren, ebenso die Polizei.
 
 @unban_klima
 view-if: klima_banned = 1

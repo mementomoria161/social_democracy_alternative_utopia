@@ -40,6 +40,8 @@
           if (state[k]) state[k] = uebersetze(state[k]);
       });
       var Q = state.qualities || {};
+      // Zwischenseite „Bevor der Monat endet“ (bis Dez. 2026): offene Eventkarten liegen jetzt auf der Hand
+      if (state.sceneId == 'post_event.cards_choice') state.sceneId = Q.difficulty < 0 || Q.hand_size == 4 ? 'main.main_easy' : 'main';
       NEUE_TIMER.forEach(function(alt) {
           var a = alt + '_timer';
           if (!hat(Q, a)) return;

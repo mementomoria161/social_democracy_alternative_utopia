@@ -14,9 +14,9 @@ tags: govt_affairs, cabinet
 
 = Grundgesetzreform
 
-Das Grundgesetz hat sich bewährt, doch auch eine gute Verfassung muss mit der Zeit gehen. Seit Jahren liegen Vorschläge auf dem Tisch, die nie eine Mehrheit fanden: das Wahlalter 16, Kinderrechte, mehr direkte Demokratie.
+Seit Jahren liegen Vorschläge auf dem Tisch, die nie eine Mehrheit fanden: das Wahlalter 16, Kinderrechte, mehr direkte Demokratie.
 
-Jede Grundgesetzänderung braucht eine Zweidrittelmehrheit in Bundestag und Bundesrat. Ohne breite Unterstützung der anderen Parteien geht nichts. [? if pro_republic < 65 : Weil im Bundesrat auch Länder mit AfD- oder BSW-Beteiligung mitreden, brauchen wir zusätzlichen Spielraum. ?]
+Jede Grundgesetzänderung braucht eine Zweidrittelmehrheit in Bundestag und Bundesrat. [? if pro_republic < 65 : Weil im Bundesrat auch Länder mit AfD- oder BSW-Beteiligung mitreden, brauchen wir zusätzlichen Spielraum. ?]
 
 @reforms_menu
 
@@ -91,7 +91,7 @@ if (Q.union_relation > 49) {
 !}
 view-if: volksentscheide = 0
 
-Bundesweite Volksentscheide stehen seit Langem im Programm [+ pp_dat +], wurden aber nie umgesetzt. In allen Ländern gibt es sie längst. Kritiker warnen, Populisten könnten das Instrument für Kampagnen gegen Minderheiten oder die EU nutzen; die Reform soll deshalb Grundrechte, Haushalt und Völkerrecht ausnehmen.
+Bundesweite Volksentscheide stehen seit Langem im Programm [+ pp_dat +], wurden aber nie umgesetzt. Kritiker warnen vor Kampagnen gegen Minderheiten oder die EU. Die Reform soll deshalb Grundrechte, Haushalt und Völkerrecht ausnehmen.
 
 Linke und [+ gruene_name +] sind dafür. [? if afd_normalized >= 0.2 : Ausgerechnet die AfD würde mitstimmen, was viele in unserer eigenen Partei misstrauisch macht. ?] [? if union_relation > 49 : Die Union ist skeptisch, will sich einer Debatte aber nicht verschließen. ?] [? if union_relation <= 49 : Die Union lehnt die Reform ab. ?]
 

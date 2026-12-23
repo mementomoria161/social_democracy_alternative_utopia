@@ -20,13 +20,13 @@ face-image: img/bellevue.jpg
 
 @pres_election
 
-Am 30. Januar 2027 tritt im Reichstagsgebäude die Bundesversammlung zusammen: 630 Bundestagsabgeordnete und ebenso viele Delegierte der Landtage. Die Amtszeit von Frank-Walter Steinmeier endet im März, eine dritte ist nicht möglich. In den ersten beiden Wahlgängen braucht es die absolute Mehrheit von 631 Stimmen, im dritten genügt die einfache.
+Am 30. Januar 2027 wählt die Bundesversammlung die Nachfolge von Frank-Walter Steinmeier. In den ersten beiden Wahlgängen braucht es die absolute Mehrheit von 631 Stimmen, im dritten genügt die einfache.
 
-Schon im November haben sich CDU und CSU auf Ilse Aigner verständigt, die Präsidentin des Bayerischen Landtags. [? if spd_in_government and union_in_government : Unsere Parteiführung und die Grünen haben noch am selben Tag ihre Unterstützung erklärt: eine gemeinsame Kandidatin der demokratischen Mitte. ?][? if not spd_in_government or not union_in_government : Die Grünen haben ihre Unterstützung erklärt, und die Union wirbt auch um uns: eine gemeinsame Kandidatin der demokratischen Mitte. ?] Aigner wäre die erste Frau an der Spitze des Staates.
+Schon im November haben sich CDU und CSU auf Ilse Aigner verständigt, die Präsidentin des Bayerischen Landtags. [? if spd_in_government and union_in_government : Unsere Parteiführung und die Grünen unterstützen sie. ?][? if not spd_in_government or not union_in_government : Die Grünen unterstützen sie, und die Union wirbt auch um uns. ?] Aigner wäre die erste Frau an der Spitze des Staates.
 
-[? if hitler_deported==0 : Die AfD schickt den früheren Fußballnationalspieler Thomas Berthold ins Rennen, der während der Pandemie bei Querdenker-Demonstrationen auftrat. ?][? if hitler_deported==1 : Trotz des Verbotsurteils schickt die AfD Thomas Berthold ins Rennen, als Symbol des „Widerstands gegen das System“. ?] Die Linke stellt, wie schon 2022, den Sozialmediziner Gerhard Trabert auf. [? if sapd_formed: Die Soziale Linke, unsere abtrünnigen Linken, unterstützt Trabert. ?]
+[? if hitler_deported==0 : Die AfD schickt den früheren Fußballnationalspieler Thomas Berthold ins Rennen. ?][? if hitler_deported==1 : Trotz des Verbotsurteils schickt die AfD Thomas Berthold ins Rennen, als Symbol des „Widerstands gegen das System“. ?] Die Linke stellt, wie schon 2022, den Sozialmediziner Gerhard Trabert auf. [? if sapd_formed: Die Soziale Linke, unsere abtrünnigen Linken, unterstützt Trabert. ?]
 
-In der Partei murren manche: Wieder eine Kandidatin der Union, und das in einem Jahr, in dem die SPD ohnehin mit sich ringt. Einige wünschen sich Manuela Schwesig, die allerdings abwinkt.
+In der Partei murren manche: Wieder eine Kandidatin der Union.
 
 [? if linke_relation >= 50 : Eine ungewöhnliche Möglichkeit wäre ein linkes Bündnis, entweder für Trabert oder für eine eigene Kandidatin. ?]
 
@@ -272,7 +272,7 @@ on-arrival: president = afd_candidate; afd_president = 1; brandmauer = 0 if hitl
 
 [? if hitler_majority : Mit den Stimmen der AfD und eines Teils der Unionsdelegierten wird der AfD-Kandidat [+ president +] Bundespräsident. Die Brandmauer ist gefallen. ?][? if not hitler_majority : Im dritten Wahlgang genügt die relative Mehrheit, und die demokratischen Parteien haben sich nicht auf eine gemeinsame Kandidatur geeinigt: Der AfD-Kandidat [+ president +] wird Bundespräsident. ?]
 
-Zum ersten Mal zieht ein Kandidat der AfD ins Schloss Bellevue. Gleich das erste umstrittene Gesetz bekommt keine Unterschrift, die Prüfung liege „noch nicht abgeschlossen“ vor. Die Regierung bleibt im Amt: Kanzlerin oder Kanzler wählt nach Artikel 63 des Grundgesetzes allein der Bundestag. Doch das höchste Staatsamt gibt der AfD eine Bühne, die sie nie hatte, und rechte Netzwerke fühlen sich ermutigt.
+Zum ersten Mal zieht ein Kandidat der AfD ins Schloss Bellevue. Die Regierung bleibt im Amt, denn die Kanzlerwahl liegt nach Artikel 63 des Grundgesetzes beim Bundestag. Doch die AfD hat nun eine Bühne, die sie nie hatte.
 
 
 @schwesig_wins

@@ -50,7 +50,7 @@ subtitle: Dabei ließe sich auch das Verhältnis zur Linken ansprechen …
 
 Viele in unserer Partei wollen, dass Deutschland nicht nur Waffen liefert, sondern auch diplomatisch Wege zu einem Waffenstillstand sucht. Gemeinsam mit Partnern im Globalen Süden könnten wir Gesprächskanäle öffnen und einen Wiederaufbaufonds für die Ukraine auflegen.
 
-Die Union und unsere Verbündeten im Osten fürchten, das könnte als Schwäche ausgelegt werden. Wir könnten sie beruhigen, indem wir die Initiative mit festen Sicherheitsgarantien und einer Beteiligung der Bundeswehr an deren Absicherung verbinden.
+Die Union und unsere Verbündeten im Osten fürchten, das könnte als Schwäche gelten. Feste Sicherheitsgarantien könnten sie beruhigen.
 
 - @soviet_economic_aid_yes_mil: Wiederaufbaufonds plus Sicherheitsgarantien mit Bundeswehr-Beteiligung.
 - @soviet_economic_aid_yes: Wiederaufbaufonds und Vermittlung, ohne militärische Komponente.
@@ -151,7 +151,7 @@ title: Mit den Kirchen über die Ablösung der Staatsleistungen verhandeln.
 view-if: prussian_concordat = 1 and reichskonkordat = 0 and reichskonkordat_progress < 4
 on-arrival: reichskonkordat_progress += 2; reichskonkordat_progress -= 1 if abortion_rights; reichskonkordat_progress -= 1 if family_law; union_relation += 3*(1-dissent)
 
-Seit 1919 verlangt die Verfassung, die historischen Staatsleistungen an die Kirchen abzulösen, doch geschehen ist es nie. Nachdem einige Länder vorangegangen sind, verhandeln wir mit katholischer und evangelischer Kirche über einen bundesweiten Vertrag, der zugleich die Arbeit von Caritas und Diakonie langfristig absichert. Die Union legt großen Wert auf eine einvernehmliche Lösung.
+Seit 1919 verlangt die Verfassung, die historischen Staatsleistungen an die Kirchen abzulösen, doch geschehen ist es nie. Nun verhandeln wir mit beiden Kirchen über einen bundesweiten Vertrag, der auch die Arbeit von Caritas und Diakonie absichert. Die Union drängt auf eine einvernehmliche Lösung.
 
 [? if family_law : Unsere Reform des Familienrechts belastet die Gespräche mit der katholischen Kirche. ?] [? if abortion_rights : Die Streichung des §218 macht die Verhandlungen mit der Kirche schwierig. ?]
 
@@ -200,4 +200,4 @@ Gemeinsam mit Frankreich, Polen, Spanien, Italien und vielen weiteren Staaten ha
 
 Das schafft Investitionen, stabilisiert die Konjunktur und macht Europa unabhängiger von Washington und Peking.
 
-Ungarn und die Slowakei bleiben vorerst außen vor, und Russland bleibt eine Bedrohung. Doch für den Moment gibt es neue Hoffnung auf Frieden und Wohlstand auf dem Kontinent.
+Ungarn und die Slowakei bleiben vorerst außen vor. Doch es gibt neue Hoffnung auf Frieden und Wohlstand.

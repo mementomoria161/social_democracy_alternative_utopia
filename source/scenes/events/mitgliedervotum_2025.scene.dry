@@ -58,7 +58,7 @@ if (Q.mv_result < 70) {
 @linke
 # Linke-Fassung (Durchgang 4.3): Mitgliederentscheid über Koalition oder Tolerierung (wie in Berlin 2016 und 2021).
 
-[? if spd_toleration : Die rot-grüne Minderheitsregierung soll mit unseren Stimmen ins Amt kommen. Das Tolerierungsabkommen steht, aber in der Linken entscheiden über so etwas die Mitglieder. ?][? if spd_in_government : Zum ersten Mal sitzt die Linke im Bund mit am Kabinettstisch, wenn die Mitglieder zustimmen. Der Koalitionsvertrag für [+ coalition_name +] ist ausverhandelt. ?] Die Sozialistische Linke und Teile der Linksjugend werben für ein Nein: Aufrüstung und Abschiebungen werde die Linke nicht verhindern, aber mittragen müssen. Viele Neumitglieder sind gerade erst eingetreten und fragen, was sie eigentlich wählen.
+[? if spd_toleration : Die rot-grüne Minderheitsregierung soll mit unseren Stimmen ins Amt kommen. Das Tolerierungsabkommen steht, aber in der Linken entscheiden über so etwas die Mitglieder. ?][? if spd_in_government : Zum ersten Mal sitzt die Linke im Bund mit am Kabinettstisch, wenn die Mitglieder zustimmen. Der Koalitionsvertrag für [+ coalition_name +] ist ausverhandelt. ?] Die Sozialistische Linke und Teile der Linksjugend werben für ein Nein: Aufrüstung und Abschiebungen werde die Linke nicht verhindern, aber mittragen müssen.
 
 - @lk_werben: In Mitgliederversammlungen im ganzen Land um jede Stimme werben.
 - @lk_zugestaendnis: Den Kritiker\*innen entgegenkommen: rote Haltelinien bei Abschiebungen und Waffenexporten beschließen.

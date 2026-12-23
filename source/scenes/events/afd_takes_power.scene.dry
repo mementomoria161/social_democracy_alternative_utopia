@@ -7,7 +7,7 @@ new-page: true
 
 [? if hitler_deported : Trotz des Urteils aus Karlsruhe, das Teile der Partei verboten hat, ist es der AfD gelungen, sich neu zu organisieren. ?]
 
-[+ chancellor_title +] [+ chancellor +] kündigt eine „Wende“ an. Die neue Regierung will den öffentlich-rechtlichen Rundfunk umbauen, den Verfassungsschutz an die Leine nehmen, Millionen Menschen zur „Remigration“ drängen und Deutschland aus zentralen europäischen Verträgen lösen. Gegen Richter\*innen, Journalist\*innen und Gewerkschaften laufen bereits Kampagnen.
+[+ chancellor_title +] [+ chancellor +] kündigt eine „Wende“ an. Die neue Regierung will den Rundfunk umbauen, den Verfassungsschutz an die Leine nehmen und Millionen Menschen zur „Remigration“ drängen. Gegen Richter\*innen und Journalist\*innen laufen bereits Kampagnen.
 
 Was sollen wir jetzt tun?
 
@@ -19,8 +19,8 @@ Was sollen wir jetzt tun?
 
 @give_up
 
-Reden werden gehalten, Abstimmungen verloren, Klagen eingereicht. Hunderttausende demonstrieren, Länder mit anderen Mehrheiten blockieren im Bundesrat, das Bundesverfassungsgericht kippt die ersten Gesetze. Doch Schritt für Schritt versucht die Regierung, Rundfunkräte, Behördenspitzen und Richterstellen mit Gefolgsleuten zu besetzen. Viele Engagierte ziehen sich zurück, manche verlassen das Land.
+Hunderttausende demonstrieren, Länder blockieren im Bundesrat, das Bundesverfassungsgericht kippt die ersten Gesetze. Doch Schritt für Schritt besetzt die Regierung Rundfunkräte, Behördenspitzen und Richterstellen mit Gefolgsleuten.
 
-Ob die Demokratie in Deutschland diesen Angriff übersteht, entscheidet sich in den nächsten Jahren. Ungarn zeigt, wie eine solche Regierung Wahlrecht und Medien so umbaut, dass sie kaum noch abzuwählen ist. Polen zeigt, dass es 2023 doch gelingen kann. Unsere Aufgabe ist hier zu Ende, der Kampf um die Demokratie nicht.
+Ob die Demokratie in Deutschland diesen Angriff übersteht, entscheidet sich in den nächsten Jahren. Ungarn zeigt, wie schwer eine solche Regierung wieder abzuwählen ist, Polen, dass es gelingen kann. Unsere Aufgabe ist hier zu Ende, der Kampf um die Demokratie nicht.
 
 - @game_over: Spielende.

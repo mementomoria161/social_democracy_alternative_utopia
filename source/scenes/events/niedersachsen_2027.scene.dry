@@ -16,9 +16,9 @@ face-image: img/landtag_hannover.jpg
 = Landtagswahl in Niedersachsen
 
 # party-ok: SPD, Willy-Brandt-Haus (reale Landesregierung)
-In Niedersachsen, wo Gerhard Schröder, Sigmar Gabriel, Stephan Weil und Lars Klingbeil herkommen, verteidigt Olaf Lies die Staatskanzlei. Es ist das größte Land, das die SPD noch regiert.
+In Niedersachsen verteidigt Olaf Lies die Staatskanzlei. Es ist das größte Land, das die SPD noch regiert.
 
-[? if not nds_lost : Lies hält das Land knapp, die SPD bleibt stärkste Kraft und regiert weiter mit den Grünen. In Hannover wird gefeiert, im Willy-Brandt-Haus durchgeatmet. ?][? if nds_lost : Die CDU gewinnt die Wahl, die AfD wird zweitstärkste Kraft vor der SPD. Nach zehn Jahren verliert die SPD Niedersachsen. ?]
+[? if not nds_lost : Lies hält das Land knapp, die SPD bleibt stärkste Kraft und regiert weiter mit den Grünen. ?][? if nds_lost : Die CDU gewinnt die Wahl, die AfD wird zweitstärkste Kraft vor der SPD. Nach zehn Jahren verliert die SPD Niedersachsen. ?]
 
 - @weiter: Weiter.
 

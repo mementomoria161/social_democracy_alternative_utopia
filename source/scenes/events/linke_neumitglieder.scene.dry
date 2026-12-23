@@ -10,7 +10,7 @@ on-arrival: mitgliederboom = 2
 
 = Alte und neue Linke
 
-Ein halbes Jahr nach dem Mitgliederboom zeigt sich, wie sehr sich die Partei verändert hat. In Leipzig, Berlin und Köln stellen die Neumitglieder die Mehrheit, viele kommen aus Klimabewegung, Studierendenprotesten oder der Palästina-Solidarität. In vielen Kreisverbänden in Thüringen, Sachsen und Mecklenburg-Vorpommern dagegen ist das Durchschnittsalter über 70. Auf Versammlungen prallen Welten aufeinander, beim Gendern ebenso wie beim Nahostkonflikt oder der Frage, ob man mit der CDU über Kommunalhaushalte verhandeln darf. [? if neumitglieder_integriert >= 1 : Dank unserer Schulungen kennen viele Neue die Arbeit vor Ort schon gut. ?]
+Ein halbes Jahr nach dem Mitgliederboom zeigt sich, wie sehr sich die Partei verändert hat. In Leipzig, Berlin und Köln stellen die Neumitglieder die Mehrheit, in vielen ostdeutschen Kreisverbänden liegt das Durchschnittsalter über 70. Gestritten wird über das Gendern, den Nahostkonflikt und Absprachen mit der CDU. [? if neumitglieder_integriert >= 1 : Dank unserer Schulungen kennen viele Neue die Arbeit vor Ort schon gut. ?]
 
 - @mentoring: Ein Patenprogramm: Alte und Neue führen gemeinsam Haustürgespräche.
 - @verjuengen: Bei den nächsten Vorstandswahlen gezielt Neumitglieder aufstellen.

@@ -14,11 +14,11 @@ max-visits: 4
 
 = Grundsatzfragen
 
-Das Hamburger Programm von 2007 war ein Friedensschluss: Der demokratische Sozialismus blieb als Ziel stehen, die Agenda 2010 blieb Politik. Fast zwanzig Jahre später hält der Kompromiss nicht mehr. Ist der Kapitalismus etwas, das die SPD überwinden, zähmen oder in Schwung bringen will? Für wen macht sie Politik, und gegen wen?
+Im Hamburger Programm von 2007 blieb der demokratische Sozialismus als Ziel stehen und die Agenda 2010 Politik. Dieser Kompromiss hält nicht mehr. Will die SPD den Kapitalismus überwinden, zähmen oder in Schwung bringen?
 
 [? if ideology != 0 : Unser Kurs ist bisher: [+ kurs_name +]. Ein Wechsel kostet zusätzlich Kraft und verunsichert viele Mitglieder. ?][? if kurs_fest = 1 : Er steht sogar im Grundsatzprogramm. ?]
 
-Wer eine Mehrheit der Strömungen hinter sich hat, setzt seinen Kurs ohne Mühe durch. Wer sie nicht hat, muss Landesverbände bearbeiten, Mehrheiten organisieren und Zusagen machen.
+Mit einer Mehrheit der Strömungen im Rücken lässt sich ein Kurs leicht durchsetzen. Ohne sie kostet es Überzeugungsarbeit und Zusagen.
 
 - @class_struggle
 - @centrist

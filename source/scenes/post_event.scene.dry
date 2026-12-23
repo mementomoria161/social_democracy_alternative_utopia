@@ -196,8 +196,8 @@ if (!Q.sector_value || !Q.sector_value.length) {
 }
 
 // Eventkarten (#eventkarte, Nov. 2026): liegen im Monat ihres Ereignisses auf der Hand (main) und kosten keinen Monat.
-// Wer stattdessen eine Aktion spielt, bekommt die offenen Eventkarten vor dem Monatswechsel (cards_choice), der Monat
-// wechselt erst, wenn keine mehr offen ist. Ereignisse, die weiter sofort unterbrechen (#event: Bundestagswahl,
+// Wer stattdessen eine Aktion spielt, behält danach nur noch die offenen Eventkarten auf der Hand (Stapel, Aktionskarten und Berater ausgegraut:
+// main, spiel/karten.js), der Monat wechselt erst, wenn keine mehr offen ist. Ereignisse, die weiter sofort unterbrechen (#event: Bundestagswahl,
 // Machtübernahme der AfD, Spielende, Prolog), kommen erst, wenn keine Eventkarte mehr offen ist.
 var openCards = function(eng) { return Object.keys(eng.__filterViewable(eng.game.tagLookup.eventkarte || {})).length; };
 Q.event_card_due = (Q.month_actions >= 1 && openCards(this)) ? 1 : 0;
@@ -617,20 +617,12 @@ if (this.ui && this.ui.show_portraits) {
 // Rückhalt und Kosten der Richtungsfragen für die nächste Hand (nach allen Änderungen des Monats)
 this.game.RICHTUNG.update(Q);
 !}
-go-to: cards_choice if event_card_due = 1; events_choice if has_event = 1 and event_card_due = 0; main if has_event = 0 and event_card_due = 0 and (difficulty = 0 or difficulty = 1 or hand_size == 3); main.main_easy if has_event = 0 and (difficulty < 0 or hand_size == 4)
+go-to: events_choice if has_event = 1; main if has_event = 0 and (difficulty = 0 or difficulty = 1 or hand_size == 3); main.main_easy if has_event = 0 and (difficulty < 0 or hand_size == 4)
 
 = [+ month : month +] [+ year +]
 
 @events_choice
 
 - #event
-
-@cards_choice
-# alle offenen Eventkarten zur Auswahl zeigen (sonst zeigt __filterByPriority nur die mit der höchsten Priorität, wie in main)
-min-choices: 99
-
-Bevor der Monat endet:
-
-- #eventkarte
 
 # This scene is solely for updating numbers after events, and routing to special events.

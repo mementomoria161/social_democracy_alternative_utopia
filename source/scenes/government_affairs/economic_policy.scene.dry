@@ -53,9 +53,9 @@ title: Eine erste Bilanz ziehen und weitermachen …
 view-if: wtb_implemented >= 1 and wtb_implemented <= 2
 on-arrival: profil += 1; budget += 1 if works_program <= 2; impuls_alq -= 2.5 if (works_program <= 2 and unemployed > 8) else impuls_alq -= 1.5; impuls_alq += 1.5 if unemployed < 4; impuls_alq += 1.5 if unemployed < 2; workers += 2 if works_program <= 2 else workers += 1; workers_spd += 8*(1-dissent); unemployed_spd += 8*(1-dissent); workers_linke -= 3; workers_afd -= 5; works_program += 1; union_relation += 3; fdp_relation += 3; coalition_dissent -= 1 if coalition_dissent >= 1; wtb_implemented += 1; capital_strike_progress -= 1 if capital_strike_progress >= 3; impuls_infl += 0.45; impuls_infl += 0.3 if unemployed < 6; impuls_bip += 1.2; impuls_bip -= 0.5 if economic_growth > 5
 
-Unsere Investitionen zahlen sich aus: Weniger Menschen sind auf Arbeitslosengeld und Grundsicherung angewiesen, und über den Multiplikatoreffekt steigen die Steuereinnahmen. Einen Teil der Ausgaben holen wir so wieder herein und stecken die Mehreinnahmen gleich wieder in das Programm.
+Unsere Investitionen zahlen sich aus: Weniger Menschen brauchen Arbeitslosengeld, die Steuereinnahmen steigen, und wir stecken das Geld gleich wieder in das Programm.
 
-Der Wirtschaft geht es endlich besser. Selbst Union und FDP räumen ein, dass die Investitionen wirken.
+Selbst Union und FDP räumen ein, dass die Investitionen wirken.
 
 [? if player = "spd" and (in_popular_front or in_left_front) : Die Linke kritisiert weiter, wir würden nur Konzernen Subventionen hinterherwerfen. ?][? if player = "linke" and (in_popular_front or in_left_front) : Die SPD-Haushälter mahnen weiter, die Schuldenbremse nicht aus den Augen zu verlieren. ?]
 
@@ -70,7 +70,7 @@ achievement: wirtschaftspolitik
 
 Die Investitionsoffensive läuft an. Über einen Deutschlandfonds fließt Geld in Bahnstrecken, Brücken, Schulen, Stromnetze und Wohnungsbau, gekoppelt an Standort- und Tarifgarantien.
 
-[? if player = "spd" and (in_popular_front or in_left_front) : Die Linke lehnt das Programm ab, weil es Konzernen mit Steuergeld Gewinne sichere, statt Schlüsselindustrien in öffentliche Hand zu holen. ?][? if player = "linke" and (in_popular_front or in_left_front) : Die SPD trägt das Programm mit, doch ihre Haushälter warnen vor den Kosten, und die Sozialistische Linke hätte lieber gleich Schlüsselindustrien in öffentliche Hand geholt. ?]
+[? if player = "spd" and (in_popular_front or in_left_front) : Die Linke lehnt das Programm ab, weil es Konzernen mit Steuergeld Gewinne sichere, statt Schlüsselindustrien in öffentliche Hand zu holen. ?][? if player = "linke" and (in_popular_front or in_left_front) : Die SPD trägt das Programm mit, warnt aber vor den Kosten. Die Sozialistische Linke hätte lieber gleich Schlüsselindustrien übernommen. ?]
 
 @implement_wtb_deficit
 title: Die Investitionsoffensive starten.
@@ -83,7 +83,7 @@ achievement: wirtschaftspolitik
 
 Wir finanzieren das Programm auf Pump[? if sondervermoegen = 2 : , über das Sondervermögen hinaus?]. Unsere Koalitionspartner sind entsetzt und reden vom „Bruch der Schuldenbremse“, doch die Offensive wird beschlossen. Das Geld fließt in Bahnstrecken, Brücken, Schulen, Stromnetze und Wohnungsbau.
 
-[? if player = "spd" and (in_popular_front or in_left_front) : Die Linke lehnt das Programm ab, weil es Konzernen mit Steuergeld Gewinne sichere, statt Schlüsselindustrien in öffentliche Hand zu holen. ?][? if player = "linke" and (in_popular_front or in_left_front) : Die SPD trägt das Programm mit, doch ihre Haushälter warnen vor den Kosten, und die Sozialistische Linke hätte lieber gleich Schlüsselindustrien in öffentliche Hand geholt. ?]
+[? if player = "spd" and (in_popular_front or in_left_front) : Die Linke lehnt das Programm ab, weil es Konzernen mit Steuergeld Gewinne sichere, statt Schlüsselindustrien in öffentliche Hand zu holen. ?][? if player = "linke" and (in_popular_front or in_left_front) : Die SPD trägt das Programm mit, warnt aber vor den Kosten. Die Sozialistische Linke hätte lieber gleich Schlüsselindustrien übernommen. ?]
 
 
 ####################### left economic policies (socializations)
@@ -101,9 +101,9 @@ achievement: wirtschaftspolitik
 
 [? if nationalization_progress == 1 : Über einen staatlichen Transformationsfonds steigen wir bei Industriebetrieben ein, die vor der Schließung oder dem Verkauf ins Ausland stehen[? if works_councils >= 1:, und führen sie gemeinsam mit gestärkten Betriebsräten weiter?]. So halten wir die Produktion und die Arbeitsplätze im Land. ?]
 
-[? if nationalization_progress == 1 : Die Parteilinke betont, das könne nur ein erster Schritt sein. Langfristig müssten Schlüsselindustrien und Netze in öffentliche Hand. ?]
+[? if nationalization_progress == 1 : Die Parteilinke betont, das könne nur ein erster Schritt sein. ?]
 
-[? if nationalization_progress > 1 : Wir übernehmen weitere Werke, Netze und Zulieferer und führen sie koordiniert und mitbestimmt weiter, auch mit zuvor entlassenen Beschäftigten. Ein bedeutender Teil der Industrie ist jetzt in öffentlicher Hand. ?]
+[? if nationalization_progress > 1 : Wir übernehmen weitere Werke, Netze und Zulieferer und führen sie koordiniert und mitbestimmt weiter. Ein bedeutender Teil der Industrie ist jetzt in öffentlicher Hand. ?]
 
 @nationalize_deficit
 
@@ -123,13 +123,13 @@ unavailable-subtitle: [? if linie_eigentum != 1 and left_strength <= reformist_s
 on-arrival: nationalization_progress += 1; capital_strike_progress += 3; impuls_alq -= 1.5 if unemployed >= 4.5; impuls_alq -= 0.6 if works_councils >= 3; budget -= nationalize_budget; works_program += 1; workers_spd += 8*(1-dissent); unemployed_spd += 5*(1-dissent); coalition_dissent += 2; fdp_relation -= 6; union_relation -= 4; new_middle_spd -= 3; old_middle_spd -= 3; economy_goal_completed += 1; impuls_infl += 0.9; impuls_bip += 2 if economic_growth < 5;
 achievement: wirtschaftspolitik
 
-[? if suedekum_advisor: Große Teile der Partei scheuen neue Schulden jenseits der Schuldenbremse, auch wenn sie die Investitionen wollen. Jens Südekum war ursprünglich kein Anhänger des linken Transformationsplans, doch er überzeugt Partei und Finanzministerium, dass Staatsbeteiligungen in der Krise eine Investition sind und keine Ausgabe. ?]
+[? if suedekum_advisor: Große Teile der Partei scheuen neue Schulden. Doch Jens Südekum überzeugt sie, dass Staatsbeteiligungen in der Krise eine Investition sind und keine Ausgabe. ?]
 
 [? if nationalization_progress == 1 : Über einen staatlichen Transformationsfonds steigen wir bei Industriebetrieben ein, die vor der Schließung oder dem Verkauf ins Ausland stehen[? if works_councils >= 1:, und führen sie gemeinsam mit gestärkten Betriebsräten weiter?]. So halten wir die Produktion und die Arbeitsplätze im Land. ?]
 
-[? if nationalization_progress == 1 : Die Parteilinke betont, das könne nur ein erster Schritt sein. Langfristig müssten Schlüsselindustrien und Netze in öffentliche Hand. ?]
+[? if nationalization_progress == 1 : Die Parteilinke betont, das könne nur ein erster Schritt sein. ?]
 
-[? if nationalization_progress > 1 : Wir übernehmen weitere Werke, Netze und Zulieferer und führen sie koordiniert und mitbestimmt weiter, auch mit zuvor entlassenen Beschäftigten. Ein bedeutender Teil der Industrie ist jetzt in öffentlicher Hand. ?]
+[? if nationalization_progress > 1 : Wir übernehmen weitere Werke, Netze und Zulieferer und führen sie koordiniert und mitbestimmt weiter. Ein bedeutender Teil der Industrie ist jetzt in öffentlicher Hand. ?]
 
 @nationalize_without_compensation
 title: Nach Artikel 15 vergesellschaften.
@@ -139,11 +139,11 @@ choose-if: (left_strength > reformist_strength + center_strength or linie_eigent
 on-arrival: nationalization_progress += 1; capital_strike_progress += 7; coup_progress += 3; impuls_alq -= 1.25 if unemployed >= 4.5; impuls_alq -= 0.6 if works_councils >= 3 and unemployed >= 3; works_program += 1; workers_spd += 8*(1-dissent); unemployed_spd += 6*(1-dissent); coalition_dissent += 2; fdp_relation -= 10; union_relation -= 8; gruene_relation -= 8; left_strength += 15; reformist_dissent += 10; left_dissent -= 10; new_middle_spd -= 5; old_middle_spd -= 8; economy_goal_completed += 1; linke_relation += 5*(1-dissent); impuls_infl += 1.2; impuls_bip += 1 if economic_growth < 4;
 achievement: wirtschaftspolitik
 
-Die Wirtschaftsverbände laufen erwartungsgemäß Sturm gegen die Vergesellschaftung zu symbolischen Entschädigungen. Sie sprechen von Enteignung, und genau das ist es. Doch wer Werke stilllegt und Subventionen kassiert, hat versagt, und wir müssen handeln.
+Die Wirtschaftsverbände laufen Sturm und sprechen von Enteignung, und genau das ist es. Doch wer Werke stilllegt und Subventionen kassiert, hat versagt.
 
 [? if nationalization_progress == 1 : Wir übernehmen stillgelegte und von Schließung bedrohte Werke [? if works_councils >= 1: und führen sie gemeinsam mit gestärkten Betriebsräten weiter?]. So halten wir die Produktion und die Arbeitsplätze im Land. ?]
 
-[? if nationalization_progress > 1 : Wir übernehmen weitere Werke, Netze und Zulieferer und führen sie koordiniert und mitbestimmt weiter, auch mit zuvor entlassenen Beschäftigten. Ein bedeutender Teil der Industrie ist jetzt in öffentlicher Hand. ?]
+[? if nationalization_progress > 1 : Wir übernehmen weitere Werke, Netze und Zulieferer und führen sie koordiniert und mitbestimmt weiter. Ein bedeutender Teil der Industrie ist jetzt in öffentlicher Hand. ?]
 
 @empower_workers
 title: Belegschaften die Übernahme ihrer Werke ermöglichen.
@@ -153,7 +153,7 @@ choose-if: (left_strength > reformist_strength + neorevisionist_strength or lini
 on-arrival: nationalization_progress += 1; capital_strike_progress += 6; coup_progress += 5; impuls_alq -= 1.5 if unemployed >= 4.5; impuls_alq -= 0.75 if works_councils >= 3 and unemployed > 3.5; works_program += 1; workers_spd += 10*(1-dissent); unemployed_spd += 10*(1-dissent); coalition_dissent += 2; fdp_relation -= 10; union_relation -= 8; gruene_relation -= 8; workers_afd -= 5*(1-dissent); unemployed_afd -= 5*(1-dissent); left_strength += 15; reformist_dissent += 10; left_dissent -= 10; new_middle_spd -= 5; old_middle_spd -= 10; factory_takeovers += 1; economy_goal_completed += 1; linke_relation += 5*(1-dissent); impuls_infl += 0.9; impuls_bip += 1 if economic_growth < 3;
 achievement: wirtschaftspolitik
 
-Die Wirtschaftsverbände laufen erwartungsgemäß Sturm gegen die Legalisierung der Werksbesetzungen. Sie sprechen von Enteignung, und genau das ist es. Doch die Konzerne haben versagt, und wir müssen handeln.
+Die Wirtschaftsverbände laufen Sturm und sprechen von Enteignung, und genau das ist es. Doch wer Werke stilllegt und Subventionen kassiert, hat versagt.
 
 Rechte Gruppen hetzen vor den besetzten Werken gegen „rote Plünderer“. Doch einen Teil der Beschäftigten, die bisher AfD gewählt haben, holen wir zurück, jedenfalls jene, denen der Zusammenhalt in der Belegschaft wichtiger ist als die Parolen.
 

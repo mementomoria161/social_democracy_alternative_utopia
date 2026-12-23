@@ -20,9 +20,9 @@ face-image: img/landtag_magdeburg_plenum.jpg
 
 = Ministerpräsidentenwahl in Magdeburg
 
-Drei Monate nach der Landtagswahl tritt der Landtag von Sachsen-Anhalt zur Wahl des Ministerpräsidenten zusammen. Die AfD hat 39 der 83 Sitze. Ulrich Siegmund tritt an. Im dritten Wahlgang genügt ihm die Mehrheit der abgegebenen Stimmen: Wenn die anderen Parteien sich nicht auf einen gemeinsamen Kandidaten einigen oder den Saal verlassen, ist er gewählt.
+Drei Monate nach der Landtagswahl tritt der Landtag von Sachsen-Anhalt zur Wahl des Ministerpräsidenten zusammen. Die AfD hat 39 der 83 Sitze und schickt Ulrich Siegmund ins Rennen. Einigen sich die anderen nicht auf einen Kandidaten, genügt ihm im dritten Wahlgang die Mehrheit der abgegebenen Stimmen.
 
-Die CDU will nicht mitstimmen, um nicht mit der AfD in einen Topf geworfen zu werden, will aber auch keinen Kandidaten, der nur mit Stimmen von links gewählt würde. Das BSW will sich enthalten und schlägt eine überparteiliche Persönlichkeit vor.
+Die CDU will weder mit der AfD stimmen noch für einen Kandidaten, der nur mit Stimmen von links gewählt würde. Das BSW will sich enthalten und schlägt eine überparteiliche Persönlichkeit vor.
 
 @spd
 # party: spd
@@ -81,6 +81,6 @@ Wir verlangen eine Neuwahl, die nur mit den Stimmen der AfD zustande kommt.
 @ergebnis
 on-arrival: pro_republic -= 4 if sa_mp = 1; rechts_strength += 15 if sa_mp = 1; nazi_urgency += 1 if sa_mp = 1 and nazi_urgency < 3; pro_republic += 2 if sa_mp = 2; gm_rechts += 2 if sa_mp = 1; gm_demo += 2 if sa_mp = 1
 
-[? if sa_mp = 2 : Im dritten Wahlgang wird Sven Schulze mit den Stimmen von CDU, SPD, Grünen und Linken gewählt, gegen Siegmund. Die CDU spricht von einem „Sonderfall“, die AfD von einem „Kartell der Verlierer“. Doch die erste Landesregierung der AfD ist verhindert, vorerst. ?][? if sa_mp = 1 : Im dritten Wahlgang wird Ulrich Siegmund mit den 39 Stimmen der AfD gewählt, weil die anderen sich nicht auf einen Gegenkandidaten einigen können. Zum ersten Mal führt die AfD eine Landesregierung. Bundesweit gehen Zehntausende auf die Straße, und in der Union beginnt eine heftige Debatte darüber, wer daran schuld ist. ?][? if sa_mp = 3 : Der Landtag löst sich auf, im Frühjahr wird neu gewählt. Bis dahin bleibt die Regierung Schulze geschäftsführend im Amt. Viele fürchten, dass die AfD dann die absolute Mehrheit holt. ?]
+[? if sa_mp = 2 : Im dritten Wahlgang wird Sven Schulze mit den Stimmen von CDU, SPD, Grünen und Linken gewählt, gegen Siegmund. Die erste Landesregierung der AfD ist verhindert, vorerst. ?][? if sa_mp = 1 : Im dritten Wahlgang wird Ulrich Siegmund mit den 39 Stimmen der AfD gewählt, weil die anderen sich nicht auf einen Gegenkandidaten einigen können. Zum ersten Mal führt die AfD eine Landesregierung. Bundesweit gehen Zehntausende auf die Straße. ?][? if sa_mp = 3 : Der Landtag löst sich auf, im Frühjahr wird neu gewählt. Bis dahin bleibt die Regierung Schulze geschäftsführend im Amt. Viele fürchten, dass die AfD dann die absolute Mehrheit holt. ?]
 
 (Der Ausgang ist Fiktion; die Wahl stand Ende November 2026 noch aus.)

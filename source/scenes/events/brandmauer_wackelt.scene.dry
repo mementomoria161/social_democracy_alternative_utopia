@@ -24,7 +24,7 @@ max-visits: 1
 
 = Die Brandmauer wackelt
 
-Bei einer Großkundgebung in Ostdeutschland treten AfD-Spitzen, Wortführer der Bauern- und Mittelstandsproteste und Aktivisten der rechten Straßenmobilisierung gemeinsam auf und erklären, die Regierung „mit allen Mitteln“ ablösen zu wollen. Kurz darauf wählt die CDU in einem Landtag mit den Stimmen der AfD einen Ministerpräsidenten. In der Bundes-Union fordern immer mehr Stimmen, die Brandmauer aufzugeben. [? if brandmauer == 0 : Die Parteiführung widerspricht nur noch halbherzig: Eine Zusammenarbeit mit der AfD im Bund ist nicht mehr ausgeschlossen. ?][? if brandmauer == 1 : Noch hält die Parteiführung dagegen und schließt jede Zusammenarbeit im Bund aus. Doch der Druck wächst. ?]
+In Ostdeutschland treten AfD-Spitzen gemeinsam mit Wortführern der Bauern- und Mittelstandsproteste auf. Kurz darauf wählt die CDU in einem Landtag mit den Stimmen der AfD einen Ministerpräsidenten. In der Bundes-Union fordern immer mehr, die Brandmauer aufzugeben. [? if brandmauer == 0 : Eine Zusammenarbeit mit der AfD im Bund ist nicht mehr ausgeschlossen. ?][? if brandmauer == 1 : Noch schließt die Parteiführung jede Zusammenarbeit im Bund aus. ?]
 
 - @strategy: Wir brauchen eine klare Strategie gegen die Rechte.
 - @confronting_nazis.iron_front: Wir müssen ein breites Bündnis für Demokratie schmieden!

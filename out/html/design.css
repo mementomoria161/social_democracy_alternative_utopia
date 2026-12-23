@@ -117,7 +117,6 @@ ul.choices, ul.choices li { border-color: color-mix(in srgb, var(--text-color) 5
 
 /* Karten: Aussehen in game.css („Spielkarten“), hier nur Schrift und Marken */
 body.hand-view [data-kat]::before { font-family: var(--sans); }
-.card-tooltip { font-family: var(--serif); }
 body.hand-view .pinned-text-description, body.hand-view .deck-info {
   background: var(--de-schwarz); color: #fff; font-family: var(--sans); font-weight: 600; padding: 0.3em 0.9em;
 }

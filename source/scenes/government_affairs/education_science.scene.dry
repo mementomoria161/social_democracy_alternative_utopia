@@ -16,7 +16,7 @@ tags: govt_affairs, cabinet
 
 = Bildung & Forschung
 
-Bildung ist in Deutschland Ländersache. Der Bund darf über Programme wie den DigitalPakt oder das Startchancen-Programm nur Geld geben, und das Kooperationsverbot sorgt seit Jahren für Streit. Mit dem Kanzleramt und den Ländern, in denen wir regieren, im Rücken können wir trotzdem für einen großen Teil des Landes Akzente setzen. Nach jeder PISA-Studie wird klarer: Nirgends hängt der Schulerfolg so stark vom Elternhaus ab wie bei uns.
+Bildung ist in Deutschland Ländersache. Der Bund darf über Programme wie den DigitalPakt nur Geld geben. Mit dem Kanzleramt und den Ländern, in denen wir regieren, im Rücken können wir trotzdem für einen großen Teil des Landes Akzente setzen.
 
 [? if major_curriculum: Aktueller Lehrplan: Schwerpunkt [+ major_curriculum +], ergänzt um [+ minor_curriculum +]. ?]
 

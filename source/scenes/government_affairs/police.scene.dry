@@ -48,7 +48,7 @@ go-to: investigate_far_right_success if interior_police_loyalty >= 0.55; investi
 @investigate_far_right_success
 on-arrival: investigate_far_right += 1; rechts_strength -= 20; workers_afd -= 3; new_middle_afd -= 3; nazi_urgency += 1 if investigate_far_right == 2; nazi_urgency += 2 if investigate_far_right == 3; workers_afd -= 3 if investigate_far_right == 3; new_middle_afd -= 3 if investigate_far_right == 3; old_middle_afd -= 3 if investigate_far_right == 3; unemployed_spd -= 3 if investigate_far_right == 3; coup_progress -= 1 if coup_progress >= 7
 
-[? if investigate_far_right == 1 : Wir decken auf, dass Mitarbeiter aus dem Umfeld rechter Abgeordneter vertrauliche Informationen an ausländische Geheimdienste weitergegeben haben. Das ist sehr wertvolles Wissen. ?]
+[? if investigate_far_right == 1 : Wir decken auf, dass Mitarbeiter aus dem Umfeld rechter Abgeordneter vertrauliche Informationen an ausländische Geheimdienste weitergegeben haben. ?]
 [? if investigate_far_right == 2 : Wir heben ein Netzwerk von Reichsbürgern und Preppern aus, das Waffen und Munition gehortet und Feindeslisten angelegt hat. ?]
 [? if investigate_far_right == 3 : Wir stoßen auf interne Strategiepapiere aus dem rechtsextremen Vorfeld der AfD, die Pläne für eine massenhafte „Remigration“ und die Ausschaltung unabhängiger Institutionen nach einer Machtübernahme beschreiben. Das ist ein Angriff auf die Verfassung, und wir machen ihn öffentlich. ?]
 [? if investigate_far_right > 3 : Dass in diesem Milieu Straftaten begangen werden, weiß jeder. Jetzt haben wir endlich Beweise. ?]

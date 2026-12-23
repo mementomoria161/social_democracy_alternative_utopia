@@ -14,11 +14,11 @@ max-visits: 4
 
 = Grundsatzfragen
 
-Das Erfurter Programm von 2011 fordert einen Systemwechsel und nennt zugleich die Bedingungen, unter denen man mitregieren würde. Damit konnten alle leben, weil es niemand auflösen musste. Jetzt strömen neue Mitglieder in die Partei, die Antworten wollen: Bereiten wir den Bruch mit dem Kapitalismus vor, organisieren wir Gegenmacht von unten, oder verändern wir das Land aus der Regierung heraus?
+Das Erfurter Programm von 2011 fordert einen Systemwechsel und nennt zugleich die Bedingungen, unter denen man mitregieren würde. Jetzt wollen viele neue Mitglieder Antworten: Bereiten wir den Bruch mit dem Kapitalismus vor, organisieren wir Gegenmacht von unten, oder verändern wir das Land aus der Regierung heraus?
 
 [? if ideology != 0 : Unser Kurs ist bisher: [+ kurs_name +]. Ein Wechsel kostet zusätzlich Kraft und verunsichert viele Mitglieder. ?][? if kurs_fest = 1 : Er steht sogar im Grundsatzprogramm. ?]
 
-Wer eine Mehrheit der Strömungen hinter sich hat, setzt seinen Kurs ohne Mühe durch. Wer sie nicht hat, muss Landesverbände bearbeiten, Mehrheiten organisieren und Zusagen machen.
+Mit einer Mehrheit der Strömungen im Rücken lässt sich ein Kurs leicht durchsetzen. Ohne sie kostet es Überzeugungsarbeit und Zusagen.
 
 - @class_struggle
 - @centrist

@@ -11,7 +11,7 @@ on-arrival: transformationspakt_seen = 1
 
 = Mit wem bauen wir um?
 
-Die ersten großen Klimabeschlüsse der Regierung sind gefasst, jetzt geht es um die Umsetzung in Betrieben und Regionen. Die IG Metall und die IG BCE verlangen, dass Fördergeld nur an Unternehmen mit Tarifvertrag fließt und Beschäftigte vor dem Umbau weitergebildet werden. Fridays for Future und die Umweltverbände drängen auf mehr Tempo, weil das Klimaziel 2030 zu reißen droht. [? if player = "spd" : In der Partei sitzt der Gewerkschaftsflügel auf der einen, die Parteilinke mit den Jusos auf der anderen Seite. ?][? if player = "linke" : In der Partei ziehen die Gewerkschafter\*innen und die Bewegungslinke in verschiedene Richtungen. ?]
+Jetzt geht es um die Umsetzung der Klimabeschlüsse. Die IG Metall und die IG BCE verlangen, dass Fördergeld nur an Unternehmen mit Tarifvertrag fließt und Beschäftigte vor dem Umbau weitergebildet werden. Fridays for Future und die Umweltverbände drängen auf mehr Tempo, weil das Klimaziel 2030 zu reißen droht. [? if player = "spd" : Gewerkschaftsflügel und Parteilinke sind sich uneins. ?][? if player = "linke" : Gewerkschafter\*innen und Bewegungslinke sind sich uneins. ?]
 
 - @gewerkschaften: Ein Bündnis für Arbeit und Klima mit IG Metall, IG BCE und ver.di: Förderung nur mit Tarifvertrag, Weiterbildung vor Abbau.
 - @bewegung: Mit Klimabewegung und Umweltverbänden mehr Tempo machen.

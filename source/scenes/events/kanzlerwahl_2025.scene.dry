@@ -16,7 +16,7 @@ face-image: img/bundestag_plenum.jpg
 
 = Die Kanzlerwahl
 
-Der neue Bundestag mit seinen 630 Abgeordneten tritt zur Kanzlerwahl zusammen. Gewählt ist, wer die Mehrheit der Mitglieder hinter sich bringt: 316 Stimmen. Die Wahl ist geheim.
+Der neue Bundestag wählt den Kanzler. Nötig sind 316 von 630 Stimmen. Die Wahl ist geheim.
 
 [? if player = "linke" and spd_r > 0 : In unserer Fraktion führen Heidi Reichinnek und Sören Pellmann den Vorsitz. ?][? if player = "spd" and spd_in_government : In der SPD-Fraktion hat Matthias Miersch den Vorsitz übernommen; Rolf Mützenich, der die Fraktion seit 2019 geführt hat, zieht sich zurück. ?][? if not spd_in_government and not spd_toleration : [+ pp_Full +] geht in die Opposition. ?][? if spd_toleration : [+ pp_Full +] wird die neue Regierung tolerieren, ohne ihr anzugehören. ?][? if player = "spd" and not spd_in_government : Matthias Miersch übernimmt den Fraktionsvorsitz von Rolf Mützenich. ?]
 

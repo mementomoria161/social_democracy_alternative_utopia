@@ -17,9 +17,9 @@ face-image: img/boot_mittelmeer.jpg
 
 = Neue Fluchtbewegung
 
-Nach neuen Kämpfen und einer Dürre in mehreren Ländern Nordafrikas und des Nahen Ostens machen sich Hunderttausende auf den Weg nach Europa. In Deutschland hat sich die Zahl der Asylanträge binnen weniger Monate fast verdreifacht. Kommunen melden, dass Turnhallen und Containerdörfer wieder belegt werden müssen.
+Nach neuen Kämpfen und einer Dürre in mehreren Ländern Nordafrikas und des Nahen Ostens machen sich Hunderttausende auf den Weg nach Europa. In Deutschland hat sich die Zahl der Asylanträge binnen Monaten fast verdreifacht, Kommunen belegen wieder Turnhallen.
 
-Die AfD spricht von „Kontrollverlust“, die Union verlangt Zurückweisungen an allen Grenzen, und die Städte und Gemeinden fordern Geld für Unterbringung, Kitas und Sprachkurse. [? if spd_in_government : Als Regierungspartei müssen wir handeln, und alle schauen auf uns. ?][? if not spd_in_government : Auch in der Opposition müssen wir sagen, wo wir stehen. ?]
+Die AfD spricht von „Kontrollverlust“, die Union verlangt Zurückweisungen an allen Grenzen, die Kommunen fordern Geld. [? if spd_in_government : Als Regierungspartei müssen wir handeln, und alle schauen auf uns. ?][? if not spd_in_government : Auch in der Opposition müssen wir sagen, wo wir stehen. ?]
 
 - @europa: Auf eine europäische Lösung setzen: Verteilung nach dem neuen Asylsystem, schnelle Verfahren, Hilfe in den Herkunftsregionen.
 - @kommunen: Den Kommunen helfen und über Wohnungen, Kitas und Integration reden statt über Obergrenzen.

@@ -10,7 +10,7 @@ on-arrival: waermeplan_seen = 1; gm_vdk += 1
 
 = Der Wärmeplan in deiner Stadt
 
-In Tausenden Städten und Gemeinden liegen jetzt Wärmepläne aus: Wo kommt Fernwärme hin, wo sollen Wärmepumpen heizen, wann wird das Gasnetz stillgelegt? In den Bürgerversammlungen geht es hoch her. Mieter\*innen fürchten steigende Fernwärmepreise, Hausbesitzer\*innen fragen, ob ihre neue Gasheizung in zehn Jahren noch Gas bekommt, und die Stadtwerke rechnen vor, dass sie die Netze allein nicht bezahlen können. [? if player = "spd" : Unsere Oberbürgermeister\*innen und Ortsvereine stehen dabei in der ersten Reihe. ?][? if player = "linke" : Für unsere Mietenkampagne ist das eine Steilvorlage. ?]
+In Tausenden Städten und Gemeinden liegen jetzt Wärmepläne aus: Wo kommt Fernwärme hin, wo sollen Wärmepumpen heizen, wann wird das Gasnetz stillgelegt? Mieter\*innen fürchten steigende Fernwärmepreise, Hausbesitzer\*innen um ihre neue Gasheizung, und die Stadtwerke können die Netze allein nicht bezahlen. [? if player = "spd" : Unsere Oberbürgermeister\*innen und Ortsvereine stehen dabei in der ersten Reihe. ?][? if player = "linke" : Für unsere Mietenkampagne ist das eine Steilvorlage. ?]
 
 - @preisaufsicht: Fernwärme unter Preisaufsicht stellen und Mieter\*innen vor Kostensprüngen schützen.
 - @gasnetz: Den Kommunen Zeit lassen und Gasnetze länger erhalten.

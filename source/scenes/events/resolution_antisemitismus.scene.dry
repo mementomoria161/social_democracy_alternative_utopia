@@ -17,9 +17,9 @@ face-image: img/holocaust_mahnmal.jpg
 = „Nie wieder ist jetzt“
 
 # party-ok: SPD (reale Antragsteller der Resolution vom 7. November 2024)
-[? if player = "linke" : Einen Tag nach dem Bruch der Ampel ?][? if player = "spd" : Noch vor der Auflösung ?] stimmt der Bundestag über eine Resolution ab, die SPD, Union, Grüne und FDP nach monatelangen Verhandlungen gemeinsam eingebracht haben: „Nie wieder ist jetzt: Jüdisches Leben in Deutschland schützen, bewahren und stärken“. Sie stützt sich auf die Antisemitismus-Definition der Internationalen Allianz für Holocaust-Gedenken (IHRA) und will verhindern, dass öffentliches Geld an Projekte geht, die Antisemitismus verbreiten oder das Existenzrecht Israels in Frage stellen.
+[? if player = "linke" : Einen Tag nach dem Bruch der Ampel ?][? if player = "spd" : Noch vor der Auflösung ?] stimmt der Bundestag über eine Resolution zum Schutz jüdischen Lebens ab, eingebracht von SPD, Union, Grünen und FDP. Sie stützt sich auf die Antisemitismus-Definition der IHRA und will öffentliches Geld für antisemitische Projekte verhindern.
 
-Jüdische Gemeinden begrüßen die Resolution nach einem Jahr mit so vielen antisemitischen Vorfällen wie nie zuvor. Wissenschaftler\*innen, Künstler\*innen und Jurist\*innen warnen dagegen vor Eingriffen in die Kunst- und Wissenschaftsfreiheit, die Palästina-Bewegung spricht von einem Maulkorb. [? if player = "linke" : Die Linke ist nicht beteiligt worden. In der Gruppe im Bundestag gehen die Meinungen weit auseinander. ?][? if player = "spd" : Die SPD-Fraktion hat die Resolution mitverhandelt, doch in der SPD-Linken und bei den Jusos gibt es Unbehagen. ?]
+Jüdische Gemeinden begrüßen sie nach einem Jahr mit so vielen antisemitischen Vorfällen wie nie. Wissenschaftler\*innen und Künstler\*innen warnen vor Eingriffen in ihre Freiheit. [? if player = "linke" : Die Linke ist nicht beteiligt worden. Die Meinungen gehen weit auseinander. ?][? if player = "spd" : In der SPD-Linken und bei den Jusos gibt es Unbehagen. ?]
 
 - @spd_ja: Geschlossen zustimmen: Der Schutz jüdischen Lebens hat Vorrang.
 - @spd_kritik: Zustimmen und zugleich zusichern, dass Kunst- und Wissenschaftsfreiheit unangetastet bleiben.

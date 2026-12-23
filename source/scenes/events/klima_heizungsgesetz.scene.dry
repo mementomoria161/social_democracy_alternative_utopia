@@ -17,11 +17,11 @@ face-image: img/waermepumpe.jpg
 
 = Streit um das Heizungsgesetz
 
-Kaum ein Gesetz hat die Republik so aufgewühlt wie das Gebäudeenergiegesetz von 2023: Neue Heizungen sollen zu 65 Prozent mit erneuerbarer Energie laufen. Die Union hat im Wahlkampf versprochen, das „Heizungsgesetz“ abzuschaffen, und im Koalitionsvertrag steht, es werde durch ein einfacheres, „technologieoffenes“ Gesetz ersetzt. Jetzt liegt ein Entwurf vor: Die 65-Prozent-Regel fällt, neue Gasheizungen bleiben erlaubt.
+Nach dem Gesetz von 2023 sollen neue Heizungen zu 65 Prozent mit erneuerbarer Energie laufen. Die Union hat versprochen, dieses „Heizungsgesetz“ abzuschaffen. Jetzt liegt ein Entwurf vor: Die 65-Prozent-Regel fällt, neue Gasheizungen bleiben erlaubt.
 
-Handwerk und Heizungsindustrie warnen vor einem neuen Hin und Her, nachdem der Absatz von Wärmepumpen gerade wieder gestiegen ist. Umweltverbände rechnen vor, dass wer heute eine Gasheizung einbaut, ab 2028 mit dem europäischen CO2-Preis deutlich mehr zahlt. Haus & Grund spricht von einem „Befreiungsschlag“.
+Handwerk und Heizungsindustrie warnen vor neuem Hin und Her. Umweltverbände rechnen vor, dass Gasheizungen ab 2028 durch den europäischen CO2-Preis deutlich teurer werden.
 
-[? if not spd_in_government and kp_waerme < 0 : Die Koalition beschließt den Entwurf. Die 65-Prozent-Regel ist Geschichte. ?][? if not spd_in_government and kp_waerme = 0 : Unter dem Druck von Umweltverbänden, Klimabewegung und Opposition schreckt die Koalition vor der völligen Abschaffung zurück: Die Regel wird gelockert, die Förderung bleibt. ?]
+[? if not spd_in_government and kp_waerme < 0 : Die Koalition beschließt den Entwurf. Die 65-Prozent-Regel ist Geschichte. ?][? if not spd_in_government and kp_waerme = 0 : Unter dem Druck von Klimabewegung und Opposition lenkt die Koalition ein: Die Regel wird gelockert, die Förderung bleibt. ?]
 
 - @mittragen: Den Entwurf mittragen. Die Koalition geht vor.
 - @kompromiss: Einen Kompromiss aushandeln: technologieoffen, aber mit klarem Pfad und sozial gestaffelter Förderung.

@@ -15,7 +15,7 @@ face-image: img/braunkohle.jpg
 
 = Kohleausstieg 2030: Was wird aus der Lausitz?
 
-In Cottbus, Spremberg und Weißwasser gehen Tausende auf die Straße. Die Betreiber der Tagebaue und Kraftwerke in der Lausitz und im Mitteldeutschen Revier beschäftigen noch Tausende Menschen, Zulieferer und Handwerk hängen daran. Viele haben die Deindustrialisierung der 1990er Jahre erlebt und trauen keinem Versprechen mehr. Die IG BCE fordert Jobgarantien, die AfD spricht von einem „Anschlag auf den Osten“.
+In Cottbus, Spremberg und Weißwasser gehen Tausende auf die Straße. An den Tagebauen und Kraftwerken der Lausitz und des Mitteldeutschen Reviers hängen noch Tausende Arbeitsplätze. Viele haben die 1990er Jahre erlebt und trauen keinem Versprechen mehr. Die IG BCE fordert Jobgarantien, die AfD spricht von einem „Anschlag auf den Osten“.
 
 [? if player = "spd" : Ministerpräsident Dietmar Woidke ruft im Kanzleramt an. ?][? if player = "linke" : Unsere ostdeutschen Landesverbände sind alarmiert: Hier sind wir zu Hause. ?]
 

@@ -1006,15 +1006,6 @@ header {
   flex: none; width: 18px; height: 18px;
   fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }
-/* Kostenmarke auf Handkarten: dunkel wie Tinte (die Kartenart-Marken oben sind farbig); reicht die Ressource nicht, hell mit roter Schrift */
-.card-cost { position: absolute; top: 8px; right: -9px; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; pointer-events: none; }
-.cc_teil {
-  display: inline-flex; align-items: center; gap: 2px; padding: 3px 7px 3px 5px; border-radius: 999px;
-  font: 700 13px/1 var(--sans);
-  background: var(--text-color); color: var(--content-bg-color); border: 1.5px solid var(--text-color); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-}
-.cc_teil .lage_icon { width: 14px; height: 14px; }
-.cc_teil.knapp { background: var(--content-bg-color); color: var(--viz-bad); border-color: var(--viz-bad); }
 @media screen and (max-width: 1023px) {
   .lage_res { gap: 6px; }
 }
@@ -1133,13 +1124,10 @@ a.card .card-img, .card.played .card-img {
   hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
 }
 @media screen and (max-width: 700px) { .card-title { font-size: 0.66em; padding: 3px 0 0; } }
-.card-caption, div.blank-card, .card-in-hand:has(.blank-card) { display: none; }
+/* Karten zeigen nur Bild und Titel: keine Zusammenfassung beim Überfahren (.card-tooltip der Engine), keine Kosten */
+.card-caption, div.blank-card, .card-in-hand:has(.blank-card), a.card .card-tooltip { display: none !important; }
 li.unavailable-card { background: none !important; }
 li.unavailable-card a.card { filter: grayscale(0.85); opacity: 0.6; cursor: default; }
-.card-tooltip {
-  left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 10px; width: 210px; max-width: none;
-  border-radius: 6px; padding: 0.4em 0.6em; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); font-weight: normal;
-}
 /* Kartenart (--kat, --kat-name: in design.css): farbiger Rahmen, Marke auf der Oberkante */
 [data-kat] > a.card { border: 3px solid var(--kat); }
 body.hand-view [data-kat]::before {
@@ -1185,21 +1173,26 @@ body.hand-view .pinned-text-description, body.hand-view .deck-info {
 body.hand-view .deck-info { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 0.9em; list-style: none; }
 body.hand-view .pinned-text-description { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
 body.hand-view .pinned-text-description:empty { display: none; }
-/* Wartezeit der Berater*innen (li.resting, von decorateContent): grau und halb unter dem unteren Rand,
+/* Wartende Karten (li.resting, von decorateContent): Berater*innen in der Wartezeit, nach der Aktion des Monats auch alle
+   Aktionskarten (li.gesperrt, body.aktion-gespielt; nicht anklickbar): grau und halb unter dem unteren Rand,
    die spielbaren Karten rücken zur Seite; beim Überfahren taucht eine Karte ganz auf. */
-body.hand-view.has-resting { --peek: 0.55; --rest-w: calc(var(--cw) * (1 + (var(--rest-n) - 1) * 0.72)); }
+body.hand-view.has-resting { --peek: 0.55; --rest-w: calc(var(--cw) * (1 + (var(--rest-n) - 1) * var(--rest-step))); }
 body.hand-view.has-resting ul.hand { left: calc(50% - var(--rest-w) / 2); }
-body.hand-view.has-resting ul.pinned-cards { left: 0; right: 0; width: auto; pointer-events: none; }
+body.hand-view.has-resting ul.pinned-cards, body.hand-view.aktion-gespielt ul.hand { left: 0; right: 0; width: auto; pointer-events: none; }
 body.hand-view.has-resting .pinned-card { left: calc(50% - var(--rest-w) / 2 - var(--cw) / 2); pointer-events: auto; }
-body.hand-view .pinned-card.resting {
-  left: calc(100% - var(--rest-w) / 2 - var(--cw) / 2 + var(--o) * var(--cw) * 0.72);
+body.hand-view.has-resting .resting {
+  left: calc(100% - var(--rest-w) / 2 - var(--cw) / 2 + var(--o) * var(--cw) * var(--rest-step));
   transform-origin: 50% 50%;
-  transform: translateY(calc(var(--ch) * (1 - var(--peek)) + 4.6em)) rotate(calc(var(--o) * 5deg));
+  transform: translateY(calc(var(--ch) * (1 - var(--peek)) + 4.6em)) rotate(calc(var(--o) * var(--rest-step) * 7deg));
 }
-body.hand-view .pinned-card.resting a.card { filter: grayscale(1) brightness(0.82); }
-body.hand-view .pinned-card.resting:hover, body.hand-view .pinned-card.resting:focus-within { transform: none; }
+body.hand-view.has-resting .resting a.card { filter: grayscale(1) brightness(0.82); }
+body.hand-view.has-resting .resting { pointer-events: auto; }
+body.hand-view .gesperrt a.card { cursor: default; }
+body.hand-view .resting[data-kat]::before { background: #5c5c5c; }
+body.hand-view .deck.gesperrt a.card:hover { transform: none; }
+body.hand-view.has-resting .resting:hover, body.hand-view.has-resting .resting:focus-within { transform: none; }
 /* Fläche unter der aufgetauchten Karte, damit sie nicht unter dem Mauszeiger wegspringt */
-body.hand-view .pinned-card.resting:hover::after {
+body.hand-view.has-resting .resting:hover::after {
   content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--ch) * (1 - var(--peek)) + 5em);
 }
 body.hand-view.has-resting .pinned-text-description {
@@ -1207,11 +1200,11 @@ body.hand-view.has-resting .pinned-text-description {
 }
 /* Schmale Spielfläche: spielbare Karten mittig darüber, wartende mittig darunter */
 @media screen and (max-width: 1365px) {
-  body.hand-view.has-resting ul.hand { left: 50%; }
+  body.hand-view.has-resting:not(.aktion-gespielt) ul.hand { left: 50%; }
   body.hand-view.has-resting .pinned-card:not(.resting) { left: calc(50% - var(--cw) / 2); }
-  body.hand-view.has-resting ul.hand { bottom: calc(var(--ch) * var(--peek) + 1.4em); }
+  body.hand-view.has-resting:not(.aktion-gespielt) ul.hand { bottom: calc(var(--ch) * var(--peek) + 1.4em); }
   body.hand-view.has-resting .pinned-card:not(.resting) { bottom: calc(var(--ch) * var(--peek) - 1.2em); }
-  body.hand-view .pinned-card.resting { left: calc(50% - var(--cw) / 2 + var(--o) * var(--cw) * 0.72); }
+  body.hand-view.has-resting .resting { left: calc(50% - var(--cw) / 2 + var(--o) * var(--cw) * var(--rest-step)); }
   body.hand-view.has-resting .pinned-text-description {
     left: 50%; right: auto; transform: translateX(-50%); bottom: calc(var(--ch) * var(--peek) - 1.4em);
   }
@@ -1222,8 +1215,7 @@ body.hand-view.has-resting .pinned-text-description {
 @media screen and (max-width: 700px) {
   body.hand-view ul.decks { left: 50%; right: auto; transform: translateX(-50%); }
 }
-/* Eventkarten ohne Zusammenfassung beim Überfahren; „Zurück auf die Hand“ (decorateContent) unter der Auswahl */
-[data-kat="event"] .card-tooltip { display: none !important; }
+/* „Zurück auf die Hand“ (decorateContent) unter der Auswahl */
 .zurueck-hand { text-align: right; margin-top: 0.8em; }
 
 /* Glossar-Tooltips (glossar.js): Begriff im Text, Tooltip rechts oberhalb des Zeigers, Kreis oben rechts füllt sich bis zum

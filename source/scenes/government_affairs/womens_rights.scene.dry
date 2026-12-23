@@ -10,7 +10,7 @@ max-visits: 6
 
 = Gleichstellung
 
-„Männer und Frauen sind gleichberechtigt“, sagt das Grundgesetz. Die Wirklichkeit sieht anders aus: Frauen verdienen pro Stunde noch immer rund 16 Prozent weniger, arbeiten viel häufiger in Teilzeit und erhalten im Alter deutlich weniger Rente. Das Ehegattensplitting belohnt das Modell des Alleinverdieners, Kitaplätze fehlen, und ein Schwangerschaftsabbruch ist nach §218 Strafgesetzbuch weiterhin grundsätzlich rechtswidrig.
+„Männer und Frauen sind gleichberechtigt“, sagt das Grundgesetz. Die Wirklichkeit sieht anders aus: Frauen verdienen pro Stunde rund 16 Prozent weniger und bekommen im Alter deutlich weniger Rente. Kitaplätze fehlen, und ein Schwangerschaftsabbruch ist nach §218 Strafgesetzbuch weiterhin grundsätzlich rechtswidrig.
 
 Die Union bremst bei fast allen diesen Themen, und auch in unserer eigenen Partei hat Gleichstellung selten oberste Priorität. [? if spd_r < 50 : Bei der letzten Wahl haben Frauen uns kaum stärker gewählt als Männer. ?]
 
@@ -59,4 +59,4 @@ Unser Antrag scheitert im Bundestag. Die Union stimmt geschlossen dagegen und wa
 on-arrival: abortion_rights += 1; womens_rights += 1; coalition_dissent += 1; union_relation -= 8; rentner_spd -= 10; fdp_relation -= 5; workers_spd += 3*(1-dissent); new_middle_spd += 3*(1-dissent); workers_union += 3; new_middle_union += 3; old_middle_union += 3; old_middle_bsw += 3; rural_bsw += 3; workers_afd -= 3; new_middle_afd -= 3; old_middle_afd -= 2; rural_afd -= 2; unemployed_afd -= 2; unemployed_union += 3; unemployed_spd += 3*(1-dissent)
 
 # party-ok: SPD (Aufzählung der Fraktionen, in beiden Spielen richtig)
-Mit einer progressiven Mehrheit aus SPD, [+ gruene_name +] und Linke haben wir Schwangerschaftsabbrüche in den ersten zwölf Wochen aus dem Strafgesetzbuch gestrichen und die Kosten zur Kassenleistung gemacht, wie es die Expertenkommission der Bundesregierung 2024 empfohlen hatte. Unsere progressiven Wählerinnen und Wähler sind begeistert, das Verhältnis zur Union ist schwer belastet. In der aufgeheizten Debatte gewinnen Union und BSW konservative Stimmen, teils auf Kosten der AfD.
+Mit einer progressiven Mehrheit aus SPD, [+ gruene_name +] und Linke haben wir Schwangerschaftsabbrüche in den ersten zwölf Wochen aus dem Strafgesetzbuch gestrichen und die Kosten zur Kassenleistung gemacht. Das Verhältnis zur Union ist schwer belastet. In der aufgeheizten Debatte gewinnen Union und BSW konservative Stimmen, teils auf Kosten der AfD.

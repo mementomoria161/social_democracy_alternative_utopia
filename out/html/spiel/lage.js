@@ -14,7 +14,7 @@
   // Bilanz Ende 2030 (events/bilanz_2030) mit Bundes- und Landtagswahlen, dazu die Ressourcen. Die Marke „heute“ rückt beim Monatswechsel
   // per CSS-Übergang weiter; deshalb wird das Gerüst nur neu gebaut, wenn sich die Wahltermine ändern.
   // Symbole (Strichzeichnung im 24er-Raster): Münzstapel = Parteiressourcen, Häkchen im Kasten = politisches Kapital,
-  // Euro-Zeichen wie der Ordner „Haushalt“ = Haushaltsspielraum. Die Kostenmarken auf den Handkarten (decorateContent) nutzen dieselben.
+  // Euro-Zeichen wie der Ordner „Haushalt“ = Haushaltsspielraum.
   var LAGE_ICON = {
       resources: '<svg class="lage_icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v4.5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 10.5V15c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4.5M5 15v3.4C5 19.8 8.1 21 12 21s7-1.2 7-2.6V15"/></svg>',
       budget: '<svg class="lage_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12.5l3 3 5.5-6.5"/></svg>',
@@ -77,12 +77,12 @@
       // Ressourcen: politisches Kapital und Haushaltsspielraum nur in der Regierung
       var gov = !!Q.spd_in_government;
       var res = [{k: 'resources', v: Q.resources || 0, txt: String(Q.resources || 0),
-                  tip: 'Geld, Personal und Ehrenamt der Partei. Viele Parteikarten kosten 1 bis 3; die Kosten stehen auf der Karte (Münzstapel) und unter jeder Option. ' +
+                  tip: 'Geld, Personal und Ehrenamt der Partei. Viele Parteikarten kosten 1 bis 3; die Kosten stehen unter jeder Option. ' +
                        'Nachschub bringen vor allem die Karte „Parteifinanzen“ (Mitgliedsbeiträge, Spenden) und manche Berater*innen.' +
                        ((Q.annual_income || 0) > 0 ? ' Jedes Jahr im Januar kommen ' + Q.annual_income + ' dazu.' : '')}];
       if (gov) {
           res.push({k: 'budget', v: Q.budget || 0, txt: String(Q.budget || 0),
-                    tip: 'Rückhalt in Koalition und Fraktion, um Vorhaben durchzusetzen. Regierungskarten kosten meist 1 bis 2 (Häkchen auf der Karte); ' +
+                    tip: 'Rückhalt in Koalition und Fraktion, um Vorhaben durchzusetzen. Regierungskarten kosten meist 1 bis 2; ' +
                          'Kürzungen und Zugeständnisse bringen Kapital zurück. Unter null lässt sich kaum noch etwas durchsetzen.'});
           res.push({k: 'hh', v: Q.hh_spielraum || 0, txt: econNum(Q.hh_spielraum || 0, (Q.hh_spielraum || 0) % 1 ? 1 : 0) + ' Mrd. €',
                     tip: 'Frei verteilbares Geld im Bundeshaushalt: Kürzungen und Steuererhöhungen schaffen Spielraum, neue Ausgaben verbrauchen ihn. Einzelheiten im Ordner „Haushalt“.'});
@@ -110,5 +110,4 @@
       });
   };
 
-  Object.assign(SPIEL, {LAGE_ICON: LAGE_ICON, LAGE_NAME: LAGE_NAME});
 }());

@@ -14,7 +14,7 @@ face-image: img/landtag_duesseldorf.jpg
 
 = Superwahlsonntag
 
-Im Mai wählen Nordrhein-Westfalen, Schleswig-Holstein und Bremen ihre Landtage. Vor allem die Wahl im bevölkerungsreichsten Land gilt als Test für die Bundespolitik.
+Im Mai wählen Nordrhein-Westfalen, Schleswig-Holstein und Bremen ihre Landtage.
 
 # Saarland (real am 18.04.2027) ist seit Dez. 2026 kein eigenes Ereignis mehr; saar_lost wird oben gesetzt und in niedersachsen_2027 gebraucht.
 # party-ok: SPD (reale Landesregierung)
@@ -33,7 +33,7 @@ Die Landtagswahlen sind vorbei. Der Blick richtet sich nun auf die Bundestagswah
 
 [? if spd_votes >= 9 : Schon im April ist die Linke wieder in den Saarbrücker Landtag eingezogen. ?][? if spd_votes < 9 : Schon im April ist die Linke an der Saar erneut an der Fünf-Prozent-Hürde gescheitert. ?]
 
-In Nordrhein-Westfalen bleibt die CDU unter Hendrik Wüst vorn. [? if spd_votes >= 7 : Die Linke zieht nach zehn Jahren wieder in den Düsseldorfer Landtag ein, getragen von den Großstädten an Rhein und Ruhr. ?][? if spd_votes < 7 : Die Linke scheitert in Nordrhein-Westfalen erneut an der Fünf-Prozent-Hürde. ?] [? if spd_votes >= 6 : In Bremen bleibt die rot-grün-rote Koalition im Amt, mit der Linken als verlässlicher Partnerin. ?][? if spd_votes < 6 : In Bremen verliert die rot-grün-rote Koalition ihre Mehrheit. ?] In Schleswig-Holstein spielt die Linke keine Rolle.
+In Nordrhein-Westfalen bleibt die CDU unter Hendrik Wüst vorn. [? if spd_votes >= 7 : Die Linke zieht nach zehn Jahren wieder in den Düsseldorfer Landtag ein. ?][? if spd_votes < 7 : Die Linke scheitert in Nordrhein-Westfalen erneut an der Fünf-Prozent-Hürde. ?] [? if spd_votes >= 6 : In Bremen bleibt die rot-grün-rote Koalition im Amt. ?][? if spd_votes < 6 : In Bremen verliert die rot-grün-rote Koalition ihre Mehrheit. ?]
 
 - @lk_weiter: Weiter.
 

@@ -19,7 +19,7 @@ face-image: img/waermepumpe.jpg
 
 = CO2-Preis für Heizen und Tanken
 
-Im Januar 2028 startet der europäische Emissionshandel für Heizöl, Erdgas, Benzin und Diesel. Der CO2-Preis, bisher national festgelegt, bildet sich dann am Markt. Fachleute erwarten zum Start 70 bis 100 Euro je Tonne, später womöglich mehr: Ein Liter Benzin würde um bis zu zehn Cent teurer, eine Gasheizung im Einfamilienhaus kostet einige Hundert Euro mehr im Jahr.
+Im Januar 2028 startet der europäische Emissionshandel für Heizöl, Erdgas, Benzin und Diesel. Der CO2-Preis bildet sich dann am Markt. Ein Liter Benzin würde um bis zu zehn Cent teurer, eine Gasheizung im Einfamilienhaus kostet einige Hundert Euro mehr im Jahr.
 
 Seit Jahren versprechen Regierungen, die Einnahmen als Klimageld an die Bürger\*innen zurückzugeben. Passiert ist es nie. [? if spd_in_government : Jetzt müssen wir entscheiden. ?][? if not spd_in_government and union_in_government : Die Regierung will stattdessen die Stromsteuer für alle senken. ?]
 

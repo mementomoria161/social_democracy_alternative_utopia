@@ -9,7 +9,7 @@ tags: party_affairs
 
 = Streit in der Partei
 
-Die Partei zerfleischt sich. Unzufrieden mit Führung und Kurs, sticheln die Strömungen gegeneinander, stechen Interna an die Presse durch und sabotieren sich gegenseitig. Das kostet Stimmen und lähmt unsere Arbeit.
+Die Partei zerfleischt sich. Die Strömungen sticheln gegeneinander und stechen Interna an die Presse durch. Das kostet Stimmen und lähmt unsere Arbeit.
 
 [? if reformist_dissent > 30 : Die Strömung [+ f_reformist +] ist mit unserem Kurs unzufrieden. ?]
 [? if center_dissent > 30 : Die Strömung [+ f_center +] ist mit der Richtung der Partei unzufrieden. ?]

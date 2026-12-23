@@ -7,7 +7,7 @@ view-if: panzerkreuzer_b_seen = 0 and (year > 2028 or (year = 2028 and month >= 
 
 = Neues Rüstungspaket
 
-Die Bundeswehr fordert ein weiteres Milliardenpaket: neue Fregatten und Langstreckenraketen, um das NATO-Ziel zu erreichen. [? if panzerkreuzer_funded: Die Kampfjets wurden bestellt, die ersten Maschinen sind ausgeliefert. Das neue Paket wäre der nächste große Schritt der Aufrüstung. ?][? if not panzerkreuzer_funded: Die Kampfjets wurden dank uns nicht bestellt. Die Bundeswehrführung ist verbittert, verfolgt ihre Pläne aber weiter und braucht dafür die Zustimmung des Bundestages. ?]
+Die Bundeswehr fordert ein weiteres Milliardenpaket: neue Fregatten und Langstreckenraketen, um das NATO-Ziel zu erreichen. [? if panzerkreuzer_funded: Nach den Kampfjets wäre es der nächste große Schritt der Aufrüstung. ?][? if not panzerkreuzer_funded: Die Kampfjets haben wir verhindert, jetzt braucht sie wieder die Zustimmung des Bundestages. ?]
 
 [? if player = "spd" : Die Parteilinke und Teile der Fraktion lehnen das Paket ab, ?][? if player = "linke" : Große Teile unserer Partei lehnen die Aufrüstung ab, ?]während Union und Mitte geschlossen dafür sind. Was tun wir?
 

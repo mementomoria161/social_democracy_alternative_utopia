@@ -15,9 +15,9 @@ card-image: img/mietendemo.jpg
 
 = Mietenkampagne
 
-In München, Berlin, Hamburg und Frankfurt zahlen viele Haushalte mehr als ein Drittel ihres Einkommens für die Miete. Mieterbund, Initiativen, Gewerkschaften und Sozialverbände fordern einen bundesweiten Mietenstopp: Sechs Jahre lang sollen die Mieten in angespannten Wohnungsmärkten höchstens mit der Inflation steigen. Vermieter- und Wirtschaftsverbände warnen, das würge den Wohnungsbau ab.
+In München, Berlin, Hamburg und Frankfurt zahlen viele Haushalte mehr als ein Drittel ihres Einkommens für die Miete. Mieterbund und Gewerkschaften fordern einen bundesweiten Mietenstopp: Sechs Jahre lang sollen die Mieten in angespannten Wohnungsmärkten höchstens mit der Inflation steigen. Vermieter- und Wirtschaftsverbände warnen, das würge den Wohnungsbau ab.
 
-[? if player = "spd" : In der Partei streiten Parteilinke und Seeheimer Kreis, ob strengere Regeln helfen oder nur mehr Neubau. ?][? if player = "linke" : Mieten sind das Thema, mit dem wir 2025 in die Großstädte zurückgekommen sind. Mit unserem Online-Rechner haben Tausende ihre Miete geprüft und Geld zurückgefordert. ?]
+[? if player = "spd" : In der Partei streiten Parteilinke und Seeheimer Kreis, ob strengere Regeln helfen oder nur mehr Neubau. ?][? if player = "linke" : Mieten sind das Thema, mit dem wir 2025 in die Großstädte zurückgekommen sind. ?]
 
 Womit gehen wir in die Kampagne?
 

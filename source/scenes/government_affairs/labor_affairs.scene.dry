@@ -8,9 +8,9 @@ card-image: img/vw_demo.jpg
 
 = Tarifkonflikte
 
-In der Stahl- und Autoindustrie eskaliert der Konflikt. Konzerne kündigen den Abbau Zehntausender Stellen und die Schließung ganzer Werke an, die IG Metall ruft zu Warnstreiks auf, und die Arbeitgeber drohen mit Verlagerung ins Ausland. Beide Seiten erwarten, dass das Arbeitsministerium Position bezieht.
+In der Stahl- und Autoindustrie eskaliert der Konflikt. Konzerne wollen Zehntausende Stellen abbauen, die IG Metall ruft zu Warnstreiks auf, die Arbeitgeber drohen mit Verlagerung. Beide Seiten erwarten, dass das Arbeitsministerium Position bezieht.
 
-[? if g_bda >= 65 : Die Arbeitgeberverbände sind derzeit stark und haben die Union auf ihrer Seite. ?][? if g_dgb >= 65 : Die Gewerkschaften sind mobilisiert wie lange nicht, und in den Betrieben wird genau hingesehen, wo wir stehen. ?]
+[? if g_bda >= 65 : Die Arbeitgeberverbände sind derzeit stark und haben die Union auf ihrer Seite. ?][? if g_dgb >= 65 : Die Gewerkschaften sind mobilisiert wie lange nicht. ?]
 
 - @support_labor: Die Gewerkschaften unterstützen.
 - @support_employers: Den Arbeitgebern entgegenkommen.

@@ -24,9 +24,9 @@ face-image: img/portraits/Bas.jpg
 = Rücktritt von Bärbel Bas
 
 # party-ok: SPD (reale Partei; Rücktritt der realen SPD-Vorsitzenden)
-Am 12. Oktober erklärt Bärbel Bas ihren Rücktritt als SPD-Vorsitzende [? if labor_minister = "Schweitzer" : und als Bundesministerin für Arbeit und Soziales?]. Sie nennt persönliche Gründe und die zunehmenden öffentlichen Angriffe auf ihre Person, auch aus der Union. In Berlin ist man erschüttert; selbst politische Gegner zollen ihr Respekt.
+Am 12. Oktober erklärt Bärbel Bas ihren Rücktritt als SPD-Vorsitzende [? if labor_minister = "Schweitzer" : und als Bundesministerin für Arbeit und Soziales?]. Sie nennt persönliche Gründe und die zunehmenden öffentlichen Angriffe auf sie. Selbst politische Gegner zollen ihr Respekt.
 
-[? if labor_minister = "Schweitzer" : Schon am nächsten Tag ernennt der Bundespräsident ihren Nachfolger: Alexander Schweitzer, bis zum Frühjahr Ministerpräsident von Rheinland-Pfalz. Die SPD-Frauen hatten eine Frau an der Spitze des Ministeriums gefordert. ?] Lars Klingbeil kündigt an, die gesamte Parteispitze im Januar auf einem Bundesparteitag in Bremen neu wählen zu lassen.
+[? if labor_minister = "Schweitzer" : Schon am nächsten Tag ernennt der Bundespräsident ihren Nachfolger: Alexander Schweitzer, bis zum Frühjahr Ministerpräsident von Rheinland-Pfalz. ?] Lars Klingbeil kündigt an, die gesamte Parteispitze im Januar auf einem Bundesparteitag in Bremen neu wählen zu lassen.
 
 @spd
 # party: spd

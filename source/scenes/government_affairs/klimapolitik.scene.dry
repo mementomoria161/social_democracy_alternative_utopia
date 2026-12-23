@@ -16,13 +16,13 @@ card-image: img/windpark.jpg
 
 = Klimaschutz und Energie
 
-Deutschland stößt derzeit rund [+ cl_total_i +] Millionen Tonnen Treibhausgase im Jahr aus. Das Klimaschutzgesetz verlangt bis 2030 höchstens 438 Millionen Tonnen, 65 Prozent weniger als 1990; 2045 soll das Land klimaneutral sein. Mit den beschlossenen Maßnahmen landen wir 2030 bei etwa [+ cl_p2030 +] Millionen Tonnen. [? if cl_gap2030 > 0 : Es fehlen also rund [+ cl_gap2030 +] Millionen Tonnen. ?][? if cl_gap2030 <= 0 : Das Ziel ist in Reichweite. ?] [? if cl_budget_year > 0 : Das Paris-kompatible CO2-Budget wäre etwa [+ cl_budget_year +] aufgebraucht. ?][? if cl_budget_year = 0 : Wir bleiben im Paris-kompatiblen CO2-Budget. ?]
+Deutschland stößt derzeit rund [+ cl_total_i +] Millionen Tonnen Treibhausgase im Jahr aus. Erlaubt sind 2030 höchstens 438 Millionen, nach jetzigem Stand landen wir bei etwa [+ cl_p2030 +] Millionen Tonnen. [? if cl_gap2030 > 0 : Es fehlen also rund [+ cl_gap2030 +] Millionen Tonnen. ?][? if cl_gap2030 <= 0 : Das Ziel ist in Reichweite. ?] [? if cl_budget_year > 0 : Das Paris-kompatible CO2-Budget wäre etwa [+ cl_budget_year +] aufgebraucht. ?][? if cl_budget_year = 0 : Wir bleiben im Paris-kompatiblen CO2-Budget. ?]
 
-[? if union_in_government : Die Union will „Klimaschutz mit Augenmaß“: Industriestrom und Wasserstoff ja, Tempolimit, schärfere Heizungsregeln und ein früherer Kohleausstieg eher nicht. ?][? if gruene_in_government : Die Grünen drängen auf mehr Tempo und erinnern an das Heizungsgesetz von 2023: Ohne sozialen Ausgleich kippt die Stimmung. ?][? if fdp_in_government : Die FDP setzt auf den CO2-Preis und lehnt Tempolimit und neue Subventionen ab. ?][? if linke_in_government and player = "spd" : Die Linke will Klimaschutz vor allem sozial: Klimageld, Deutschlandticket, Wärmenetze in öffentlicher Hand. ?][? if linke_in_government and player = "linke" : Die SPD achtet auf Industriearbeitsplätze und die Kohleregionen. ?]
+[? if union_in_government : Die Union will „Klimaschutz mit Augenmaß“: Industriestrom und Wasserstoff ja, Tempolimit, schärfere Heizungsregeln und ein früherer Kohleausstieg eher nicht. ?][? if gruene_in_government : Die Grünen drängen auf mehr Tempo, aber mit sozialem Ausgleich. ?][? if fdp_in_government : Die FDP setzt auf den CO2-Preis und lehnt Tempolimit und neue Subventionen ab. ?][? if linke_in_government and player = "spd" : Die Linke will Klimaschutz vor allem sozial: Klimageld, Deutschlandticket, Wärmenetze in öffentlicher Hand. ?][? if linke_in_government and player = "linke" : Die SPD achtet auf Industriearbeitsplätze und die Kohleregionen. ?]
 
 Bisher gilt: [+ kp_summary +]
 
-Wo setzen wir an? Verlauf und Prognose von Emissionen und Strommix sowie die Energiepreise zeigt der Reiter „Klima“.
+Wo setzen wir an?
 
 - @strom: Strom: Kohleausstieg, Wind und Sonne, Netze.
 - @waerme: Wärme und Gebäude.

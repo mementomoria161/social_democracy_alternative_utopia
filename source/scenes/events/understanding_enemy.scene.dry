@@ -7,16 +7,16 @@ new-page: true
 
 = Den Gegner verstehen
 
-Noch nie war eine Partei rechts der Union in der Bundesrepublik so stark. In der Partei, in den Stiftungen und an den Universitäten wird heftig darüber gestritten, wie es dazu kommen konnte.
+Noch nie war eine Partei rechts der Union in der Bundesrepublik so stark. Wie konnte es dazu kommen?
 
-Die einen sehen vor allem eine Revolte der verunsicherten Mitte. Soziologinnen und Soziologen beschreiben eine „Abstiegsgesellschaft“: Facharbeiter, Handwerker und kleine Selbstständige, die fürchten, durch Industriekrise, Inflation und Klimaauflagen ihren Status zu verlieren. Die AfD verspricht ihnen, die Zeit zurückzudrehen. Wer ihnen wieder Sicherheit gibt, so das Argument, holt sie zurück.
+Die einen sehen eine Revolte der verunsicherten Mitte: Facharbeiter, Handwerker und kleine Selbstständige, die um ihren Status fürchten. Wer ihnen wieder Sicherheit gibt, holt sie zurück.
 
-Andere sehen etwas grundsätzlich Neues: eine Bewegung, die über soziale Lagen hinweg mobilisiert, mit Wut, Identität und Kulturkampf. Medienforscher verweisen auf die Macht der sozialen Netzwerke, auf TikTok-Clips und Desinformation, mit denen die AfD vor allem junge Menschen erreicht, lange bevor die anderen Parteien dort überhaupt präsent waren.
+Andere sehen etwas Neues: eine Bewegung, die mit Wut, Identität und Kulturkampf über soziale Lagen hinweg mobilisiert, vor allem in den sozialen Netzwerken.
 
-[? if player = "spd" : Eine dritte Gruppe in unserer Partei schaut nach Dänemark. Dort haben die Sozialdemokraten Wähler von den Rechtspopulisten zurückgeholt, mit einer harten Migrationspolitik und zugleich einem starken Sozialstaat. Wer über Migration nicht reden wolle, überlasse das Thema der AfD, sagen sie. Kritiker halten dagegen, so werde nur das Original gestärkt. ?][? if player = "linke" : Eine dritte Gruppe in unserer Partei, vor allem ältere Mitglieder im Osten, meint: Die Linke habe ihre Wähler\*innen an AfD und BSW verloren, weil sie über Krieg und Frieden, über Migration und über die Wut auf „die da oben“ nicht mehr so rede wie die Leute vor Ort. Kritiker\*innen halten dagegen, genau dieser Kurs habe 2024 fast zur Spaltung geführt. ?]
+[? if player = "spd" : Eine dritte Gruppe schaut nach Dänemark, wo die Sozialdemokraten mit harter Migrationspolitik und starkem Sozialstaat Wähler von den Rechtspopulisten zurückgeholt haben. Kritiker sagen, so werde nur das Original gestärkt. ?][? if player = "linke" : Eine dritte Gruppe, vor allem Ältere im Osten, meint: Die Linke rede über Krieg, Migration und „die da oben“ nicht mehr wie die Leute vor Ort. Kritiker\*innen erinnern daran, dass dieser Kurs 2024 fast zur Spaltung geführt hat. ?]
 
 
-Vielleicht stimmt alles davon, vielleicht nichts. Doch irgendetwas müssen wir tun, um den Aufstieg der AfD zu stoppen.
+Vielleicht stimmt alles davon, vielleicht nichts. Doch irgendetwas müssen wir tun.
 
 - @p1: Die AfD ist ein Problem der verunsicherten Mittelschicht. Als Partei der [? if player = "spd" : Arbeit ?][? if player = "linke" : Ausgebeuteten ?] ist es nicht unsere Aufgabe, sie zu stoppen.
 - @p2: [? if player = "spd" : Als „Volkspartei“ wieder um die Mitte kämpfen. ?][? if player = "linke" : Als Kümmererpartei wieder um die Menschen in Ost und West kämpfen, die sich abgehängt fühlen. ?]
@@ -30,7 +30,7 @@ Die AfD ist ein Problem der verunsicherten Mittelschicht. Als Partei der Arbeit 
 @p2
 on-arrival: peoples_party_support += 1; neorevisionist_strength += 5; left_strength -= 3; left_dissent += 4; center_dissent += 3;
 
-[? if player = "spd" : Wir können die AfD bekämpfen, indem wir wieder als Volkspartei auftreten und um die Mitte kämpfen: eine Partei für alle, die von ihrer Arbeit leben, und das ist fast die ganze Gesellschaft, bis auf die Superreichen. ?][? if player = "linke" : Wir können die AfD bekämpfen, indem wir wieder die Partei werden, die sich kümmert: um die Rente, den Bus, die Ärztin im Dorf. Eine Partei für alle, die von ihrer Arbeit leben, bis auf die Superreichen. ?]
+[? if player = "spd" : Wir kämpfen wieder als Volkspartei um die Mitte: eine Partei für alle, die von ihrer Arbeit leben. ?][? if player = "linke" : Wir werden wieder die Partei, die sich kümmert: um die Rente, den Bus, die Ärztin im Dorf. ?]
 
 [? if peoples_party = 0 : Die Strömungen [+ f_left +] und [+ f_center +] sind skeptisch. Um die Idee wirklich umzusetzen, müssen wir verstärkt um andere Wählergruppen werben. ?]
 
@@ -38,7 +38,7 @@ on-arrival: peoples_party_support += 1; neorevisionist_strength += 5; left_stren
 @p3
 on-arrival: neorevisionist_strength += 10; nazi_urgency += 1; neorevisionism += 1; mig_dev += 2 if player = "spd"
 
-[? if player = "spd" : Eine Gruppe um Innenpolitiker\*innen der Fraktion entwickelt nach dänischem Vorbild eine neue Strategie: klare Regeln und konsequente Abschiebungen, zugleich deutlich mehr Geld für Wohnen, Pflege und Rente, vermittelt mit einfachen Botschaften und emotionalen Bildern statt langer Programme. ?][? if player = "linke" : Ältere Kommunalpolitiker\*innen aus Sachsen und Thüringen bekommen mehr Raum: Ostermärsche, Verhandlungen statt Waffenlieferungen, und die Forderung, Kommunen bei der Unterbringung Geflüchteter nicht allein zu lassen. ?] Ob das wirkt, wird sich zeigen, und in der Partei ist der Kurs heftig umstritten.
+[? if player = "spd" : Nach dänischem Vorbild entsteht eine neue Strategie: klare Regeln und konsequente Abschiebungen, zugleich deutlich mehr Geld für Wohnen, Pflege und Rente. ?][? if player = "linke" : Ältere Kommunalpolitiker\*innen aus Sachsen und Thüringen bekommen mehr Raum: Ostermärsche, Verhandlungen statt Waffenlieferungen, und die Forderung, Kommunen bei der Unterbringung Geflüchteter nicht allein zu lassen. ?] Ob das wirkt, wird sich zeigen, und in der Partei ist der Kurs heftig umstritten.
 
 @p4
 on-arrival: left_strength += 4; center_strength += 4; labor_strength += 4; left_dissent -= 3; center_dissent -= 3; labor_dissent -= 3; workers_spd += 2*(1-dissent); unemployed_spd += 2*(1-dissent)

@@ -12,7 +12,7 @@ card-image: img/linke_buehne.jpg
 
 = Richtungsstreit
 
-Vor dem Parteitag liegt ein dickes Antragsheft. In den Kreisverbänden treffen Mitglieder, die schon in der PDS waren, auf solche, die vor einem Jahr noch zur Schule gingen. Einig ist man sich über Mieten. Über fast alles andere wird gestritten.
+Vor dem Parteitag liegt ein dickes Antragsheft. Einig ist man sich über Mieten. Über fast alles andere wird gestritten.
 
 [? if ideology != 0 : Unser Kurs ist: [+ kurs_name +]. Beschlüsse, die dazu passen, sind leichter durchzusetzen, andere schwerer. ?][? if ideology = 0 : Einen gemeinsamen Kurs haben wir nicht festgelegt. Jede Frage wird für sich ausgefochten. ?]
 

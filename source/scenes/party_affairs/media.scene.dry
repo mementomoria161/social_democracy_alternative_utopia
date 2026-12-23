@@ -8,7 +8,7 @@ card-image: img/ard_hauptstadtstudio.jpg
 
 = Medien
 
-[? if player = "spd" : Die SPD besitzt über ihre Medienholding ddvg Beteiligungen an Regionalzeitungen und gibt den „Vorwärts“ heraus. Doch die politische Debatte ?][? if player = "linke" : Eine eigene Zeitung hat die Linke nicht mehr, das „nd“ ist seit 2022 eine unabhängige Genossenschaft. Die politische Debatte ?] findet längst auf TikTok, Instagram und YouTube statt – und dort ist die AfD allen anderen Parteien weit voraus.[? if player = "linke" : Seit dem Wahlkampf 2025 holt die Linke auf, vor allem dank der Videos von Heidi Reichinnek. ?]
+[? if player = "spd" : Die SPD ist an Regionalzeitungen beteiligt und gibt den „Vorwärts“ heraus. Doch die politische Debatte ?][? if player = "linke" : Eine eigene Zeitung hat die Linke nicht mehr, das „nd“ ist seit 2022 eine unabhängige Genossenschaft. Die politische Debatte ?] findet längst auf TikTok, Instagram und YouTube statt – und dort ist die AfD allen anderen Parteien weit voraus.[? if player = "linke" : Seit dem Wahlkampf 2025 holt die Linke auf, vor allem dank der Videos von Heidi Reichinnek. ?]
 
 - @commercial
 - @campaign

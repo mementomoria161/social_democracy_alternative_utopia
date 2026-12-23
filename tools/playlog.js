@@ -43,6 +43,8 @@ engine.convertJSONToGame(json, function (err, game) {
     }
     let all; try { all = e.getCurrentChoices() || []; } catch (x) { out.push('!! ERROR ' + x); break; }
     let ch = all.filter(c => c.canChoose !== false && !SKIP.test(c.id));
+    // wie im Browser (spiel/karten.js): nach der Aktion des Monats sind nur noch Eventkarten spielbar
+    if (/^main/.test(e.state.sceneId) && Q.month_actions >= 1) ch = ch.filter(c => (game.scenes[c.id].tags || []).includes('eventkarte'));
     if (e.state.sceneId.startsWith('game_over')) ch = ch.filter(c => /end_game/.test(c.id));
     if (ch.some(c => /^root\.choose_/.test(c.id))) ch = ch.filter(c => c.id === 'root.choose_' + party);
     if (ch.some(c => /^root\.intro_/.test(c.id))) { const n = ch.filter(c => /intro_main|intro_linke|normal/.test(c.id)); if (n.length) ch = n; }

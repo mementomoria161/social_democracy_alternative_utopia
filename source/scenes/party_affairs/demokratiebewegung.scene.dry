@@ -9,7 +9,7 @@ max-visits: 6
 
 = Demokratiebewegung
 
-Seit den Enthüllungen über das Potsdamer Treffen von Rechtsextremen im Januar 2024 gehen immer wieder Hunderttausende gegen Rechts auf die Straße. Getragen wird die Bewegung von Gewerkschaften, Kirchen, Initiativen wie den „Omas gegen Rechts“ und den demokratischen Parteien – den größten Teil der Organisationsarbeit leisten aber Mitglieder von [? if player = "spd" : SPD und Grünen ?][? if player = "linke" : Grünen, SPD und, seit 2025 immer häufiger, der Linken?].
+Seit den Enthüllungen über das Potsdamer Treffen von Rechtsextremen im Januar 2024 gehen immer wieder Hunderttausende gegen Rechts auf die Straße. Getragen wird die Bewegung von Gewerkschaften, Kirchen, Initiativen und den demokratischen Parteien. Den größten Teil der Organisationsarbeit leisten aber Mitglieder von [? if player = "spd" : SPD und Grünen ?][? if player = "linke" : Grünen, SPD und, seit 2025 immer häufiger, der Linken?].
 
 [? if workers_spd < 15 or workers_spd < workers_afd or workers_spd < workers_linke : Weil [+ pp_full +] unter Beschäftigten an Rückhalt verloren hat, fällt es der Bewegung schwer, über das akademische Milieu hinaus Menschen zu gewinnen. ?]
 

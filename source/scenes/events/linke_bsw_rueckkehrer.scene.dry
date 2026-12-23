@@ -14,7 +14,7 @@ max-visits: 1
 
 = Zurück zur Linken?
 
-Seit einem Jahr liegt das BSW in allen Umfragen unter fünf Prozent. [? if bsw_r = 0 : Im Bundestag sitzt es nicht, ?][? if bsw_r > 0 : Bei der nächsten Wahl droht ihm das Aus, ?] und intern wird über den Kurs gestritten. In den Ländern, wo das BSW mitregiert, gibt es Streit, und viele frühere Linke, die 2024 mitgegangen sind, fragen vorsichtig, ob sie zurückkommen können. Darunter sind Kommunalpolitiker\*innen aus Thüringen und Sachsen, aber auch Leute, die die Linke damals öffentlich beschimpft haben.
+Seit einem Jahr liegt das BSW in allen Umfragen unter fünf Prozent. [? if bsw_r = 0 : Im Bundestag sitzt es nicht, ?][? if bsw_r > 0 : Bei der nächsten Wahl droht ihm das Aus, ?] und intern wird über den Kurs gestritten. Viele frühere Linke, die 2024 mitgegangen sind, fragen vorsichtig, ob sie zurückkommen können, darunter auch solche, die die Partei damals öffentlich beschimpft haben.
 
 - @offen: Die Tür weit öffnen: Wer zurück will, ist willkommen.
 - @einzeln: Jeden Fall einzeln prüfen: Wer unsere Positionen zu Migration und Ukraine teilt, kann zurück.

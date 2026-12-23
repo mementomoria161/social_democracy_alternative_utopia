@@ -80,7 +80,7 @@
       },
       werte: function(Q) { return [['Monat seit Spielstart', num(Q.time, 0), 'time'], ['Aktionen in diesem Monat', num(Q.month_actions, 0), 'month_actions'], ['Karten auf der Hand, höchstens', num(Q.hand_size, 0), 'hand_size']]; },
       text: function() {
-          return frage('Wann endet ein Monat?', 'Eine Partei- oder Regierungskarte zählt als Aktion (<code>month_actions += 1</code>). Danach endet der Monat. Eventkarten und Berater*innen kosten keinen Monat. Liegen noch Eventkarten offen, müssen sie zuerst gespielt werden.') +
+          return frage('Wann endet ein Monat?', 'Eine Partei- oder Regierungskarte zählt als Aktion (<code>month_actions += 1</code>). Danach endet der Monat. Eventkarten und Berater*innen kosten keinen Monat. Liegen noch Eventkarten offen, bleiben nur sie spielbar, und der Monat endet nach der letzten.') +
               frage('Was passiert beim Monatswechsel, in dieser Reihenfolge?', '<ol>' + ['Datum weiter, im Januar die jährlichen Einnahmen (nur falls eingestellt)', 'alle Wartezeiten von Karten sinken um 1',
                   'Umfragen und Wirtschaftsdaten werden für die Verläufe gespeichert', 'Branchen', 'Interessengruppen', 'Klima und Energie', 'Inflation, Arbeitslosigkeit, Wachstum',
                   'Vertrauen in die Demokratie', 'Migration', 'Wahlmodell: Entscheidungen der anderen Parteien, dann alle Ursachen und ihre Wirkung auf die Umfragen',

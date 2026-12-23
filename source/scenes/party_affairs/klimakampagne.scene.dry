@@ -12,7 +12,7 @@ card-image: img/klimastreik.jpg
 
 = Klimakampagne
 
-[? if cl_status = 2 : Deutschland ist auf Paris-Kurs, ?][? if cl_status = 1 : Das Klimaziel 2030 ist in Reichweite, für die Pariser Ziele reicht es noch nicht, ?][? if cl_status = 0 : Deutschland verfehlt seine Klimaziele deutlich, ?] und die Klimabewegung zählt rund [+ klima_strength +] Tausend Aktive. [? if spd_in_government : In der Regierung müssen wir liefern, aber Druck von der Straße kann helfen, Vorhaben gegen Koalitionspartner durchzusetzen. ?][? if not spd_in_government : In der Opposition können wir Druck machen und zeigen, wie Klimaschutz und soziale Gerechtigkeit zusammengehen. ?]
+[? if cl_status = 2 : Deutschland ist auf Paris-Kurs, ?][? if cl_status = 1 : Das Klimaziel 2030 ist in Reichweite, für die Pariser Ziele reicht es noch nicht, ?][? if cl_status = 0 : Deutschland verfehlt seine Klimaziele deutlich, ?] und die Klimabewegung zählt rund [+ klima_strength +] Tausend Aktive. [? if spd_in_government : Druck von der Straße kann helfen, Vorhaben gegen Koalitionspartner durchzusetzen. ?][? if not spd_in_government : In der Opposition können wir Druck machen und zeigen, wie Klimaschutz und soziale Gerechtigkeit zusammengehen. ?]
 
 - @antrag
 - @bewegung

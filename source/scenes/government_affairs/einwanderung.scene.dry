@@ -14,7 +14,7 @@ card-image: img/einbuergerung.jpg
 
 = Arbeit und Einwanderung
 
-Pflegeheime schließen Stationen, Handwerksbetriebe lehnen Aufträge ab, und in der Industrie gehen jedes Jahr mehr Beschäftigte in Rente, als Junge nachkommen. Arbeitgeber und Gewerkschaften fordern gemeinsam, Abschlüsse aus dem Ausland schneller anzuerkennen. In der öffentlichen Debatte geht es dagegen vor allem um Begrenzung.
+Pflegeheime schließen Stationen, Handwerksbetriebe lehnen Aufträge ab, und in der Industrie gehen jedes Jahr mehr Beschäftigte in Rente, als Junge nachkommen. Arbeitgeber und Gewerkschaften fordern gemeinsam, Abschlüsse aus dem Ausland schneller anzuerkennen. Öffentlich geht es dagegen vor allem um Begrenzung.
 
 [? if player = "spd" : In der Partei wollen die einen das Thema versachlichen. Die Anhänger\*innen des Dänischen Kurses fürchten, dass jede Einwanderungsdebatte der AfD nützt. ?][? if player = "linke" : In der Partei ist man sich einig, dass Einwanderung kein Problem ist, aber nicht, wie laut man es sagen soll. ?]
 

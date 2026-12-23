@@ -12,11 +12,11 @@ face-image: img/gesundheitskarte.jpg
 
 = Streit um die Sozialkassen
 
-Die Wirtschaftskrise hat überall im Land Entlassungen ausgelöst, besonders in der Industrie. Die Arbeitslosenversicherung ist tief im Minus, die Rentenkasse braucht immer höhere Zuschüsse, und die Zahl der Menschen in der Grundsicherung steigt.
+Die Wirtschaftskrise kostet überall Arbeitsplätze, und die Sozialkassen rutschen tief ins Minus.
 
-Mitten in dieser Lage legen Wirtschaftsflügel und Junge Gruppe der Union einen Plan vor: kürzere Bezugsdauer beim Arbeitslosengeld, härtere Sanktionen in der Grundsicherung, ein späteres Renteneintrittsalter und zugleich Steuersenkungen für Unternehmen und hohe Einkommen. Spielraum für Kompromisse sehen sie nicht. Lehnen wir ab, könnte die Koalition platzen.
+Der Wirtschaftsflügel der Union verlangt kürzeres Arbeitslosengeld, härtere Sanktionen, ein späteres Rentenalter und zugleich Steuersenkungen für Unternehmen und hohe Einkommen. Lehnen wir ab, könnte die Koalition platzen.
 
-[? if unemployment_insurance_crisis = 2 : Das ist bereits das zweite Ultimatum dieser Art. Offensichtlich will ein Teil der Union uns aus der Regierung drängen. ?]
+[? if unemployment_insurance_crisis = 2 : Es ist das zweite Ultimatum dieser Art. ?]
 
 - @tax_rich: Warum besteuern wir nicht einfach die Reichen?
 - @gift: Das ist ein Geschenk für AfD und Linke.
@@ -47,7 +47,7 @@ on-arrival: time_to_election = 3; spd_in_government = 0; in_grand_coalition = 0;
 
 Na gut. Wenn die Union die Regierung sprengen will, soll sie es tun. Die SPD macht sich nicht zur Komplizin beim Abbau des Sozialstaats.
 
-[+ chancellor +] führt nun eine Minderheitsregierung der Union, verliert die Vertrauensfrage und regiert bis zur Neuwahl geschäftsführend. Das Kürzungspaket bringt die Union trotzdem durch den Bundestag, und ob sie dafür Stimmen der AfD in Kauf genommen hat, wird zum beherrschenden Wahlkampfthema.
+[+ chancellor +] verliert die Vertrauensfrage und regiert bis zur Neuwahl geschäftsführend. Das Kürzungspaket bringt die Union trotzdem durch. Ob mit Stimmen der AfD, wird zum beherrschenden Wahlkampfthema.
 
 Die Neuwahl findet im [+ next_election_month : month +] [+ next_election_year +] statt.
 
