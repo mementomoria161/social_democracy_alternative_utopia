@@ -178,21 +178,6 @@
       document.body.classList.toggle('titelbild', titel);
       document.body.classList.toggle('vorspiel', titel || !!(engine && engine.state &&
           (!engine.state.qualities.started || !engine.state.qualities.ampel_aus_seen || /^ampel_aus/.test(sceneId))));
-      // Spiel-Setup (root.start_page): eine Liste für die Partei, darunter eine für Beginnen und Schwierigkeit; Gewähltes markiert
-      if (sceneId == 'root.start_page' && !content.querySelector('.setup_start')) {
-          var partei = content.querySelector('ul.choices'), start = document.createElement('ul'), SQ = engine.state.qualities;
-          start.className = 'choices setup_start';
-          (partei && engine.getCurrentChoices() || []).forEach(function(c, i) {
-              var a = partei.querySelector('a[data-choice="' + i + '"]');
-              if (!a) return;
-              var gewaehlt = c.id == 'root.party_' + (SQ.start_party || 'spd') || c.id == 'root.mode_' + SQ.start_mode;
-              a.parentNode.classList.toggle('gewaehlt', gewaehlt);
-              if (gewaehlt) a.setAttribute('aria-current', 'true');
-              if (/^root\.mode_/.test(c.id)) a.parentNode.classList.add('setup_stufe');
-              if (!/^root\.party_/.test(c.id)) start.appendChild(a.parentNode);
-          });
-          if (partei) partei.after(start);
-      }
       document.body.classList.toggle('debug', window.HILFE.an()); // Fragezeichen in der Kopfleiste (hilfe.js)
       if (playedCard && sceneId.split('.')[0] != playedCard.id.split('.')[0]) playedCard = null;
       // Eventkarten, die nicht von der Hand kommen (geladener Spielstand), liegen genauso links wie ausgespielte

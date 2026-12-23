@@ -46,7 +46,7 @@ engine.convertJSONToGame(json, function (err, game) {
     // wie im Browser (spiel/karten.js): nach der Aktion des Monats sind nur noch Eventkarten spielbar
     if (/^main/.test(e.state.sceneId) && Q.month_actions >= 1) ch = ch.filter(c => (game.scenes[c.id].tags || []).includes('eventkarte'));
     if (e.state.sceneId.startsWith('game_over')) ch = ch.filter(c => /end_game/.test(c.id));
-    if (ch.some(c => /^root\.choose_/.test(c.id))) ch = ch.filter(c => c.id === (e.state.qualities.start_party === party ? 'root.choose_' : 'root.party_') + party);
+    if (ch.some(c => /^root\.(choose|party)_/.test(c.id))) ch = ch.filter(c => c.id === (e.state.qualities.start_party === party ? 'root.choose_' : 'root.party_') + party);
     if (ch.some(c => /^root\.intro_/.test(c.id))) { const n = ch.filter(c => /intro_main|intro_linke|normal/.test(c.id)); if (n.length) ch = n; }
     const g = ch.filter(c => !BAD.test(c.id)); if (g.length) ch = g;
     if (PREF) { const p = ch.filter(c => PREF.test(c.id)); if (p.length) ch = p; }

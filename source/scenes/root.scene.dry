@@ -71,7 +71,7 @@ Q.month_actions = 0;
 
 // Auswahl auf der Startseite (root.start_page): easy, normal, hard, historical, custom; angewandt erst beim „Beginnen“
 Q.start_mode = 'normal';
-Q.start_party = 'spd'; Q.setup_offen = 0; // gewählte Partei; Schwierigkeiten aufgeklappt?
+Q.start_party = ''; Q.setup_offen = 0; // Spiel-Setup: gewählte Partei; Liste der Schwierigkeiten offen?
 Q.custom_settings = null;
 // 0 = normal difficulty, 1 = hard mode, 2 = hard mode no saves
 Q.difficulty = 0;
@@ -803,18 +803,24 @@ Q.event_card_due = 0;
 go-to: start_page
 
 @start_page
-# Spiel-Setup auf einem Bildschirm, alles normale Auswahllisten (spiel/karten.js teilt die Liste in Partei und Beginnen und markiert
-# das Gewählte): Partei (start_party), „Beginnen (…)“ = choose_spd bzw. choose_linke, „Schwierigkeit ändern“ klappt mode_* auf.
+# Spiel-Setup, normale Auswahllisten nacheinander auf derselben Seite: Partei (start_party), dann „Beginnen (…)“ (= choose_spd bzw.
+# choose_linke) oder „Schwierigkeit ändern“ (setup_offen = 1 zeigt mode_*).
+# party-ok: SPD, die Linke (Parteiwahl)
 set-bg: img/reichstag_flagge.jpg
 new-page: true
 
-= Welche Partei führst du?
+= Neues Spiel
+
+[? if start_party != "spd" and start_party != "linke" : Welche Partei führst du? ?]
+[? if start_party = "spd" : Du spielst die SPD. ?]
+[? if start_party = "linke" : Du spielst die Linke. ?]
 
 - @party_spd
 - @party_linke
 - @choose_spd
 - @choose_linke
 - @difficulty_choice: Schwierigkeit ändern
+- @andere_partei: Andere Partei wählen
 - @mode_easy: Leicht
 - @mode_normal: Normal
 - @mode_hard: Schwer
@@ -823,6 +829,7 @@ new-page: true
 
 @party_spd
 # party-ok: SPD (Parteiwahl)
+view-if: start_party != "spd" and start_party != "linke"
 title: Die SPD
 subtitle: Kanzlerpartei ohne Mehrheit, 15 Prozent in den Umfragen.
 on-arrival: start_party = "spd"
@@ -830,13 +837,20 @@ go-to: start_page
 
 @party_linke
 # party-ok: Die Linke (Parteiwahl)
+view-if: start_party != "spd" and start_party != "linke"
 title: Die Linke
 subtitle: Totgesagt bei drei Prozent, im Kampf um den Wiedereinzug.
 on-arrival: start_party = "linke"
 go-to: start_page
 
 @difficulty_choice
-on-arrival: setup_offen = 1 - setup_offen
+view-if: (start_party = "spd" or start_party = "linke") and setup_offen = 0
+on-arrival: setup_offen = 1
+go-to: start_page
+
+@andere_partei
+view-if: (start_party = "spd" or start_party = "linke") and setup_offen = 0
+on-arrival: start_party = ""
 go-to: start_page
 
 @mode_easy
@@ -979,7 +993,7 @@ Die Ampel ist Geschichte. SPD und Grüne regieren weiter, aber ohne eigene Mehrh
 @choose_spd
 # party: spd
 title: Beginnen [? if start_mode = "easy" : (leicht) ?][? if start_mode = "normal" : (normal) ?][? if start_mode = "hard" : (schwer) ?][? if start_mode = "historical" : (historischer Modus) ?][? if start_mode = "custom" : (eigene Schwierigkeit) ?]
-view-if: start_party != "linke"
+view-if: start_party = "spd" and setup_offen = 0
 on-arrival: {!
 var mode = this.game.scenes['root.intro_' + Q.start_mode];
 if (mode) this._runActions(mode.onArrival); // Schwierigkeit anwenden
@@ -990,7 +1004,7 @@ go-to: chronik.spd
 @choose_linke
 # party: linke
 title: Beginnen [? if start_mode = "easy" : (leicht) ?][? if start_mode = "normal" : (normal) ?][? if start_mode = "hard" : (schwer) ?][? if start_mode = "historical" : (historischer Modus) ?][? if start_mode = "custom" : (eigene Schwierigkeit) ?]
-view-if: start_party = "linke"
+view-if: start_party = "linke" and setup_offen = 0
 on-arrival: {!
 var mode = this.game.scenes['root.intro_' + Q.start_mode];
 if (mode) this._runActions(mode.onArrival); // Schwierigkeit anwenden

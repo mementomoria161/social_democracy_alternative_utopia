@@ -33,7 +33,7 @@ for(let run=0;run<N;run++){
     const pref=late?P.late.pref:P.pref, bad=mk(late?P.late.allow:P.allow);
     let ch=all.filter(c=>c.canChoose!==false&&!SKIP.test(c.id));
     if(e.state.sceneId.startsWith('game_over')) ch=ch.filter(c=>/end_game/.test(c.id));
-    if(ch.some(c=>/^root\.choose_/.test(c.id))) ch=ch.filter(c=>c.id==='root.choose_spd');
+    if(ch.some(c=>/^root\.(choose|party)_/.test(c.id))) ch=ch.filter(c=>/^root\.(choose|party)_spd$/.test(c.id));
     const g=ch.filter(c=>!bad.test(c.id)); if(g.length) ch=g;
     if(pref){ const p=ch.filter(c=>new RegExp(pref).test(c.id)); if(p.length) ch=p; }
     if(!ch.length) ch=all.filter(c=>c.canChoose!==false); if(!ch.length) break;
