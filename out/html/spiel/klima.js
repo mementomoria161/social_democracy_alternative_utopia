@@ -167,8 +167,8 @@
           {name: 'Industrie', lv: klLevel(2, cp[2]),
            tip: 'Industriestrom (' + ct(cp[2]) + '); im Strompreis steckt der CO2-Preis im EU-Emissionshandel (' + (cp[4] || 65) + ' Euro/t).'}
       ];
-      box.innerHTML = prices.map(function(p) {
+      box.innerHTML = '<div class="info_zeilen">' + prices.map(function(p) {
           return '<p>Energiepreise ' + p.name + ': <span class="kl_word l' + p.lv + '" tabindex="0" data-tip="' + grpEsc(p.tip) + '">' + KL_WORDS[p.lv] + '</span></p>';
-      }).join('');
+      }).join('') + '</div>';
   };
 }());

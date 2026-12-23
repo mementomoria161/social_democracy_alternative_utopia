@@ -49,7 +49,7 @@
           box.setAttribute('data-key', key);
           var years = '';
           for (var y = 2025; y <= 2030; y++) years += '<span class="zl_jahr" style="left:' + lagePos(y, 1) + '%">' + y + '</span>';
-          // ganz links der Monat, daneben die Ressourcen; die Zeitleiste klappt beim Überfahren (oder Antippen) des Monats auf
+          // ganz links der Monat, daneben die Ressourcen (der Wahltermin steht im Ordner „Umfragen“); die Zeitleiste klappt beim Überfahren (oder Antippen) des Monats auf
           box.innerHTML =
               '<div class="lage_monat" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false"' +
               ' onclick="if (event.target.closest(\'.lage_pop\')) return; this.classList.toggle(\'offen\'); this.setAttribute(\'aria-expanded\', this.classList.contains(\'offen\'));"' +
@@ -61,12 +61,8 @@
               }).join('') +
               '<span class="zl_jetzt"></span></div>' +
               '<p class="lage_pop_note"><span class="zl_legende btw"></span> Bundestagswahl <span class="zl_legende ltw"></span> Landtagswahl</p></div></div>' +
-              '<span class="lage_wahl" tabindex="0"></span><div class="lage_res"></div>';
+              '<div class="lage_res"></div>';
       }
-      var wahl = box.querySelector('.lage_wahl'), wm = Q.next_election_month, wj = Q.next_election_year;
-      var lang = wj ? AKTUELL_MONTHS[wm - 1] : '', kurz = lang.length > 4 ? lang.slice(0, 3) + '.' : lang; // Handy: Monat abgekürzt (game.css)
-      wahl.innerHTML = wj ? 'Wahl: <span class="m_lang">' + lang + '</span><span class="m_kurz">' + kurz + '</span> ' + wj : '';
-      wahl.setAttribute('data-tip', Q.election_scheduled ? 'Nächste Bundestagswahl, angesetzt' : 'Nächste Bundestagswahl: noch nicht terminiert, regulärer Termin');
       var now = lagePos(Q.year, Q.month || 1);
       var datum = box.querySelector('.lage_datum');
       if (datum.textContent != month) {

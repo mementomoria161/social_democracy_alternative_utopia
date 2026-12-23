@@ -17,19 +17,19 @@ is-special: true
 
 @klima
 
-# zwei Abschnitte (Pillen): Verlauf (drawClimate), aktueller Stand mit Ringen und Energiepreisen (drawClimate, drawEnergie)
+# zwei Abschnitte (Pillen): Verlauf (drawClimate), aktueller Stand mit Energiepreisen und Ringen (drawClimate, drawEnergie)
 = Verlauf
 
 {!<div id="klima_view"></div>!}
 
 = Aktueller Stand
 
-{!<div id="klima_now_view"></div>!}
-
 # Energiepreise in Worten: out/html/spiel/klima.js, drawEnergie
 {!<div id="energie_view"></div>!}
 
 [? if cl_gap2030 > 30 and year >= 2027 : Verfehlt Deutschland das EU-Ziel für Gebäude und Verkehr, drohen ab 2029 Zahlungen an andere EU-Staaten. ?]
+
+{!<div id="klima_now_view"></div>!}
 
 @haushalt
 

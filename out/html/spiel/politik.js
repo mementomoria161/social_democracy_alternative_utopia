@@ -163,20 +163,21 @@
           var schmal = W < 400, tools = document.getElementById('stats_sidebar'), svgEl = document.getElementById('grp_graph');
           var rest = [].slice.call(box.children).reduce(function(a, el) { return a + (el == svgEl ? 0 : el.offsetHeight); }, 0);
           var platz = tools.clientHeight - document.getElementById('ordner_fenster').offsetTop - rest - 114; // 114: Rahmen, Pillen, Innenabstand
-          var H = view == 'facs' ? (schmal ? 320 : Math.max(230, Math.min(400, platz))) : schmal ? 330 : Math.max(260, Math.min(W * 0.82, platz));
+          // Netz: Halbmesser aus Breite (Platz für die Namen) und Höhe, damit es immer ein Kreis ist; Strömungen: feste, flache Höhe
+          var radius = Math.max(schmal ? 80 : 100, Math.min(W / 2 - (schmal ? 96 : 118), platz / 2 - 44));
+          var H = view == 'facs' ? (schmal ? 270 : 288) : 2 * radius + 88;
           var svg = d3.select(svgEl).attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H);
           G.forEach(function(d) { d.rad = (schmal ? 15 : view == 'groups' ? 23 : 18) * Math.sqrt(Math.max(4, d.s) / 100); }); // Fläche ~ Stärke
           var cx = W / 2, cy = H / 2, pfad;
           if (view == 'groups') {
-              var rx = W / 2 - (schmal ? 96 : 118), ry = H / 2 - 44;
               G.forEach(function(d, i) {
                   d.ang = i * 2 * Math.PI / G.length;
-                  d.x = cx + rx * Math.sin(d.ang); d.y = cy - ry * Math.cos(d.ang);
+                  d.x = cx + radius * Math.sin(d.ang); d.y = cy - radius * Math.cos(d.ang);
               });
               pfad = function(e) {
                   if (e.wir) return 'M' + cx + ',' + cy + 'L' + e.nach.x + ',' + e.nach.y;
                   // zur Mitte gebogen, aber im Bogen um die eigene Partei herum
-                  var a = e.von, b = e.nach, dx = (a.x + b.x) / 2 - cx, dy = (a.y + b.y) / 2 - cy, dm = Math.sqrt(dx * dx + dy * dy), frei = Math.min(52, ry * 0.7);
+                  var a = e.von, b = e.nach, dx = (a.x + b.x) / 2 - cx, dy = (a.y + b.y) / 2 - cy, dm = Math.sqrt(dx * dx + dy * dy), frei = Math.min(52, radius * 0.7);
                   if (dm < 1) { dx = a.y - b.y; dy = b.x - a.x; }
                   var l = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.max(0.65 * dm, 2 * frei - dm);
                   return 'M' + a.x + ',' + a.y + 'Q' + (cx + dx / l * k) + ',' + (cy + dy / l * k) + ' ' + b.x + ',' + b.y;
@@ -190,7 +191,7 @@
                   for (var k in infl) if (facPos[k]) { sw += Math.abs(infl[k]); sx += Math.abs(infl[k]) * mitteF(k); }
                   return sw ? sx / sw : W;
               };
-              var reihen = 3, stufe = schmal ? 52 : 54, rand = schmal ? 20 : 30;
+              var reihen = 3, stufe = schmal ? 58 : 62, rand = schmal ? 20 : 30;
               G.slice().sort(function(a, b) { return schwer(a) - schwer(b); }).forEach(function(d, i) {
                   d.x = rand + (W - 2 * rand) * i / (G.length - 1);
                   d.y = H - 46 - stufe * (reihen - 1 - i % reihen);

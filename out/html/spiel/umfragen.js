@@ -264,8 +264,12 @@
       var focus = parties.indexOf(window.pollFocus) >= 0 && now[window.pollFocus] >= 0.05 ? window.pollFocus : null;
       // drei Abschnitte der Szene (Pillen): #poll_view, #poll_trend_view, #poll_groups_view (status.scene.dry)
       var trendBox = document.getElementById('poll_trend_view'), groupsBox = document.getElementById('poll_groups_view');
-      var html = pollSonntag(now, Q, focus) +
-          '<p>Vertrauen in die Demokratie: ' + Math.round(Q.pro_republic || 0) + '\u00a0%</p>';
+      var wahltermin = Q.next_election_year ? '<p>Nächste Bundestagswahl: <b tabindex="0" data-tip="' +
+          (Q.election_scheduled ? 'Termin angesetzt' : 'Noch nicht terminiert, regulärer Termin') + '">' +
+          SPIEL.AKTUELL_MONTHS[Q.next_election_month - 1] + ' ' + Q.next_election_year + '</b></p>' : '';
+      var html = '<div class="info_zeilen">' + wahltermin +
+          '<p>Vertrauen in die Demokratie: <b>' + Math.round(Q.pro_republic || 0) + '\u00a0%</b></p></div>' +
+          pollSonntag(now, Q, focus);
       var htmlTrend = select(group, 'pollGroup') +
           '<div id="poll_graph" class="viz_card"></div>' + pollWhy(Q, names);
       var htmlGroups = '<div class="poll_bars">' + groups.map(function(c) {

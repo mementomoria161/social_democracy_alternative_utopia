@@ -892,6 +892,9 @@ body.dark-mode {
   --kl-red: #f0849a; --kl-green: #4cc79f;
 }
 #klima_view .poll_select { display: block; margin: 0 0 0.6em; }
+/* Kurze Angaben über den Grafiken (Sonntagsfrage, Klima „Aktueller Stand“): eng untereinander, mit Abstand zur Grafik */
+#qualities .info_zeilen { margin: 0 0 1.2em; }
+#qualities .info_zeilen p { margin: 0; text-indent: 0; line-height: 1.6; }
 /* Energiepreise im Status (drawEnergie): Wort in Ampelfarbe, Zahlen im Tooltip */
 .kl_word { cursor: help; }
 .kl_word.l0, .kl_word.l1 { color: var(--kl-green); }
@@ -947,8 +950,6 @@ header {
   font: 500 13.5px var(--sans);
 }
 #lage[hidden] { display: none; }
-.lage_wahl { white-space: nowrap; font-weight: 700; }
-.lage_wahl .m_kurz { display: none; }
 .lage_monat {
   position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 12px; cursor: pointer; outline: none;
   border: 1px solid var(--de-gold); border-radius: 999px; color: var(--de-gold);
@@ -1026,9 +1027,6 @@ header {
   .lage_rn { display: none; }
   .lage_r { padding: 2px 9px 2px 6px; gap: 4px; }
   .lage_datum { font-size: 14px; }
-  .lage_wahl { font-size: 11.5px; }
-  .lage_wahl .m_lang { display: none; }
-  .lage_wahl .m_kurz { display: inline; }
   .lage_monat { padding-right: 6px; }
   header #header-links a { padding-left: 10px; }
 }
