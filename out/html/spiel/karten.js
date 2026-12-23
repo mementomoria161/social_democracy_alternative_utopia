@@ -178,27 +178,20 @@
       document.body.classList.toggle('titelbild', titel);
       document.body.classList.toggle('vorspiel', titel || !!(engine && engine.state &&
           (!engine.state.qualities.started || !engine.state.qualities.ampel_aus_seen || /^ampel_aus/.test(sceneId))));
-      // Spiel-Setup (root.start_page): die Optionen mode_* stehen als Pillenleiste „Schwierigkeit“ über der Auswahl der Partei
-      if (sceneId == 'root.start_page' && !content.querySelector('.setup_pillen')) {
-          var liste = content.querySelector('ul.choices'), pillen = document.createElement('div');
-          pillen.className = 'setup_pillen';
-          (liste && engine.getCurrentChoices() || []).forEach(function(c, i) {
-              var a = /^root\.mode_/.test(c.id) && liste.querySelector('a[data-choice="' + i + '"]');
+      // Spiel-Setup (root.start_page): eine Liste für die Partei, darunter eine für Beginnen und Schwierigkeit; Gewähltes markiert
+      if (sceneId == 'root.start_page' && !content.querySelector('.setup_start')) {
+          var partei = content.querySelector('ul.choices'), start = document.createElement('ul'), SQ = engine.state.qualities;
+          start.className = 'choices setup_start';
+          (partei && engine.getCurrentChoices() || []).forEach(function(c, i) {
+              var a = partei.querySelector('a[data-choice="' + i + '"]');
               if (!a) return;
-              var li = a.parentNode, aktiv = c.id == 'root.mode_' + engine.state.qualities.start_mode;
-              a.classList.toggle('active', aktiv);
-              if (aktiv) a.setAttribute('aria-current', 'true');
-              // außerhalb der Auswahlliste greift der Klick-Handler der Engine nicht
-              a.addEventListener('click', function(ev) { ev.preventDefault(); engine.choose(i); });
-              pillen.appendChild(a);
-              li.remove();
+              var gewaehlt = c.id == 'root.party_' + (SQ.start_party || 'spd') || c.id == 'root.mode_' + SQ.start_mode;
+              a.parentNode.classList.toggle('gewaehlt', gewaehlt);
+              if (gewaehlt) a.setAttribute('aria-current', 'true');
+              if (/^root\.mode_/.test(c.id)) a.parentNode.classList.add('setup_stufe');
+              if (!/^root\.party_/.test(c.id)) start.appendChild(a.parentNode);
           });
-          if (liste) {
-              var kopf = function(text) { var h = document.createElement('h2'); h.className = 'setup_kopf'; h.textContent = text; return h; };
-              var h1 = content.querySelector('h1');
-              h1.after(kopf('Schwierigkeit'), pillen); // der Hinweis zum historischen Modus folgt darunter
-              liste.before(kopf('Welche Partei führst du?'));
-          }
+          if (partei) partei.after(start);
       }
       document.body.classList.toggle('debug', window.HILFE.an()); // Fragezeichen in der Kopfleiste (hilfe.js)
       if (playedCard && sceneId.split('.')[0] != playedCard.id.split('.')[0]) playedCard = null;

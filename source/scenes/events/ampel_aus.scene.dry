@@ -19,7 +19,9 @@ go-to: linke if player = "linke"; spd if player = "spd"
 
 # party-ok: SPD (die reale SPD im historischen Ablauf, in beiden Spielen richtig)
 
-Scholz will die Vertrauensfrage am 15. Januar stellen und Ende März wählen lassen, die Union verlangt sie sofort. Mehr Zeit hilft Gesetzen wie Kindergeld und Rentenpaket und unserem Wahlkampf, kann aber wie Festkleben am Amt wirken. In den Umfragen liegen wir bei 15 Prozent, die Union bei über 30, die AfD bei fast 18.
+Scholz will die Vertrauensfrage am 15. Januar stellen und Ende März wählen lassen, Friedrich Merz und die Union verlangen sie sofort. Die Bundeswahlleiterin warnt vor einer überstürzten Wahl, Wirtschaftsverbände warnen vor monatelangem Stillstand. Auch die SPD ist uneins: Die einen wollen noch Kindergeld und Rentenpaket retten, die anderen fürchten, dass Hinauszögern wie Festkleben am Amt wirkt.
+
+In den Umfragen liegen wir bei 15 Prozent, die Union bei über 30, die AfD bei fast 18.
 
 - @spaet: Am Fahrplan des Kanzlers festhalten: Vertrauensfrage am 15. Januar, Neuwahl Ende März.
 - @frueh: Mit der Union einen Termin aushandeln: Vertrauensfrage im Dezember, Neuwahl im Februar.
@@ -43,7 +45,7 @@ Wir nehmen der Union den Wind aus den Segeln: Der Kanzler stellt die Vertrauensf
 @linke
 on-arrival: vf_year = 2024; vf_month = 12; next_election_year = 2025; next_election_month = 2; next_election_time = 4; election_scheduled = 1; election_date_text = "23. Februar 2025"; prolog_laws = 2
 
-Uns bleiben gut drei Monate. Seit der Abspaltung des BSW liegen wir bei drei bis vier Prozent, und die Kassen sind leer. Unter fünf Prozent kommen wir nur mit drei Direktmandaten in den Bundestag. Unsere neuen Vorsitzenden Ines Schwerdtner und Jan van Aken setzen auf Haustürgespräche und auf Mieten, Preise und Löhne. Wie gehen wir in diesen Winter?
+Wenige Tage später steht der Termin fest: Neuwahl am 23. Februar 2025. Uns bleiben gut drei Monate, und die Kassen sind leer. Unter fünf Prozent kommen wir nur mit drei Direktmandaten in den Bundestag. Unsere neuen Vorsitzenden Ines Schwerdtner und Jan van Aken setzen auf Haustürgespräche und auf Mieten, Preise und Löhne. Wie gehen wir in diesen Winter?
 
 - @linke_soziales: Die Minderheitsregierung beim Wort nehmen: Wir stimmen jedem Gesetz zu, das Mieterinnen, Rentnern und Familien hilft.
 - @linke_angriff: Abrechnung mit der Ampel: Sie hat das Land enttäuscht, wir sind die soziale Opposition.

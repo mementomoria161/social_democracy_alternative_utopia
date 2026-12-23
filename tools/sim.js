@@ -47,7 +47,7 @@ for (let run = 0; run < runs; run++) {
       // wie im Browser (spiel/karten.js): nach der Aktion des Monats sind nur noch Eventkarten spielbar
       if (/^main/.test(e.state.sceneId) && e.state.qualities.month_actions >= 1) ch = ch.filter(c => (e.game.scenes[c.id].tags || []).includes('eventkarte'));
       // Spiel-Setup: Partei wie vorgegeben, vorher zufällig eine Schwierigkeit (root.mode_*)
-      if (ch.some(c => /^root\.choose_/.test(c.id))) ch = ch.filter(c => c.id === 'root.choose_' + player || /^root\.mode_/.test(c.id));
+      if (ch.some(c => /^root\.choose_/.test(c.id))) ch = e.state.qualities.start_party !== player ? ch.filter(c => c.id === 'root.party_' + player) : ch.filter(c => c.id === 'root.choose_' + player || /^root\.(mode_|difficulty)/.test(c.id));
       if (smart) { const g = ch.filter(c => !BAD.test(c.id)); if (g.length) ch = g; }
       if (!ch.length) ch = all.filter(c => c.canChoose !== false);
       if (!ch.length) { (errs['stuck'] ||= []).push(e.state.sceneId); break; }

@@ -19,7 +19,7 @@ for(let run=0;run<N;run++){
     let all; try{all=e.getCurrentChoices()||[];}catch(x){errs++;break;}
     let ch=all.filter(c=>c.canChoose!==false&&!SKIP.test(c.id));
     if(e.state.sceneId.startsWith('game_over')) ch=ch.filter(c=>/end_game/.test(c.id));
-    if(ch.some(c=>/^root\.choose_/.test(c.id))) ch=ch.filter(c=>c.id==='root.choose_'+party);
+    if(ch.some(c=>/^root\.choose_/.test(c.id))) ch=ch.filter(c=>c.id===(e.state.qualities.start_party===party?'root.choose_':'root.party_')+party);
     const PREF_BAD = PREF && /vote_yes|promise_cuts/.test(PREF.source);
     const bad = PREF_BAD ? new RegExp(BAD.source.replace('vote_yes|','').replace('promise_cuts|','')) : BAD;
     const g=ch.filter(c=>!bad.test(c.id)); if(g.length) ch=g;

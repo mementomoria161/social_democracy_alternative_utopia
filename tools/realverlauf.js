@@ -47,7 +47,7 @@ engine.convertJSONToGame(json, (err, game) => {
       if (!c) { Q.month_actions = 1; e.goToScene('post_event'); continue; }   // Monat ohne eigene Aktionskarte beenden
     } else {
       const i = WEG.findIndex(w => ch.some(x => x.id.startsWith(w)));
-      c = (i >= 0 && ch.find(x => x.id.startsWith(WEG[i]))) || ch.find(x => x.id === 'root.choose_' + player) || ch.find(x => /^root\.(start|intro_normal)$/.test(x.id)) || ch[ch.length - 1];
+      c = (i >= 0 && ch.find(x => x.id.startsWith(WEG[i]))) || ch.find(x => x.id === 'root.choose_' + player) || ch.find(x => x.id === 'root.party_' + player) || ch.find(x => /^root\.(start|intro_normal)$/.test(x.id)) || ch[ch.length - 1];
       if (i < 0 && Q.started && ch.length > 1) offen.add(k + ' ' + e.state.sceneId + ' → ' + (c && c.id));
     }
     if (!c) break;
