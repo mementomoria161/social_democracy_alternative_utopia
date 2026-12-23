@@ -69,7 +69,7 @@ Q.month = 11;
 // how many actions have been taken this month?
 Q.month_actions = 0;
 
-// Auswahl auf der Startseite (root.difficulty_choice): easy, normal, hard, historical, custom; angewandt erst beim „Beginnen“
+// Auswahl auf der Startseite (root.start_page): easy, normal, hard, historical, custom; angewandt erst mit der Parteiwahl
 Q.start_mode = 'normal';
 Q.custom_settings = null;
 // 0 = normal difficulty, 1 = hard mode, 2 = hard mode no saves
@@ -802,36 +802,22 @@ Q.event_card_due = 0;
 go-to: start_page
 
 @start_page
+# Spiel-Setup auf einem Bildschirm: Schwierigkeit als Pillenleiste (Optionen mode_*, von spiel/karten.js über die Auswahl gesetzt),
+# darunter die Partei; ihre Wahl wendet die Schwierigkeit an (intro_*) und startet das Spiel.
 set-bg: img/reichstag_flagge.jpg
 new-page: true
 
-= November 2024
+= Neues Spiel
 
-> *„Nichts kommt von selbst. Und nur wenig ist von Dauer.“*
-
- - Willy Brandt, 1992
-
-Dies ist ein Spiel über eine mögliche Zukunft. Es beginnt am 6. November 2024, am Abend, an dem die Ampelkoalition zerbricht, mit der realen politischen Lage, und erzählt von dort aus eine alternative Geschichte. Was bis zu diesem Tag geschehen ist, ist belegt; alles, was die Spielerin oder der Spieler danach entscheidet, ist Fiktion, auch wenn sich manche Ereignisse am tatsächlichen Verlauf orientieren. Die dargestellten Personen sind reale Politikerinnen und Politiker; ihre Handlungen im Spiel sind erfunden.
-
-Unterstrichene Begriffe erklären sich, wenn man mit der Maus darauf zeigt. Füllt sich der Kreis oben rechts im Tooltip, bleibt er stehen, und du kannst darin weitere Begriffe öffnen; ein Klick öffnet ihn sofort.
-
-- @intro_easy
-- @intro_normal
-- @intro_hard
-- @intro_historical
-- @intro_custom
-- @difficulty_choice: Schwierigkeit ändern
-
-@difficulty_choice
-new-page: true
-
-= Schwierigkeit
+[? if start_mode = "historical" : Die Landtagswahlen bis heute enden wie in der Wirklichkeit. Speichern, Laden und Umfragen sind deaktiviert. ?]
 
 - @mode_easy: Leicht
 - @mode_normal: Normal
 - @mode_hard: Schwer
-- @mode_historical: Historischer Modus
-- @mode_custom: Eigene Schwierigkeit
+- @mode_historical: Historisch
+- @mode_custom: Eigene
+- @choose_spd
+- @choose_linke
 
 @mode_easy
 on-arrival: start_mode = "easy"
@@ -846,33 +832,20 @@ on-arrival: start_mode = "hard"
 go-to: start_page
 
 @mode_historical
-subtitle: Die Landtagswahlen bis heute enden wie in der Wirklichkeit. Schwer: Speichern, Laden und Umfragen sind deaktiviert. [? if not achievement_game_completed: Nicht für das erste Spiel empfohlen. ?]
 on-arrival: start_mode = "historical"
 go-to: start_page
 
 @mode_custom
 go-to: custom_difficulty
 
-@intro_normal
-title: Beginnen (normal)
-view-if: start_mode = "normal"
-go-to: party_choice
-
+# intro_*: Startwerte je Schwierigkeit; choose_spd und choose_linke führen nur ihr on-arrival aus (normal: nichts zu ändern)
 @intro_easy
-title: Beginnen (leicht)
-view-if: start_mode = "easy"
 on-arrival: difficulty = -1; resources = 4; dues = 3; starting_demo_strength = 2000; demo_strength = 2000; left_dissent = 10; linke_relation = 29; union_relation = 40; gruene_relation = 60; fdp_relation = 20; starting_budget = 3; budget = 3; hand_size = 4; starting_dissent = 0; starting_relations = 0;
-go-to: party_choice
 
 @intro_hard
-title: Beginnen (schwer)
-view-if: start_mode = "hard"
 on-arrival: difficulty = 1; resources = 0; starting_resources = 0; dues = 1; starting_demo_strength = 1000; demo_strength = 1000; reformist_dissent = 25; left_dissent = 30; labor_dissent = 25; center_dissent = 25; union_relation = 30; gruene_relation = 50; linke_relation = 16; fdp_relation = 10; starting_budget = 1; budget = 1; discard_disabled = 1; starting_dissent = 2; starting_relations = 2;
-go-to: party_choice
 
 @intro_historical
-title: Beginnen (historischer Modus)
-view-if: start_mode = "historical"
 on-arrival: {!
 Q.hand_size = 3;
 Q.difficulty = 2;
@@ -896,11 +869,8 @@ Q.budget = 1;
 Q.saves_disabled = 1;
 this.state.disableSaves = true;
 !}
-go-to: party_choice
 
 @intro_custom
-title: Beginnen (eigene Schwierigkeit)
-view-if: start_mode = "custom"
 on-arrival: {!
 var S = Q.custom_settings;
 Q.difficulty = 2;
@@ -966,7 +936,6 @@ if (Q.saves_disabled) {
     this.state.disableSaves = true;
 }
 !}
-go-to: party_choice
 
 @intro_main
 # party: spd
@@ -976,37 +945,26 @@ go-to: ampel_aus
 
 = Das Ende der Ampel
 
-Am Morgen des 6. November 2024 ist klar geworden, dass Donald Trump wieder Präsident der Vereinigten Staaten wird. Am Abend tritt Olaf Scholz im Kanzleramt vor die Kameras. Er hat Finanzminister Christian Lindner entlassen. Lindner habe sein Vertrauen zu oft gebrochen, sagt der Kanzler; mit der FDP sei keine verantwortliche Regierung mehr zu machen. Am nächsten Tag ziehen sich auch die übrigen FDP-Minister zurück, nur Verkehrsminister Volker Wissing bleibt, tritt aus seiner Partei aus und übernimmt zusätzlich das Justizministerium. Jörg Kukies, bisher Staatssekretär im Kanzleramt, wird Finanzminister.
-
-Die Ampel ist Geschichte. SPD und Grüne regieren weiter, aber ohne eigene Mehrheit im Bundestag. Für 2025 gibt es keinen beschlossenen Haushalt.
-
-Scholz hat angekündigt, am 15. Januar die Vertrauensfrage zu stellen; Neuwahlen gäbe es dann spätestens Ende März. Friedrich Merz und die Union verlangen, dass er sie sofort stellt. Wirtschaftsverbände warnen vor monatelangem Stillstand, die Bundeswahlleiterin vor einer überstürzten Wahl. In der SPD fragen sich viele, ob dieser Kanzler die Partei noch einmal in einen Wahlkampf führen kann.
-
-Die SPD liegt in den Umfragen bei 15 Prozent, die Union bei über 30, die AfD bei fast 18. Was jetzt entschieden wird, prägt die nächsten Jahre.
-
-@party_choice
-new-page: true
-set-bg: img/reichstag_flagge.jpg
-
-= Welche Partei führst du?
-
-Du kannst das Spiel aus zwei Perspektiven spielen. Die Ausgangslage am 6. November 2024 ist für beide dieselbe, die Aufgabe nicht.
-
-- @choose_spd
-- @choose_linke
+Am Abend des 6. November 2024 entlässt Olaf Scholz Finanzminister Christian Lindner. Die Ampel ist Geschichte: SPD und Grüne regieren ohne eigene Mehrheit weiter, für 2025 fehlt ein beschlossener Haushalt.
 
 @choose_spd
 # party: spd
 title: Die SPD
-subtitle: Kanzlerpartei am Abgrund: Die Ampel ist zerbrochen, Olaf Scholz regiert ohne Mehrheit, die Umfragen stehen bei 15 Prozent.
-on-arrival: player = "spd"
+subtitle: Kanzlerpartei ohne Mehrheit, 15 Prozent in den Umfragen.
+on-arrival: {!
+var mode = this.game.scenes['root.intro_' + Q.start_mode];
+if (mode) this._runActions(mode.onArrival); // Schwierigkeit anwenden
+Q.player = 'spd';
+!}
 go-to: chronik.spd
 
 @choose_linke
 # party: linke
 title: Die Linke
-subtitle: Totgesagt bei drei Prozent: nach der Abspaltung des BSW nur noch eine Gruppe im Bundestag, neue Vorsitzende und der Kampf um den Wiedereinzug.
+subtitle: Totgesagt bei drei Prozent, im Kampf um den Wiedereinzug.
 on-arrival: {!
+var mode = this.game.scenes['root.intro_' + Q.start_mode];
+if (mode) this._runActions(mode.onArrival); // Schwierigkeit anwenden
 // Die Linke as player party: swap the engine slots spd <-> linke (slot "spd" = Linke, slot "linke" = SPD).
 // Runs after the difficulty choice, so dissent and relations are rebuilt from starting_dissent/starting_relations.
 Q.player = 'linke';
@@ -1067,8 +1025,4 @@ go-to: ampel_aus
 
 = Das Ende der Ampel
 
-Am Morgen des 6. November 2024 ist klar geworden, dass Donald Trump wieder Präsident der Vereinigten Staaten wird. Am Abend entlässt Olaf Scholz Finanzminister Christian Lindner. Die Ampel ist Geschichte, SPD und Grüne regieren ohne eigene Mehrheit weiter, und alle rechnen mit einer Neuwahl im Frühjahr.
-
-Im Karl-Liebknecht-Haus kommt diese Nachricht zur Unzeit. Die Linke liegt in den Umfragen bei drei bis vier Prozent. Seit sich im Januar das BSW um Sahra Wagenknecht abgespalten hat, ist sie im Bundestag keine Fraktion mehr, nur noch eine Gruppe mit 28 Abgeordneten. Bei der Europawahl im Juni kam sie auf 2,7 Prozent, in Sachsen rettete sie sich im September nur mit zwei Direktmandaten in den Landtag. Viele Kommentatoren haben die Partei schon abgeschrieben.
-
-Seit dem Parteitag in Halle im Oktober führen Ines Schwerdtner und Jan van Aken die Partei. Ihr Plan: weniger Streit, mehr Haustürgespräche, Sozialsprechstunden und ein klarer Fokus auf Mieten, Preise und Löhne. Ob dafür noch Zeit bleibt, ist offen. Unter fünf Prozent zieht die Linke nur in den Bundestag ein, wenn sie mindestens drei Wahlkreise direkt gewinnt.
+Am Abend des 6. November 2024 entlässt Olaf Scholz Finanzminister Christian Lindner. Die Ampel ist Geschichte: SPD und Grüne regieren ohne eigene Mehrheit weiter. Wenige Tage später einigen sich SPD und Union auf eine Neuwahl am 23. Februar 2025.

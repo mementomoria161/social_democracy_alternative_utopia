@@ -42,6 +42,8 @@
       var Q = state.qualities || {};
       // Zwischenseite „Bevor der Monat endet“ (bis Dez. 2026): offene Eventkarten liegen jetzt auf der Hand
       if (state.sceneId == 'post_event.cards_choice') state.sceneId = Q.difficulty < 0 || Q.hand_size == 4 ? 'main.main_easy' : 'main';
+      // Schwierigkeit und Parteiwahl (bis Dez. 2026 eigene Seiten) stehen jetzt gemeinsam auf root.start_page
+      if (/^root\.(party_choice|difficulty_choice)$/.test(state.sceneId)) state.sceneId = 'root.start_page';
       NEUE_TIMER.forEach(function(alt) {
           var a = alt + '_timer';
           if (!hat(Q, a)) return;
