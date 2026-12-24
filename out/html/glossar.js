@@ -98,9 +98,13 @@
       p.el.classList.add('locked');
   };
   // rechts oberhalb des Zeigers, an den Fensterrändern gespiegelt
-  var place = function(el, x, y) {
+  // mit data-tip-neben am Auslöser oder darüber: neben dem genannten Element, wenn dort Platz ist (Grafiken, die der Tooltip sonst verdeckt)
+  var place = function(el, x, y, trig) {
       var w = el.offsetWidth, h = el.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
       var left = x + 14, top = y - 14 - h;
+      var n = trig && trig.closest('[data-tip-neben]'), neben = n && document.querySelector(n.getAttribute('data-tip-neben'));
+      var rechts = neben ? neben.getBoundingClientRect().right + 10 : vw;
+      if (rechts + w <= vw - 8) { left = rechts; top = Math.min(vh - h - 8, y - h / 2); }
       if (left + w > vw - 8) left = Math.max(8, x - 14 - w);
       if (top < 8) top = Math.min(vh - h - 8, y + 18);
       el.style.left = left + 'px';
@@ -126,7 +130,7 @@
       trig.setAttribute('aria-describedby', el.id);
       var p = {el: el, anchor: trig, locked: false};
       stack.push(p);
-      place(el, x, y);
+      place(el, x, y, trig);
       if (locked) lock(p);
       else p.lockT = setTimeout(function() { lock(p); }, LOCK_MS);
   };
@@ -159,7 +163,7 @@
   document.addEventListener('mouseover', function(ev) { hover(ev.target, ev.clientX, ev.clientY, false); });
   document.addEventListener('mousemove', function(ev) {
       var p = stack[stack.length - 1];
-      if (p && !p.locked && p.anchor.contains(ev.target)) place(p.el, ev.clientX, ev.clientY);
+      if (p && !p.locked && p.anchor.contains(ev.target)) place(p.el, ev.clientX, ev.clientY, p.anchor);
   });
   document.addEventListener('click', function(ev) {
       if (ev.target.closest && ev.target.closest(TRIG)) hover(ev.target, ev.clientX, ev.clientY, true);

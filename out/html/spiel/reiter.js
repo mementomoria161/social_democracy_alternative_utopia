@@ -45,7 +45,7 @@
       'Wirtschaftsbereiche': {key: 'econView', views: [['rate', 'Branchenwachstum'], ['share', 'Branchenanteile']]},
       'Verlauf': {key: 'klView', reset: ['klFocus'], views: [['emis', 'Emissionen'], ['sek', 'Sektoren'], ['mix', 'Strommix']]},
       'Parteien, Strömungen und Interessengruppen': {key: 'grpView', reset: ['grpSel'],
-          views: [['parties', 'Parteien'], ['facs', 'Strömungen'], ['groups', 'Interessengruppen']]}
+          views: [['parties', 'Parteien'], ['facs', 'Strömungen und Interessengruppen']]}
   };
   var subView = function(sub) {
       var v = window[sub.key];
