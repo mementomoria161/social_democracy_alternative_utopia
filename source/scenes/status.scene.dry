@@ -55,10 +55,6 @@ var P = {
 };
 // party strings used in *_minister_party / chancellor_party
 var ID = {'SPD': 'spd', 'Union': 'union', 'Grüne': 'gruene', 'Linke': 'linke', 'FDP': 'fdp', 'BSW': 'bsw', 'AfD': 'afd', 'Soziale Linke': 'sapd', 'Neue Mitte': 'srpd'};
-var box = function(id) {
-    var c = P[id] ? P[id][1] : 'transparent';
-    return '<span class="box" style="background-color:' + c + '; outline: 1px solid var(--border-color);"></span> ';
-};
 var label = function(party) { return ID[party] ? P[ID[party]][0] : (party || ''); };
 // photo file in img/portraits: umlauts transliterated, spaces as underscores
 var file = function(name) {
@@ -109,8 +105,8 @@ var cabinet = person('kanzler', 'Bundeskanzler\*in', G.chancellor, G.chancellor_
     return person('', x[0] == vice ? 'Vizekanzler\*in · ' + x[1] : x[1], G[x[0] + '_minister'], G[x[0] + '_minister_party'] || 'parteilos');
 }).join('');
 var btp = Q.bundestag_president || 'Klöckner';
-// die Koalition steht schon in der Zeile „Rolle“, wenn wir regieren oder tolerieren
-var koalition = Q.spd_in_government || Q.spd_toleration ? '' : 'Koalition: ' + (Q.coalition_name || 'keine');
+// regieren wir, zeigt schon das Kabinett die Koalition
+var koalition = Q.spd_in_government ? '' : 'Koalition: ' + (Q.coalition_name || 'keine');
 if (gf) koalition = Q.coalition_name && Q.coalition_name != 'keine' && Q.coalition_name != 'geschäftsführende Regierung' ? 'Regierung geschäftsführend im Amt, verhandelt wird ' + Q.coalition_name : 'Regierung geschäftsführend im Amt bis zur Kanzlerwahl';
 document.getElementById('regierung_view').innerHTML = '<div class="reg">' + (koalition ? '<div class="reg_koalition">' + koalition + '</div>' : '') +
     '<div class="reg_kabinett">' + cabinet + '</div>' +
@@ -126,19 +122,7 @@ rows.forEach(function(x) { x.exact = x.r / total * seats; x.seats = Math.floor(x
 var rest = seats - rows.reduce(function(s, x) { return s + x.seats; }, 0);
 rows.slice().sort(function(a, b) { return (b.exact - b.seats) - (a.exact - a.seats); }).slice(0, rest).forEach(function(x) { x.seats++; });
 
-var govSeats = 0;
-var table = '<table class="gov_table">';
-rows.forEach(function(x) {
-    if (gov[x.id]) govSeats += x.seats;
-    table += '<tr><td>' + box(x.id) + '</td><td>' + (gov[x.id] ? '<b>' + P[x.id][0] + '</b>' : P[x.id][0]) + '</td><td style="text-align:right">' + x.seats + '</td></tr>';
-});
-table += '</table>';
-document.getElementById('bundestag_table').innerHTML = table +
-    'Regierungsparteien (fett): <b>' + govSeats + '</b> von ' + seats + ' Sitzen, ' + (govSeats >= needed ? 'eigene Mehrheit' : 'keine eigene Mehrheit') + ' (' + needed + ' nötig).' +
-    (seats != 630 ? ' „Sonstige“: fraktionslose Abgeordnete, darunter der SSW.' : '');
-var details = document.getElementById('bundestag_details');
-details.open = !!window.btDetails;
-details.ontoggle = function() { window.btDetails = details.open; };
+var govSeats = rows.reduce(function(n, x) { return n + (gov[x.id] ? x.seats : 0); }, 0);
 
 // Tooltip je Partei über dem Parlament: alles, was wir über sie wissen
 var eigene = Q.player == 'linke' ? 'linke' : 'spd';
@@ -160,7 +144,7 @@ var parteiTip = function(x) {
         var u = umfrage(x.id);
         if (u != null) zeilen.push('Sonntagsfrage: ' + zahl(u) + ' %');
         var r = Q[x.id + '_relation'];
-        if (x.id != eigene && r != null) zeilen.push('Verhältnis zu uns: ' + window.SPIEL.relWort(r));
+        if (x.id != eigene && r != null) zeilen.push('Verhältnis zu uns: ' + window.SPIEL.relHtml(r));
     } else if (seats != 630) {
         zeilen.push('Fraktionslose Abgeordnete, darunter der SSW.');
     }
@@ -176,7 +160,7 @@ var svg = document.getElementById('bundestag_sidebar');
 svg.style.width = width + 'px';
 svg.style.height = width / 2 + 'px';
 var parliament = d3.parliament();
-parliament.width(width).height(width).innerRadiusCoef(0.4);
+parliament.width(width).height(width).innerRadiusCoef(0.54);
 parliament.enter.fromCenter(false).smallToBig(false);
 var bild = d3.select(svg);
 bild.datum(rows.map(function(x) { return {id: x.id, legend: P[x.id][0], name: P[x.id][0], seats: x.seats}; })).call(parliament);
@@ -193,15 +177,20 @@ var bogen = function(innen, aussen, x, luecke) {
     return d3.arc()({innerRadius: innen, outerRadius: aussen, startAngle: x.von - Math.PI / 2 + luecke, endAngle: x.bis - Math.PI / 2 - luecke});
 };
 rows.filter(function(x) { return gov[x.id]; }).forEach(function(x) {
-    mitte.append('path').attr('class', 'bt_regierung').attr('d', bogen(R * 0.345, R * 0.375, x, 0.006));
+    mitte.append('path').attr('class', 'bt_regierung').attr('d', bogen(R * 0.485, R * 0.515, x, 0.006));
 });
-mitte.append('text').attr('class', 'bt_zahl').attr('y', -R * 0.1).text(govSeats + ' von ' + seats);
-mitte.append('text').attr('class', 'bt_wort').attr('y', -R * 0.02).text(govSeats >= needed ? 'Regierungsmehrheit' : 'Regierung ohne Mehrheit');
+// darunter als dritte Zeile die Koalitionskonflikte (Wörter wie qdisplays/coalition_dissent); Zahl und Wort rücken dafür hoch
+var konflikt = Q.spd_in_government && !Q.in_spd_majority && !Q.in_left_front ?
+    ['sehr gering', 'gering', 'mittel', 'hoch', 'sehr hoch', 'kritisch'][Math.max(0, Math.min(5, Math.round(Q.coalition_dissent || 0)))] : '';
+var hoch = konflikt ? R * 0.08 : 0;
+mitte.append('text').attr('class', 'bt_zahl').attr('y', -R * 0.1 - hoch).text(govSeats + ' von ' + seats);
+mitte.append('text').attr('class', 'bt_wort').attr('y', -R * 0.02 - hoch).text(govSeats >= needed ? 'Regierungsmehrheit' : 'Regierung ohne Mehrheit');
+if (konflikt) mitte.append('text').attr('class', 'bt_wort').attr('y', -R * 0.01).text('Konflikte: ' + konflikt);
 rows.forEach(function(x) {
     var hervor = function(an) {
         bild.selectAll('.seat').classed('blass', function() { return an && !this.classList.contains(x.id); });
     };
-    mitte.append('path').attr('class', 'bt_keil').attr('d', bogen(R * 0.38, R, x, 0))
+    mitte.append('path').attr('class', 'bt_keil').attr('d', bogen(R * 0.52, R, x, 0))
         .attr('tabindex', 0).attr('aria-label', P[x.id][0] + ': ' + x.seats + ' Sitze')
         .attr('data-tip-title', P[x.id][0]).attr('data-tip', parteiTip(x))
         .on('mouseenter focus', function() { hervor(true); }).on('mouseleave blur', function() { hervor(false); });
@@ -210,10 +199,6 @@ rows.forEach(function(x) {
 
 = Bundestag und Regierung
 
-Rolle [+ pp_dat +]: [? if spd_toleration : Tolerierung – [+ coalition_name +] ?][? if spd_in_government : Regierung – [+ coalition_name +] ?][? if spd_toleration == 0 and spd_in_government == 0 and spd_caretaker == 0 : Opposition ?][? if spd_caretaker : geschäftsführende Regierung ?]
-
-[? if spd_in_government and not in_spd_majority and not in_left_front : Koalitionskonflikte: [+ coalition_dissent : coalition_dissent +] ?]
-
 [? if spd_in_government and chancellor_party != "SPD" : Eigenes Profil in der Regierung: [+ profil_text +] ?]
 
 [? if spd_in_government and (in_left_front or in_popular_front): Konflikte mit [+ op_dat +]: [+ linke_coalition_dissent : coalition_dissent +] ?]
@@ -221,8 +206,6 @@ Rolle [+ pp_dat +]: [? if spd_toleration : Tolerierung – [+ coalition_name +] 
 {!<div id="bundestag_view" data-tip-neben="#ordner_fenster"><svg id="bundestag_sidebar"></svg></div>!}
 
 {!<div id="regierung_view"></div>!}
-
-{!<details id="bundestag_details"><summary>Sitzverteilung</summary><div id="bundestag_table"></div></details>!}
 
 # aus dem Ordner Politik hierher verschoben (Dez. 2026), dritte Pille
 = Staatliche Institutionen
