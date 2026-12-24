@@ -13,7 +13,7 @@ on-arrival: {!
 //   ga_<id>  1 = aktiv (entsteht ab Stärke 12, vergeht unter 8).
 // Dazu grp_hist (je Gruppe die letzten 36 Monatswerte, ganzzahlig), grp_why (Treiber als Text), grp_news (für events/gruppen_wandel),
 // grp_rel0 (Verhältnisse beim Spielstart, Bezug für die Wirkung auf Wählergruppen), grp_party (für welche Spielerpartei die Verhältnisse angelegt sind).
-// Neue Gruppen (z. B. Klima 4.6): Eintrag in groups anhängen (Felder wie unten), ggf. links ergänzen; alles andere passiert automatisch.
+// Neue Gruppen (z. B. Klima 4.6): Eintrag in groups anhängen (Felder wie unten) und Platz in PLATZ, ggf. links ergänzen; alles andere passiert automatisch.
 //   color: Farbe im Politik-Reiter (jede Gruppe eine eigene), base: normale Stärke (Ziel ohne Treiber), start/startM: Startwert und -momentum (Nov. 2024),
 //   haltung: Grundverhältnis (0-100, 50 = neutral) zu jeder Strömung der Spielerpartei (Setzungen für das Spiel, keine Messwerte).
 //   Das Verhältnis zur Partei ist immer die Summe daraus, gewichtet mit dem Anteil der Strömung (GRP.grund); unter 50 schwächt die
@@ -25,7 +25,9 @@ var r1 = function(x) { return Math.round(x * 10) / 10; };
 var sg = function(Q, i) { return (Q.sector_growth && Q.sector_growth.length > i) ? Q.sector_growth[i] : 0; };
 var ym = function(Q) { return Q.year * 12 + Q.month; };
 var GRP = {
-    // Reihenfolge = Reihenfolge im Kreis der Netzwerkgrafik (im Uhrzeigersinn ab 12 Uhr)
+    // Feste Plätze im Politik-Reiter, für beide Parteien gleich: [oben, unten]. Oben Arbeit, Soziales und Bewegungen, unten Religion,
+    // Wirtschaft und Protest von rechts; Verwandtes nebeneinander.
+    PLATZ: [['dgb', 'vdk', 'demo', 'klima', 'palaestina'], ['israel', 'kirchen', 'bda', 'bauern', 'rechts']],
     groups: [
         // Zusammengelegt (Nov. 2026): DGB/IG Metall, ver.di und IG BCE/Kohleregionen sind eine Gruppe (id dgb)
         {id: 'dgb', name: 'Gewerkschaften (DGB, IG Metall, ver.di, IG BCE)', short: 'Gewerkschaften', color: '#e15759', base: 55, start: 58,

@@ -134,9 +134,9 @@
               var dis = grpDis(Q[f[0] + '_dissent'] || 0), b = frei * anteil[i] / 100;
               facPos[f[0]] = {x: x0, b: b};
               x0 += b;
+              zusatz[f[0]] = d >= 1 ? '\u00a0▲' : d <= -1 ? '\u00a0▼' : ''; // Unmut und Prozent stehen nur im Tooltip
               return '<div data-key="f:' + f[0] + '" tabindex="0" style="width:' + b.toFixed(1) + 'px;background:' + dis[2] + ';color:' + tinte(dis[2]) + '">' +
-                  '<b class="no-gl">' + grpEsc(facName[f[0]]).replace(/(flügel|linke|mitte)$/, '\u00ad$1').replace('Gewerkschafts', 'Gewerk\u00adschafts').replace('*innen', '*\u00adinnen').replace('Sozialistische', 'Sozia\u00adlistische') + '</b>' +
-                  '<span class="pol_unmut">' + (zusatz[f[0]] = '(' + dis[1] + ', ' + proz[i] + '\u00a0%)' + (d >= 1 ? '\u00a0▲' : d <= -1 ? '\u00a0▼' : '')) + '</span></div>';
+                  '<b class="no-gl">' + grpEsc(facName[f[0]]).replace(/(flügel|linke|mitte)$/, '\u00ad$1').replace('Gewerkschafts', 'Gewerk\u00adschafts').replace('*innen', '*\u00adinnen').replace('Sozialistische', 'Sozia\u00adlistische') + zusatz[f[0]] + '</b></div>';
           }).join('') + '</div></div></div>' +
               '<div class="econ_legend grp_legend">' +
               '<span class="grp_scale">Unmut gering ' + GRP_DIS.map(function(x) { return '<i style="background:' + x[2] + '" title="' + x[1] + '"></i>'; }).join('') + ' hoch</span>' +
@@ -168,15 +168,10 @@
           kasten.style.top = halb + 'px';
           var svg = d3.select(svgEl).attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H);
           G.forEach(function(d) { d.rad = (schmal ? 15 : 18) * Math.sqrt(Math.max(4, d.s) / 100); }); // Fläche ~ Stärke
-          // nach dem Schwerpunkt ihrer Einflüsse sortiert (wenig Kreuzungen), abwechselnd oben und unten,
-          // je Seite alle auf einer Höhe in gleich breiten Spalten
-          var schwer = function(d) {
-              var sw = 0, sx = 0;
-              for (var k in d.halt) if (facPos[k]) { var p = Math.abs(d.halt[k].p); sw += p; sx += p * (facPos[k].x + facPos[k].b / 2); }
-              return sw ? sx / sw : W;
-          };
-          var seiten = [[], []];
-          G.slice().sort(function(a, b) { return schwer(a) - schwer(b); }).forEach(function(d, i) { d.oben = i % 2 == 0; seiten[i % 2].push(d); });
+          // feste Plätze (GRP.PLATZ), je Seite alle auf einer Höhe in gleich breiten Spalten; Gruppen ohne Platz kommen in die kürzere Reihe
+          var seiten = GRP.PLATZ.map(function(r) { return r.map(function(id) { return byId[id]; }).filter(Boolean); });
+          G.forEach(function(d) { if (seiten[0].concat(seiten[1]).indexOf(d) < 0) seiten[seiten[0].length <= seiten[1].length ? 0 : 1].push(d); });
+          G.forEach(function(d) { d.oben = seiten[0].indexOf(d) >= 0; });
           var spalte = W / Math.max(seiten[0].length, seiten[1].length);
           seiten.forEach(function(reihe, unten) {
               reihe.forEach(function(d, i) { d.x = W * (i + 0.5) / reihe.length; d.y = unten ? H - 62 : 62; }); // 62: drei Zeilen Name und der Kreis
@@ -217,7 +212,7 @@
           schmale.forEach(function(k, i) { // Namen zu schmaler Abschnitte unter dem Rahmen, untereinander versetzt
               var f = facPos[k], rechts = f.x + f.b / 2 > W / 2;
               svg.append('text').attr('class', 'grp_label').attr('data-key', 'f:' + k).attr('x', rechts ? f.x + f.b : f.x).attr('y', halb + kh + 14 + 15 * i).attr('text-anchor', rechts ? 'end' : 'start')
-                  .text(facName[k] + ' ' + zusatz[k]);
+                  .text(facName[k] + zusatz[k]);
           });
       }
 
@@ -276,7 +271,7 @@
               if (fk == 'reformist' && P == 'spd' && Q.spd_prussia) ftxt += ' In den SPD-geführten Ländern haben sie großen Einfluss.'
               var ext = (up2.length ? 'Gutes Verhältnis: ' + grpList(up2) + '.' : '') + (up2.length && down2.length ? ' ' : '') + (down2.length ? 'Schlechtes Verhältnis: ' + grpList(down2) + '.' : '');
               t = grpEsc(facName[fk] || fk);
-              h = facts(stat('Stärke:', '<b>' + grpStep(GRP_FSTR, Q[fk + '_strength'] || 0)[1] + '</b> (' + proz[facs.map(function(f) { return f[0]; }).indexOf(fk)] + '\u00a0%)'), stat('Unmut:', grpWord(dis[1], dis[2]))) +
+              h = facts(stat('Stärke:', '<b>' + grpStep(GRP_FSTR, Q[fk + '_strength'] || 0)[1] + '</b> (' + proz[facs.map(function(f) { return f[0]; }).indexOf(fk)] + '\u00a0%)' + (/▲/.test(zusatz[fk]) ? ', wachsend' : /▼/.test(zusatz[fk]) ? ', schwindend' : '')), stat('Unmut:', grpWord(dis[1], dis[2]))) +
                   '<p>' + grpEsc(ftxt) + '</p>' + (ext ? '<p class="gl-facts">' + grpEsc(ext) + '</p>' : '');
           } else if (key.slice(0, 2) == 'p:') {
               var pk = key.slice(2), o = parties.filter(function(x) { return x.p == pk; })[0];
