@@ -831,7 +831,7 @@ body, #hilfe {
 .pol_kurs { margin: 0 0 0.5em; cursor: help; }
 .pol_netz { position: relative; }
 .pol_rahmen { position: absolute; left: 0; right: 0; box-sizing: border-box; border: 6px solid var(--partei); background: var(--content-bg-color); }
-.pol_name { position: absolute; left: -6px; bottom: 100%; margin-bottom: 5px; padding: 0.25em 0.6em 0.1em; background: var(--partei); color: var(--partei-tinte); line-height: 1.2; }
+.pol_name { padding: 0.3em 0.3em 0.5em; background: var(--partei); color: var(--partei-tinte); font-size: 1.12em; line-height: 1.2; }
 .pol_rahmen.sel, .pol_rahmen:focus-visible { outline: 2px solid var(--text-color); outline-offset: 0; }
 .pol_kraefte .schmal { padding-left: 0; padding-right: 0; text-align: center; }
 .pol_kraefte .schmal b, .pol_kraefte .schmal .pol_unmut { display: none; }
@@ -841,11 +841,6 @@ body, #hilfe {
 .pol_kraefte b { font-size: 1.12em; }
 .pol_kraefte span { margin-top: 0.2em; font-size: 0.92em; }
 .pol_kraefte > .dim { opacity: 0.3; }
-.grp_edge.pos { stroke: var(--viz-pos); }
-.grp_edge.neg { stroke: var(--viz-neg); }
-.grp_edge.neu { stroke: var(--viz-muted); }
-.grp_line { display: inline-block; width: 1.4em; height: 4px; margin-right: 0.2em; vertical-align: middle; background: var(--viz-pos); }
-.grp_line.neg { background: var(--viz-neg); }
 #grp_graph { display: block; overflow: visible; max-width: 100%; }
 .grp_edge { fill: none; transition: stroke-opacity 0.15s; }
 .grp_edge.inaktiv { stroke-dasharray: 2 5; }
@@ -860,6 +855,7 @@ body, #hilfe {
 .grp_legend { margin: 0.7em 0; }
 .grp_scale { white-space: nowrap; }
 .grp_scale i { display: inline-block; width: 0.8em; height: 0.6em; vertical-align: middle; }
+.grp_scale i.linie { width: 1.1em; height: 5px; }
 .grp_word { font-weight: bold; }
 .grp_trend.up { fill: var(--viz-good); }
 .grp_trend.down { fill: var(--viz-bad); }
