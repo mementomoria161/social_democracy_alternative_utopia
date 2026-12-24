@@ -55,6 +55,10 @@ var P = {
 };
 // party strings used in *_minister_party / chancellor_party
 var ID = {'SPD': 'spd', 'Union': 'union', 'Grüne': 'gruene', 'Linke': 'linke', 'FDP': 'fdp', 'BSW': 'bsw', 'AfD': 'afd', 'Soziale Linke': 'sapd', 'Neue Mitte': 'srpd'};
+var box = function(id) {
+    var c = P[id] ? P[id][1] : 'transparent';
+    return '<span class="box" style="background-color:' + c + '; outline: 1px solid var(--border-color);"></span> ';
+};
 var label = function(party) { return ID[party] ? P[ID[party]][0] : (party || ''); };
 // photo file in img/portraits: umlauts transliterated, spaces as underscores
 var file = function(name) {
@@ -122,7 +126,17 @@ rows.forEach(function(x) { x.exact = x.r / total * seats; x.seats = Math.floor(x
 var rest = seats - rows.reduce(function(s, x) { return s + x.seats; }, 0);
 rows.slice().sort(function(a, b) { return (b.exact - b.seats) - (a.exact - a.seats); }).slice(0, rest).forEach(function(x) { x.seats++; });
 
-var govSeats = rows.reduce(function(n, x) { return n + (gov[x.id] ? x.seats : 0); }, 0);
+var govSeats = 0;
+var table = '<table class="gov_table">';
+rows.forEach(function(x) {
+    if (gov[x.id]) govSeats += x.seats;
+    table += '<tr><td>' + box(x.id) + '</td><td>' + (gov[x.id] ? '<b>' + P[x.id][0] + '</b>' : P[x.id][0]) + '</td><td style="text-align:right">' + x.seats + '</td></tr>';
+});
+table += '</table>';
+document.getElementById('bundestag_table').innerHTML = table;
+var details = document.getElementById('bundestag_details');
+details.open = !!window.btDetails;
+details.ontoggle = function() { window.btDetails = details.open; };
 
 // Tooltip je Partei über dem Parlament: alles, was wir über sie wissen
 var eigene = Q.player == 'linke' ? 'linke' : 'spd';
@@ -206,6 +220,8 @@ rows.forEach(function(x) {
 {!<div id="bundestag_view" data-tip-neben="#ordner_fenster"><svg id="bundestag_sidebar"></svg></div>!}
 
 {!<div id="regierung_view"></div>!}
+
+{!<details id="bundestag_details"><summary>Sitzverteilung</summary><div id="bundestag_table"></div></details>!}
 
 # aus dem Ordner Politik hierher verschoben (Dez. 2026), dritte Pille
 = Staatliche Institutionen
