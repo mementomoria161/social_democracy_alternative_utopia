@@ -4,6 +4,7 @@
  *     series: [{key, name, short, color, points: [[x, y], ...], dash, bold, dot, area, digits, range, estTo}],
  *                              area: Fläche unter der Reihe;
  *                              estTo: Werte bis einschließlich x sind geschätzt („≈“ im Tooltip)
+ *                              areaTo: Fläche nur bis x; dotAt: Punkt bei x statt am Ende; tipName(x): Name im Tooltip
  *     time: true,              x sind Zeitstempel in ms (sonst Zahlen, z. B. Jahre)
  *     height, yDomain, xDomain, xTicks: [..], xFormat(x), yFormat(v),
  *     title(x),                Kopfzeile im Tooltip
@@ -145,7 +146,7 @@ window.VIZ = (function() {
         var g = svg.append('g').attr('clip-path', 'url(#' + clip + ')');
         series.filter(function(s) { return s.area; }).forEach(function(s) {
             g.append('path').attr('class', 'viz_area').style('fill', s.color)
-                .attr('d', d3.area().x(function(d) { return x(d[0]); }).y0(y(Math.max(0, y.domain()[0]))).y1(function(d) { return y(d[1]); })(s.points));
+                .attr('d', d3.area().x(function(d) { return x(d[0]); }).y0(y(Math.max(0, y.domain()[0]))).y1(function(d) { return y(d[1]); })(s.points.filter(function(d) { return s.areaTo === undefined || d[0] <= s.areaTo + 0.01; })));
         });
         // die hervorgehobene Reihe zuletzt zeichnen, damit sie oben liegt
         series.slice().sort(function(a, b) { return (a.key === focus) - (b.key === focus); }).forEach(function(s) {
@@ -159,7 +160,7 @@ window.VIZ = (function() {
             }
             if (s.dot !== false) {
                 // Punkt auf dem aktuellen Wert
-                var last = s.points[s.points.length - 1];
+                var last = s.dotAt === undefined ? s.points[s.points.length - 1] : [s.dotAt, at(s.points, s.dotAt, 0.1)];
                 group.append('circle').attr('class', 'viz_dot').style('fill', s.color).attr('r', 4).attr('cx', x(last[0])).attr('cy', y(last[1]));
             }
         });
@@ -214,7 +215,7 @@ window.VIZ = (function() {
                 rows.forEach(function(r) {
                     var row = tip.append('div').attr('class', 'viz_tip_row');
                     row.append('i').style('color', r.s.color);
-                    row.append('span').text(r.s.name);
+                    row.append('span').text(r.s.tipName ? r.s.tipName(t) : r.s.name);
                     var est = !an && r.s.estTo !== undefined && r.s.estTo !== null && t <= r.s.estTo;
                     row.append('b').text((est ? '≈ ' : '') + value(r.v, r.s));
                 });

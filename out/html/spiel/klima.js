@@ -72,8 +72,10 @@
               proj = Qc.cl_proj;
           }
           var past = C.REAL.filter(function(r) { return r[0] >= 2018 && r[0] < 2024; });
-          series.push({pts: hist(past, 650, function(r) { return r.e; }), color: '--kl-game', cls: 'main', label: 'Emissionen', area: true});
-          series.push({pts: proj, color: '--kl-game', cls: 'proj', label: 'Prognose', end: 'Prognose'});
+          // Verlauf und Prognose sind eine Linie; der Tooltip nennt bis heute „Emissionen“, danach „Prognose“
+          var emis = hist(past, 650, function(r) { return r.e; }).concat(proj.filter(function(d) { return d[0] > nowT + 0.05; }));
+          series.push({pts: emis, color: '--kl-game', cls: 'main', label: 'Emissionsprognose', area: true, areaTo: nowT, dotAt: nowT,
+                       tipName: function(t) { return t <= nowT + 0.01 ? 'Emissionen' : 'Prognose'; }});
           series.push({pts: [[KL_START, 650]].concat(C.KSG.map(function(k) { return [k[0] + 0.5, k[1]]; })), color: '--kl-ksg', cls: 'ksg',
                        label: 'Klimaschutzgesetz', end: 'Gesetz'});
           var zeroT = 2024 + 2 * C.BUDGET / C.co2Of(C.START);
@@ -144,12 +146,11 @@
           marks: marks.map(function(mk) { return {x: mk.t, y: mk.v, color: col(mk.color), text: mk.text}; }),
           series: series.map(function(s, i) {
               return {key: String(i), name: s.label, color: col(s.color), points: s.pts, range: 0.5, estTo: s.estTo, area: s.area,
-                      dash: s.cls == 'main' || s.cls == 'main bold' ? '' : s.cls, bold: s.cls == 'main bold',
-                      dot: false};
+                      areaTo: s.areaTo, dotAt: s.dotAt, tipName: s.tipName, bold: s.cls == 'main bold', dot: false};
           }).map(function(s, i) {
               // Punkt auf dem aktuellen Wert nur bei den Reihen des Spielverlaufs
               var pts = s.points.filter(function(d) { return d[1] !== null && d[1] !== undefined; });
-              if (series[i].cls.indexOf('main') >= 0 && pts.length && pts[pts.length - 1][0] <= nowT + 0.01) delete s.dot;
+              if (series[i].cls.indexOf('main') >= 0 && pts.length && (s.dotAt !== undefined || pts[pts.length - 1][0] <= nowT + 0.01)) delete s.dot;
               return s;
           })
       });
