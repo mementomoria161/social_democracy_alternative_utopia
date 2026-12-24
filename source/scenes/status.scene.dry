@@ -219,9 +219,9 @@ rows.forEach(function(x) {
 
 {!<div id="bundestag_view" data-tip-neben="#ordner_fenster"><svg id="bundestag_sidebar"></svg></div>!}
 
-{!<div id="regierung_view"></div>!}
-
 {!<details id="bundestag_details"><summary>Sitzverteilung</summary><div id="bundestag_table"></div></details>!}
+
+{!<div id="regierung_view"></div>!}
 
 # aus dem Ordner Politik hierher verschoben (Dez. 2026), dritte Pille
 = Staatliche Institutionen
