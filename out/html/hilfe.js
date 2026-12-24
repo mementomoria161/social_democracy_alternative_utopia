@@ -278,7 +278,7 @@
       },
       text: function(Q) {
           return frage('Wie wird der Unmut der Partei berechnet?', 'Als Mittel des Unmuts aller Strömungen, gewichtet mit ihrer Stärke. Die Stärken ergeben zusammen immer 100.') +
-              frage('Was bewirkt er?', 'Er verkleinert fast jeden Zugewinn: in den Umfragen, bei Parteien und bei Interessengruppen. Bei 30 % Unmut kommen 70 % an. Mehr als 95 % sind nicht möglich.') +
+              frage('Was bewirkt er?', 'Er verkleinert fast jeden Zugewinn: in den Umfragen, bei Parteien und bei Interessengruppen. Bei 30 % Unmut kommen 70 % an. Mehr als 95 % sind nicht möglich. Dahinter steht: Eine zerstrittene Partei überzeugt weniger. Die Regel stammt aus dem Originalspiel.') +
               frage('Was verändert Stärke und Unmut?', liste('Entscheidungen auf Karten, meist 2 bis 10 Punkte', 'Interessengruppen, die stärker oder schwächer sind als üblich', 'Bündnisarbeit mit einer Gruppe, die der Strömung nahesteht'),
                   'Von allein sinkt Unmut nicht. Liegt eine Strömung über 30 oder die Partei ab 30 %, erscheint eine Karte zum Schlichten.') +
               frage('Was passiert bei hohem Unmut?', Q.player == 'linke' ? 'Ab 60 bricht eine Strömung weg: Linke, Mitte, Gewerkschaftsflügel oder Reformer*innen.' :
@@ -323,15 +323,16 @@
           return frage('Wie entwickelt sich die Stärke?', 'Jede Gruppe hat eine normale Stärke. Wirtschaft, Ereignisse und Politik verschieben dieses Ziel. Der Schwung (<code>gm_…</code>) zieht die Stärke dorthin:',
                   '<p><code>Schwung = 0,7 × alter Schwung + 0,06 × (Ziel − Stärke) + Zufall bis ±0,6</code></p>',
                   'Bauernproteste, rechte Mobilisierung, Demokratie- und Klimabewegung rechnen anders: Ihre Stärke kommt aus der Zahl der Menschen auf der Straße (<code>demo_strength</code> usw., in Tausend), logarithmisch umgerechnet.') +
-              (G ? frage('Welche Strömungen stärken sie?', tabelle(['Gruppe', 'normale Stärke', 'Grundverhältnis', 'Strömungen', 'Treiber im letzten Monat'], G.groups.map(function(g) {
-                  var P = G.player(Q), infl = g.infl[P] || {};
-                  return [g.short, num(g.base, 0), num(g.rel[P], 0), Object.keys(infl).map(function(f) {
+              (G ? frage('Welche Strömungen stärken sie?', tabelle(['Gruppe', 'normale Stärke', 'Grundverhältnis', 'Verhältnis zu den Strömungen', 'Treiber im letzten Monat'], G.groups.map(function(g) {
+                  var halt = G.haltung(Q, g);
+                  return [g.short, num(g.base, 0), num(G.grund(Q, g), 0), Object.keys(halt).map(function(f) {
                       var s = STROEMUNGEN.filter(function(x) { return x[0] == f; })[0];
-                      return (s ? Q[s[1]] : f) + ' ' + plus(infl[f]);
+                      return (s ? Q[s[1]] : f) + ' ' + num(halt[f].v, 0);
                   }).join(', '), (Q.grp_why && Q.grp_why[g.id]) || '–'];
               }))) : '') +
-              frage('Wie wirken sie auf die Partei?', 'Nur, wenn sie stärker oder schwächer sind als normal. 20 Punkte darüber bringen einer Strömung mit Einfluss 1 im Monat 0,05 Stärke. Ist unser Verhältnis zu dieser Gruppe schlechter als 30, wächst auch der Unmut der Strömung, ab 65 sinkt er.') +
-              frage('Wie wirken sie auf Wahlen?', 'Über das Verhältnis zu uns: Weicht es vom Grundverhältnis ab, gewinnen oder verlieren wir langsam in ihren Wählergruppen, höchstens 0,1 Punkte im Monat. Jeden Monat schließt sich die Lücke um 3 %.') +
+              frage('Wie wirken sie auf die Partei?', 'Nur, wenn sie stärker oder schwächer sind als normal. 20 Punkte darüber bringen einer Strömung mit Verhältnis 100 im Monat 0,05 Stärke, einer mit Verhältnis 0 nehmen sie ebenso viel. Ist unser Verhältnis zu dieser Gruppe schlechter als 30, wächst auch der Unmut der Strömungen, die ihr nahestehen, ab 65 sinkt er.') +
+              frage('Wie entsteht das Verhältnis zu uns?', 'Es ist die Summe der Verhältnisse zu den Strömungen, gewichtet mit deren Anteil an der Partei; 50 ist neutral. Karten und Ereignisse verschieben alle Strömungen gemeinsam. Gewinnt eine Strömung an Gewicht, rückt die Partei langsam zu deren Verbündeten.') +
+              frage('Wie wirken sie auf Wahlen?', 'Über das Verhältnis zu uns: Weicht es vom Wert beim Spielstart ab, gewinnen oder verlieren wir langsam in ihren Wählergruppen, höchstens 0,1 Punkte im Monat. Jeden Monat schließt sich die Lücke zum Grundverhältnis um 3 %.') +
               frage('Was bringt Bündnisarbeit?', tabelle(['Aktion', 'Verhältnis', 'Gegner der Gruppe', 'weitere Folgen'], [
                   ['Gespräche', '+12 × (1 − Unmut)', '−4', '+0,5 Punkte bei ihren Wähler*innen'], ['Schulterschluss (1 Ressource)', '+20 × (1 − Unmut)', '−10', '+1 Punkt, Verbündete +4, nahe Strömungen stärker'], ['Distanz', '−20', '+8', '−0,3 Punkte, bei den Gegnern +0,4']]),
                   'Unter 40 gelten zwei Gruppen als Gegner, ab 55 als verbündet. Untereinander ändert sich das nur durch Karten und Ereignisse.');
