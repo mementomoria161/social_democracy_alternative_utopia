@@ -641,42 +641,34 @@ body.dark-mode .poll_stack .union {
   margin: 0.3em 0;
   padding-left: 1.2em;
 }
-/* Bundesregierung (Szene status.government): Organigramm mit kleinen runden Porträts im Ring der Parteifarbe. Oben Kanzler*in und
-   Vizekanzler*in, darunter das Kabinett, abgesetzt und am kleinsten die Staatsspitze */
-/* Rolle und Koalitionskonflikte über dem Organigramm: eng gesetzt, damit die Seite nicht scrollt */
-#qualities p:has(~ #regierung_view) { margin: 0 0 0.2em; text-indent: 0; line-height: 1.25; }
-#qualities p:has(+ #regierung_view) { margin: 0; }
-.reg { --foto: 58px; text-indent: 0; line-height: 1.2; }
+/* Bundestag und Regierung (Szene status.government): Parlament mit Linie um die Regierungsfraktionen, darunter kompakt die
+   Regierung (kleine runde Porträts im Ring der Parteifarbe, drei je Reihe) und abgesetzt die Staatsspitze */
+/* Rolle und Koalitionskonflikte über dem Parlament: eng gesetzt, damit die Seite nicht scrollt */
+#qualities p:has(~ #bundestag_view) { margin: 0 0 0.2em; text-indent: 0; line-height: 1.25; }
+#bundestag_sidebar { display: block; margin: 0.4em 0 0.6em; overflow: visible; }
+#bundestag_sidebar .seat.blass { opacity: 0.25; }
+body.dark-mode #bundestag_sidebar .seat.union { fill: #888; }
+.bt_regierung { fill: var(--text-color); }
+.bt_keil { fill: transparent; outline: none; cursor: help; }
+.bt_keil:focus-visible { stroke: var(--link-color); stroke-width: 2px; }
+.bt_zahl, .bt_wort { text-anchor: middle; fill: var(--text-color); }
+.bt_zahl { font-size: 1.25em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bt_wort { font-size: var(--side-small); }
+.reg { --foto: 38px; text-indent: 0; line-height: 1.15; }
 .reg_foto { position: relative; flex: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--foto); height: var(--foto);
-  border: 4px solid; border-radius: 50%; overflow: hidden; font-size: 1.3em; font-weight: 700; }
+  border: 3px solid; border-radius: 50%; overflow: hidden; font-weight: 700; }
 .reg_foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.reg_person, .reg_person > div { min-width: 0; }
-.reg_person small, .reg_person b { display: block; }
-.reg_person small { font-size: var(--side-small); }
-.reg_person.gross { --foto: 84px; }
-.reg_person.gross b { font-size: 1.35em; }
-.reg_person.klein { --foto: 42px; }
-.reg_person.klein .reg_foto { border-width: 3px; }
-.reg_spitze, .reg_staat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8em; }
-.reg_spitze { margin: 0.7em 0 0.9em; }
-.reg_spitze .reg_person, .reg_staat .reg_person { display: flex; align-items: center; gap: 0.8em; }
-.reg_kabinett { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9em 0.4em; padding: 0.9em 0; border: solid var(--viz-soft); border-width: 2px 0; text-align: center; }
-.reg_kabinett .reg_foto { margin: 0 auto 0.3em; }
-.reg_staat { margin-top: 0.8em; }
-@media screen and (max-width: 560px) {
-  .reg { --foto: 50px; font-size: 0.92em; }
-  .reg_person.gross { --foto: 66px; }
-  .reg_spitze .reg_person, .reg_staat .reg_person { gap: 0.5em; }
-  .reg_person b { overflow-wrap: anywhere; }
-}
-@media screen and (max-height: 780px) { /* niedrige Fenster: kleinere Porträts, damit alles auf eine Seite passt */
-  .reg { --foto: 46px; }
-  .reg_person.gross { --foto: 60px; }
-  .reg_person.klein { --foto: 34px; }
-  .reg_spitze { margin: 0.4em 0 0.6em; }
-  .reg_kabinett { row-gap: 0.5em; padding: 0.6em 0; }
-  .reg_staat { margin-top: 0.5em; }
-}
+.reg_koalition { margin-bottom: 0.4em; }
+.reg_person { display: flex; align-items: center; gap: 0.45em; min-width: 0; }
+.reg_person > div { min-width: 0; }
+.reg_person small, .reg_person b { display: block; overflow-wrap: anywhere; }
+.reg_person b { font-size: 0.92em; }
+.reg_person small { font-size: 0.72em; }
+.reg_person.kanzler { --foto: 46px; }
+.reg_kabinett, .reg_staat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55em 0.6em; padding-top: 0.6em; border-top: 2px solid var(--viz-soft); }
+.reg_staat { margin-top: 0.6em; }
+#bundestag_details { margin-top: 0.6em; border-top: 2px solid var(--viz-soft); padding-top: 0.4em; }
+#bundestag_details summary { cursor: pointer; font-weight: 600; }
 
 /* ---------- Diagramme: gemeinsame Farben und Bausteine (Zeichencode: charts.js und spiel/*.js) ----------
    Stil wie eine gedruckte Statistik: keine Karten, Schatten oder Rundungen. Grafiken stehen auf dem Papier der Seitenleiste,

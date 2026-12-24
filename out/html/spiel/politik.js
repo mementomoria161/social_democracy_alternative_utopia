@@ -45,6 +45,7 @@
   var GRP_PARTIES = ['linke', 'gruene', 'fdp', 'union', 'afd', 'bsw']; // von links nach rechts
   var grpStep = function(tab, x) { for (var i = 0; i < tab.length; i++) if (x < tab[i][0]) return tab[i]; return tab[tab.length - 1]; };
   var grpRel = function(r) { return grpStep(GRP_REL, r); };
+  SPIEL.relWort = function(r) { return grpRel(r)[1]; }; // Tooltip im Regierungs-Reiter
   var grpDis = function(x) { return grpStep(GRP_DIS, x); };
   var grpRad = function(x) { return x < 0.05 ? 'keine' : x < 0.14 ? 'sehr gering' : x < 0.24 ? 'gering' : x < 0.44 ? 'eher gering' : x < 0.69 ? 'mittel' : x < 1 ? 'hoch' : 'sehr hoch'; };
   window.grpStrengthWord = function(x) { return grpStep(GRP_STR, x || 0)[1]; }; // für glossar_daten.js

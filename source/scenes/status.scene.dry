@@ -98,26 +98,28 @@ var viceParty = Object.keys(partners).sort(function(a, b) { return partners[b] -
 var vice = ['finance', 'economic', 'foreign', 'interior', 'labor', 'justice', 'bundeswehr', 'agriculture'].filter(function(p) {
     return viceParty && G[p + '_minister_party'] == viceParty;
 })[0];
-// Organigramm: Porträt im Ring der Parteifarbe, dazu Amt, Name und Partei
+// Regierung: kompakte Liste aus kleinen Porträts im Ring der Parteifarbe; Vizekanzleramt steht beim Ministerium
 var person = function(cls, amt, name, party) {
     var partei = label(party);
     return '<div class="reg_person ' + cls + '">' + foto(name, party) + '<div><small>' + amt + '</small><b class="no-gl">' + (name || '–') + '</b><small>' + (partei || '') + '</small></div></div>';
 };
-var cabinet = posts.map(function(x) { return person('', x[1], G[x[0] + '_minister'], G[x[0] + '_minister_party'] || 'parteilos'); }).join('');
+// Kanzler*in, dann Vizekanzler*in, dann die übrigen Ministerien
+var reihe = posts.slice().sort(function(a, b) { return (b[0] == vice) - (a[0] == vice); });
+var cabinet = person('kanzler', 'Bundeskanzler\*in', G.chancellor, G.chancellor_party) + reihe.map(function(x) {
+    return person('', x[0] == vice ? 'Vizekanzler\*in · ' + x[1] : x[1], G[x[0] + '_minister'], G[x[0] + '_minister_party'] || 'parteilos');
+}).join('');
 var btp = Q.bundestag_president || 'Klöckner';
 // die Koalition steht schon in der Zeile „Rolle“, wenn wir regieren oder tolerieren
 var koalition = Q.spd_in_government || Q.spd_toleration ? '' : 'Koalition: ' + (Q.coalition_name || 'keine');
 if (gf) koalition = Q.coalition_name && Q.coalition_name != 'keine' && Q.coalition_name != 'geschäftsführende Regierung' ? 'Regierung geschäftsführend im Amt, verhandelt wird ' + Q.coalition_name : 'Regierung geschäftsführend im Amt bis zur Kanzlerwahl';
 document.getElementById('regierung_view').innerHTML = '<div class="reg">' + (koalition ? '<div class="reg_koalition">' + koalition + '</div>' : '') +
-    '<div class="reg_spitze">' + person('gross', 'Bundeskanzler\*in', G.chancellor, G.chancellor_party) +
-        (vice ? person('', 'Vizekanzler\*in', G[vice + '_minister'], viceParty) : '') + '</div>' +
     '<div class="reg_kabinett">' + cabinet + '</div>' +
-    '<div class="reg_staat">' + person('klein', 'Bundespräsident\*in', Q.president, slot(PERSON[Q.president])) + person('klein', 'Bundestags&shy;präsident\*in', btp, slot(PERSON[btp])) + '</div></div>';
+    '<div class="reg_staat">' + person('', 'Bundespräsident\*in', Q.president, slot(PERSON[Q.president])) + person('', 'Bundestags&shy;präsident\*in', btp, slot(PERSON[btp])) + '</div></div>';
 
-// Bundestag: 733 Sitze bis zur Wahl 2025 (20. Wahlperiode), danach 630; Verteilung nach größtem Rest
+// Bundestag: 733 Sitze bis zur Wahl 2025 (20. Wahlperiode), danach 630; Verteilung nach größtem Rest. Sonstige stehen zuletzt.
 var seats = Q.bundestag_seats || 630;
 var needed = Math.floor(seats / 2) + 1;
-var order = ['linke', 'sapd', 'spd', 'srpd', 'gruene', 'other', 'bsw', 'fdp', 'union', 'afd'];
+var order = ['linke', 'sapd', 'spd', 'srpd', 'gruene', 'bsw', 'fdp', 'union', 'afd', 'other'];
 var rows = order.filter(function(p) { return Q[p + '_r'] > 0; }).map(function(p) { return {id: p, r: Q[p + '_r']}; });
 var total = rows.reduce(function(s, x) { return s + x.r; }, 0);
 rows.forEach(function(x) { x.exact = x.r / total * seats; x.seats = Math.floor(x.exact); });
@@ -134,6 +136,36 @@ table += '</table>';
 document.getElementById('bundestag_table').innerHTML = table +
     'Regierungsparteien (fett): <b>' + govSeats + '</b> von ' + seats + ' Sitzen, ' + (govSeats >= needed ? 'eigene Mehrheit' : 'keine eigene Mehrheit') + ' (' + needed + ' nötig).' +
     (seats != 630 ? ' „Sonstige“: fraktionslose Abgeordnete, darunter der SSW.' : '');
+var details = document.getElementById('bundestag_details');
+details.open = !!window.btDetails;
+details.ontoggle = function() { window.btDetails = details.open; };
+
+// Tooltip je Partei über dem Parlament: alles, was wir über sie wissen
+var eigene = Q.player == 'linke' ? 'linke' : 'spd';
+var letzte = window.SPIEL.REAL_POLLS[window.SPIEL.REAL_POLLS.length - 1];
+var umfrage = function(p) {
+    if (Q[p + '_votes'] != null) return Math.max(0, Q[p + '_votes']);
+    // vor dem ersten Monatswechsel: letzter realer Monatswert
+    return letzte[Q.player == 'linke' && (p == 'spd' || p == 'linke') ? (p == 'spd' ? 'linke' : 'spd') : p];
+};
+var zahl = function(x) { return String(Math.round(x * 10) / 10).replace('.', ','); };
+var parteiTip = function(x) {
+    var zeilen = ['<b>' + x.seats + '</b> von ' + seats + ' Sitzen (' + zahl(100 * x.seats / seats) + ' %)'];
+    var aemter = posts.filter(function(a) { return ID[G[a[0] + '_minister_party']] == x.id; }).map(function(a) { return a[1] + ' (' + G[a[0] + '_minister'] + ')'; });
+    var kanzler = ID[G.chancellor_party] == x.id;
+    if (x.id != 'other') {
+        zeilen.push(gov[x.id] ? '<b>Regierung' + (gf ? ', geschäftsführend' : '') + '</b>' : (x.id == eigene && Q.spd_toleration ? 'Toleriert die Regierung' : 'Opposition'));
+        if (kanzler) zeilen.push('Kanzler\*in: ' + G.chancellor);
+        if (aemter.length) zeilen.push('Ministerien: ' + aemter.join(', '));
+        var u = umfrage(x.id);
+        if (u != null) zeilen.push('Sonntagsfrage: ' + zahl(u) + ' %');
+        var r = Q[x.id + '_relation'];
+        if (x.id != eigene && r != null) zeilen.push('Verhältnis zu uns: ' + window.SPIEL.relWort(r));
+    } else if (seats != 630) {
+        zeilen.push('Fraktionslose Abgeordnete, darunter der SSW.');
+    }
+    return '<p>' + zeilen.join('<br>') + '</p>';
+};
 
 // Innenbreite des Fensters (ohne Innenabstand und Scrollleiste)
 var qEl = document.getElementById('qualities'), qCs = getComputedStyle(qEl);
@@ -146,10 +178,37 @@ svg.style.height = width / 2 + 'px';
 var parliament = d3.parliament();
 parliament.width(width).height(width).innerRadiusCoef(0.4);
 parliament.enter.fromCenter(false).smallToBig(false);
-d3.select(svg).datum(rows.map(function(x) { return {id: x.id, legend: P[x.id][0], name: P[x.id][0], seats: x.seats}; })).call(parliament);
+var bild = d3.select(svg);
+bild.datum(rows.map(function(x) { return {id: x.id, legend: P[x.id][0], name: P[x.id][0], seats: x.seats}; })).call(parliament);
+
+// Linie im Innenkreis: wer die Regierung stellt; darin die Sitze der Regierung. Darüber je Partei ein unsichtbarer Keil für den Tooltip.
+var R = width / 2, mitte = bild.append('g').attr('transform', 'translate(' + R + ',' + R + ')');
+var winkel = 0;
+rows.forEach(function(x) {
+    x.von = winkel;
+    winkel += Math.PI * x.seats / seats;
+    x.bis = winkel;
+});
+var bogen = function(innen, aussen, x, luecke) {
+    return d3.arc()({innerRadius: innen, outerRadius: aussen, startAngle: x.von - Math.PI / 2 + luecke, endAngle: x.bis - Math.PI / 2 - luecke});
+};
+rows.filter(function(x) { return gov[x.id]; }).forEach(function(x) {
+    mitte.append('path').attr('class', 'bt_regierung').attr('d', bogen(R * 0.345, R * 0.375, x, 0.006));
+});
+mitte.append('text').attr('class', 'bt_zahl').attr('y', -R * 0.1).text(govSeats + ' von ' + seats);
+mitte.append('text').attr('class', 'bt_wort').attr('y', -R * 0.02).text(govSeats >= needed ? 'Regierungsmehrheit' : 'Regierung ohne Mehrheit');
+rows.forEach(function(x) {
+    var hervor = function(an) {
+        bild.selectAll('.seat').classed('blass', function() { return an && !this.classList.contains(x.id); });
+    };
+    mitte.append('path').attr('class', 'bt_keil').attr('d', bogen(R * 0.38, R, x, 0))
+        .attr('tabindex', 0).attr('aria-label', P[x.id][0] + ': ' + x.seats + ' Sitze')
+        .attr('data-tip-title', P[x.id][0]).attr('data-tip', parteiTip(x))
+        .on('mouseenter focus', function() { hervor(true); }).on('mouseleave blur', function() { hervor(false); });
+});
 !}
 
-= Bundesregierung
+= Bundestag und Regierung
 
 Rolle [+ pp_dat +]: [? if spd_toleration : Tolerierung – [+ coalition_name +] ?][? if spd_in_government : Regierung – [+ coalition_name +] ?][? if spd_toleration == 0 and spd_in_government == 0 and spd_caretaker == 0 : Opposition ?][? if spd_caretaker : geschäftsführende Regierung ?]
 
@@ -159,13 +218,11 @@ Rolle [+ pp_dat +]: [? if spd_toleration : Tolerierung – [+ coalition_name +] 
 
 [? if spd_in_government and (in_left_front or in_popular_front): Konflikte mit [+ op_dat +]: [+ linke_coalition_dissent : coalition_dissent +] ?]
 
+{!<div id="bundestag_view" data-tip-neben="#ordner_fenster"><svg id="bundestag_sidebar"></svg></div>!}
+
 {!<div id="regierung_view"></div>!}
 
-= Bundestag
-
-{!<svg id="bundestag_sidebar"></svg>!}
-
-{!<div id="bundestag_table"></div>!}
+{!<details id="bundestag_details"><summary>Sitzverteilung</summary><div id="bundestag_table"></div></details>!}
 
 # aus dem Ordner Politik hierher verschoben (Dez. 2026), dritte Pille
 = Staatliche Institutionen
