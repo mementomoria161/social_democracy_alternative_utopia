@@ -40,9 +40,9 @@
       box.innerHTML = '<div class="kreis_feld"><svg id="hh_ring"></svg><details id="hh_details"' + (offen ? ' open' : '') + '><summary>Alle Posten</summary>' + VIZ.kreisLegende(rows.map(function(r) {
               return {color: 'var(' + r.color + ')', tip: pct(r.v) + ' des Haushalts', werte: [r.v + ' Mrd.'],
                       name: r.name + (r.d ? ' <span class="hh_delta">' + delta(r) + '</span>' : '')};
-          })) + '</details></div>' +
+          })) +
           '<p class="poll_note">Bundeshaushalt ' + year + (Q.year > 2026 ? ', fortgeschrieben' : '') + ', ohne Sondervermögen.' +
-          (rows.some(function(r) { return r.d; }) ? ' In Klammern unsere Änderungen.' : '') + '</p>';
+          (rows.some(function(r) { return r.d; }) ? ' In Klammern unsere Änderungen.' : '') + '</p></details></div>';
       VIZ.kreis(document.getElementById('hh_ring'), {
           label: 'Bundeshaushalt nach Bereichen', mitte: [total, 'Mrd. Euro'], namen: true,
           teile: rows.map(function(r) {

@@ -785,7 +785,7 @@ body, #hilfe {
 /* beschrifteter Ring (VIZ.kreis mit namen): volle Breite, Maße in Pixeln */
 .kreis.namen { max-width: 460px; }
 .kreis_name { transition: opacity 0.15s; }
-.kreis_name polyline { fill: none; stroke-width: 1.5; }
+.kreis_name line { stroke-width: 1.25; }
 .kreis_name text { font: 13px var(--viz-font); fill: var(--viz-ink); font-variant-numeric: tabular-nums; }
 .kreis_name .kreis_wort { fill: var(--viz-muted); font-size: 12px; }
 .kreis_name .kreis_wert { font-weight: 700; }

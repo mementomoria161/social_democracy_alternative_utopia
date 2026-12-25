@@ -281,8 +281,8 @@ window.VIZ = (function() {
             seite.forEach(function(m) {
                 var t = o.teile[m.i], g = svg.append('g').attr('class', 'kreis_name').attr('data-i', m.i);
                 var x = Math.sin(m.a), y = -Math.cos(m.a);
-                g.append('polyline').attr('points', [[x * r, y * r], [x * (r + 9), y * (r + 9)], [v * (r + 14), m.y], [v * (r + 20), m.y]].join(' '))
-                    .style('stroke', t.color);
+                // ein gerader Strich vom Stück zur Beschriftung, ohne Knick
+                g.append('line').attr('x1', x * (r + 3)).attr('y1', y * (r + 3)).attr('x2', v * (r + 20)).attr('y2', m.y).style('stroke', t.color);
                 var text = g.append('text').attr('x', v * (r + 24)).attr('y', m.y - 2).attr('text-anchor', s ? 'start' : 'end');
                 text.append('tspan').attr('class', 'kreis_wort').text(t.kurz);
                 text.append('tspan').attr('class', 'kreis_wert').attr('x', v * (r + 24)).attr('dy', '1.2em').text(t.wert);
