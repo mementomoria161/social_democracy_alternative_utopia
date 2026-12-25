@@ -230,8 +230,10 @@ window.VIZ = (function() {
     /* Kreisdiagramm, eine Form für alle Reiter (Aussehen: game.css, „Kreisdiagramme“). Zwei Fassungen:
      * mit mitte: Ring mit Gesamtzahl [groß, klein] in der Mitte (Haushalt, Klima); ohne: voller Kreis, nur Anteile (Wirtschaft).
      * Gezeichnet in einem festen Raster von 200, die Größe kommt aus dem CSS: allein groß, zu zweit nebeneinander (.kreis_paar) kleiner;
-     * Ringbreite und Zahl wachsen mit. teile: [{v, color (CSS-Farbe), tip}], onPick(i) macht die Stücke klickbar. */
+     * Ringbreite und Zahl wachsen mit. teile: [{v, color (CSS-Farbe), tip}], onPick(i) macht die Stücke klickbar.
+     * namen: true beschriftet die Stücke außen mit Führungsstrich (teile: kurz = Name, wert = Text darunter); gezeichnet in Pixeln. */
     function kreis(node, o) {
+        if (o.namen) return kreisNamen(node, o);
         var svg = d3.select(node).attr('class', 'kreis').attr('viewBox', '0 0 200 200').attr('role', 'img').attr('aria-label', o.label || '');
         svg.selectAll('*').remove();
         var g = svg.append('g').attr('transform', 'translate(100,100)');
@@ -245,6 +247,51 @@ window.VIZ = (function() {
         if (!o.mitte) return;
         g.append('text').attr('class', 'kreis_zahl').attr('y', 8).text(o.mitte[0]);
         g.append('text').attr('class', 'kreis_einheit').attr('y', 29).text(o.mitte[1]);
+    }
+    // Ring in der Mitte, Namen und Werte links und rechts, je Seite so auseinandergeschoben, dass sich nichts überdeckt
+    function kreisNamen(node, o) {
+        var W = Math.max(300, Math.min(460, node.parentNode.clientWidth || 440)), r = Math.min(84, Math.round(W * 0.18)), zeile = 34;
+        var winkel = d3.pie().sort(null)(o.teile.map(function(t) { return Math.max(0, t.v); }));
+        var marken = [[], []];
+        winkel.forEach(function(d, i) {
+            if (!d.value) return;
+            var a = (d.startAngle + d.endAngle) / 2, s = Math.sin(a) >= 0 ? 1 : 0;
+            marken[s].push({i: i, a: a, y: -Math.cos(a) * (r + 16)});
+        });
+        marken.forEach(function(seite) {
+            seite.sort(function(p, q) { return p.y - q.y; });
+            seite.forEach(function(m, k) { if (k) m.y = Math.max(m.y, seite[k - 1].y + zeile); });
+            // was durch das Schieben nach unten gerutscht ist, gleichmäßig wieder hochziehen
+            var zuviel = seite.length ? (seite[seite.length - 1].y + seite[0].y) / 2 : 0;
+            if (zuviel > 0) seite.forEach(function(m) { m.y -= zuviel; });
+        });
+        var alle = marken[0].concat(marken[1]);
+        var oben = Math.min(-r, d3.min(alle, function(m) { return m.y - 15; })) - 2;
+        var unten = Math.max(r, d3.max(alle, function(m) { return m.y + 18; })) + 2;
+        var svg = d3.select(node).attr('class', 'kreis namen').attr('viewBox', [-W / 2, oben, W, unten - oben].join(' '))
+            .attr('role', 'img').attr('aria-label', o.label || '');
+        svg.selectAll('*').remove();
+        var bogen = d3.arc().innerRadius(Math.round(r * 62 / 99)).outerRadius(r);
+        svg.selectAll(null).data(winkel).enter().append('path')
+            .attr('class', 'kreis_teil').attr('data-i', function(d, i) { return i; })
+            .style('fill', function(d, i) { return o.teile[i].color; }).attr('d', bogen)
+            .append('title').text(function(d, i) { return o.teile[i].tip; });
+        marken.forEach(function(seite, s) {
+            var v = s ? 1 : -1;
+            seite.forEach(function(m) {
+                var t = o.teile[m.i], g = svg.append('g').attr('class', 'kreis_name').attr('data-i', m.i);
+                var x = Math.sin(m.a), y = -Math.cos(m.a);
+                g.append('polyline').attr('points', [[x * r, y * r], [x * (r + 9), y * (r + 9)], [v * (r + 14), m.y], [v * (r + 20), m.y]].join(' '))
+                    .style('stroke', t.color);
+                var text = g.append('text').attr('x', v * (r + 24)).attr('y', m.y - 2).attr('text-anchor', s ? 'start' : 'end');
+                text.append('tspan').attr('class', 'kreis_wort').text(t.kurz);
+                text.append('tspan').attr('class', 'kreis_wert').attr('x', v * (r + 24)).attr('dy', '1.2em').text(t.wert);
+                g.append('title').text(t.tip);
+            });
+        });
+        if (!o.mitte) return;
+        svg.append('text').attr('class', 'kreis_zahl klein').attr('y', 4).text(o.mitte[0]);
+        svg.append('text').attr('class', 'kreis_einheit klein').attr('y', 21).text(o.mitte[1]);
     }
     // Legende dazu: Kästchen, Name, ein Wert oder mehrere. zeilen: [{color, name (HTML), werte: [Text], tip}], kopf: Spaltentitel
     function kreisLegende(zeilen, kopf) {

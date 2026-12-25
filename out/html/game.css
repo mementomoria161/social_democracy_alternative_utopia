@@ -667,8 +667,8 @@ body.dark-mode #bundestag_sidebar .seat.union { fill: #888; }
 .reg_person.kanzler { --foto: 46px; }
 .reg_kabinett, .reg_staat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55em 0.6em; padding-top: 0.6em; border-top: 2px solid var(--viz-soft); }
 .reg_staat { margin-top: 0.6em; }
-#bundestag_details { margin: 0.4em 0 0.6em; }
-#bundestag_details summary { cursor: pointer; font-weight: 600; }
+#bundestag_details, #hh_details { margin: 0.4em 0 0.6em; }
+#bundestag_details summary, #hh_details summary { cursor: pointer; font-weight: 600; }
 
 /* ---------- Diagramme: gemeinsame Farben und Bausteine (Zeichencode: charts.js und spiel/*.js) ----------
    Stil wie eine gedruckte Statistik: keine Karten, Schatten oder Rundungen. Grafiken stehen auf dem Papier der Seitenleiste,
@@ -782,6 +782,16 @@ body, #hilfe {
 .kreis_paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6em; }
 .kreis_paar .kreis { max-width: 168px; }
 #hh_view .kreis_feld { padding-top: 1.1em; }
+/* beschrifteter Ring (VIZ.kreis mit namen): volle Breite, Maße in Pixeln */
+.kreis.namen { max-width: 460px; }
+.kreis_name { transition: opacity 0.15s; }
+.kreis_name polyline { fill: none; stroke-width: 1.5; }
+.kreis_name text { font: 13px var(--viz-font); fill: var(--viz-ink); font-variant-numeric: tabular-nums; }
+.kreis_name .kreis_wort { fill: var(--viz-muted); font-size: 12px; }
+.kreis_name .kreis_wert { font-weight: 700; }
+.kreis_name.blass { opacity: 0.3; }
+.kreis_zahl.klein { font-size: 28px; }
+.kreis_einheit.klein { font-size: 11px; }
 #qualities .kreis_feld h2 { margin: 0 0 0.5em; text-align: center; }
 .kreis_teil { stroke: var(--viz-surface); stroke-width: 2; vector-effect: non-scaling-stroke; transition: opacity 0.15s; }
 .kreis_teil.klick, .kreis_legende tr.klick { cursor: pointer; }
